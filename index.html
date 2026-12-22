@@ -51,7 +51,7 @@
           <h1>从“投一条广告”到<br><em>算清每一笔账</em></h1>
           <p class="lead">写给初学者和后端工程师的广告业务系统课：不讲玄学，用 13 个模块、可动手的小实验和一段完整的广告系统动画，把一次广告投放从创建、审核、竞价、展示到归因、计费与排障——每个流程都走通讲透。</p>
           <div class="hero-meta">
-            <span>🧩 13 个模块</span><span>⏱️ 约 90 分钟</span><span>🎬 广告系统全流程动画</span><span>🎛️ 9 个互动实验</span><span>📝 10 题结业测验</span><span>📦 零依赖 · 可离线</span>
+            <span>🧩 13 个模块</span><span>⏱️ 约 2 小时</span><span>🎬 广告系统全流程动画</span><span>🎛️ 10 个互动实验</span><span>📝 10 题结业测验</span><span>📦 零依赖 · 可离线</span>
           </div>
           <div class="hero-cta">
             <a class="btn-primary-hero" href="#m1">开始学习 ↓</a>
@@ -146,6 +146,50 @@
       </div>
 
       <div class="callout tip reveal"><b class="t">记住这张图</b>你以后遇到的每一个广告名词（DSP、SSP、CDP、MMP、CMP…），都可以先问一句：<strong>它在这张图里替谁干活？</strong>答得出来，就不会被缩写吓到。</div>
+      <div class="card deep reveal">
+        <h3>📖 精讲 01 · 广告为什么需要这么多“中间商”？</h3>
+        <p class="lead-p">初学者最常见的疑问是：广告主直接把钱给平台不就行了？为什么还要 DSP、SSP、代理、MMP、验证方？答案是：<strong>广告交易不只是“买东西”</strong>，它同时存在三类摩擦，每一类摩擦都催生了一类角色。</p>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">摩擦一 · 找匹配</span><h4>需求与库存都很分散</h4><p>广告主成千上万、媒体广告位也成千上万。广告主不知道哪个网站 / App 有合适的人，媒体也不知道哪个广告主愿意为它的用户出高价。DSP、SSP、AdX 等解决“撮合”。</p></div>
+          <div class="mini"><span class="tag">摩擦二 · 算清账</span><h4>效果难以直接观测</h4><p>用户看了广告后可能三天后才买，也可能在另一台设备上买。归因工具（MMP、分析平台、Pixel）解决“功劳算谁的、算多少”。</p></div>
+          <div class="mini"><span class="tag">摩擦三 · 建信任</span><h4>数据与流量容易造假</h4><p>点击可以刷、曝光可以注水、数据可能泄露。第三方验证、反作弊、CMP、Clean Room 解决“信不信”和“合不合规”。</p></div>
+        </div>
+
+        <h4>1.1 用一笔预算的眼光看：钱和数据怎么流</h4>
+        <p>以一次<strong>开放网络程序化购买</strong>为例（封闭平台会更短）：广告主把预算交给代理 / DSP → DSP 在 Ad Exchange / SSP 上对广告位出价 → 竞价获胜后，广告被展示在网站或 App 上 → 用户点击进入落地页 / App → 转化数据由 Pixel / SDK / MMP 记录 → 归因到广告并回到报表。中间每一层可能以<strong>服务费、技术费、分成</strong>等方式收取自己的部分——具体比例完全取决于合同，不是固定数字。</p>
+        <p>而<strong>封闭平台</strong>（TikTok、Google、Meta 等）把“广告库存 + 投放系统 + 竞价 + 大部分归因”都放在自己体系内：广告主用平台自己的 Ads Manager 买量。它通常没有“外部 DSP / SSP”这一层，交易更短、数据更闭合——这也是为什么 TikTok 的 Pixel、Events API、MMP 接口如此重要：它们是外部数据进入平台的桥。</p>
+
+        <h4>1.2 数据的三种来源</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>数据层</th><th>谁拥有 / 谁收集</th><th>例子</th><th>特点</th></tr></thead>
+            <tbody>
+              <tr><td><strong>第一方数据</strong></td><td>广告主自己</td><td>自己的订单 / 会员数据、CRM、CDP、官网行为（Pixel 收集）、App 内事件（SDK 收集）</td><td>质量最高、最可依赖，但覆盖的只是“和你互动过的人”</td></tr>
+              <tr><td><strong>第二方数据</strong></td><td>合作方共享</td><td>品牌与零售商、平台合作共享的人群或洞察（受协议与法规约束）</td><td>来源受合作关系限制，通常需要明确授权</td></tr>
+              <tr><td><strong>第三方数据</strong></td><td>专业数据商 / 平台</td><td>平台自有的兴趣行为标签；外部数据商的分类标签</td><td>曾经很丰富，但在隐私法规与浏览器限制下正在收缩</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout case"><b class="t">例 · 同一个用户，三种来源各知道什么</b>一个卖跑鞋的品牌：自己的官网访客与订单是<strong>第一方</strong>；平台根据用户看跑步视频、搜跑鞋推断出的兴趣标签是<strong>平台的（第三视角/平台自有数据）</strong>；外部数据商标出的“高收入人群”是<strong>第三方</strong>。三类数据的来源、可用性、质量与法律基础都不同，不能混为一谈。</div>
+
+        <h4>1.3 一张“钱 / 数据 / 劳动”对照表</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>方向</th><th>从 → 到</th><th>具体是什么</th></tr></thead>
+            <tbody>
+              <tr><td><strong>钱</strong></td><td>广告主 → 平台</td><td>按曝光 / 点击 / 转化等计费产生的广告费（可能先经代理或 DSP）</td></tr>
+              <tr><td><strong>钱</strong></td><td>广告主 → 服务方</td><td>代理服务费、SaaS 订阅费（数据工具、MMP、标签管理）、技术服务费</td></tr>
+              <tr><td><strong>曝光 / 注意力</strong></td><td>平台 → 用户</td><td>内容之间插广告；用户付出时间与注意力</td></tr>
+              <tr><td><strong>数据</strong></td><td>用户 → 平台 / 广告主工具</td><td>点击、浏览、加购、购买等行为（在同意范围内）</td></tr>
+              <tr><td><strong>数据 / 报表</strong></td><td>平台 / 工具 → 广告主</td><td>曝光、点击、归因转化与 ROAS，用于优化与结算</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip"><b class="t">本节小结</b>生态不是一堆缩写，而是围绕<strong>匹配需求与库存、归因与结算、建立信任与合规</strong>长出的分工：DSP / SSP / AdX 属于开放网络程序化；MMP 属于 App 归因；Pixel / Events API 是数据接口；CMP 管同意。听到新名词，先问：它站在买方、卖方、中间还是第三方？</div>
+        <details class="qa"><summary>自测：MMP 和 DSP 分别站在哪一边、解决哪类摩擦？</summary><div class="qa-body"><p><strong>MMP</strong> 站在广告主侧，属于“归因与记账”工具：把 App 安装与 in-app 事件归给正确的渠道、防作弊，并把归因结果回传给广告平台，解决“算清账”。<strong>DSP</strong> 也站在广告主侧，但属于“买量工具”：帮广告主在开放网络的广告交易里实时竞价、管理预算和受众，解决“找匹配”。</p></div></details>
+      </div>
+
     </section>
 
     <!-- ============================== M2 ============================== -->
@@ -180,6 +224,57 @@
       </div>
 
       <div class="callout info reveal"><b class="t">前 4 步决定上限，后 5 步决定实际结果</b>目标、预算、定向、素材定好了“天花板”；竞价、点击、转化、归因、复盘则决定你最终拿到多少。优化不是投完才做，而是<strong>每 1–3 天一个循环</strong>。</div>
+      <div class="card deep reveal">
+        <h3>📖 精讲 02 · 一次投放的管理学：节奏、分工与“别乱动”</h3>
+        <p class="lead-p">流程图上的 9 步不是一次性走完，而是<strong>一个来回循环</strong>。专业的投放、增长与技术团队会把一次投放当成小项目来管理：目标清晰、分工明确、节奏稳定、每次只改一件事。</p>
+
+        <h4>2.1 各阶段交付物与负责人（简化 RACI）</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>阶段</th><th>广告主（市场 / 增长）</th><th>代理 / 投放</th><th>平台</th><th>技术 / 数据</th></tr></thead>
+            <tbody>
+              <tr><td>目标与预算</td><td>拍板目标、预算、KPI</td><td>给方案与预估</td><td>提供工具与门槛说明</td><td>提供可衡量的口径</td></tr>
+              <tr><td>素材与落地页</td><td>品牌 / 产品素材供给</td><td>做创意、写文案</td><td>审核、模板、版位规格</td><td>落地页性能、转化埋点</td></tr>
+              <tr><td>账户、受众、出价</td><td>审批</td><td>搭建账户、调优</td><td>投放系统与竞价</td><td>回传正确的转化信号</td></tr>
+              <tr><td>埋点与事件</td><td>提需求</td><td>提字段与事件</td><td>Pixel / SDK / Events API</td><td>接入、验证、监控、对账</td></tr>
+              <tr><td>归因与报表</td><td>看结论</td><td>做日报、给建议</td><td>平台归因报表</td><td>自归因、增量实验、对账</td></tr>
+              <tr><td>复盘与迭代</td><td>决定继续 / 停止</td><td>执行调整</td><td>持续学习</td><td>沉淀口径、自动化监控</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>2.2 投放的生命周期：不只是点“开始”</h4>
+        <div class="grid-4">
+          <div class="mini"><span class="tag">01 准备 Setup</span><h4>把地基打对</h4><p>目标、预算、账户结构、受众、素材、落地页、审核、Pixel/Events 测试。先确认事件能收到、参数正确。</p></div>
+          <div class="mini"><span class="tag">02 冷启动 Learning</span><h4>给系统样本</h4><p>模型需要转化数据学习。别频繁改设置；观察是否有曝光、点击、转化，成本是否在可接受范围。</p></div>
+          <div class="mini"><span class="tag">03 放量 Scale</span><h4>在有利润时加量</h4><p>CPA / ROAS 达标且样本足够后，小步加预算或复制成功组合；观察效率是否随量级下降。</p></div>
+          <div class="mini"><span class="tag">04 稳定 / 迭代 Optimize</span><h4>换素材、换人群、消瓶颈</h4><p>按诊断结果优化：素材疲劳、受众过窄、落地页漏损、事件缺失；做 A/B 与增量验证。</p></div>
+        </div>
+
+        <h4>2.3 为什么不能“天天改”？——学习期的原理</h4>
+        <p>平台的 pCTR / pCVR 模型需要<strong>足够多的转化样本</strong>来学习“哪类用户会买”。一个新广告组刚开始时，系统对它的预估很不准；如果今天改受众、明天改出价、后天换素材，模型就一直在重新探索，永远处在低效状态。各平台对“学习完成所需事件量”的标准和时间不同，具体看平台文档；可操作的纪律是：</p>
+        <ul class="clean">
+          <li><strong>上线前</strong>把事件、埋点、落地页测试好，避免带着错误开跑；</li>
+          <li><strong>跑够样本</strong>再判断：至少等到有足够的转化事件、覆盖一个完整的转化周期；</li>
+          <li><strong>每次只改一个变量</strong>（出价 / 预算 / 受众 / 素材），并记录时间，否则无法知道是谁的功劳；</li>
+          <li><strong>看趋势而不是单日</strong>：看 3–7 天的移动平均、CPA 分布、花费速度。</li>
+        </ul>
+        <div class="callout case"><b class="t">例 · 一个新品首周投放</b>某 DTC 新客活动：Day 0 开 1 个 Campaign + 2 个 Ad Group（兴趣 A / B）+ 5 条视频素材；Day 1–3 不改，只检查：有没有曝光和点击？转化事件是否收到？成本是否在预算内？Day 4 看数据：如果 CPA 与目标差得远，先排查「转化事件是否漏报」，再考虑换素材或放宽受众；如果 CPA 达标，小步加预算（例如每次 +20%）并观察效率是否保持。</div>
+
+        <h4>2.4 一个投放复盘要回答的 6 个问题</h4>
+        <ol class="clean">
+          <li><strong>结果：</strong>花了多少、带回多少转化与收入？ROAS / CPA 是否达到事先定的线？</li>
+          <li><strong>可信度：</strong>数据口径是什么？有没有漏报、重复、延迟？是平台归因还是自家订单？</li>
+          <li><strong>归因：</strong>这些转化里，哪些是本来就会发生的（自然 / 老客）？有没有做增量或对照？</li>
+          <li><strong>效率拆解：</strong>问题在 CPM、CTR、CVR 还是客单价？（用指标拆解法）</li>
+          <li><strong>可复制性：</strong>表现好的素材 / 受众 / 版位能不能放大？表现差的能不能关？</li>
+          <li><strong>下一步：</strong>明确的动作、负责人、时间点和验证方式。</li>
+        </ol>
+
+        <div class="callout tip"><b class="t">本节小结</b>投放 = 设定（目标 / 预算 / 受众 / 素材）→ 让系统学习 → 在足够数据上做决策 → 每次只改一个变量。多数“投不好”不是缺技巧，而是：<strong>目标没翻译成事件、数据没报对、改得太频繁</strong>。</div>
+        <details class="qa"><summary>自测：为什么「学习期不要频繁修改」除了模型原因，用统计也能解释？</summary><div class="qa-body"><p>样本量小时，CPA / ROAS 本身波动就大；频繁改配置会让每一次新配置都只有很小的样本，你看到的变化很可能只是<strong>噪声</strong>，不是真实效果差异。等样本量够、覆盖一个完整转化周期，再判断才可靠。</p></div></details>
+      </div>
+
     </section>
 
     <!-- ============================== M3 · 广告系统内部动画 ============================== -->
@@ -350,6 +445,44 @@
         </div>
         <div class="callout info" style="margin-bottom:0"><b class="t">这解释了一个常见困惑</b>“为什么我的广告突然不跑了？”先看：预算 / 排期、审核状态、定向是不是太窄、有没有触达频控、是否在学习期、竞争和出价有没有变化——而不是只看素材。</div>
       </div>
+      <div class="card deep reveal">
+        <h3>📖 精讲 03 · 把 150 毫秒拆成公式与工程问题</h3>
+        <p class="lead-p">现在把动画里的数字认真算一遍，你会真正理解：eCPM 不是概念，而是决定“这条广告能不能被你看到”的分数；而模型预估的准不准，直接决定这个分数对不对。</p>
+
+        <h4>3.1 算一遍：5 条候选广告谁该赢？</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>广告</th><th>出价（元 / 转化）</th><th>pCTR</th><th>pCVR</th><th>eCPM（元）</th><th>预算 / 频控</th><th>结果</th></tr></thead>
+            <tbody>
+              <tr><td>FitPulse 健身 App</td><td>¥12</td><td>2.8%</td><td>3.1%</td><td>12 × 0.028 × 0.031 × 1000 = <strong>¥10.42</strong></td><td>通过</td><td>参与竞价，未赢</td></tr>
+              <tr><td>GlowSkin 修护精华</td><td>¥20</td><td>3.4%</td><td>4.2%</td><td>20 × 0.034 × 0.042 × 1000 = <strong>¥28.56</strong></td><td>通过</td><td><strong>🏆 赢家</strong></td></tr>
+              <tr><td>Nimbus 云笔记</td><td>¥30</td><td>1.2%</td><td>1.8%</td><td>30 × 0.012 × 0.018 × 1000 = <strong>¥6.48</strong></td><td>通过</td><td>参与竞价，未赢</td></tr>
+              <tr><td>LazyCat 猫粮</td><td>¥18</td><td>2.2%</td><td>2.6%</td><td>18 × 0.022 × 0.026 × 1000 = <strong>¥10.30</strong></td><td><strong>频控：今天已看 3 次</strong></td><td>被过滤</td></tr>
+              <tr><td>TastyBite 零食</td><td>¥15</td><td>4.0%</td><td>3.5%</td><td>15 × 0.040 × 0.035 × 1000 = <strong>¥21.00</strong></td><td><strong>预算已用尽</strong></td><td>被过滤</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>可以看到：<strong>TastyBite 的 eCPM 本来是第二名（¥21.00）</strong>，比 FitPulse 高得多，但它预算已经花完，所以直接出局；LazyCat 排第四，本来也轮不到它，同时被频控拦下。最后是 GlowSkin 以 ¥28.56 胜出。<strong>竞价排序 ≠ 只比 eCPM 排序</strong>：先要“有资格”（预算、审核、频控、定向、质量），再在合格者中按 eCPM 选赢家。</p>
+
+        <h4>3.2 为什么模型估的是“这一次的概率”，而不是“平均点击率”？</h4>
+        <p>平台面对的是“此刻、这个用户、这条素材、这个位置”的一次具体曝光机会。用户的年龄、地域、历史行为、当前上下文、广告素材、最近是否看过同类广告，都会影响点击和转化概率。模型的特征越丰富、反馈数据越多，pCTR / pCVR 越接近真实。这就是“千人千面”的技术来源——同一广告对不同用户、不同场景的预估值不同。真实系统常把 CTR、CVR、观看 / 完播、关注等做成<strong>多任务模型</strong>，再合成一个排序分。</p>
+
+        <h4>3.3 为什么排序之后还要过滤和“多样性”？</h4>
+        <p>eCPM 最高不等于一定展示：预算耗尽、频控、审核或品牌安全问题、素材规格不匹配都会出局。此外，如果同一个用户连续刷到同一条广告，体验会很差，甚至离开平台；所以平台会做去重与多样性控制。背后的平衡是：<strong>让广告主有合理回报，同时不把用户体验耗尽</strong>——这是广告平台能长期卖广告的前提。</p>
+
+        <h4>3.4 反馈闭环：模型如何“越投越懂”</h4>
+        <p>展示与点击产生标签（点 / 没点），转化产生更稀疏的标签（买 / 没买）。日志进入离线 / 近线管道，构造训练样本，重新训练并上线模型。工程上最难的三件事：</p>
+        <ul class="clean">
+          <li><strong>延迟转化：</strong>今天点、七天后买——训练时要回填历史标签，不能只用“当天是否转化”；</li>
+          <li><strong>选择偏差：</strong>平台只看到“它展示过的广告”的结果，没展示过的不知道；要用探索 / 逆概率加权等方法校正；</li>
+          <li><strong>冷启动：</strong>新广告、新素材没有历史数据，pCTR / pCVR 估计不准，需要先给探索流量。</li>
+        </ul>
+        <div class="callout warn"><b class="t">三个常见误区</b>①“eCPM 高就一定展示？”——还要过预算、频控、审核、质量 / 多样性；②“出价高就一定赢？”——pCTR / pCVR 低，eCPM 一样输；③“数据多就一定学得好？”——标注噪声、延迟、口径错误会让模型学歪。</div>
+
+        <div class="callout tip"><b class="t">本节小结</b>一次广告请求 = 请求 → 召回 → 排序（pCTR / pCVR / eCPM）→ 竞价过滤 → 渲染；展示后靠转化信号回馈模型。对广告主来说，能控制的三个杠杆是：<strong>出价</strong>、<strong>素材 / 落地页</strong>（提升 pCTR / pCVR），以及<strong>给系统正确的转化数据</strong>。</div>
+        <details class="qa"><summary>自测：如果 GlowSkin 的 pCVR 从 4.2% 掉到 1.5%，它的 eCPM 变成多少？还会赢吗？</summary><div class="qa-body"><p>eCPM = 20 × 3.4% × 1.5% × 1000 = <b>¥10.20</b>。这个分数排在 FitPulse（¥10.42）和 LazyCat（¥10.30）之后；LazyCat 被频控过滤、TastyBite 预算耗尽，如果 FitPulse 合规且质量达标，<b>FitPulse 将赢得这次曝光</b>。可见 pCVR 的小幅变化足以改变赢家——把转化信号报准，比只调出价更重要。</p></div></details>
+      </div>
+
     </section>
 
     <!-- ============================== M4 (old M3) ============================== -->
@@ -397,6 +530,45 @@
         </div>
         <div class="callout warn"><b class="t">一句话</b>平台只会优化你<strong>正确上报</strong>的事件。你没装 Pixel、没发 <code>Purchase</code>、或者 value 传成了 0，系统就学不到“什么样的人会买”，只能凭感觉撒量。这是“广告怎么投都没效果”的第一号原因。</div>
       </div>
+      <div class="card deep reveal">
+        <h3>📖 精讲 04 · 结构是为了“可控”，目标是为了“可优化”</h3>
+        <p class="lead-p">为什么所有平台都坚持 Campaign → Ad Group → Ad 三层？这不是为了让你多点鼠标，而是为了把三种决策隔离开：<strong>要什么结果 / 花多少（Campaign）</strong>、<strong>给谁看 / 怎么出价（Ad Group）</strong>、<strong>具体看什么（Ad）</strong>。</p>
+
+        <h4>4.1 三层的职责边界</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>层级</th><th>回答的问题</th><th>常见可调项</th><th>命名示例</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Campaign 广告系列</strong></td><td>要什么结果？总共能花多少？</td><td>目标、总 / 日预算、排期、归因设置（部分平台在这一层）</td><td><code>2026Q4_新客_网站购买</code></td></tr>
+              <tr><td><strong>Ad Group / Ad Set 广告组</strong></td><td>给谁看？在哪看？愿意为单位结果出多少？</td><td>定向、版位、优化事件、出价与出价上限、频控、排期</td><td><code>US_女性18-34_兴趣时尚_CompletePayment_oCPM¥20</code></td></tr>
+              <tr><td><strong>Ad 广告</strong></td><td>用户看到什么？点进去到哪？</td><td>视频 / 图片 / 封面、标题、CTA、落地页 / 商品、素材分组</td><td><code>视频A_15s_折扣钩子</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>关键纪律：<strong>一个 Campaign 只放一个目标，一个 Ad Group 只测一组主要变量。</strong>这样报表才有可比性；如果把不同目标、不同受众混在一个 Campaign，系统会学得糊里糊涂，你也无法归因到具体原因。</p>
+
+        <h4>4.2 从业务目标到报表的一根链条</h4>
+        <p><code>业务目标</code> → <code>投放目标 Objective</code> → <code>优化事件 Optimization Event</code> → <code>归因窗口</code> → <code>报表里的“结果”</code>。其中任何一步错了，后面全错。例如：你想“提升复购”，却把优化事件选成了 <code>Pageview</code>，平台就会去找“爱点网页的人”，而不是“会买的人”。</p>
+        <div class="callout case"><b class="t">例 · 把“清库存 1000 双鞋”翻译成平台配置</b>业务目标：卖掉 1000 双，ROI 为正。→ <strong>目标：</strong>网站转化 / 商品销量（按平台实际选项）→ <strong>优化事件：</strong><code>Purchase</code> / <code>CompletePayment</code>，带 <code>value</code> 与 <code>currency</code> → <strong>计费：</strong>oCPM / CPA（按平台选项）→ <strong>受众：</strong>① 近 30 天看过商品未购买 ② 兴趣“时尚 / 购物”的泛人群；排除近 30 天已购 → <strong>创意：</strong>3 条 15 秒视频，分别打“折扣”“舒适”“通勤” → <strong>落地页：</strong>同款商品页，显示尺码 / 优惠 / 库存 → <strong>报表：</strong>按素材 &amp; 受众看 CPA、ROAS。</div>
+
+        <h4>4.3 常见配错与症状</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>配错</th><th>你看到的症状</th><th>怎么修正</th></tr></thead>
+            <tbody>
+              <tr><td>优化事件离“钱”太远（例如用 Pageview 来优化购买）</td><td>点击和页面量很多，但转化很少，成本降不下来</td><td>把优化事件换成 <code>CompletePayment</code> / <code>Purchase</code>（前提是已正确上报）</td></tr>
+              <tr><td><code>value</code> 没传或为 0</td><td>ROAS 为 0 或不可信，无法按价值优化</td><td>传数值型 <code>value</code> 与 <code>currency</code>，并校验币种</td></tr>
+              <tr><td>一个 Campaign 混了多个目标</td><td>报表混在一起，系统学习不稳定</td><td>拆成不同 Campaign，每个只服务一个目标</td></tr>
+              <tr><td>受众叠得太窄</td><td>不消耗、频次高、CPM 贵</td><td>合并条件、放宽年龄 / 兴趣，保留一个排除条件</td></tr>
+              <tr><td>一天改三次预算 / 出价</td><td>成本波动、学习反复重置</td><td>稳定跑够样本，每次只改一个变量并记录</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip"><b class="t">本节小结</b>结构 = 职责边界。上一层的目标决定下一层的出价与优化事件；数据（事件与参数）错了，结构再漂亮也没有用。命名规范不是强迫症——它是让你两周后还能看懂报表的前提。</div>
+        <details class="qa"><summary>自测：为什么“购买”事件不应该在用户随便看到感谢页时就上报？</summary><div class="qa-body"><p>感谢页可能被刷新、回退再次打开，也可能被用于多个订单，甚至用户未完成支付就能到达。更稳的是：<strong>在订单确认成功（支付成功回调）时上报一次</strong>，并用订单号或稳定的 <code>event_id</code> 去重。若只能从感谢页上报，必须确保它只在成功支付后出现、刷新不会重复计数。</p></div></details>
+      </div>
+
     </section>
 
     <!-- ============================== M5 (old M4) ============================== -->
@@ -475,6 +647,60 @@
       </div>
 
       <div class="callout tip reveal"><b class="t">把公式倒过来用</b>CPC 出价下：<code>CPC = eCPM ÷ (1000 × pCTR)</code>。所以<strong>“出价”不等于“你实际付的单价”</strong>；系统预估的 CTR 越高，你按点击实际付的钱越便宜。这也是为什么好素材能省钱。</div>
+      <div class="card deep reveal">
+        <h3>📖 精讲 05 · 竞价的经济学：出价、计费与预算节奏</h3>
+        <p class="lead-p">先把三个最容易混的词分开：<strong>出价</strong>（bid）是你愿意为单位行动付的上限；<strong>计费</strong>（billing）是平台实际按什么事件收钱；<strong>优化</strong>（optimization）是平台用哪个事件的预测来决定要不要把曝光给你。三者可以不同——比如 oCPM：按曝光计费、按转化优化。</p>
+
+        <h4>5.1 eCPM 公式的推导</h4>
+        <p>考虑按点击出价：你愿意为一次点击付 <code>CPC_bid</code>；这次曝光被点击的概率是 <code>pCTR</code>。那么这次曝光对广告主（也是对平台收入）的期望价值是 <code>CPC_bid × pCTR</code>；乘上 1000 就是每千次曝光的期望值：</p>
+        <div class="callout info"><code>eCPM = CPC_bid × pCTR × 1000</code>（按点击出价）<br><code>eCPM = CPA_bid × pCTR × pCVR × 1000</code>（按转化出价）<br><code>eCPM = CPM_bid</code>（按曝光出价）</div>
+        <p>这里 pCTR、pCVR 是<strong>预估概率</strong>，不是你的历史平均值。系统估的是“这一次请求、这个用户、这条素材”的条件概率。想提高 eCPM，要么提价，要么让广告更吸引人 / 更可能转化——后者才是可持续的。</p>
+        <div class="callout tip"><b class="t">推论：为什么好素材能让你更便宜地买量？</b>素材 / 受众提升了 pCTR，eCPM 上升 → 同样的点击出价下你更容易赢；或者赢同样的曝光，你可以把出价调低。有效 CPC 与 eCPM 的关系是 <code>CPC = eCPM ÷ (1000 × pCTR)</code>——pCTR 越高，实际点击成本越低。</div>
+
+        <h4>5.2 拍卖机制：一价、二价与“广义”拍卖</h4>
+        <p>最简单的拍卖：谁出价高谁赢，付自己的出价（一价拍卖）。传统 RTB 常用二价：赢家付第二高出价（或加一个小增量）。今天的广告平台多为<strong>广义一价 / 带质量与门槛的拍卖</strong>：平台比较的不只是裸出价，还包括广告对用户的价值与质量、广告主回报的平衡；计费仍按曝光、点击或转化。对广告主来说，不需要背每家的机制，实战要点是：</p>
+        <ul class="clean">
+          <li>出价是<strong>可调的旋钮</strong>，但不是越低越好：太低拿不到量、学习慢；</li>
+          <li>素材 / 落地页影响 pCTR / pCVR，和出价同样重要；</li>
+          <li>不同版位、时段、受众的竞争不同，同一个出价在不同地方“买到的东西”不同；</li>
+          <li>平台还会考虑用户体验（广告太多用户会走）与质量 / 相关性，低质素材可能即使出价高也买不到好量。</li>
+        </ul>
+
+        <h4>5.3 从曝光机会到扣费：完整的 8 步</h4>
+        <ol class="clean">
+          <li>用户触发广告位（刷新 / 开屏 / 视频前贴等）→ 广告请求；</li>
+          <li>召回 + 排序 → 每条候选得到 eCPM 预估；</li>
+          <li>竞价与过滤（预算、频控、审核、质量）→ 选出赢家；</li>
+          <li>返回并渲染 → 广告被展示（曝光发生）；</li>
+          <li>计费事件发生：CPM / oCPM 按曝光，CPC 按有效点击，CPA 按有效转化 → 扣费；</li>
+          <li>点击 → 落地页 → 转化事件回传；</li>
+          <li>归因 → 报表；被设为优化事件的转化数据同时用于模型学习；</li>
+          <li>对账：平台账单 vs 你的消耗记录；无效流量（IVT）可能被过滤 / 返款（各平台政策不同）。</li>
+        </ol>
+        <p><strong>竞价赢 ≠ 立刻扣钱</strong>：钱在“计费事件”发生时才扣。CPC 广告赢了一次曝光只扣点击；CPA 广告只在转化时按约定扣费（具体以平台合同为准）。</p>
+
+        <h4>5.4 出价策略与预算节奏</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>概念</th><th>含义</th><th>你要会判断什么</th></tr></thead>
+            <tbody>
+              <tr><td>手动出价 / 出价上限（Bid cap）</td><td>你控制每次点击 / 转化的出价或上限</td><td>是否出价过高买贵了、过低没量</td></tr>
+              <tr><td>自动出价 / 最大化结果</td><td>平台在预算内尽量拿到更多结果</td><td>花费可能更快、成本有波动；需观察 CPA 与预算</td></tr>
+              <tr><td>目标成本 / 目标 ROAS（Cost cap / Target ROAS）</td><td>给出希望控制的成本或回报，平台尽量达成</td><td>不是保证；目标过严可能不出量</td></tr>
+              <tr><td>日预算 / 总预算</td><td>每天花的上限 / 整个排期的总额</td><td>预算是否限制量（“投不出去”常是预算或受众问题）</td></tr>
+              <tr><td>预算节奏 Pacing</td><td>预算在投放期内怎么分配（均匀 / 加速等）</td><td>花得太快还是花不完；时区与重置时间</td></tr>
+              <tr><td>学习期 / 学习阶段</td><td>系统需要足够转化样本学习</td><td>是否过早下结论、频繁改设置</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">各平台对出价策略的命名与可用性不同（如 TikTok、Meta、Google 各有各的称呼），概念相近，以当前后台与官方文档为准。</p>
+        <div class="callout warn"><b class="t">预算花不出去 vs 花得太快</b>花不出去，先查：出价太低、受众太窄、审核没过、素材 / 落地页不合规、学习期、预算太小。花得太快，先查：出价远高于市场、自动出价没有上限、受众太宽、预算 / 排期设置。两者都发生在“量”的层面，别急着用“换素材”去解释。</div>
+        <div class="callout case"><b class="t">例 · 为什么同样的广告，早高峰和现在不一样？</b>① 预算：今天已经花完了 → 不花；② 排期：只在特定时段 / 日期投 → 不投；③ 竞争：早高峰竞争更强，eCPM 排不进 → 不展示；④ 频控：这个用户今天已经看过 3 次 → 换别的广告。排查“没量”时把这四个按顺序过一遍。</div>
+
+        <div class="callout tip"><b class="t">本节小结</b>出价 × pCTR × pCVR × 1000 是 eCPM；计费事件 ≠ 优化事件；预算是硬约束、pacing 决定节奏；好素材提升概率、降低有效成本。</div>
+        <details class="qa"><summary>自测：CPM 出价 ¥40、CTR 2%、CVR 5%。等效的 CPC 和 CPA 分别是多少？</summary><div class="qa-body"><p>CPC = 40 ÷ (1000 × 0.02) = <b>¥2.00</b>。CPA = 40 ÷ (1000 × 0.02 × 0.05) = 40 ÷ 1 = <b>¥40.00</b>（也可理解为：20 次点击才有 1 次转化，每次点击 ¥2 → 每次转化 ¥40）。</p></div></details>
+      </div>
+
     </section>
 
     <!-- ============================== M6 (old M5) ============================== -->
@@ -542,6 +768,49 @@
       </div>
 
       <div class="callout warn reveal"><b class="t">ROAS 高 ≠ 赚钱</b>ROAS 只看“归因收入 ÷ 广告花费”，没减去<strong>商品成本、物流、退货、平台佣金</strong>；而且归因收入里可能混着“本来就会买的人”。判断要不要加投，要看<strong>毛利、复购/LTV 和增量（iROAS）</strong>。同理，<strong>CTR 高但 CVR 低</strong>，通常是素材太勾人但落地页/价格/受众不匹配。</div>
+      <div class="card deep reveal">
+        <h3>📖 精讲 06 · 指标是一套“翻译器”：从结果反推动作</h3>
+        <p class="lead-p">不要把六个指标当成六个孤立的除法。它们是一条因果链：<strong>花多少钱买曝光（CPM）→ 素材让多少人点（CTR）→ 落地页让多少人买（CVR）→ 客单价多少（AOV）</strong>，最终变成 <strong>ROAS</strong>。</p>
+
+        <h4>6.1 ROAS 的分解公式（推导）</h4>
+        <p>每 1000 次曝光的花费 = CPM；收入 = 1000 × CTR × CVR × AOV（假设每次点击带来转化的概率为 CVR，转化客单价为 AOV）。所以：</p>
+        <div class="callout info"><code>ROAS = (1000 × CTR × CVR × AOV) ÷ CPM</code><br><code>CPA = CPM ÷ (1000 × CTR × CVR)</code>　　<code>CPC = CPM ÷ (1000 × CTR)</code></div>
+        <p>代入指标实验室的默认值：CTR = 2%，CVR = 3.84%，AOV = 46,080 ÷ 768 = ¥60，CPM = ¥12。<code>ROAS = 1000 × 0.02 × 0.0384 × 60 ÷ 12 = 46.08 ÷ 12 = 3.84</code>。你能看到：<strong>想提升 ROAS，任何一项变好都行</strong>——提高点击率（素材）、转化率（落地页 / 价格）、客单价（组合销售），或降低 CPM（更宽受众 / 更好质量）。但指标会互相牵制：放宽受众通常 CPM 降、CVR 也可能降。</p>
+
+        <h4>6.2 保本 ROAS：ROAS 的真正及格线</h4>
+        <p>ROAS = 收入 ÷ 广告费，而收入是<strong>毛收入</strong>。如果毛利率是 m，则广告带来的毛利 = 收入 × m − 广告费。保本时：<code>ROAS_保本 = 1 ÷ m</code>。毛利率 40% → 保本 ROAS = 2.5；毛利率 20% → 保本 ROAS = 5。若你的 ROAS 只有 3.84，在毛利率 20% 的生意里是亏钱的；即使毛利率 40%，还要扣支付手续费、运费、退换货、固定成本。更完整的指标是<strong>利润回报（POAS / Contribution margin）</strong>与<strong>LTV / CAC</strong>。</p>
+
+        <h4>6.3 为什么平台 ROAS 会“虚高”？</h4>
+        <ul class="clean">
+          <li><strong>归因偏差：</strong>平台把“本来就会买的人”（自然流量、老客复购）算成广告功劳；</li>
+          <li><strong>归因窗口：</strong>点击后 7 天内的购买都算给它；同一订单可能被多个平台各自算一遍；</li>
+          <li><strong>曝光归因：</strong>用户只是看过广告也算，others 的点击功劳被稀释；</li>
+          <li><strong>退款 / 取消：</strong>收入按订单记账，退款后若不回传负向事件，ROAS 不降；</li>
+          <li><strong>口径：</strong>含税 / 不含税、运费是否计入、币种、时区与订单日。</li>
+        </ul>
+        <p>所以要看三层：<strong>平台报表 ROAS</strong>（用来做日常优化）→ <strong>自家订单 / 财务口径的净 ROAS</strong>（用来判断是否真的赚钱）→ <strong>增量回报 iROAS</strong>（用来决定预算该不该加）。</p>
+
+        <h4>6.4 指标诊断表：看到信号，先查哪里</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>信号</th><th>优先排查</th><th>处理方向</th></tr></thead>
+            <tbody>
+              <tr><td><strong>CTR 低</strong></td><td>素材前 3 秒 / 封面 / 标题、受众是否太宽或太窄、版位、频次疲劳</td><td>换钩子、改封面、调整受众、控制频次、测新素材</td></tr>
+              <tr><td><strong>CVR 低（加购正常）</strong></td><td>落地页加载、信息一致性、价格 / 运费、尺码 / 库存、结账步骤、转化事件是否漏报</td><td>优化落地页与结账、检查价格与库存、确认事件完整性</td></tr>
+              <tr><td><strong>CPC 高</strong></td><td>CTR 低或竞争激烈、出价与质量</td><td>先修 CTR 与质量，再看出价与版位</td></tr>
+              <tr><td><strong>CPM 高</strong></td><td>受众太窄、竞争季节、质量 / 相关性、地区</td><td>放宽受众、换版位 / 时段、看竞争与素材质量</td></tr>
+              <tr><td><strong>CPA 高</strong></td><td>把 CPA 拆成 CPC ÷ CVR，看是哪一段的问题</td><td>CPC 高修素材 / 受众；CVR 低修落地页 / 价格</td></tr>
+              <tr><td><strong>ROAS 低但订单多</strong></td><td>客单价低、折扣过深、毛利低、退款多、归因偏差</td><td>看 AOV、毛利、退款率与增量，别只盯 GMV</td></tr>
+              <tr><td><strong>量大但 ROI 差</strong></td><td>低质流量、受众过宽、出价过高</td><td>按受众 / 版位 / 素材拆开、设好转化目标与出价、控预算</td></tr>
+              <tr><td><strong>量小但 ROI 好</strong></td><td>预算不足、受众窄、出价低、学习不足</td><td>小步加预算、放宽受众、适当提价、保证学习期</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip"><b class="t">本节小结</b>ROAS 可以拆成 CTR、CVR、AOV、CPM 四个杠杆；用保本 ROAS 判断“真的赚钱吗”；用归因边界与增量思维判断“是广告带来的吗”。不要只盯一个指标，要成对看：量与效率、短期与长期、平台与自家。</div>
+        <details class="qa"><summary>自测：某广告花费 ¥10,000，带来 500 单、客单价 ¥80，毛利率 25%。ROAS 和保本 ROAS 各是多少？赚钱吗？</summary><div class="qa-body"><p>收入 = 500 × 80 = ¥40,000，ROAS = 40,000 ÷ 10,000 = <b>4.0</b>；保本 ROAS = 1 ÷ 25% = <b>4.0</b>。也就是说，广告带来的毛利刚好等于广告费（还没扣运费、退货、支付手续费、人力等），<strong>实际上不赚钱</strong>。要做到盈利，要么 ROAS &gt; 4.0，要么提高毛利率 / 客单价。</p></div></details>
+      </div>
+
     </section>
 
     <!-- ============================== M7 (old M6) ============================== -->
@@ -576,6 +845,52 @@
       </div>
 
       <div class="callout info reveal"><b class="t">预算一定时，先投哪层？</b>冷启动/上新：先用<strong>兴趣+行为</strong>或平台自动扩量跑出数据；有足够转化样本（通常每千次曝光几十次以上）后，用<strong>相似受众</strong>放大；老客用<strong>再营销</strong>收口（加购未购、浏览未购）；已购用户放<strong>排除</strong>。层与层之间互斥、可叠加，具体用哪个要看目标与数据量。</div>
+      <div class="card deep reveal">
+        <h3>📖 精讲 07 · 定向是“数据 × 规模 × 成本”的权衡</h3>
+        <p class="lead-p">定向不是“越精准越高级”。从广告系统视角看，定向只是对候选广告池加的<strong>过滤条件</strong>；每加一个条件，受众变小、竞价池变窄、系统学习样本变少、频次上升，CPM 可能变贵。专业做法是：<strong>在满足目标的前提下，给系统留下足够大的探索空间</strong>。</p>
+
+        <h4>7.1 定向用到的数据从哪里来？</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>数据来源</th><th>包含什么</th><th>怎么用于定向</th><th>限制</th></tr></thead>
+            <tbody>
+              <tr><td><strong>平台自有数据</strong></td><td>内容互动、搜索、观看、兴趣与行为标签、设备 / 网络 / 大致位置、App 使用上下文</td><td>兴趣 / 行为定向、宽泛定位、系统自动扩量</td><td>平台黑盒；受隐私政策与用户设置影响</td></tr>
+              <tr><td><strong>广告主第一方数据</strong></td><td>Pixel / SDK 收集的站内行为（看过、加购、购买）、CRM / 会员名单、CDP 标签</td><td>自定义受众、再营销、排除、相似受众种子</td><td>需要用户同意；名单质量与规模决定效果；不能跨平台滥用</td></tr>
+              <tr><td><strong>第三方 / 合作数据</strong></td><td>外部数据商的人群标签、合作方共享数据</td><td>扩展兴趣 / 购买倾向（隐私限制下正在收缩）</td><td>合规审查严格；质量参差；很多平台已弱化</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>7.2 五种常见受众：定义、门槛、适合目标</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>受众类型</th><th>定义</th><th>需要什么数据</th><th>更适合</th><th>主要风险</th></tr></thead>
+            <tbody>
+              <tr><td><strong>泛投 / 系统扩量</strong></td><td>只限定基础人口属性（如国家 / 年龄），其余交给模型找</td><td>平台数据 + 你的转化事件回传</td><td>冷启动、拉新、放量</td><td>初期转化成本高；来了什么流量你不知道</td></tr>
+              <tr><td><strong>兴趣 / 行为</strong></td><td>按兴趣标签、内容 / 商品互动行为圈人</td><td>平台数据</td><td>有明确品类的电商 / 内容</td><td>条件堆叠 → 受众过窄、CPM 变贵</td></tr>
+              <tr><td><strong>相似受众 Lookalike</strong></td><td>根据种子人群画像，找平台里相似的人</td><td>高质量种子（已购客户、高价值会员），可用哈希名单或 Pixel 人群</td><td>有稳定客户基础后的规模化</td><td>种子小而杂 → 扩出来不准；比例越大越泛</td></tr>
+              <tr><td><strong>再营销 Retargeting</strong></td><td>对看过 / 加购 / 注册未付费等已互动人群再触达</td><td>Pixel / SDK 行为或自有名单</td><td>高意图人群收口、挽回加购</td><td>窗口过长 → 人群过时；频次过高 → 烦扰</td></tr>
+              <tr><td><strong>排除 Exclusion</strong></td><td>不投给已购、已注册、内部员工、已退订等</td><td>订单 / 名单 / 转化事件</td><td>避免重复花钱、提升效率</td><td>排除过多 → 剩余人群太少；名单未及时更新</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>7.3 数字例子：为什么受众越窄可能越贵？</h4>
+        <p>某地区有 1000 万用户，其中“兴趣”覆盖 360 万，若再加上“行为 + 设备”可能只剩 50 万。每次曝光都要竞价：50 万人群里可竞价的曝光位更少，同一用户被反复触达的速度更快；平台要找到足够多的转化样本来学习也更困难。结果可能是：CPM 上升、频次变高、CTR 因疲劳下降。<strong>窄受众更适合“再营销”（意图高、人数少但转化率高）；冷启动拉新需要宽度。</strong></p>
+
+        <h4>7.4 相似受众的数学直觉</h4>
+        <p>Lookalike 的逻辑：从种子人群（比如过去 180 天购买过的客户）提取特征（地域、内容偏好、购买行为、设备等），在平台用户中给每个人一个“相似度分”，再取最相似的 N%。<strong>它的上限取决于种子质量与纯度</strong>——如果种子是为优惠券而来的羊毛用户，扩出来的也是“爱占便宜的人”；<strong>也取决于种子规模</strong>——太少不稳定、太大就稀释。常见档位（1%、5%、10% 等）和最低人数由各平台规定。</p>
+
+        <h4>7.5 频控、疲劳与受众重叠</h4>
+        <p>同一用户多次看到同一条广告时，点击率会下降（<strong>创意疲劳</strong>）。要控制：设置合理的频次上限、准备多条素材轮播、对已转化用户做排除。多个 Ad Group 投相似受众时会互相竞价（<strong>audience overlap</strong>），相当于你把自己家的 CPM 抬高——合并同类受众、用排除区分、只保留必要的分组。</p>
+
+        <h4>7.6 隐私改变定向：从“精确找人”到“模型找人”</h4>
+        <p>ATT、Cookie 限制、第三方数据减少之后，个人级信号变少：受众规模可能缩小、再营销人群变小、跨站兴趣标签变模糊。平台的应对是更多依赖<strong>第一方数据 + 建模放量 + 隐私增强技术</strong>（聚合分析、哈希匹配、Clean Room）。广告主要做的是：在合规前提下把第一方数据质量做好（事件完整、名单干净、同意状态正确），别再幻想“越细的标签越赚钱”。</p>
+
+        <div class="callout tip"><b class="t">本节小结</b>定向是过滤条件，不是效果保证。先保证样本量与可达规模，再提高精准度；把再营销留给高意图人群，把泛投 / 相似受众用于拉新；控制频次与重叠，避免自己跟自己抢。</div>
+        <details class="qa"><summary>自测：为什么“把受众从 500 万缩小到 5 万”可能反而让转化成本更高？</summary><div class="qa-body"><p>受众太小 → 可竞价曝光少、同一用户被反复展示的次数上升（疲劳、频次上限提前触发）→ 系统收集到的转化样本变少、学习困难；同时更窄的人群往往竞争更集中，CPM 上升。结果：CTR 下降、CVR 不稳定、CPA 可能更高。所以“窄”不等于“精准有效”。</p></div></details>
+      </div>
+
     </section>
 
     <!-- ============================== M8 (old M7) ============================== -->
@@ -620,6 +935,63 @@
         <div class="mini"><span class="tag">MMM · 营销组合模型</span><h4>看不到个人时的算总账</h4><p>用统计模型把各渠道花费与总销量拟合，不看单个用户。隐私限制下越来越重要；结论是“概率性”的，不是精确归因。</p></div>
         <div class="mini"><span class="tag">平台归因 ≠ 你的归因</span><h4>为什么总和后台对不上</h4><p>每个平台都倾向把转化算给自己（over-attribution）；你的 GA/后台/MMP 又有各自口径。对账前先对齐归因窗口、时区、去重、退款规则。</p></div>
       </div>
+      <div class="card deep reveal">
+        <h3>📖 精讲 08 · 归因的本质：在看不到“平行世界”时做近似</h3>
+        <p class="lead-p">广告有没有效，严格的答案是<strong>对照实验</strong>：类似的一组人看广告、一组不看广告，比较差异。但现实中我们很少能对每个人做实验，于是有了归因模型这条“退路”。理解这一点，你就不会把平台的归因收入当成绝对真理。</p>
+
+        <h4>8.1 反事实问题（Counterfactual）</h4>
+        <p>一个用户买了东西，你只能观察到“他看过广告”的那一个现实，无法同时知道“如果没有看过广告，他会不会买”。归因规则只是<strong>对功劳分配的约定</strong>；增量实验通过随机对照来逼近反事实。这就是为什么平台归因、广告主自归因、增量实验的结果会不一样：它们回答的不是同一个问题。</p>
+
+        <h4>8.2 归因的三个维度：触点、窗口、模型</h4>
+        <ul class="clean">
+          <li><strong>触点（Touchpoint）：</strong>哪些行为算“接触广告”？点击（click-through）还是仅曝光（view-through）也算？</li>
+          <li><strong>窗口（Window）：</strong>触点发生后多久之内的转化才归给它？平台可配置（例如点击后 7 天、曝光后 1 天——具体以平台设置为准）。窗口越宽，被归因到的转化越多。</li>
+          <li><strong>模型（Model）：</strong>同一批触点，功劳怎么分？末次点击、首次点击、线性、位置（首尾权重高）、数据驱动（MTA）等。</li>
+        </ul>
+
+        <h4>8.3 各归因模型对比</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>模型</th><th>规则</th><th>适用</th><th>偏误 / 风险</th></tr></thead>
+            <tbody>
+              <tr><td>末次点击 Last-click</td><td>功劳 100% 给最后一次点击</td><td>效果广告日常优化（搜索、再营销）</td><td>忽略上层种草；品牌词 / 再营销容易“抢功”</td></tr>
+              <tr><td>首次点击 First-click</td><td>100% 给第一次点击</td><td>拉新、渠道开拓评估</td><td>忽略临门一脚的收口；对长期效果不公平</td></tr>
+              <tr><td>线性 Linear</td><td>所有触点平均分</td><td>多触点旅程复盘</td><td>平均主义：各触点作用不同却给同样权重</td></tr>
+              <tr><td>位置归因 Position-based</td><td>首尾各 40%、中间共 20%（常见设定）</td><td>兼顾拉新与收口</td><td>权重人为设定，换业务可能不合理</td></tr>
+              <tr><td>曝光归因 View-through</td><td>看过广告（未点击）也计入</td><td>视频 / 品牌广告、漏斗上层</td><td>容易虚高：用户可能本来就买；只在很短窗口内合理</td></tr>
+              <tr><td>数据驱动 MTA</td><td>用统计 / 模型按数据分权重</td><td>数据充足、触点复杂</td><td>黑盒、口径难解释；Cookie 受限后更难做准</td></tr>
+              <tr><td>增量实验 Incrementality</td><td>对照实验，只算“因为广告多出来的”</td><td>预算分配、大决策</td><td>成本高、样本要求大；多是组 / 地区级</td></tr>
+              <tr><td>MMM 营销组合模型</td><td>用时间序列 / 回归拟合渠道花费对销售的影响</td><td>隐私限制下的长期预算规划</td><td>粒度粗、相关不等于因果、需长期数据</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>8.4 四层数据对照：平台、自归因、增量、MMM</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>层次</th><th>数据来源</th><th>回答的问题</th><th>局限</th></tr></thead>
+            <tbody>
+              <tr><td><strong>平台归因</strong></td><td>平台自己的点击 / 曝光与回传的转化事件（Pixel / SDK / API）</td><td>“按平台口径，多少转化归给我？”</td><td>各平台都把功记给自己，会重复；看不到竞品；窗口可改</td></tr>
+              <tr><td><strong>广告主自归因</strong></td><td>自家订单 / CRM / GA / MMP</td><td>“从我的账本看，这些订单从哪来？”</td><td>可能漏 cookie / 跨设备；与平台口径不同</td></tr>
+              <tr><td><strong>增量实验</strong></td><td>随机对照：Treatment vs Control / Geo holdout</td><td>“因为广告才多出来的增量是多少？”</td><td>成本高、时间长；通常是组或地区级</td></tr>
+              <tr><td><strong>MMM</strong></td><td>统计模型拟合销售与各渠道花费</td><td>各渠道的长期贡献与边际回报</td><td>粒度粗、对数据质量依赖高、不能当用户级归因</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>8.5 实战：怎样避免被归因“骗”了</h4>
+        <ol class="clean">
+          <li>先问分母与口径：这个 ROAS 是哪家的？含不含曝光归因？窗口多长？是否重复计算？</li>
+          <li>做对账：同一时间窗、同一订单集合，在你的后台与平台报表之间逐项对齐（详见模块 11）。</li>
+          <li>大决策用增量验证：要大幅加预算、进新渠道，尽量做 geo test 或 holdout，不要只看平台 ROAS。</li>
+          <li>把自然流量、老客复购、品牌搜索单独看，否则容易把“本来就会买的人”算成广告战功。</li>
+          <li>看长期：用户是只被促销催出来的一次性买家，还是留下来复购（LTV / CAC）？</li>
+        </ol>
+
+        <div class="callout tip"><b class="t">本节小结</b>归因是<strong>观测限制下的记功规则</strong>，不是因果证明。模型决定功劳归属，窗口决定纳不纳入，触点类型决定是否计入曝光。专业的人会同时看平台归因、自归因与增量实验。</div>
+        <details class="qa"><summary>自测：把点击归因窗口缩到 1 天，一笔“点击后第 5 天”的购买会怎样？</summary><div class="qa-body"><p>这笔购买仍在用户旅程里，但那次点击已经超出 1 天窗口，<strong>不会再归给这次点击</strong>。若期间有 1 天内的其他有效触点或曝光，按对应模型规则分配；否则记为自然 / 未归因。注意：<strong>缩短窗口只会让平台“少算”转化，不会改变用户实际买没买</strong>。</p></div></details>
+      </div>
+
     </section>
 
     <!-- ============================== M9 (old M8) ============================== -->
@@ -701,6 +1073,108 @@
       </div>
 
       <div class="callout case reveal"><b class="t">来自真实巡查</b>在某鞋类品牌独立站的实测里：带 <code>ttclid</code> 的落地页上，所有 TikTok 事件的 <code>context.ad.callback</code> 都带着点击标识；但用户站内导航到品类页、搜索页、商品页后，<strong>即使 cookie 还在，后续事件也不带 callback 了</strong>。不管根因在站点代码还是 SDK 行为，结果都是<strong>归因断链</strong>——这是做厂商对比时最值得标红的问题之一。</div>
+      <div class="card deep reveal">
+        <h3>📖 精讲 09 · 数据链路：从一次点击到一个能对账的事件</h3>
+        <p class="lead-p">广告平台不是肚子里的蛔虫：它只能通过<strong>你发给它的请求</strong>认识你的用户和订单。埋点工程的目标，就是让“真实发生的事件”被“准确、唯一、带上下文”地记录并送达。</p>
+
+        <h4>9.1 一条 Purchase 事件包含什么？</h4>
+        <pre class="code-block">{
+  "event": "CompletePayment",
+  "event_id": "evt_7f3c9a2e-…",                 // 唯一 ID：Pixel 与 Events API 共用
+  "timestamp": "2026-12-22T12:00:00Z",
+  "context": {
+    "ad":   { "callback": "E.C.P.xxxx.179…" },   // 点击标识（ttclid）
+    "user": { "anonymous_id": "01MAE…", "external_id": "sha256(会员ID)", "email": "sha256(email)" },
+    "page": { "url": "https://shop.example/checkout/success" }
+  },
+  "properties": {
+    "value": 49.99, "currency": "USD",
+    "contents": [{ "content_id": "10001001", "quantity": 1, "price": 49.95 }]
+  }
+}</pre>
+        <p class="hint">以上为教学示意。字段名、层级、允许哪些字段与实际取值，以 TikTok 当前官方文档 / 实际抓包为准；不同平台（Meta、Google）命名不同，但“事件 + 唯一 ID + 用户标识 + 点击标识 + 价值”的思想是一致的。</p>
+
+        <h4>9.2 三种上报方式，怎么选？</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>方式</th><th>数据从哪出</th><th>优点</th><th>局限</th></tr></thead>
+            <tbody>
+              <tr><td><strong>浏览器 Pixel / SDK（JS）</strong></td><td>用户浏览器里的页面 JS</td><td>接入快；能拿到 URL、referrer、页面上下文、ttclid；适合 Pageview / ViewContent 等页面事件</td><td>会被 adblock、ITP、未同意 consent、慢网络影响；页面跳转太快可能漏；SDK 加载慢</td></tr>
+              <tr><td><strong>服务端 Events API / CAPI</strong></td><td>广告主服务器，如订单成功回调</td><td>稳定、不会被浏览器拦截；可补报、可离线转化；可带哈希后的邮箱 / 手机做匹配</td><td>要自己组装事件、维护 access token、处理重试与幂等；如果没带 ttclid 仍然不能点击归因</td></tr>
+              <tr><td><strong>App SDK + MMP</strong></td><td>App 内嵌 SDK，经 AppsFlyer / Adjust 等回传</td><td>App 内行为最全；MMP 处理跨渠道归因与防作弊</td><td>iOS ATT 之后个人级数据受限、SKAN 聚合延迟；需要管理 SDK 版本与回传</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>9.3 身份与去重：anonymous_id、external_id 与 event_id</h4>
+        <ul class="clean">
+          <li><code>anonymous_id</code>：平台在你首次访问时生成的匿名标识（cookie / 设备），不等于“你这个人”。</li>
+          <li><code>external_id / hashed email / phone</code>：你把登录会员 ID 或同意后的邮箱 / 手机按平台要求做哈希（通常 SHA-256）后传给它，用于跨设备匹配——这也是“高级匹配 / 自归因”能起作用的原因。</li>
+          <li><code>event_id</code>：一次业务事件（如一笔订单支付）的<strong>全局唯一</strong> ID。同一个事件从浏览器和服务端各报一次时，必须用<strong>同一个 event_id</strong>；不同事件必须不同。平台据此去重；若你两边各生成一个不同的 ID，同一次购买会被算成两单。</li>
+          <li>关于 <code>ttclid</code>：它是点击标识，不是去重键。它来自广告落地 URL，需要被存（通常写第一方 cookie）并在后续页面 / 事件里带上（如 <code>context.ad.callback</code>）。跨页丢了，事件还在但归因断了。</li>
+        </ul>
+
+        <h4>9.4 一条 Purchase 的完整生命周期（时间线）</h4>
+        <ol class="clean">
+          <li><strong>T0 点击：</strong>广告 URL 带 <code>ttclid</code>，落地页 JS 读取并写入 cookie；</li>
+          <li><strong>T1 浏览：</strong><code>Pageview</code>、<code>ViewContent</code>（带商品信息）发往平台；</li>
+          <li><strong>T2 加购：</strong><code>AddToCart</code>（带 value / currency / content_id）；</li>
+          <li><strong>T3 结账：</strong><code>InitiateCheckout</code>、<code>AddPaymentInfo</code>；</li>
+          <li><strong>T4 支付：</strong>商家确认支付成功 → 浏览器 Pixel 与服务端同时上报 <code>CompletePayment</code>，共享同一个 <code>event_id</code> → 平台去重；</li>
+          <li><strong>T5 归因：</strong>平台用 <code>ttclid</code> 与归因窗口把事件归到合适点击 / 曝光，生成报表；同时进入模型训练；</li>
+          <li><strong>T6 后续：</strong>退款 / 取消回传负向事件或调整口径；已购人群进入排除 / 相似种子；再做下一轮。</li>
+        </ol>
+
+        <h4>9.5 事件质量 12 条验收清单</h4>
+        <ol class="clean two-col">
+          <li>触发时机正确：支付成功回调后触发一次，感谢页刷新不重复；</li>
+          <li>事件名正确且稳定（按平台标准事件或约定命名）；</li>
+          <li><code>event_id</code> 唯一；Pixel 与 API 同事件共用；</li>
+          <li><code>ttclid</code> 在落地页被读取并写入第一方 cookie；</li>
+          <li>后续页面 / 事件仍带 <code>context.ad.callback</code>（未丢）；</li>
+          <li><code>value</code> 是数值、无货币符号，<code>currency</code> 为正确币种；</li>
+          <li><code>content_id / contents / content_type</code> 与商品一致；</li>
+          <li>用户标识正确：anonymous_id / external_id / 哈希邮箱手机（同意下）；</li>
+          <li>去重验证：同一订单刷新 / 重复回调只计一次；</li>
+          <li>测试数据：测试订单与生产隔离，或用测试邮箱识别后排除；</li>
+          <li>Consent / CMP：未同意不发送、同意后可及时回补；SPA 路由切换有 Pageview；</li>
+          <li>监控：事件量突降、参数缺失率、去重率、转化延迟有告警；用 Test Events / HAR / Network 验证过。</li>
+        </ol>
+
+        <h4>9.6 埋点方案选型与工程注意</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>方案</th><th>适合</th><th>优势</th><th>注意</th></tr></thead>
+            <tbody>
+              <tr><td>页面直接写 JS</td><td>简单站点、快速接入</td><td>透明、可控、无额外依赖</td><td>代码散落、版本管理难；要考虑 SPA 路由、多 DOM 改动</td></tr>
+              <tr><td>GTM / Adobe Launch / Tealium 等标签管理</td><td>多标签、多团队协作</td><td>集中管理、发布灵活、有预览调试</td><td>加载顺序与同意策略；容器本身也可能被拦截 / 变慢；需要治理</td></tr>
+              <tr><td>服务端上报（Events API / CAPI）</td><td>购买、退款、离线转化、隐私敏感</td><td>稳定、可补报、可控</td><td>幂等与重试、token 安全、字段映射、事件去重</td></tr>
+              <tr><td>MMP（App）</td><td>App 安装与 in-app 事件</td><td>跨渠道归因、防作弊、行业标准</td><td>SDK 版本、ATT / SKAN、与平台 / 自家报表对账</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout case"><b class="t">例 · 服务端事件设计的三条纪律</b>①<strong>幂等：</strong>同一笔订单无论回调几次，只发同一个 <code>event_id</code>；②<strong>可补偿：</strong>发送失败进入重试队列，带事件时间而不是发送时间；③<strong>最小化：</strong>只发业务必需字段，邮箱 / 手机做哈希，token 放密钥管理而不是代码仓库。</div>
+
+        <h4>9.7 常见错误 → 症状 → 修复</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>错误</th><th>你看到的症状</th><th>修复</th></tr></thead>
+            <tbody>
+              <tr><td>只在首页装了 Pixel，购买页没埋</td><td>报表只有 Pageview；转化很少或为 0</td><td>全漏斗埋点；购买优先服务端补报</td></tr>
+              <tr><td><code>event_id</code> 缺失或两边不一致</td><td>转化重复计入、ROAS 虚高</td><td>两边共享同一个唯一 ID；做去重测试</td></tr>
+              <tr><td><code>value</code> 为空 / 传成字符串带符号</td><td>收入异常、无法按价值优化</td><td>数值 + 正确 currency；上下线前校验</td></tr>
+              <tr><td>只在落地页读 URL 的 <code>ttclid</code></td><td>站内后续事件无 callback；点击归因下降</td><td>写入 cookie，后续每次事件都带</td></tr>
+              <tr><td>SPA 路由切换没触发 Pageview</td><td>页面浏览远低于实际</td><td>监听 history / 路由，补发 Pageview</td></tr>
+              <tr><td>感谢页刷新 / 回调重试</td><td>同一订单被算多次</td><td>用订单号或稳定 event_id 去重</td></tr>
+              <tr><td>同意前发送标签 / 同意后不补报</td><td>合规风险；或数据突然缺失</td><td>Consent gating + 同意后及时回补；与服务端策略一致</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="callout tip"><b class="t">本节小结</b>埋点 = 事件定义（做什么）+ 标识（谁、哪次点击）+ 价值（多少钱）+ 去重（唯一键）+ 送达（浏览器 / 服务端 / 双路径）。任何一环缺失，都会在报表上表现为“数据不准”。</div>
+        <details class="qa"><summary>自测：服务端已经报了 CompletePayment，为什么还要 Pixel？反过来呢？</summary><div class="qa-body"><p>两者不是二选一：Pixel 能带页面上下文、接入快，但易受浏览器 / 广告拦截 / 同意影响；服务端更稳、可补报，但需要自己处理用户标识、点击标识与事件触发。工程上常用<strong>双路径 + 同一个 event_id 去重</strong>，或者以服务端为主、Pixel 补页面级事件。关键是同时监控覆盖率与去重是否正确。</p></div></details>
+      </div>
+
     </section>
 
     <!-- ============================== M10 (old M9) ============================== -->
@@ -747,6 +1221,48 @@
         <div class="mini"><span class="tag">浏览器</span><h4>Cookie 越来越少</h4><p>Safari ITP 限制长期 Cookie，Chrome 也在淘汰第三方 Cookie。跨站追踪更难，<strong>服务端事件、第一方数据、建模</strong>成为主流。</p></div>
         <div class="mini"><span class="tag">实践</span><h4>合规又尽量不丢数据</h4><p>接入 consent mode/API，同意后及时回补；关键转化由服务端补报；对未同意流量用聚合/建模估算。别为了数据绕过同意。</p></div>
       </div>
+      <div class="card deep reveal">
+        <h3>📖 精讲 10 · 隐私合规如何变成“工程需求”</h3>
+        <p class="lead-p">对广告技术人来说，隐私不是法务同事的一页 PDF，而是<strong>标签在什么时候加载、带不带用户标识、数据保留多久、能不能用于定向</strong>这些具体实现。</p>
+
+        <h4>10.1 三张地图：法律、平台、浏览器</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>机制 / 规则</th><th>主要在哪</th><th>核心要求 / 影响</th><th>技术动作</th></tr></thead>
+            <tbody>
+              <tr><td>GDPR / ePrivacy（含 TCF）</td><td>欧盟 / 欧洲经济区</td><td>非必要 Cookie、广告标识等需用户同意，且要说明目的；用户可撤回</td><td>CMP 弹窗、保存同意状态、标签按目的加载</td></tr>
+              <tr><td>CCPA / CPRA</td><td>美国加州</td><td>消费者有权知道、删除、选择退出“销售 / 分享”；要提供 Do Not Sell / Share 入口</td><td>识别 GPC 信号、更新隐私政策与工具、记录退出状态</td></tr>
+              <tr><td>iOS ATT（App Tracking Transparency）</td><td>iOS App</td><td>跨 App 追踪需用户授权；被拒不能访问 IDFA</td><td>展示 ATT 提示、尊重授权结果；依赖聚合 / SKAN</td></tr>
+              <tr><td>SKAdNetwork / SKAN</td><td>iOS App 归因</td><td>Apple 的隐私归因框架：聚合、延迟、有限转化值、隐私阈值</td><td>配置 SKAN 转化值、与 MMP / 平台协作、耐心等待回传</td></tr>
+              <tr><td>ITP / 浏览器 Cookie 限制</td><td>Safari 等</td><td>限制长期 / 第三方 Cookie，缩短可追踪时长</td><td>第一方标识、服务端数据、建模与实验</td></tr>
+              <tr><td>Chrome 第三方 Cookie 计划</td><td>Chrome</td><td>Google 曾多次调整淘汰时间表（何时、如何限制以官方公告为准）</td><td>不要押注单一标识；设计第一方 / 服务端方案</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>10.2 Consent 状态机：一次访问发生了什么</h4>
+        <ol class="clean">
+          <li>页面加载，CMP（同意管理平台）出现：让用户选择接受 / 拒绝 / 按用途管理；</li>
+          <li>用户选择被保存成 consent 状态（同一用户下次访问可复用）；</li>
+          <li>标签管理器 / 各 SDK 读取该状态，<strong>只加载已获同意的类别</strong>；</li>
+          <li>同一状态要传给平台（consent signaling）与服务端；</li>
+          <li>用户可以随时更改选择，变更后应即时生效；</li>
+          <li>拒绝后的数据仍可用于必要的安全 / 计费用途，但不能用于被拒绝的广告用途。</li>
+        </ol>
+        <div class="callout case"><b class="t">真实观察（教学示意）</b>我们对一个公开运动品牌站点的观察：用户“同意前”页面只加载了 Meta、Google Ads、GTM 等标签；点击“同意”之后，TikTok、Pinterest、Reddit、Microsoft Ads、TTD、Amazon Ads 才出现。这说明该站把大部分广告标签都放在 consent 之后。结果是：未同意用户的广告事件平台看不到，报表可能低估——但这是合规代价，不是“平台算错”。</div>
+
+        <h4>10.3 数据减少之后：四个技术方向</h4>
+        <ul class="clean">
+          <li><strong>服务端事件 + 同意状态：</strong>只对已同意用户发送；把同意信息随事件传（consent signaling）；服务端同样要遵守同意。</li>
+          <li><strong>建模 / 聚合补全：</strong>平台用统计模型估算无法观测的转化（如 Google 的 Consent Mode 建模；各平台叫法与能力不同）。</li>
+          <li><strong>第一方数据与 Clean Room：</strong>在用户授权下用哈希匹配、联合分析，不交换原始数据；能提高匹配率也保护隐私。</li>
+          <li><strong>实验与 MMM：</strong>个人级归因变弱时，用增量实验与营销组合模型做预算决策。</li>
+        </ul>
+        <div class="callout warn"><b class="t">误区</b>“服务端上报可以绕过同意”——不可以。服务端同样需要遵守用户同意、数据最小化与告知义务；把未同意的数据发给平台，问题只会更严重。<br>“同意率只是法务的事”——不，它直接决定你能看到多少数据、报表能覆盖多少人。</div>
+        <div class="callout tip"><b class="t">本节小结</b>隐私规则改变的是“能观测什么”，不能改变“用户是否真的买了”。技术策略：合规先过硬 → 把同意状态工程化 → 服务端 / 建模 / 实验补足观测 → 用对账与增量判断真实效果。</div>
+        <details class="qa"><summary>自测：iOS 用户拒绝 ATT 授权后，App 广告主还能得到安装归因吗？</summary><div class="qa-body"><p>不能得到传统意义上的个人级 IDFA 归因；但可以通过 Apple 的 <strong>SKAdNetwork（SKAN）</strong> 获得聚合的、延迟的、受隐私阈值保护的安装与转化回传。还可以用 MMP 建模、增量实验等方法评估效果。能做到多细取决于 SKAN 版本与平台实现。</p></div></details>
+      </div>
+
     </section>
 
     <!-- ============================== M11 (old M10) ============================== -->
@@ -783,6 +1299,76 @@
         </ul>
         <div class="callout tip"><b class="t">顺序口诀</b><strong>先对齐口径 → 固定时间窗与样本 → 沿链路逐段对账（曝光→点击→落地页→加购→结账→支付→退款）→ 找出缺失环节 → 给证据与修复建议。</strong>永远不要一上来就说“平台数据是假的”。</div>
       </div>
+      <div class="card deep reveal">
+        <h3>📖 精讲 11 · 对账教科书：把“对不上”变成一个可证明的过程</h3>
+        <p class="lead-p">数据对不上时，最不专业的反应是“应该是平台 / 埋点的问题”；最专业的反应是：<strong>先写下两边的口径，再把差异拆成可以逐项验证的小块。</strong>下面这套方法适用于任何广告平台与自家后台（或 GA、MMP、CRM）的对账。</p>
+
+        <h4>11.1 口径对齐表：对账前必须确认的 10 件事</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>#</th><th>维度</th><th>要问清楚的问题</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>转化定义</td><td>算的是“下单”“支付成功”“发货”还是“确认收货”？是否含取消 / 退款？</td></tr>
+              <tr><td>2</td><td>触点类型</td><td>平台是否计入曝光归因（view-through）？客户是否只认点击？</td></tr>
+              <tr><td>3</td><td>归因模型</td><td>末次点击、首次点击、线性，还是数据驱动？跨平台谁优先？</td></tr>
+              <tr><td>4</td><td>归因窗口</td><td>点击后几天、曝光后几天？窗口截断在何时？</td></tr>
+              <tr><td>5</td><td>时区</td><td>平台按 UTC 还是本地时区？客户按哪个时区算一天？</td></tr>
+              <tr><td>6</td><td>统计日期口径</td><td>按“事件发生日”（点击 / 下单日）还是“转化日”？跨天订单归到哪一天？</td></tr>
+              <tr><td>7</td><td>订单状态</td><td>按下单、支付、发货还是完成？待付款、失败、取消算不算？</td></tr>
+              <tr><td>8</td><td>退款 / 取消</td><td>平台是否回传负向事件或退款调整？报表是否自动扣减？</td></tr>
+              <tr><td>9</td><td>去重与重复</td><td>同一订单是否可能被多次上报？用订单号、event_id 还是其他键去重？</td></tr>
+              <tr><td>10</td><td>金额与币种</td><td>含税 / 不含税、运费是否计入？多币种用哪个汇率折算？</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>11.2 对账桥示例：150 单 vs 110 单（教学数字）</h4>
+        <p>“平台 120 单 vs 自家 80 单”的案例在互动里已经走过一轮。这里换一组数字，用<strong>对账桥（reconciliation bridge）</strong>把差异拆开——它把“谁对谁错”变成一份可以逐项验证的清单：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>步骤</th><th>差异来源</th><th>对账方向</th><th>需要客户 / 平台确认什么</th></tr></thead>
+            <tbody>
+              <tr><td>客户后台</td><td>同一时间窗、按支付日的订单</td><td><strong>110</strong></td><td>基线：订单去重、排除测试单</td></tr>
+              <tr><td>+ 曝光归因（view-through）</td><td>用户看过广告但没点，1 天内下单</td><td>+15</td><td>平台是否开启曝光归因；客户是否只统计点击</td></tr>
+              <tr><td>+ 归因窗口 / 跨日延迟</td><td>点击后在窗口内买，但客户按下单当天统计出去了</td><td>+10</td><td>统一按“转化日”或“点击日”口径；窗口天数</td></tr>
+              <tr><td>+ 跨设备 / 跨浏览器</td><td>手机点广告、电脑下单</td><td>+8</td><td>平台是否有登录用户匹配 / 点击 ID 跨设备；客户是否只看同一 cookie</td></tr>
+              <tr><td>+ 退款 / 取消 / 时差</td><td>平台尚未回传负向调整，或时区切日差异</td><td>+5</td><td>是否回传退款事件；时区设置；数据更新时间</td></tr>
+              <tr><td>+ 重复计数（真实问题）</td><td>Pixel 与 Events API 的 event_id 不一致，同一订单被算两次</td><td>+2</td><td>查两边 payload 的 event_id；修复为同一个 ID 并验证</td></tr>
+              <tr><td>= 平台报表</td><td>TikTok 归因 Purchase</td><td><strong>150</strong></td><td>110 + 15 + 10 + 8 + 5 + 2 = 150</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">数字为教学示例，不是真实现场数据。真实对账时每一项的数值由日志与订单抽样验证得出，不能拍脑袋。重点：<strong>最后一行的“2 单重复”是真正的工程 bug，其余四类多半是口径与归因差异——修 bug 与对齐口径是两类不同的动作。</strong></p>
+
+        <h4>11.3 五类高频故障的 Runbook</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>症状</th><th>按顺序检查</th><th>验证 / 修复</th></tr></thead>
+            <tbody>
+              <tr><td><strong>完全收不到事件</strong></td><td>① Pixel / SDK 是否加载（Network / Events Manager Test Events）→ ② 触发点是否执行到（购买成功页 / 服务端回调）→ ③ Consent 是否拦截 → ④ 是否被 adblock / ITP / 浏览器限制 → ⑤ 域名 / 环境是否配对 → ⑥ SPA 路由是否漏发</td><td>用测试事件看实时请求；修复后重跑一遍漏斗</td></tr>
+              <tr><td><strong>转化重复（多算）</strong></td><td>① Pixel 与 Events API 是否都报同一事件、event_id 是否一致 → ② 感谢页刷新 / 回退 → ③ 服务端回调重试是否重用同一 event_id → ④ 是否混入测试 / 重复订单 → ⑤ 多次点击 / 多次上报的窗口重叠</td><td>同一业务事件固定一个 event_id；服务端幂等；测试事件隔离</td></tr>
+              <tr><td><strong>点击归因率下降 / 突然没归因</strong></td><td>① <code>ttclid</code> 是否仍被读取与带上（跨页 / 跨域 / 新窗口）→ ② 归因窗口设置是否被改 → ③ 购买事件是否缺失（尤其 Pixel 被拦截）→ ④ Consent 状态变化 → ⑤ 站外跳转 / App 内打开网页丢 cookie</td><td>抓 HAR 对照事件 payload 的 <code>context.ad.callback</code>；补齐事件与服务端上报</td></tr>
+              <tr><td><strong>value 为空 / 收入异常</strong></td><td>① 字段名 / 类型是否正确 → ② 币种是否一致 → ③ 是否传了含税 / 运费 → ④ 折扣 / 优惠券后金额 → ⑤ 是否被解析为字符串</td><td>用数值型 <code>value</code> + <code>currency</code>；在测试事件里看 payload；加校验与告警</td></tr>
+              <tr><td><strong>消耗 / 账单对不上</strong></td><td>① 时区与出账周期 → ② 计费事件定义（曝光 / 点击 / 转化）→ ③ 无效流量扣减 → ④ 税费 / 币种 → ⑤ 平台内消耗 vs 支付渠道扣款</td><td>按账单周期与结算单对；有争议走平台账单申诉流程</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>11.4 一份专业的排查报告怎么写</h4>
+        <ol class="clean">
+          <li><strong>结论（一句话）：</strong>差异由什么造成，哪个是真 bug，哪个是口径差异。</li>
+          <li><strong>影响范围：</strong>哪些事件 / 页面 / 时间段 / 国家、影响的转化占比或金额。</li>
+          <li><strong>证据：</strong>时间、样本（订单号 / 用户匿名 ID 脱敏）、截图、HAR / 请求 payload、报表对比。</li>
+          <li><strong>根因：</strong>技术原因 + 业务流程原因，区分事实与假设。</li>
+          <li><strong>临时止血：</strong>例如服务端补报缺失事件、暂停有问题的像素/事件、调整口径。</li>
+          <li><strong>长期修复：</strong>代码 / 配置 / 流程变更，负责人与截止时间。</li>
+          <li><strong>验证与预防：</strong>修复后如何证明（对比数字、事件量、Test Events）；加什么监控与回归测试。</li>
+        </ol>
+
+        <div class="callout tip"><b class="t">本节小结</b>先口径、再样本、沿链路对账。对账桥把差额拆成可验证项；属于口径 / 归因差异的，用规则对齐；属于埋点 bug 的，用代码与测试修；最后用监控防止重演。永远用证据说话。</div>
+        <details class="qa"><summary>自测：客户说“你们平台故意多算 40 单”，你怎么回应？</summary><div class="qa-body"><p>先不辩论动机，回到口径与证据：“我们一起把两边的定义、归因窗口、时区、退款规则对齐，再看同一时间窗的订单集合。”然后用对账桥把 120 与 80 拆成可验证项：哪些是曝光归因、延迟转化、跨设备、退款 / 时区，哪些可能是重复上报的 bug。最后把每一项用样本（订单号、匿名 ID、事件日志）验证，给出哪些要修、哪些要统一口径。专业的态度是<strong>对事不对人，用数据与流程说话</strong>。</p></div></details>
+      </div>
+
     </section>
 
     <!-- ============================== M12 · TikTok 广告产品与术语 ============================== -->
@@ -904,6 +1490,48 @@
         </ul>
         <p class="hint">以上均为官方网站入口；具体政策、字段与默认值以你查阅时的文档版本为准。</p>
       </div>
+      <div class="card deep reveal">
+        <h3>📖 精讲 12 · 把 TikTok 投放真正配起来：从目标到报表的一个完整示例</h3>
+        <p class="lead-p">把前面所有模块串起来，给一个虚构案例做一份“可落地”的配置。品牌：<strong>GlowSkin</strong>（就是动画里赢家的原型）；产品：修护精华，客单价 $49；渠道：独立站（Shopify 类）；目标：新客首单。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>层级 / 环节</th><th>配置示例</th><th>为什么这么做</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Campaign</strong></td><td>目标：网站转化 / 商品销量；日预算 $100；排期 2 周；归因窗口按后台默认</td><td>目标决定平台优化什么；预算给学习与放量留空间</td></tr>
+              <tr><td><strong>Ad Group</strong></td><td>地区：US；年龄 18–44；性别不限；兴趣 / 行为：护肤、美妆、购物（可先宽后窄）；版位：TikTok 推荐流；优化事件：<code>CompletePayment</code>（购买）；出价：oCPM，目标成本约 $25；频控合理设置</td><td>把业务目标翻译成优化事件；受众不要一开始就叠太窄</td></tr>
+              <tr><td><strong>Ad</strong></td><td>3 条 15 秒视频：使用前后对比 / 成分科普 / 用户口碑；CTA “Shop Now”；落地页 = 同款商品页（首屏有价格、优惠、评价、库存与快速结账）</td><td>素材负责 CTR，落地页负责 CVR；视频前 3 秒决定用户是否停下</td></tr>
+              <tr><td><strong>Pixel</strong></td><td>标准事件：<code>Pageview</code>（所有页面，含 SPA 路由）、<code>ViewContent</code>（商品页，带 content_id）、<code>AddToCart</code>、<code>InitiateCheckout</code>、<code>CompletePayment</code>（成功支付页，带 value=49、currency=USD）</td><td>全漏斗事件；购买事件用于优化；value 用于按价值优化与 ROAS</td></tr>
+              <tr><td><strong>Events API</strong></td><td>服务端在支付成功回调后发送 <code>CompletePayment</code>，<code>event_id</code> 与 Pixel 共用同一个；带 <code>ttclid</code>；失败进入重试队列</td><td>更稳、可补报；双路径按 event_id 去重</td></tr>
+              <tr><td><strong>ttclid</strong></td><td>落地页读 URL → 写第一方 cookie → 后续每个页面与事件都带 <code>context.ad.callback</code></td><td>保证跨页归因断链不发生</td></tr>
+              <tr><td><strong>上线前测试</strong></td><td>用测试账号 / 测试事件走一遍：首页 → 商品页 → 加购 → 结账 → 支付成功；检查 payload 的 event、event_id、value、contents、callback</td><td>避免“带病投放”：没事件 = 系统学不到，钱花得没方向</td></tr>
+              <tr><td><strong>上线后观察</strong></td><td>前 3 天不频繁改设置；看曝光 / 点击 / 加购 / 支付漏斗、CPA、频次；第 4 天开始按诊断表：若 CTR 低换素材，若加购多支付少查落地页与结账，若 CPA 达标再加预算</td><td>稳定学习、按数据驱动、每次只改一个变量</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>12.1 四个最容易混的报表概念</h4>
+        <div class="grid-2">
+          <div class="mini"><h4>展示（Impressions）≠ 触达（Reach）≠ 频次（Frequency）</h4><p>1,000 次展示可能来自 400 个人（触达），频次 2.5；也可能是同一人 1,000 次。看触达与频次才能判断“是不是一直给同一批人看”。</p></div>
+          <div class="mini"><h4>结果（Results）≠ 转化（Conversions）≠ 点击（Clicks）</h4><p>“结果”是随你选的目标变化的：目标选“视频观看”，结果就是观看数；目标选“购买”，结果才是转化数。看报表前先确认目标。</p></div>
+          <div class="mini"><h4>出价（Bid）≠ 花费（Spend）≠ 成本（Cost per result）</h4><p>出价是你愿意为目标付的上限；花费是实际花掉的钱；成本 / 结果是两者相除。CPC 是点击成本，CPA 是转化成本，不是出价。</p></div>
+          <div class="mini"><h4>ROAS ≠ GMV ≠ 净利润</h4><p>GMV 是成交总额；ROAS 是归因收入 ÷ 广告花费；净利润还要扣商品成本、运费、退款、支付手续费、人力与广告费。三者不能互相替代。</p></div>
+        </div>
+
+        <h4>12.2 TikTok 报表与归因的注意点</h4>
+        <ul class="clean">
+          <li><strong>归因窗口可配：</strong>点击 / 曝光窗口的设置会改变“被算进来的转化”。比较两个时段或两个平台的报表前，先确认窗口一致。具体选项以 TikTok 后台 / 官方文档为准。</li>
+          <li><strong>数据有延迟：</strong>转化可能过一段时间才出现在报表里；当天的“0 单”不代表失败，看 24–72 小时后的变化。做决策时留出回看周期。</li>
+          <li><strong>时区与币种：</strong>账户时区、币种会影响“某一天”和“金额”的呈现；与财务、自家后台对账前先统一。</li>
+          <li><strong>Events Manager 与 Ads Manager 是两套视图：</strong>前者看事件是否收到、参数是否正确、去重与匹配质量；后者看广告效果与报表。事件没问题但报表差，可能是广告本身的问题。</li>
+          <li><strong>Custom / standard events：</strong>标准事件是平台预定义的事件名，通常可直接用于优化与报表；自定义命名按平台当前支持配置，并保持事件名稳定。</li>
+          <li><strong>学习期：</strong>不要用一两天、几条转化的波动判断成败；给系统足够样本，避免频繁改动。</li>
+        </ul>
+
+        <div class="callout warn"><b class="t">示例里的数字只是示例</b>目标成本 $25、$100 日预算、出价方式等，因行业、地区、客单价、毛利与竞争而异；真实投放要用自己的数据与试验来找。示例的价值在于<strong>配置的逻辑与顺序</strong>：目标 → 事件 → 数据 → 受众 / 素材 → 学习 → 诊断 → 迭代。</div>
+        <div class="callout tip"><b class="t">本节小结</b>TikTok 投放不是“选个目标就完事”：要把业务目标翻译成优化事件，把事件埋准（Pixel + API + ttclid + event_id），再让系统学习，最后用正确的口径读报表、用增量判断真假。</div>
+        <details class="qa"><summary>自测：报表里“结果”是 120、点击是 3,000、花费是 $1,500。能直接算出 CPA 吗？</summary><div class="qa-body"><p>要看“结果”是不是“转化”。如果目标选的是“购买”，那 CPA = $1,500 ÷ 120 = $12.50；如果目标选的是“点击”，此时“结果”其实是点击（120 和 3,000 对不上，也说明要确认口径），CPA 不能直接算。结论：<strong>先确认目标、结果与转化、点击的定义，再做除法。</strong></p></div></details>
+      </div>
+
     </section>
 
     <!-- ============================== M13 (old M12) ============================== -->
@@ -928,6 +1556,87 @@
       </div>
 
       <div class="callout tip reveal"><b class="t">接下来</b>知识只是第一步。最快的进阶方式是<strong>拿一个真实广告账户或一张真实网站的 HAR</strong>，把模块 05、06、08、09、11 各走一遍；遇到对不上的地方，用“口径 → 样本 → 链路”的方法写下来。每解决一次对账，理解就深一层。</div>
+      <div class="card deep reveal">
+        <h3>📖 综合练习 · 把公式、对账与归因各走一遍</h3>
+        <p>三题分别覆盖指标计算、对账归因、多触点分配。先自己在纸上算，再展开答案。</p>
+        <details class="qa"><summary>练习 1 · 指标与利润：CTR 2%、CVR 4%、AOV ¥80、CPM ¥15、毛利率 30%。求 CPC、CPA、ROAS、保本 ROAS；盈利吗？</summary><div class="qa-body">
+          <p>CPC = CPM ÷ (1000 × CTR) = 15 ÷ 20 = <b>¥0.75</b>；</p>
+          <p>CPA = CPM ÷ (1000 × CTR × CVR) = 15 ÷ 0.8 = <b>¥18.75</b>（等价地 CPC ÷ CVR = 0.75 ÷ 0.04）；</p>
+          <p>ROAS = 1000 × CTR × CVR × AOV ÷ CPM = 1000 × 0.02 × 0.04 × 80 ÷ 15 = 64 ÷ 15 ≈ <b>4.27</b>；</p>
+          <p>保本 ROAS = 1 ÷ 毛利率 = 1 ÷ 0.30 ≈ <b>3.33</b>。ROAS 4.27 &gt; 3.33，<strong>只看毛利与广告费是盈利的</strong>。进一步：每 1000 次曝光花费 ¥15，带来收入 ¥64、毛利 ¥19.2，扣广告费后贡献 ¥4.2（还未计运费、退货、支付手续费、人力等），所以“盈利”很薄——任何几个百分点的退货率上升都可能把它吃掉。</p>
+        </div></details>
+        <details class="qa"><summary>练习 2 · 对账：平台 150 单、自家 110 单。已知：view-through 15、跨日延迟 10、跨设备 8、退款/时区 5、event_id 不一致重复 2。哪些是 bug，哪些不是？</summary><div class="qa-body">
+          <p>先把数字拼回去：110 + 15 + 10 + 8 + 5 + 2 = <b>150</b>，全部解释完。</p>
+          <p><strong>真正要修的问题：</strong>event_id 不一致造成 2 单重复——这是埋点 bug，修成一个事件共用同一个 event_id，并验证去重。</p>
+          <p><strong>不是 bug，而是口径 / 归因 / 时序差异：</strong>view-through 15（若平台开启曝光归因）、跨日 10（统计日期口径不同）、跨设备 8（归因能力差异）、退款 / 时区 5（回传与切日差异）。这些通过统一口径、调整归因设置、回传退款事件来对齐；无法强迫平台“跟我们一样”，但能解释清楚。</p>
+        </div></details>
+        <details class="qa"><summary>练习 3 · 归因：Day 0 点击 TikTok、Day 2 点击 Google、Day 4 看到 Meta 曝光、Day 5 购买。点击窗口 3 天、曝光窗口 1 天。last-click / linear / view-through 各归谁？</summary><div class="qa-body">
+          <p>先判有效性：Day 0 TikTok 点击距购买 5 天 &gt; 3 天 → 无效；Day 2 Google 点击距购买 3 天 ≤ 3 天 → 有效；Day 4 Meta 曝光距购买 1 天 ≤ 1 天 → 有效。</p>
+          <p><strong>末次点击：</strong>有效点击只有 Google → Google 100%。<br><strong>线性：</strong>有效触点 = Google 点击 + Meta 曝光（TikTok 已超窗）→ 各 50%。<br><strong>曝光归因：</strong>Meta 曝光在窗口内 → Meta 100%。</p>
+          <p>若把点击窗口放宽到 5 天，TikTok 才重新进入分配：末次仍 Google 100%；线性变成 TikTok 33%、Google 33%、Meta 33%。这就是“窗口是开关”。</p>
+        </div></details>
+      </div>
+
+      <div class="card reveal" id="skills">
+        <h3>学完自检：专业广告技术人的 24 项能力</h3>
+        <p>点击你已能独立做到的事，看看离“能上手”还差哪几项。全部打勾，说明你不只是“看过”，而是能把流程用进真实账户与真实数据。</p>
+        <div class="skill-groups">
+          <div class="skill-group"><h4>业务与生态</h4>
+            <button class="skill-item" type="button">画出广告生态地图，并说出每一方靠什么赚钱</button>
+            <button class="skill-item" type="button">区分封闭平台与开放网络程序化（DSP / SSP / AdX）</button>
+            <button class="skill-item" type="button">从业务目标推导出投放目标、优化事件与计费方式</button>
+            <button class="skill-item" type="button">说出一次投放从准备、冷启动、放量到迭代的生命周期</button>
+            <button class="skill-item" type="button">解释广告审核、广告池与学习期的作用</button>
+            <button class="skill-item" type="button">用“钱 / 流量 / 数据”三条线讲清一个广告产品</button>
+          </div>
+          <div class="skill-group"><h4>投放与竞价</h4>
+            <button class="skill-item" type="button">配置并检查 Campaign → Ad Group → Ad 三层结构</button>
+            <button class="skill-item" type="button">用 eCPM 公式比较 CPM / CPC / CPA 出价</button>
+            <button class="skill-item" type="button">解释召回、粗排、精排、竞价过滤、渲染各自做什么</button>
+            <button class="skill-item" type="button">解释为什么广告不消耗 / 消耗太快，并给出排查顺序</button>
+            <button class="skill-item" type="button">选择合理的出价策略与预算节奏，知道它们的边界</button>
+            <button class="skill-item" type="button">设计一个 A/B 实验或对照来评估优化是否有效</button>
+          </div>
+          <div class="skill-group"><h4>指标与归因</h4>
+            <button class="skill-item" type="button">从曝光、点击、转化、花费、收入算出六个核心指标</button>
+            <button class="skill-item" type="button">把 ROAS 拆解到 CTR、CVR、AOV、CPM 并定位杠杆</button>
+            <button class="skill-item" type="button">用毛利率算保本 ROAS，判断“真的赚钱吗”</button>
+            <button class="skill-item" type="button">区分并应用末次点击、首次点击、线性、曝光归因</button>
+            <button class="skill-item" type="button">解释归因窗口对结果的影响</button>
+            <button class="skill-item" type="button">区分平台归因、自归因、增量实验与 MMM 的用途和局限</button>
+          </div>
+          <div class="skill-group"><h4>数据与排障</h4>
+            <button class="skill-item" type="button">设计一条购买事件的字段（event_id / ttclid / value / currency / content）</button>
+            <button class="skill-item" type="button">处理 ttclid 的跨页传递与丢失排查</button>
+            <button class="skill-item" type="button">用同一个 event_id 做 Pixel + Events API 去重</button>
+            <button class="skill-item" type="button">解释 consent、ATT、SKAN、ITP 对数据的影响与应对</button>
+            <button class="skill-item" type="button">按“口径 → 样本 → 链路”对账平台与自家后台的差异</button>
+            <button class="skill-item" type="button">写出一份包含证据、根因、修复与监控的排查报告</button>
+          </div>
+        </div>
+        <div class="skill-meter"><span>已掌握 <b id="skill-count">0</b> / 24</span><div class="cm-bar"><i id="skill-bar"></i></div></div>
+      </div>
+
+      <div class="card reveal">
+        <h3>把整本书串起来：一笔订单的完整旅程</h3>
+        <p>最后，用一条订单把 13 个模块串一遍——如果你能不看稿讲清这 12 站，就已经具备专业的广告技术沟通能力。</p>
+        <ol class="clean">
+          <li><strong>目标与预算</strong>（M02 / M04）：广告主定下“卖 1000 双鞋”，翻译成购买事件、预算与出价；一个 Campaign 只服务一个目标。</li>
+          <li><strong>制作与审核</strong>（M03）：视频素材、标题、CTA、落地页；机器 + 人工审核、多清晰度转码 → 进入可投放广告池。</li>
+          <li><strong>数据准备</strong>（M09 / M10）：Pixel 与 Events API 上线；<code>ttclid</code> 写入第一方 cookie；同意状态由 CMP 管理；测试事件走通一次。</li>
+          <li><strong>你刷新 Feed</strong>（M03）：App 带上设备、场景、广告位信息，发出广告请求（t = 0 ms）。</li>
+          <li><strong>召回 → 排序 → 竞价</strong>（M03 / M05）：几百～几千条候选 → 模型预估 pCTR / pCVR → eCPM = 出价 × pCTR × pCVR × 1000 → 预算、频控、质量过滤 → 赢家。</li>
+          <li><strong>曝光与计费</strong>（M05）：素材返回、渲染成带 “Sponsored” 的卡片；曝光发生；CPM / oCPM 开始计费。</li>
+          <li><strong>点击与落地</strong>（M03 / M09）：点击 URL 带 <code>ttclid</code> → 落地页；Pixel 发 <code>Pageview</code>、<code>ViewContent</code>；后续页面继续带上 callback。</li>
+          <li><strong>加购与结账</strong>（M06 / M09）：<code>AddToCart</code> → <code>InitiateCheckout</code> → <code>AddPaymentInfo</code>；用 CTR、CVR 定位漏斗哪层在漏。</li>
+          <li><strong>支付与去重</strong>（M09）：支付成功；浏览器 Pixel 与服务端 Events API 用<strong>同一个 <code>event_id</code></strong> 报 <code>CompletePayment</code> → 平台只算一单；<code>value</code> 与 <code>currency</code> 准确。</li>
+          <li><strong>归因与报表</strong>（M08 / M12）：按点击 / 曝光窗口与模型分配功劳 → 平台 ROAS、CPA；登记退款 / 取消。平台归因、自归因、增量实验各有视角。</li>
+          <li><strong>对账与诊断</strong>（M06 / M11）：平台 150 单 vs 自家 110 单？用对账桥拆成口径差异与真实 bug；用指标诊断表决定加投、缩量还是改素材。</li>
+          <li><strong>反馈与下一轮</strong>（M03 / M10）：转化日志回填样本，模型更新 → 下一次请求预估更准；隐私限制下更多依赖服务端、建模与增量实验。</li>
+        </ol>
+        <div class="callout tip" style="margin-bottom:0"><b class="t">最后一句</b>广告技术不是“背下所有平台的后台按钮”，而是理解这条链路上<strong>每个角色为什么存在、每个数字从哪来、每个差异怎么证明</strong>。把这套框架带走，换任何平台都能快速上手。</div>
+      </div>
+
     </section>
 
     <footer class="page-foot">

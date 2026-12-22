@@ -136,7 +136,7 @@
      ============================================================ */
   const JOURNEY = [
     { short: '目标', emoji: '🎯', title: '定目标：到底想要什么结果？', text: '卖货（成交）、拿线索、拉新安装，还是只想让更多人知道？目标决定后面优化哪个事件、按什么方式计费、怎么衡量成功。', eg: '例：一双 $49.99 的洞洞鞋做新客首单 → 目标选「成交」，优化事件 = Purchase / CompletePayment。' },
-    { short: '预算', emoji: '💳', title: '设预算与出价：愿意花多少钱', text: '日预算 / 总预算是“最多花多少”，出价是“为了想要的行动愿意付多少”。出价方式会决定平台怎么帮你抢曝光（见模块 04）。', eg: '例：每天预算 ¥1,000，oCPM 出价 ¥20（每笔购买的期望出价）。' },
+    { short: '预算', emoji: '💳', title: '设预算与出价：愿意花多少钱', text: '日预算 / 总预算是“最多花多少”，出价是“为了想要的行动愿意付多少”。出价方式会决定平台怎么帮你抢曝光（见模块 05）。', eg: '例：每天预算 ¥1,000，oCPM 出价 ¥20（每笔购买的期望出价）。' },
     { short: '定向', emoji: '🎛️', title: '选人：给谁看、不给谁看', text: '用地域、年龄、兴趣、行为、自定义名单、相似受众来圈人；也别忘了排除已购用户。', eg: '例：女性 18–34 岁、对时尚/购物感兴趣、近 30 天看过商品页但未购买；排除 30 天内已购。' },
     { short: '素材', emoji: '🎨', title: '做素材与落地页：用什么吸引、到哪里接住', text: '素材负责让人停下并点击（CTR），落地页负责让人愿意加购/下单（CVR）。两者要一致：视频说什么，页面就有什么。', eg: '例：15 秒视频前 3 秒展示「冬日新款，满 2 双 8 折」→ 点击进同款商品页，首屏有折扣和尺码。' },
     { short: '竞价', emoji: '⚖️', title: '竞价与曝光：广告系统决定“这次给谁”', text: '用户打开 App 的一瞬间，平台用 eCPM 给候选广告排序：出价 × 预估点击率 × 预估转化率。赢的广告被展示，同时预算计入消耗。', eg: '例：你和 2 个对手抢同一次曝光，你的 eCPM ¥52 > A ¥45 > B ¥38 → 曝光给你。' },
@@ -962,6 +962,30 @@
     });
     id('quiz-reset').addEventListener('click', () => { answers = new Array(QUIZ.length).fill(-1); renderAll(); id('m13').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     renderAll();
+  })();
+
+
+  /* ============================================================
+     M13 能力自检清单
+     ============================================================ */
+  (function initSkills() {
+    const wrap = id('skills'); if (!wrap) return;
+    const items = $$('.skill-item', wrap);
+    function update() {
+      const on = items.filter(b => b.classList.contains('on')).length;
+      id('skill-count').textContent = on;
+      id('skill-bar').style.width = (on / items.length * 100) + '%';
+    }
+    items.forEach(b => {
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => {
+        const on = !b.classList.contains('on');
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        update();
+      });
+    });
+    update();
   })();
 
   // initial UI state
