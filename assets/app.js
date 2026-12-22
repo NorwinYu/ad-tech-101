@@ -1192,6 +1192,82 @@
     document.addEventListener('click', (e) => { if (!e.target.closest('.side-search')) close(); });
   })();
 
+  /* ============================================================
+     M06 ROAS 拆解实验室
+     ============================================================ */
+  (function initRoasLab() {
+    const root = id('roas-lab'); if (!root) return;
+    const defaults = { ctr: 2, cvr: 3.8, aov: 60, cpm: 12, margin: 40 };
+    let roasRaf = 0, shownRoas = 0;
+    function read() {
+      return { ctr: +id('roas-ctr').value, cvr: +id('roas-cvr').value, aov: +id('roas-aov').value, cpm: +id('roas-cpm').value, margin: +id('roas-margin').value };
+    }
+    const fmtY = (x) => (x < 0 ? '−' : '') + '¥' + Math.abs(Math.round(x)).toLocaleString('en-US');
+    function render(animate) {
+      const d = read();
+      id('roas-ctr-out').textContent = d.ctr.toFixed(2) + '%';
+      id('roas-cvr-out').textContent = d.cvr.toFixed(1) + '%';
+      id('roas-aov-out').textContent = '¥' + d.aov;
+      id('roas-cpm-out').textContent = '¥' + d.cpm;
+      id('roas-margin-out').textContent = d.margin + '%';
+      const roas = 1000 * (d.ctr / 100) * (d.cvr / 100) * d.aov / d.cpm;
+      const be = 100 / d.margin;
+      const cpc = d.cpm / (1000 * d.ctr / 100);
+      const cpa = d.cpm / (1000 * d.ctr / 100 * d.cvr / 100);
+      const rev = roas * 1000, gp = rev * d.margin / 100, profit = gp - 1000;
+      id('roas-break').textContent = be.toFixed(2);
+      id('roas-margin-note').textContent = '毛利率 ' + d.margin + '% → 1 ÷ 毛利率';
+      id('roas-cpa').textContent = '¥' + cpa.toFixed(2);
+      id('roas-cpc').textContent = 'CPA / CPC：CPC ¥' + cpc.toFixed(2);
+      id('roas-delta').textContent = '每 ¥1,000 花费 → 归因收入 ¥' + Math.round(rev).toLocaleString('en-US');
+      id('rp-rev').textContent = fmtY(rev);
+      id('rp-gp').textContent = fmtY(gp);
+      id('rp-spend').textContent = '−¥1,000';
+      const profEl = id('rp-profit');
+      profEl.textContent = (profit >= 0 ? '+' : '−') + '¥' + Math.abs(Math.round(profit)).toLocaleString('en-US');
+      profEl.classList.toggle('neg', profit < 0);
+      const good = roas >= be;
+      const fill = id('roas-fill'); fill.classList.toggle('bad', !good);
+      const vd = id('roas-verdict'); vd.className = 'roas-verdict ' + (good ? 'good' : 'bad');
+      vd.innerHTML = good
+        ? '✅ ROAS <b>' + roas.toFixed(2) + '</b> 高于保本线 <b>' + be.toFixed(2) + '</b>：每 ¥1,000 广告费带来 ¥' + Math.round(rev).toLocaleString('en-US') + ' 归因收入、' + fmtY(gp) + ' 毛利，扣掉广告费后贡献毛利 <b>+' + Math.round(profit).toLocaleString('en-US') + '</b>。还没扣运费、退货、支付手续费等。'
+        : '⚠️ ROAS <b>' + roas.toFixed(2) + '</b> 低于保本线 <b>' + be.toFixed(2) + '</b>：每 ¥1,000 广告费只带来 ' + fmtY(gp) + ' 毛利，扣掉广告费后亏 <b>' + fmtY(Math.abs(profit)) + '</b>（还未计运费、退货等）。要么提 ROAS，要么提毛利率。';
+      const scaleMax = Math.max(8, Math.ceil(Math.max(roas, be) * 1.15));
+      const pct = (x) => Math.max(0, Math.min(100, x / scaleMax * 100));
+      const fillW = pct(roas) + '%';
+      fill.style.width = animate ? '0%' : fillW;
+      id('roas-breakmark').style.left = pct(be) + '%';
+      id('rm-scale').innerHTML = [0, .25, .5, .75, 1].map((k, i) => '<span>' + (i === 4 ? '≥' : '') + (scaleMax * k).toFixed(scaleMax <= 10 ? 1 : 0) + '</span>').join('');
+      if (roasRaf) cancelAnimationFrame(roasRaf);
+      const main = id('roas-main');
+      if (!animate) { main.textContent = roas.toFixed(2); shownRoas = roas; fill.style.width = fillW; return; }
+      const topEl = root.querySelector('.roas-top');
+      topEl.classList.remove('flash'); void topEl.offsetWidth; topEl.classList.add('flash');
+      const from = shownRoas, to = roas, t0 = performance.now(), dur = 520;
+      requestAnimationFrame(() => { fill.style.width = fillW; });
+      (function tick(now) {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        main.textContent = (from + (to - from) * e).toFixed(2);
+        shownRoas = from + (to - from) * e;
+        if (k < 1) roasRaf = requestAnimationFrame(tick); else { roasRaf = 0; shownRoas = to; main.textContent = to.toFixed(2); }
+      })(performance.now());
+    }
+    ['ctr', 'cvr', 'aov', 'cpm', 'margin'].forEach(k => id('roas-' + k).addEventListener('input', () => render(false)));
+    const cfg = { ctr: { min: .2, max: 5, step: .05 }, cvr: { min: .5, max: 10, step: .1 }, aov: { min: 20, max: 200, step: 5 }, cpm: { min: 5, max: 60, step: 1 } };
+    $$('.roas-levers button[data-lever]', root).forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.lever, el = id('roas-' + k), c = cfg[k];
+      let v = +el.value * (k === 'cpm' ? 0.9 : 1.1);
+      v = Math.round(v / c.step) * c.step;
+      el.value = String(Math.max(c.min, Math.min(c.max, +v.toFixed(2))));
+      render(true);
+    }));
+    id('roas-reset').addEventListener('click', () => {
+      Object.keys(defaults).forEach(k => { id('roas-' + k).value = defaults[k]; });
+      shownRoas = 0; render(true);
+    });
+    shownRoas = 0; render(true);
+  })();
+
   // initial UI state
   updateProgressUI();
 })();

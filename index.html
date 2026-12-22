@@ -423,6 +423,40 @@
         <p>一句话：<strong>在线决定“快不快、准不准”，离线决定“算得清不清楚”；</strong>两者之间靠日志和特征管道连接。线上模型用的可能是几小时 / 一天前训练的版本，而回归实验则看更长期的效果。</p>
       </div>
 
+      <div class="widget reveal" id="flow3-widget">
+        <div class="widget-head"><span class="wi">🌐</span><h3>动画：三张网如何协作——在线、近线、离线的数据流</h3><span class="hint">持续流动：在线最快 · 离线最慢</span></div>
+        <div class="widget-body">
+          <div class="flow3" role="img" aria-label="在线、近线、离线三层数据流动画">
+            <div class="fl-lane online">
+              <div class="fl-head"><span class="fl-tag">🟣 在线 Online</span><span class="fl-time">毫秒级 · 每次请求</span><span class="fl-desc">召回 → 排序 → 竞价 → 渲染</span></div>
+              <div class="fl-track">
+                <div class="fl-nodes"><span class="fl-node">你刷新 Feed</span><span class="fl-arrow">→</span><span class="fl-node">广告请求</span><span class="fl-arrow">→</span><span class="fl-node">召回</span><span class="fl-arrow">→</span><span class="fl-node">排序 pCTR / pCVR</span><span class="fl-arrow">→</span><span class="fl-node">竞价过滤</span><span class="fl-arrow">→</span><span class="fl-node">返回渲染</span></div>
+                <div class="fl-dots"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="fl-lane nearline">
+              <div class="fl-head"><span class="fl-tag">🟢 近线 Nearline</span><span class="fl-time">秒～分钟级 · 流式</span><span class="fl-desc">实时日志、预算 / 频控计数、监控</span></div>
+              <div class="fl-track">
+                <div class="fl-nodes"><span class="fl-node">📥 曝光 · 点击 · 转化日志</span><span class="fl-arrow">→</span><span class="fl-node">⚡ 流式处理</span><span class="fl-arrow">→</span><span class="fl-node">💰 预算 / 频控计数更新</span><span class="fl-arrow">→</span><span class="fl-node">📈 实时特征 / 监控告警</span></div>
+                <div class="fl-dots"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="fl-lane offline">
+              <div class="fl-head"><span class="fl-tag">🟠 离线 Offline</span><span class="fl-time">小时～天级 · 批处理</span><span class="fl-desc">样本、训练、归因结算、对账</span></div>
+              <div class="fl-track">
+                <div class="fl-nodes"><span class="fl-node">📄 日志入仓</span><span class="fl-arrow">→</span><span class="fl-node">🧱 特征回填 / 样本</span><span class="fl-arrow">→</span><span class="fl-node">🧠 训练模型 vN+1</span><span class="fl-arrow">→</span><span class="fl-node">🚀 上线新模型 / 特征</span></div>
+                <div class="fl-dots"><i></i><i></i><i></i></div>
+              </div>
+            </div>
+            <div class="fl-links">
+              <span class="fl-link">↺ 在线产生的日志 → 近线 / 离线</span>
+              <span class="fl-link">↻ 近线的计数与离线的模型 / 特征 → 在线（不断刷新）</span>
+            </div>
+          </div>
+          <div class="pipe-note" style="margin-top:10px">怎么读这张图：<strong>在线</strong>负责快——这次请求必须在延迟预算内返回；<strong>近线</strong>负责“新鲜”——预算花到哪了、同一用户刚看了几次，必须秒～分钟级更新；<strong>离线</strong>负责“聪明”——用海量日志训练模型、做归因结算与对账。在线用的模型不是每次请求现训的，而是离线训练好、定期上线的版本；所以“模型更新慢半拍”是常态，也是延迟转化与数据延迟问题的来源之一。</div>
+        </div>
+      </div>
+
       <div class="card reveal">
         <h3>把镜头拉回广告主：一条 TikTok 广告从 0 到可投的 7 步</h3>
         <ol class="clean">
@@ -765,6 +799,52 @@
             <div class="mc hl"><div class="lab">ROAS · 广告花费回报</div><div class="num" id="o-roas">—</div><div class="fx">收入 ÷ 花费</div></div>
           </div>
           <p class="hint" style="margin:10px 0 0">默认值：CTR 2%，CVR 3.84%，CPM ¥12，CPC ¥0.60，CPA ¥15.63，ROAS 3.84。试试：把收入翻倍、花费不变，ROAS 变 7.68 —— 但<strong>这不代表多赚了 7.68 倍</strong>，只是分子变大了。</p>
+        </div>
+      </div>
+
+      <div class="widget roaslab reveal" id="roas-lab">
+        <div class="widget-head"><span class="wi">📐</span><h3>互动动画：ROAS 拆解实验室——四个杠杆与一条保本线</h3><span class="hint">调参数 · 看 ROAS 与保本线</span></div>
+        <div class="widget-body">
+          <p class="hint" style="margin:0 0 12px">ROAS = (1000 × CTR × CVR × AOV) ÷ CPM。分子上的三个杠杆（点击率、转化率、客单价）和分母 CPM 一起决定回报；绿色虚线是<strong>保本 ROAS = 1 ÷ 毛利率</strong>——低于它，按毛利口径就在亏钱。</p>
+          <div class="roas-grid">
+            <div class="roas-controls">
+              <div class="slider-row"><span>CTR 点击率</span><input type="range" id="roas-ctr" min="0.2" max="5" step="0.05" value="2" aria-label="CTR 点击率"><output id="roas-ctr-out">2.00%</output></div>
+              <div class="slider-row"><span>CVR 转化率</span><input type="range" id="roas-cvr" min="0.5" max="10" step="0.1" value="3.8" aria-label="CVR 转化率"><output id="roas-cvr-out">3.8%</output></div>
+              <div class="slider-row"><span>AOV 客单价</span><input type="range" id="roas-aov" min="20" max="200" step="5" value="60" aria-label="客单价 AOV"><output id="roas-aov-out">¥60</output></div>
+              <div class="slider-row"><span>CPM 千次曝光成本</span><input type="range" id="roas-cpm" min="5" max="60" step="1" value="12" aria-label="CPM"><output id="roas-cpm-out">¥12</output></div>
+              <div class="slider-row"><span>毛利率</span><input type="range" id="roas-margin" min="5" max="80" step="1" value="40" aria-label="毛利率"><output id="roas-margin-out">40%</output></div>
+              <div class="roas-levers">
+                <button class="btn small" type="button" data-lever="ctr">CTR +10%</button>
+                <button class="btn small" type="button" data-lever="cvr">CVR +10%</button>
+                <button class="btn small" type="button" data-lever="aov">AOV +10%</button>
+                <button class="btn small" type="button" data-lever="cpm">CPM −10%</button>
+                <button class="btn small" type="button" id="roas-reset">↺ 重置</button>
+              </div>
+              <p class="hint" style="margin:8px 0 0;font-size:11px">连点“+10%”看复利效应。数学上 CTR、CVR、AOV 同比例提升对 ROAS 的效果完全一样；现实中三者的难度与成本不同（做素材 / 改落地页 / 调定价），CPM 还受竞争与受众影响。</p>
+            </div>
+            <div class="roas-stage">
+              <div class="roas-top">
+                <div class="roas-metric"><span>ROAS · 当前</span><b id="roas-main">—</b><em id="roas-delta">—</em></div>
+                <div class="roas-metric small"><span>保本 ROAS</span><b id="roas-break">—</b><em id="roas-margin-note">毛利率 —</em></div>
+                <div class="roas-metric small"><span>CPA / CPC</span><b id="roas-cpa">—</b><em id="roas-cpc">—</em></div>
+              </div>
+              <div class="roas-meter" aria-hidden="true">
+                <div class="rm-track">
+                  <div class="rm-fill" id="roas-fill"></div>
+                  <div class="rm-break" id="roas-breakmark"><span>保本线</span></div>
+                </div>
+                <div class="rm-scale" id="rm-scale"><span>0</span><span>2</span><span>4</span><span>6</span><span>8+</span></div>
+              </div>
+              <div class="roas-verdict" id="roas-verdict">—</div>
+              <div class="roas-profit">
+                <div class="rp-title">每 ¥1,000 广告花费的账本（毛利口径）</div>
+                <div class="rp-row"><span>归因收入（ROAS × 花费）</span><b id="rp-rev">—</b></div>
+                <div class="rp-row"><span>商品毛利（收入 × 毛利率）</span><b id="rp-gp">—</b></div>
+                <div class="rp-row"><span>广告花费</span><b id="rp-spend">−¥1,000</b></div>
+                <div class="rp-row total"><span>贡献毛利（未计运费、退货、人力等）</span><b id="rp-profit">—</b></div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
 
