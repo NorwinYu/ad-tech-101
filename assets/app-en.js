@@ -14,7 +14,7 @@
   /* ============================================================
      1. Global: scroll progress / sidebar highlighting / reveal / back to top
      ============================================================ */
-  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13'];
+  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14'];
   const readSet = new Set();
   const PROGRESS_KEY = 'ad-tech-101-progress-v1';
   let lastActive = 'm1';
@@ -1143,6 +1143,14 @@
         items.push({ id: h.id, label, tag: h.tagName });
         index.push({ id: h.id, label, mnum, modTitle, mod });
       });
+      // Extra searchable headings (h4 inside cards and widgets) that are not listed in the TOC
+      const nodeSet = new Set(nodes);
+      Array.from(sec.querySelectorAll(':scope > .card h4, :scope > .widget h4')).forEach((h, i) => {
+        if (nodeSet.has(h) || h.closest('details')) return;
+        if (!h.id) h.id = 'toc-' + mod + '-x' + (i + 1);
+        const label = h.textContent.replace(/\s+/g, ' ').trim();
+        if (label) index.push({ id: h.id, label, mnum, modTitle, mod });
+      });
       if (items.length >= 2) {
         const det = document.createElement('details');
         det.className = 'chapter-toc';
@@ -1266,6 +1274,105 @@
       shownRoas = 0; render(true);
     });
     shownRoas = 0; render(true);
+  })();
+
+  /* ============================================================
+     Appendix A · Sample Size and Power Lab
+     ============================================================ */
+  (function initSampleSizeLab() {
+    const root = id('sslab'); if (!root) return;
+    const ZA = { '0.10': 1.6448536, '0.05': 1.959964, '0.01': 2.5758293 };
+    const ZB = { '0.80': 0.8416212, '0.90': 1.2815516 };
+    let alpha = 0.05, power = 0.80;
+    let rafN = 0, shownN = 0;
+    const fmtInt = (v) => Math.round(v).toLocaleString('en-US');
+    function read() { return { p1: +id('ss-p1').value, mde: +id('ss-mde').value, daily: +id('ss-daily').value }; }
+
+    function draw(zc, mu, animate) {
+      const svg = id('ss-svg');
+      const W = 660, left = 26, right = 640, xmin = -3.6, xmax = Math.max(6.2, mu + 3.3);
+      const baseY = 190, topY = 34, peak = 0.39894228;
+      const X = (z) => left + (z - xmin) / (xmax - xmin) * (right - left);
+      const pdf = (z, m) => Math.exp(-0.5 * (z - m) * (z - m)) / Math.sqrt(2 * Math.PI);
+      const Y = (v) => baseY - (v / peak) * (baseY - topY);
+      function curve(m) {
+        let d = ''; const N = 150;
+        for (let i = 0; i <= N; i++) { const z = xmin + (xmax - xmin) * i / N; d += (i ? ' L ' : 'M ') + X(z).toFixed(1) + ' ' + Y(pdf(z, m)).toFixed(1); }
+        return d;
+      }
+      function area(m, a, b) {
+        let d = 'M ' + X(a).toFixed(1) + ' ' + baseY + ' L ' + X(a).toFixed(1) + ' ' + Y(pdf(a, m)).toFixed(1);
+        const N = 80;
+        for (let i = 1; i <= N; i++) { const z = a + (b - a) * i / N; d += ' L ' + X(z).toFixed(1) + ' ' + Y(pdf(z, m)).toFixed(1); }
+        return d + ' L ' + X(b).toFixed(1) + ' ' + baseY + ' Z';
+      }
+      const xc = X(zc), x0 = X(0), xm = X(mu);
+      const rightA = area(0, zc, xmax), leftA = area(0, xmin, -zc), powerR = area(mu, zc, xmax);
+      const drawCls = animate ? ' draw' : '';
+      svg.innerHTML =
+        '<path class="ss-area-a" d="' + rightA + '"></path>' +
+        '<path class="ss-area-a" d="' + leftA + '"></path>' +
+        '<path class="ss-area-p" d="' + powerR + '"></path>' +
+        '<path class="ss-curve h0' + drawCls + '" pathLength="1" d="' + curve(0) + '"></path>' +
+        '<path class="ss-curve h1' + drawCls + '" pathLength="1" d="' + curve(mu) + '"></path>' +
+        '<line class="ss-axis" x1="' + left + '" y1="' + baseY + '" x2="' + right + '" y2="' + baseY + '"></line>' +
+        '<line class="ss-crit" x1="' + xc.toFixed(1) + '" y1="' + (topY - 14) + '" x2="' + xc.toFixed(1) + '" y2="' + baseY + '"></line>' +
+        '<text class="ss-tag h0" x="' + x0.toFixed(1) + '" y="' + (Y(peak) - 10) + '" text-anchor="middle">H₀</text>' +
+        '<text class="ss-tag h1" x="' + xm.toFixed(1) + '" y="' + (Y(peak) - 10) + '" text-anchor="middle">H₁</text>' +
+        '<text class="ss-lbl-a" x="' + (right - 6) + '" y="' + (baseY - 7) + '" text-anchor="end">α/2</text>' +
+        '<text class="ss-lbl-p" x="' + xm.toFixed(1) + '" y="' + (baseY - 22) + '" text-anchor="middle">Power 1−β</text>' +
+        '<text class="ss-txt" x="' + x0.toFixed(1) + '" y="' + (baseY + 20) + '" text-anchor="middle">0</text>' +
+        '<text class="ss-txt" x="' + (xc + 6).toFixed(1) + '" y="' + (baseY + 20) + '">Critical value z=' + zc.toFixed(2) + '</text>' +
+        '<text class="ss-txt" x="' + (right - 2) + '" y="' + (topY - 14) + '" text-anchor="end">Right-tail α/2 region → reject H₀</text>';
+    }
+
+    function render(animate) {
+      const d = read();
+      const p1 = d.p1 / 100, rel = d.mde / 100, p2 = p1 * (1 + rel), pbar = (p1 + p2) / 2;
+      const za = ZA[alpha.toFixed(2)], zb = ZB[power.toFixed(2)];
+      const n = Math.ceil(Math.pow(za * Math.sqrt(2 * pbar * (1 - pbar)) + zb * Math.sqrt(p1 * (1 - p1) + p2 * (1 - p2)), 2) / Math.pow(p2 - p1, 2));
+      const total = 2 * n, days = Math.ceil(n / d.daily);
+      id('ss-p1-out').textContent = d.p1.toFixed(1) + '%';
+      id('ss-mde-out').textContent = d.mde + '%';
+      id('ss-daily-out').textContent = fmtInt(d.daily);
+      const elN = id('ss-n'), elT = id('ss-total'), elD = id('ss-days');
+      if (rafN) cancelAnimationFrame(rafN); rafN = 0;
+      if (animate && shownN > 0) {
+        const from = shownN, to = n, t0 = performance.now(), dur = 560;
+        (function tick(now) {
+          const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3), cur = from + (to - from) * e;
+          elN.textContent = fmtInt(cur); elT.textContent = fmtInt(cur * 2); elD.textContent = fmtInt(Math.ceil(cur / d.daily));
+          if (k < 1) rafN = requestAnimationFrame(tick); else { rafN = 0; shownN = n; elN.textContent = fmtInt(n); elT.textContent = fmtInt(total); elD.textContent = fmtInt(days); }
+        })(performance.now());
+      } else {
+        shownN = n; elN.textContent = fmtInt(n); elT.textContent = fmtInt(total); elD.textContent = fmtInt(days);
+      }
+      draw(za, za + zb, animate);
+      id('ss-note').innerHTML = 'Baseline conversion rate <b>' + (p1 * 100).toFixed(1) + '%</b> → test group <b>' + (p2 * 100).toFixed(2) + '%</b> (relative lift ' + d.mde + '%); α=' + alpha.toFixed(2) + ' (two-sided), power ' + Math.round(power * 100) + '%. Each group needs <b>' + fmtInt(n) + '</b> people, <b>' + fmtInt(total) + '</b> in total; at ' + fmtInt(d.daily) + ' people per group per day, at least <b>' + fmtInt(days) + '</b> days (we recommend covering a full week). Halve the MDE and the sample size grows about 4×.';
+    }
+
+    ['ss-p1', 'ss-mde', 'ss-daily'].forEach(k => id(k).addEventListener('input', () => render(false)));
+    $$('#ss-alpha button').forEach(b => b.addEventListener('click', () => {
+      alpha = +b.dataset.alpha;
+      $$('#ss-alpha button').forEach(x => x.classList.toggle('active', x === b));
+      render(true);
+    }));
+    $$('#ss-power button').forEach(b => b.addEventListener('click', () => {
+      power = +b.dataset.power;
+      $$('#ss-power button').forEach(x => x.classList.toggle('active', x === b));
+      render(true);
+    }));
+    id('ss-run').addEventListener('click', () => { shownN = 0; render(true); });
+    id('ss-reset').addEventListener('click', () => {
+      id('ss-p1').value = '4'; id('ss-mde').value = '10'; id('ss-daily').value = '5000';
+      alpha = 0.05; power = 0.80;
+      $$('#ss-alpha button').forEach(x => x.classList.toggle('active', x.dataset.alpha === '0.05'));
+      $$('#ss-power button').forEach(x => x.classList.toggle('active', x.dataset.power === '0.80'));
+      shownN = 0; render(true);
+    });
+    render(false);
+    // expose for deterministic demo re-render
+    root._render = render;
   })();
 
   // initial UI state

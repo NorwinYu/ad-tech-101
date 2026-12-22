@@ -9,9 +9,9 @@
 [![Static](https://img.shields.io/badge/site-pure%20HTML%20%C2%B7%20CSS%20%C2%B7%20JS-f59e0b?style=flat-square)](#architecture)
 [![No Build](https://img.shields.io/badge/build-none-64748b?style=flat-square)](#run-locally)
 
-**Ad Tech 101** is an open, interactive course on digital advertising. Organized around the full lifecycle of a campaign, it weaves 13 modules, 4 animated simulations and 10+ hands-on labs into one connected body of knowledge: the ad ecosystem, campaign workflow, auctions and billing, core metrics, targeting and audiences, attribution and measurement, event tracking, privacy and consent, troubleshooting, and TikTok’s product landscape.
+**Ad Tech 101** is an open, interactive course on digital advertising. Organized around the full lifecycle of a campaign, it weaves 13 modules plus an experiment-design appendix, 4 animated simulations, 5 visual labs and 10+ hands-on interactions into one connected body of knowledge: the ad ecosystem, campaign workflow, auctions and billing, core metrics, targeting and audiences, attribution and measurement, experiment design and statistics, event tracking, privacy and consent, troubleshooting, and TikTok’s product landscape.
 
-Unlike explainers that stop at definitions, this course is structured like a **textbook**. Every module contains learning objectives, an interactive lab, an in-depth section (definitions, principles, formula derivations, worked numerical examples and common pitfalls), a summary, and self-check questions with hidden answers. Readers don’t just “get the idea” — they leave with a framework they can apply to account diagnostics, attribution reconciliation and technical troubleshooting.
+Unlike explainers that stop at definitions, this course is structured like a **textbook**. Every module contains learning objectives, an interactive lab, an in-depth section (definitions, principles, formula derivations, worked numerical examples and common pitfalls), a summary, and self-check questions with hidden answers. Appendix A adds a rigorous treatment of experiment design, statistical significance and sample-size planning. Readers don’t just “get the idea” — they leave with a framework they can apply to account diagnostics, attribution reconciliation and technical troubleshooting.
 
 ![Course home preview](assets/preview.png)
 
@@ -47,7 +47,7 @@ Both editions cover the same syllabus one-to-one and can be switched from the to
 ## Highlights
 
 - **Structured progression** — ecosystem → campaign flow → auctions → metrics → targeting → attribution → tracking → privacy → troubleshooting → platform products, with modules cross-referencing each other.
-- **Textbook format** — 13 modules, each with an introduction, interactive lab, deep dive, summary and self-check. Includes formula derivations, worked numeric examples, glossary tables, definition-alignment checklists and runbooks.
+- **Textbook format** — 13 modules, each with an introduction, interactive lab, deep dive, summary and self-check, plus an experiment-design and statistics appendix. Includes formula derivations, worked numeric examples, glossary tables, definition-alignment checklists, runbooks and an experiment-planning checklist.
 - **Animation-driven explanations** — an ad-serving simulation, a three-lane online / nearline / offline data-flow animation, a randomized incrementality lab, and a ROAS decomposition lab make abstract mechanics visible and manipulable.
 - **Engineering depth** — not only *what* a concept is, but where the data comes from, why definitions diverge, how the system implements it, and how to prove and fix discrepancies.
 - **Practice-oriented** — ROAS and break-even economics, reconciliation bridges, event-schema design, a 12-point tracking QA checklist, runbooks for five failure classes, and a professional troubleshooting report template.
@@ -71,22 +71,26 @@ Both editions cover the same syllabus one-to-one and can be switched from the to
 | 11 | Troubleshooting Lab | Ten items to align definitions; a 150-vs-110 reconciliation bridge; runbooks for five failure classes; a professional report template | A three-step, retryable case exercise |
 | 12 | TikTok Products & Glossary | Twelve product surfaces; four conversion paths and their tracking requirements; standard web events; reporting vocabulary; glossary; official resources | Comparison tables and expandable glossary |
 | 13 | Final Quiz & Self-Assessment | Ten multiple-choice questions with instant explanations; three comprehensive exercises (metrics, reconciliation, attribution); a 24-item skills checklist; a 12-stop journey of one order | Instant scoring, retake; tickable skills checklist |
+| A1 | Appendix A · Experiment Design & Statistics | H₀ / H₁, Type I / Type II errors, α and power, p-values and confidence intervals; sample-size formula for the two-proportion test and duration planning; six designs (A/B, A/B/n, holdout, geo, switchback, cluster); six pitfalls (peeking, SRM, multiple comparisons, novelty, ITT, underpowered tests); a 7-step experiment checklist | **Sample Size & Power Lab**: adjust baseline CVR, relative MDE, α (0.10 / 0.05 / 0.01), power (80% / 90%) and daily traffic per group to compute sample per group, total sample and days; an animated SVG of the H₀ / H₁ distributions shows the rejection region, α/2 area and power |
 
 ## Animations and interactive labs
 
-**Four animated simulations**
+**Four animated simulations + one visual lab**
 
 1. **Inside ad serving (M03)** — the four pre-launch gates light up; a phone feed requests an ad; five candidate ads are retrieved, scored by pCTR / pCVR and re-sorted as eCPM bars grow; candidates failing budget or frequency capping are excluded; the winner flies into the phone as a *Sponsored* post; then the post-click feedback loop lights up step by step. Includes a synchronized millisecond clock, narration, timeline and worked formula.
 2. **Three networks (M03)** — three lanes for online (milliseconds), nearline (seconds–minutes) and offline (hours–days) show continuous data flow at visibly different speeds, illustrating how real-time serving, fresh counters and model training collaborate.
 3. **Incrementality Lab (M08)** — randomized control vs treatment groups; adjustable conversion rates, sample size, AOV and ad spend; animated bars and count-ups; platform-attributed ROAS beside true incremental iROAS; a built-in two-proportion z-test flags when a difference is not statistically significant.
 4. **ROAS Decomposition Lab (M06)** — adjust CTR / CVR / AOV / CPM / gross margin and watch ROAS, the break-even line and a per-¥1,000 P&L update; one-click “+10%” levers demonstrate sensitivity.
+5. **Sample Size & Power Lab (Appendix A)** — five parameter controls plus α / power segmented buttons; count-up numbers for sample per group, total sample and expected days; animated SVG curves of the H₀ and H₁ distributions with the right-tail α/2 region and power shaded. Defaults (4% baseline, 10% relative MDE, α = 0.05, power 80%) give 39,475 per group, 78,950 total and 8 days; moving MDE to 5% gives 154,304 per group and 31 days.
 
 **Other interactive work**: ecosystem map, 9-step campaign flow, account-structure tree, eCPM auction, metrics lab, audience pools, attribution models and windows, three reporting pipelines, dual-path dedup, `ttclid` relay, before/after consent, troubleshooting case, skills checklist and final quiz.
+
+The search index covers module headings and sub-headings (including h4 titles inside cards), so terms such as `SRM`, `MDE`, `ttclid` and `attribution` jump straight to the relevant passage.
 
 ## Learning experience
 
 - **Auto-generated chapter contents** — every module has a collapsible outline linking directly to widgets and deep-dive sections.
-- **Topic search** — type `eCPM`, `ttclid`, `attribution`, `consent` and similar terms in the sidebar to locate and jump to sections across all 13 modules.
+- **Topic search** — type `eCPM`, `ttclid`, `attribution`, `consent`, `SRM` and similar terms in the sidebar to locate and jump to sections across all 13 modules and the appendix.
 - **Local learning progress** — read modules and the last location are saved in browser `localStorage`; on return the course restores progress and offers “Continue where you left off”. Data never leaves the browser.
 - **Instructional scaffolding** — “You will learn” objectives, collapsible self-check questions with answers, skills checklist, final quiz and comprehensive exercises.
 - **Accessibility & responsiveness** — semantic landmarks, `aria-label` / `aria-live` announcements, keyboard-operable diagram nodes, `prefers-reduced-motion` fallbacks, responsive layouts for desktop and mobile.
@@ -122,7 +126,7 @@ python3 -m http.server 8080
 
 ```text
 .
-├── index.html                      # Chinese edition: 13 modules (section#m1..#m13)
+├── index.html                      # Chinese edition: 13 modules + Appendix A (section#m1..#m14)
 ├── en/
 │   └── index.html                  # English edition (same structure)
 ├── assets/
@@ -148,10 +152,10 @@ python3 -m http.server 8080
 
 The development edition was verified with Playwright at desktop (1440 × 950) and mobile (390 × 844) viewports; test scripts are not committed to the repository:
 
-- **Core regression**: 54 assertions covering module structure, all interactive controls (auction, metrics, attribution, tracking, consent, troubleshooting, quiz, skills checklist), computed values and the progress bar.
+- **Core regression**: 58 assertions for the Chinese edition and 57 for the English edition, covering module structure, all interactive controls (auction, metrics, attribution, tracking, consent, troubleshooting, quiz, skills checklist, the appendix sample-size lab), computed values and the progress bar.
 - **Animation checks**: all 7 phases of the ad-serving simulation, single-stepping, 2× playback and terminal state; the three-network flow widget; the Incrementality Lab in four scenarios (positive, zero, negative lift, insufficient sample); ROAS Lab defaults, levers and break-even verdict.
-- **Navigation & persistence**: 13 auto-generated outlines, no duplicate ids, search jumps, `localStorage` progress restore and “continue where you left off”.
-- **Bilingual parity**: the English edition shares the same DOM ids, component structure and interaction assertions as the Chinese edition; language-switch links work both ways.
+- **Navigation & persistence**: 14 auto-generated outlines (13 modules + appendix), no duplicate ids, search jumps (including sub-heading hits such as `SRM`), `localStorage` progress restore and “continue where you left off”.
+- **Bilingual parity**: the English and Chinese editions share the same 203 / 203 DOM ids and identical tag structure; all 57 English interaction assertions pass; language-switch links work both ways.
 - **Responsive**: no horizontal overflow on mobile; both editions share one design system.
 
 ## Editorial notes and scope
@@ -161,6 +165,7 @@ The development edition was verified with Playwright at desktop (1440 × 950) an
 - **Field-observation cases**: the examples in M09 / M10 (cross-page loss of `ttclid`, tag-loading differences before and after consent, a server-side tag sharing an `event_id` with a browser pixel, anonymous events without `external_id`) come from a one-off observation of public websites via a US egress on 2026-12-22. They illustrate phenomena only and **do not represent any brand’s complete or current configuration**, nor do they assert anything about tracking compliance.
 - **Privacy and compliance**: privacy rules and consent mechanisms evolve continuously; references to legislation and platform capabilities are for technical discussion and are not legal advice.
 - **Numbers**: every amount, conversion rate, sample size and z-test output is a teaching example and does not correspond to a real account.
+- **Statistical approximation**: Appendix A uses the normal-approximation sample-size formula for a two-proportion test (equal groups, two-sided). Small samples, very low conversion rates, unequal allocation or cluster-randomized designs need exact calculation / simulation and adjustments appropriate to the actual design.
 
 ## License and usage
 

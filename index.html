@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>广告技术 101 · 互动教程 | 从投放、竞价到归因与埋点</title>
-<meta name="description" content="写给初学者和工程师的广告业务互动教程：13 个模块、可动手的竞价/指标/归因/埋点实验，以及完整的广告系统投放动画，从 0 看懂一次广告投放。">
+<meta name="description" content="写给初学者和工程师的广告业务互动教程：13 个模块 + 实验设计附录、可动手的竞价/指标/归因/埋点实验，以及完整的广告系统投放动画，从 0 看懂一次广告投放。">
 <meta name="theme-color" content="#141a3a">
 <link rel="alternate" hreflang="en" href="en/index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' font-weight='800' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
   <div class="top-progress">
     <span class="tptext">学习进度</span>
     <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="readbar"></div></div>
-    <span id="progtext">0 / 13</span>
+    <span id="progtext">0 / 14</span>
   </div>
   <a class="lang-switch" href="en/index.html" hreflang="en" lang="en" title="Switch to English">EN</a>
   <a class="top-cta" href="#m13">结业测验</a>
@@ -25,7 +25,7 @@
 
 <div class="shell">
   <aside class="sidebar" aria-label="模块导航">
-    <p class="side-title">13 个模块</p>
+    <p class="side-title">13 个模块 + 附录</p>
     <div class="side-search"><input id="search-input" type="search" placeholder="搜索：eCPM、ttclid、归因…" autocomplete="off" aria-label="搜索知识点"><div id="search-results" class="search-results" hidden></div></div>
     <nav class="side-nav" id="sidenav">
       <a class="side-link" href="#m1" data-mod="m1"><span class="n">01</span>广告生态地图<span class="dot"></span></a>
@@ -41,6 +41,7 @@
       <a class="side-link" href="#m11" data-mod="m11"><span class="n">11</span>排障实验室<span class="dot"></span></a>
       <a class="side-link" href="#m12" data-mod="m12"><span class="n">12</span>TikTok 产品与术语<span class="dot"></span></a>
       <a class="side-link" href="#m13" data-mod="m13"><span class="n">13</span>结业测验<span class="dot"></span></a>
+      <a class="side-link" href="#m14" data-mod="m14"><span class="n">A1</span>附录 · 实验设计与统计<span class="dot"></span></a>
     </nav>
     <p class="side-foot">广告技术是“业务 × 数据 × 工程”的交汇处。<br>这页教程不依赖任何外部库，所有交互都可以本地运行。<br><a href="#" id="resume-link" style="display:none;font-weight:700;color:var(--indigo)"></a></p>
   </aside>
@@ -54,7 +55,7 @@
           <h1>从“投一条广告”到<br><em>算清每一笔账</em></h1>
           <p class="lead">写给初学者和后端工程师的广告业务系统课：不讲玄学，用 13 个模块、可动手的小实验和一段完整的广告系统动画，把一次广告投放从创建、审核、竞价、展示到归因、计费与排障——每个流程都走通讲透。</p>
           <div class="hero-meta">
-            <span>🧩 13 个模块</span><span>⏱️ 约 2 小时</span><span>🎬 广告系统全流程动画</span><span>🎛️ 10 个互动实验</span><span>📝 10 题结业测验</span><span>📦 零依赖 · 可离线</span>
+            <span>🧩 13 个模块 + 附录</span><span>⏱️ 约 2.5 小时</span><span>🎬 广告系统全流程动画</span><span>🎛️ 10+ 互动实验</span><span>📝 10 题结业测验</span><span>📦 零依赖 · 可离线</span>
           </div>
           <div class="hero-cta">
             <a class="btn-primary-hero" href="#m1">开始学习 ↓</a>
@@ -1777,6 +1778,130 @@
         <div class="callout tip" style="margin-bottom:0"><b class="t">最后一句</b>广告技术不是“背下所有平台的后台按钮”，而是理解这条链路上<strong>每个角色为什么存在、每个数字从哪来、每个差异怎么证明</strong>。把这套框架带走，换任何平台都能快速上手。</div>
       </div>
 
+    </section>
+
+    <!-- ============================== M14 · 附录 A 实验设计与统计 ============================== -->
+    <section class="module" id="m14" data-mod="m14">
+      <div class="module-head">
+        <span class="mnum">A1</span>
+        <div>
+          <h2>附录 A · 实验设计与统计：让你的结论站得住脚</h2>
+          <p class="sub">从“看起来有效”到“可证明的增量”：假设、显著性、功效、样本量与实验设计。</p>
+        </div>
+      </div>
+      <div class="goals"><span>说清 H₀ / H₁、α、β 与统计功效</span><span>用样本量公式规划实验规模与时长</span><span>识别偷看、SRM、多重比较等陷阱</span></div>
+
+      <div class="card reveal">
+        <p class="lead-p">广告主看到“换了素材后转化率从 4.0% 涨到 4.3%”，就能断定新素材更好吗？不一定——这可能只是随机波动。统计学的任务，是帮我们区分<strong>真实效应</strong>与<strong>噪声</strong>，并明确“犯错的概率有多大”。本附录是模块 08 归因与度量的延伸：增量实验（incrementality test）本质上就是一个设计良好的对照实验。</p>
+        <h3>1. 原假设、备择假设与两类错误</h3>
+        <ul class="clean">
+          <li><strong>H₀（原假设）</strong>：实验组与对照组没有差异，真实提升 = 0。</li>
+          <li><strong>H₁（备择假设）</strong>：存在差异。双侧检验不预设方向；单侧只关心一个方向，需要事先声明。</li>
+        </ul>
+        <p>我们用样本数据判断“是否有足够证据拒绝 H₀”。但无论怎么判，都可能犯错：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>你的决策</th><th>真实情况：H₀ 成立（没有差异）</th><th>真实情况：H₁ 成立（确实有差异）</th></tr></thead>
+            <tbody>
+              <tr><td>不拒绝 H₀</td><td>✅ 正确（概率 1 − α）</td><td>❌ <strong>第二类错误</strong>（概率 β）</td></tr>
+              <tr><td>拒绝 H₀，宣称有差异</td><td>❌ <strong>第一类错误</strong>（概率 α，假阳性）</td><td>✅ 正确（概率 1 − β，即<strong>统计功效</strong>）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">α · 显著性水平</span><h4>假阳性的容忍度</h4><p>常用 0.05（5%）或 0.01（1%）。α 越小，越不容易把噪声当效果，但需要更大的样本量。</p></div>
+          <div class="mini"><span class="tag">1 − β · 统计功效</span><h4>真有效时能抓到的概率</h4><p>常用 80% 或 90%。功效不足时会得到“不显著”，但真实的提升只是被漏掉了。</p></div>
+          <div class="mini"><span class="tag">p 值</span><h4>不是 H₀ 为真的概率</h4><p>p = 0.03 的意思是：若 H₀ 为真，观察到不低于当前差异的概率是 3%。p &lt; α 时才称“统计显著”。</p></div>
+        </div>
+        <p>除了 p 值，还应报告<strong>效应量</strong>与<strong>置信区间</strong>。例如相对提升 +7.5%，差值 0.3 个百分点，95% CI 为 [−0.1, +0.7] 个百分点：区间包含 0，因此在 α = 0.05 下不显著；同时它也提醒你，即使真有提升，幅度可能也很小。</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>2. 把实验做够大：样本量、MDE 与实验时长</h3>
+        <p class="lead-p">样本量不足的实验，得到“不显著”几乎必然；样本量过大，则浪费流量与时间。设计时要先回答三个问题：<strong>基线是多少？希望检测到的最小效应（MDE）多大？愿意承担多大的 α 与 β？</strong></p>
+        <p>对于等分两组、比较两个转化率的双侧检验，每组所需样本量可用下面的近似公式：</p>
+        <div class="callout info" style="overflow-x:auto"><code>n ≈ [ z<sub>1−α/2</sub>·√(2p̄(1−p̄)) + z<sub>1−β</sub>·√(p₁(1−p₁) + p₂(1−p₂)) ]² ÷ (p₂ − p₁)²</code></div>
+        <p>其中 p₁ 是基线转化率，p₂ = p₁ × (1 + 相对提升)，p̄ = (p₁ + p₂) ÷ 2；z 是标准正态分位数（α = 0.05 时 z<sub>1−α/2</sub> ≈ 1.96，功效 80% 时 z<sub>1−β</sub> ≈ 0.84）。不需要背公式，记住三条直觉即可：</p>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">MDE 与样本量</span><h4>MDE 减半，样本量约 ×4</h4><p>样本量与效应大小的平方成反比。想检测 5% 的相对提升，需要的样本约是检测 10% 时的 4 倍。</p></div>
+          <div class="mini"><span class="tag">α / 功效与样本量</span><h4>越严格，样本越多</h4><p>α 从 0.05 收紧到 0.01、功效从 80% 提到 90%，都需要更多样本，但能降低假阳性与漏检。</p></div>
+          <div class="mini"><span class="tag">实验时长</span><h4>天数 = 每组样本 ÷ 每日流量</h4><p>向上取整，并尽量覆盖<strong>完整的周周期</strong>（工作日与周末行为不同）；同时考虑转化有延迟，预留回看期。</p></div>
+        </div>
+        <div class="callout case"><b class="t">例 · 算一遍</b>基线转化率 4%，希望检测 10% 的相对提升 → p₂ = 4.4%；α = 0.05（双侧）、功效 80%。代入公式：每组约 <strong>39,475 人</strong>，总样本约 <strong>78,950 人</strong>；若每组每天有 5,000 人，约需 <strong>8 天</strong>。若目标缩小到 5% 相对提升（p₂ = 4.2%），每组约需 <strong>154,304 人</strong>——31 天。</div>
+      </div>
+
+      <div class="widget reveal" id="sslab">
+        <div class="widget-head"><span class="wi">🧮</span><h3>互动：样本量与功效实验室——需要多少样本才敢下结论？</h3><span class="hint">双样本比例检验 · 双侧 α</span></div>
+        <div class="widget-body">
+          <div class="ss-grid">
+            <div class="ss-controls">
+              <div class="slider-row"><span>基线转化率 p₁</span><input type="range" id="ss-p1" min="0.5" max="10" step="0.1" value="4" aria-label="基线转化率"><output id="ss-p1-out">4.0%</output></div>
+              <div class="slider-row"><span>相对提升 MDE</span><input type="range" id="ss-mde" min="2" max="30" step="1" value="10" aria-label="相对提升 MDE"><output id="ss-mde-out">10%</output></div>
+              <div class="ss-segrow"><span class="hint">显著性水平 α</span><div class="seg" id="ss-alpha" role="group" aria-label="显著性水平"><button type="button" data-alpha="0.10">0.10</button><button type="button" data-alpha="0.05" class="active">0.05</button><button type="button" data-alpha="0.01">0.01</button></div></div>
+              <div class="ss-segrow"><span class="hint">统计功效 1−β</span><div class="seg" id="ss-power" role="group" aria-label="统计功效"><button type="button" data-power="0.80" class="active">80%</button><button type="button" data-power="0.90">90%</button></div></div>
+              <div class="slider-row"><span>每组每日流量</span><input type="range" id="ss-daily" min="500" max="20000" step="500" value="5000" aria-label="每组每日流量"><output id="ss-daily-out">5,000</output></div>
+              <div class="ss-btns"><button class="btn primary small" id="ss-run" type="button">▶ 计算并演示</button><button class="btn small" id="ss-reset" type="button">↺ 重置</button></div>
+            </div>
+            <div class="ss-stage">
+              <div class="ss-metrics">
+                <div class="ssm"><span>每组所需样本</span><b id="ss-n">—</b><em>人</em></div>
+                <div class="ssm"><span>总样本（两组）</span><b id="ss-total">—</b><em>人</em></div>
+                <div class="ssm"><span>预计时长</span><b id="ss-days">—</b><em>天</em></div>
+              </div>
+              <div class="ss-svgwrap"><svg id="ss-svg" viewBox="0 0 660 236" role="img" aria-label="原假设与备择假设下检验统计量的分布曲线"></svg></div>
+              <div class="ss-legend"><span><i class="l0"></i>H₀ 分布（中心 0）</span><span><i class="l1"></i>H₁ 分布（真实提升）</span><span><i class="la"></i>α 误报区域</span><span><i class="lp"></i>功效 1−β</span></div>
+            </div>
+          </div>
+          <div class="ss-note" id="ss-note">—</div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>3. 选对实验设计：不是所有问题都能做用户级 A/B</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>设计</th><th>怎么做</th><th>适合的问题</th><th>注意事项</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A/B 测试</strong></td><td>把用户随机分成两组，分别看到不同版本</td><td>素材 / 文案 / 落地页 / 出价策略 / 产品功能</td><td>随机单元要一致；需要足够样本；只改一个主要变量</td></tr>
+              <tr><td><strong>A/B/n</strong></td><td>多个实验组同台比较</td><td>一次筛选多个方案</td><td>比较次数增多 → 需要多重比较校正；样本量按组计算</td></tr>
+              <tr><td><strong>Holdout / 留出组</strong></td><td>保留一小部分用户长期不给看新策略或广告</td><td>衡量整体增量、长期效果</td><td>要牺牲一小部分收入 / 体验；样本少但时间长；别把大促混进来</td></tr>
+              <tr><td><strong>Geo 实验</strong></td><td>按地区分组，在不同地区开启或关闭投放</td><td>无法做用户级随机的广告（品牌、电视、户外、平台级策略）</td><td>地区之间要有可比性；可用合成控制 / 匹配对照区；注意溢出效应</td></tr>
+              <tr><td><strong>Switchback</strong></td><td>同一地区在不同时间段交替开启 / 关闭</td><td>供给两侧互相影响的市场（如网约车、外卖）</td><td>时间周期要足够长；注意 carryover 与周内效应</td></tr>
+              <tr><td><strong>Cluster 随机</strong></td><td>按社群 / 团队 / 地区整群随机</td><td>社交影响、群组功能、线下场景</td><td>同一群内样本不独立，方差需按群调整；群数比群大小更重要</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>4. 六个让结论失效的陷阱</h3>
+        <div class="grid-2">
+          <div class="mini"><span class="tag">陷阱 01</span><h4>偷看（peeking）与 p-hacking</h4><p>每天看结果，一显著就停止，会让假阳性率远高于 5%。应事先确定样本量与时长；若确实需要中期查看，使用序贯检验 / alpha spending 并校正。</p></div>
+          <div class="mini"><span class="tag">陷阱 02</span><h4>样本比例失衡（SRM）</h4><p>本应 50 / 50，实际却是 53 / 47 且统计上偏离 → 分流或埋点有 bug。先查系统，不要解读一个被污染实验的结果；上线前可做 A/A 测试。</p></div>
+          <div class="mini"><span class="tag">陷阱 03</span><h4>多重比较</h4><p>同时盯 10 个指标、切 10 个分群，总会有一个“显著”。事前指定一个主指标（OEC）与少量护栏指标；探索性发现要标注并复验（Bonferroni / BH 校正）。</p></div>
+          <div class="mini"><span class="tag">陷阱 04</span><h4>新奇效应与季节</h4><p>新素材、新功能上线初期表现亮眼，之后衰减；大促与节假日改变基线。跑满完整周期、看持续效果，必要时延长或复测。</p></div>
+          <div class="mini"><span class="tag">陷阱 05</span><h4>只看“实际看到广告的人”</h4><p>随机分组后，只分析曝光者 / 点击者会破坏随机性（选择偏差）。应按随机分组做 ITT（意向治疗）分析；广告曝光与否只作为中间变量。</p></div>
+          <div class="mini"><span class="tag">陷阱 06</span><h4>把“不显著”当成“没效果”</h4><p>功效不足的小样本实验，很可能漏掉真实存在的提升。看置信区间：如果区间很宽（例如 [−20%, +60%]），说明数据还不足以支持任何结论。</p></div>
+        </div>
+        <div class="callout tip"><b class="t">本节小结</b>实验的质量在开始之前就决定了：清晰的假设与主指标、足够的样本与功效、正确的随机化、固定的时长、按 ITT 分析并如实报告效应量与不确定性。平台归因告诉你“看到广告的人转化了多少”；设计良好的对照实验才告诉你“因为广告多转化了多少”。</div>
+        <details class="qa"><summary>自测 1：当 α = 0.05 时，p = 0.03 意味着什么？</summary><div class="qa-body"><p>它意味着：在“H₀ 为真（两组没有差异）”的假设下，观察到当前这么大或更大差异的概率约为 3%。因为 0.03 &lt; 0.05，我们在 α = 0.05 的显著性水平下拒绝 H₀。它<strong>不是</strong>“H₀ 为真的概率为 3%”，也<strong>不是</strong>“实验组更好的概率为 97%”。</p></div></details>
+        <details class="qa"><summary>自测 2：为什么样本量不够时，“不显著”不能说明“没效果”？</summary><div class="qa-body"><p>因为功效 1−β 可能很低：真实存在的小幅提升，在小样本下很难被检测出来，于是实验常常给出“不显著”。看 95% 置信区间更诚实：它若很宽且跨过 0，说明数据与“有效应”和“没有效应”都相容——需要更多样本，或换一个更大的 MDE 目标。</p></div></details>
+        <details class="qa"><summary>自测 3：把每组人数从 5,000 加到 20,000，MDE 会怎么变？</summary><div class="qa-body"><p>样本量约变成原来的 4 倍，能检测到的最小效应约缩小到原来的 <strong>1/2</strong>（因为 n ∝ 1 / MDE²，MDE ∝ 1 / √n）。所以“加样本”能让你看见更小的提升，但代价是流量与时间：先想清楚业务上多小的提升才值得关心。</p></div></details>
+      </div>
+
+      <div class="card reveal">
+        <h3>5. 一份可执行的实验清单（7 步）</h3>
+        <ol class="clean">
+          <li><strong>定义问题与假设：</strong>我们想改变什么？H₀ 与 H₁ 是什么？预期方向是什么？</li>
+          <li><strong>选定主指标（OEC）与护栏指标：</strong>主指标用来判定成败；护栏指标（如退款率、延迟、投诉、毛利）用来防止“赢了指标输了生意”。</li>
+          <li><strong>决定随机单元、分流比例与样本量：</strong>用户 / 设备 / 地区 / 群组；用上面的实验室估算 n 与时长；实验前登记，不要事后改。</li>
+          <li><strong>埋点与分组参数：</strong>在事件里带上实验 ID、分组（variant）、曝光标记；做 SRM 检查与 A/A 测试，确认分流和指标口径无误。</li>
+          <li><strong>上线并跑满周期：</strong>避免中途反复改配置；不做“看到显著就停”；若需中期查看，提前选择校正方法。</li>
+          <li><strong>分析：</strong>按随机分组做 ITT，报告效应量（相对与绝对）、置信区间、p 值、样本量；看主指标、护栏与异质性（事先计划的分群）。</li>
+          <li><strong>决策与记录：</strong>上线 / 推广 / 回滚；记录假设、设计、结果与局限，作为下一次实验的基线。</li>
+        </ol>
+        <div class="callout info" style="margin-bottom:0"><b class="t">回到广告</b>这个框架正是模块 08 增量实验室的理论基础：它也是为什么一个只报 ROAS 的平台，可能把自然转化的功劳算给了广告。要判断“是不是广告带来的”，先做对实验，再谈数字。</div>
+      </div>
     </section>
 
     <footer class="page-foot">

@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ad Tech 101 · Interactive Course | From Ad Serving and Auctions to Attribution and Tracking</title>
-<meta name="description" content="An interactive advertising-systems course for beginners and engineers: 13 modules, hands-on labs on auctions, metrics, attribution and tracking, plus a complete animated walkthrough of how an ad is served, attributed and billed.">
+<meta name="description" content="An interactive advertising-systems course for beginners and engineers: 13 modules plus an experiment-design appendix, hands-on labs on auctions, metrics, attribution and tracking, plus a complete animated walkthrough of how an ad is served, attributed and billed.">
 <meta name="theme-color" content="#141a3a">
 <link rel="alternate" hreflang="zh-CN" href="../index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' font-weight='800' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
   <div class="top-progress">
     <span class="tptext">Learning progress</span>
     <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="readbar"></div></div>
-    <span id="progtext">0 / 13</span>
+    <span id="progtext">0 / 14</span>
   </div>
   <a class="lang-switch" href="../index.html" hreflang="zh-CN" lang="zh-CN" title="切换到中文">中文</a>
   <a class="top-cta" href="#m13">Final quiz</a>
@@ -25,7 +25,7 @@
 
 <div class="shell">
   <aside class="sidebar" aria-label="Module navigation">
-    <p class="side-title">13 modules</p>
+    <p class="side-title">13 modules + appendix</p>
     <div class="side-search"><input id="search-input" type="search" placeholder="Search: eCPM, ttclid, attribution…" autocomplete="off" aria-label="Search topics"><div id="search-results" class="search-results" hidden></div></div>
     <nav class="side-nav" id="sidenav">
       <a class="side-link" href="#m1" data-mod="m1"><span class="n">01</span>The Ad Ecosystem<span class="dot"></span></a>
@@ -41,6 +41,7 @@
       <a class="side-link" href="#m11" data-mod="m11"><span class="n">11</span>Troubleshooting Lab<span class="dot"></span></a>
       <a class="side-link" href="#m12" data-mod="m12"><span class="n">12</span>TikTok Products &amp; Glossary<span class="dot"></span></a>
       <a class="side-link" href="#m13" data-mod="m13"><span class="n">13</span>Final Quiz<span class="dot"></span></a>
+      <a class="side-link" href="#m14" data-mod="m14"><span class="n">A1</span>Appendix · Experiment Design<span class="dot"></span></a>
     </nav>
     <p class="side-foot">Where business × data × engineering meet.<br>This course has no external dependencies; every interaction runs locally.<br><a href="#" id="resume-link" style="display:none;font-weight:700;color:var(--indigo)"></a></p>
   </aside>
@@ -54,7 +55,7 @@
           <h1>From “run an ad” to<br><em>knowing what it really earned</em></h1>
           <p class="lead">An ad-systems course for beginners and backend engineers: no jargon mystique, just 13 modules, hands-on labs and a complete ad-serving animation that walk through the full lifecycle of a campaign — creation, review, auction, delivery, attribution, billing and troubleshooting — until every step makes sense.</p>
           <div class="hero-meta">
-            <span>🧩 13 modules</span><span>⏱️ ~2 hours</span><span>🎬 Full ad-serving animation</span><span>🎛️ 10 interactive labs</span><span>📝 10-question final quiz</span><span>📦 Zero dependencies · works offline</span>
+            <span>🧩 13 modules + appendix</span><span>⏱️ ~2.5 hours</span><span>🎬 Full ad-serving animation</span><span>🎛️ 10+ interactive labs</span><span>📝 10-question final quiz</span><span>📦 Zero dependencies · works offline</span>
           </div>
           <div class="hero-cta">
             <a class="btn-primary-hero" href="#m1">Start learning ↓</a>
@@ -1765,6 +1766,129 @@
         <div class="callout tip" style="margin-bottom:0"><b class="t">One last thought</b>Ad tech is not about “memorizing every platform's dashboard buttons” — it is about understanding <strong>why each role in this chain exists, where each number comes from, and how to prove each discrepancy</strong>. Take this framework with you and you can get up to speed quickly on any platform.</div>
       </div>
 
+    </section>
+    <!-- ============================== M14 · Appendix A Experiment Design and Statistics ============================== -->
+    <section class="module" id="m14" data-mod="m14">
+      <div class="module-head">
+        <span class="mnum">A1</span>
+        <div>
+          <h2>Appendix A · Experiment Design and Statistics: Make Your Conclusions Stand Up to Scrutiny</h2>
+          <p class="sub">From “it looks like it worked” to “provable incrementality”: hypotheses, significance, power, sample size, and experiment design.</p>
+        </div>
+      </div>
+      <div class="goals"><span>Explain H₀ / H₁, α, β, and statistical power</span><span>Use the sample-size formula to plan experiment scale and duration</span><span>Spot pitfalls like peeking, SRM, and multiple comparisons</span></div>
+
+      <div class="card reveal">
+        <p class="lead-p">An advertiser sees that “after swapping the creative, conversion rate rose from 4.0% to 4.3%.” Can they conclude the new creative is better? Not necessarily — this could just be random noise. The job of statistics is to help us separate a <strong>real effect</strong> from <strong>noise</strong>, and to quantify “how likely we are to be wrong.” This appendix extends Module 08, Attribution and Measurement: an incrementality test is, at its core, a well-designed controlled experiment.</p>
+        <h3>1. Null and Alternative Hypotheses, and Two Types of Error</h3>
+        <ul class="clean">
+          <li><strong>H₀ (null hypothesis)</strong>: there is no difference between the test and control groups, and the true lift = 0.</li>
+          <li><strong>H₁ (alternative hypothesis)</strong>: there is a difference. A two-sided test does not assume a direction; a one-sided test cares about only one direction and must be declared in advance.</li>
+        </ul>
+        <p>We use sample data to judge “whether there is enough evidence to reject H₀.” But however we decide, we can go wrong:</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Your decision</th><th>Reality: H₀ holds (no difference)</th><th>Reality: H₁ holds (there is a difference)</th></tr></thead>
+            <tbody>
+              <tr><td>Do not reject H₀</td><td>✅ Correct (probability 1 − α)</td><td>❌ <strong>Type II error</strong> (probability β)</td></tr>
+              <tr><td>Reject H₀ and declare a difference</td><td>❌ <strong>Type I error</strong> (probability α, false positive)</td><td>✅ Correct (probability 1 − β, i.e. <strong>statistical power</strong>)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">α · Significance level</span><h4>Tolerance for false positives</h4><p>Commonly 0.05 (5%) or 0.01 (1%). The smaller α is, the less likely we are to mistake noise for an effect — but the larger the sample we need.</p></div>
+          <div class="mini"><span class="tag">1 − β · Statistical power</span><h4>The chance of catching a real effect</h4><p>Commonly 80% or 90%. With too little power, we get “not significant” even though the real lift was simply missed.</p></div>
+          <div class="mini"><span class="tag">p-value</span><h4>Not the probability that H₀ is true</h4><p>p = 0.03 means: if H₀ is true, the probability of observing a difference at least as large as the current one is 3%. We call a result “statistically significant” only when p &lt; α.</p></div>
+        </div>
+        <p>Beyond the p-value, you should also report the <strong>effect size</strong> and a <strong>confidence interval</strong>. For example, a relative lift of +7.5%, a difference of 0.3 percentage points, with a 95% CI of [−0.1, +0.7] percentage points: the interval includes 0, so the result is not significant at α = 0.05. The wide interval also reminds you that even if there is a real lift, it may be small.</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>2. Make the Experiment Big Enough: Sample Size, MDE, and Duration</h3>
+        <p class="lead-p">An underpowered experiment is almost guaranteed to produce “not significant”; an oversized one wastes traffic and time. When designing, answer three questions first: <strong>What is the baseline? How small an effect (MDE) do you want to detect? What α and β are you willing to accept?</strong></p>
+        <p>For a two-sided test comparing two conversion rates with equal-sized groups, the approximate sample size needed per group is:</p>
+        <div class="callout info" style="overflow-x:auto"><code>n ≈ [ z<sub>1−α/2</sub>·√(2p̄(1−p̄)) + z<sub>1−β</sub>·√(p₁(1−p₁) + p₂(1−p₂)) ]² ÷ (p₂ − p₁)²</code></div>
+        <p>Here p₁ is the baseline conversion rate, p₂ = p₁ × (1 + relative lift), p̄ = (p₁ + p₂) ÷ 2, and z is the standard normal quantile (z<sub>1−α/2</sub> ≈ 1.96 at α = 0.05, and z<sub>1−β</sub> ≈ 0.84 at 80% power). You do not need to memorize the formula; just remember three intuitions:</p>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">MDE and sample size</span><h4>Halve the MDE, quadruple the sample</h4><p>Sample size is inversely proportional to the square of the effect size. Detecting a 5% relative lift takes about 4× the sample of detecting a 10% lift.</p></div>
+          <div class="mini"><span class="tag">α / power and sample size</span><h4>The stricter the bar, the more samples you need</h4><p>Tightening α from 0.05 to 0.01 or raising power from 80% to 90% requires more samples, but reduces both false positives and missed effects.</p></div>
+          <div class="mini"><span class="tag">Experiment duration</span><h4>Days = sample per group ÷ daily traffic</h4><p>Round up and try to cover a <strong>full weekly cycle</strong> (weekday and weekend behavior differ). Also allow for conversion delay by leaving a lookback window.</p></div>
+        </div>
+        <div class="callout case"><b class="t">Example · Let's do the math</b>Baseline conversion rate 4%, and you want to detect a 10% relative lift → p₂ = 4.4%; α = 0.05 (two-sided), power 80%. Plugging into the formula: about <strong>39,475 people</strong> per group and about <strong>78,950 people</strong> in total; with 5,000 people per group per day, that takes about <strong>8 days</strong>. If the target shrinks to a 5% relative lift (p₂ = 4.2%), each group needs about <strong>154,304 people</strong> — 31 days.</div>
+      </div>
+
+      <div class="widget reveal" id="sslab">
+        <div class="widget-head"><span class="wi">🧮</span><h3>Interactive: Sample Size and Power Lab — How Many Samples Before You Can Conclude?</h3><span class="hint">Two-sample proportion test · two-sided α</span></div>
+        <div class="widget-body">
+          <div class="ss-grid">
+            <div class="ss-controls">
+              <div class="slider-row"><span>Baseline conversion rate p₁</span><input type="range" id="ss-p1" min="0.5" max="10" step="0.1" value="4" aria-label="Baseline conversion rate"><output id="ss-p1-out">4.0%</output></div>
+              <div class="slider-row"><span>Relative lift (MDE)</span><input type="range" id="ss-mde" min="2" max="30" step="1" value="10" aria-label="Relative lift MDE"><output id="ss-mde-out">10%</output></div>
+              <div class="ss-segrow"><span class="hint">Significance level α</span><div class="seg" id="ss-alpha" role="group" aria-label="Significance level"><button type="button" data-alpha="0.10">0.10</button><button type="button" data-alpha="0.05" class="active">0.05</button><button type="button" data-alpha="0.01">0.01</button></div></div>
+              <div class="ss-segrow"><span class="hint">Statistical power 1−β</span><div class="seg" id="ss-power" role="group" aria-label="Statistical power"><button type="button" data-power="0.80" class="active">80%</button><button type="button" data-power="0.90">90%</button></div></div>
+              <div class="slider-row"><span>Daily traffic per group</span><input type="range" id="ss-daily" min="500" max="20000" step="500" value="5000" aria-label="Daily traffic per group"><output id="ss-daily-out">5,000</output></div>
+              <div class="ss-btns"><button class="btn primary small" id="ss-run" type="button">▶ Calculate and animate</button><button class="btn small" id="ss-reset" type="button">↺ Reset</button></div>
+            </div>
+            <div class="ss-stage">
+              <div class="ss-metrics">
+                <div class="ssm"><span>Sample needed per group</span><b id="ss-n">—</b><em>people</em></div>
+                <div class="ssm"><span>Total sample (both groups)</span><b id="ss-total">—</b><em>people</em></div>
+                <div class="ssm"><span>Estimated duration</span><b id="ss-days">—</b><em>days</em></div>
+              </div>
+              <div class="ss-svgwrap"><svg id="ss-svg" viewBox="0 0 660 236" role="img" aria-label="Distributions of the test statistic under the null and alternative hypotheses"></svg></div>
+              <div class="ss-legend"><span><i class="l0"></i>H₀ distribution (centered at 0)</span><span><i class="l1"></i>H₁ distribution (true lift)</span><span><i class="la"></i>α false-positive region</span><span><i class="lp"></i>Power 1−β</span></div>
+            </div>
+          </div>
+          <div class="ss-note" id="ss-note">—</div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>3. Choose the Right Design: Not Every Question Can Be Answered with a User-Level A/B Test</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Design</th><th>How it works</th><th>Good for</th><th>Watch out for</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A/B test</strong></td><td>Split users randomly into two groups, each seeing a different version</td><td>Creative / copy / landing page / bidding strategy / product features</td><td>Keep the randomization unit consistent; you need enough samples; change only one primary variable</td></tr>
+              <tr><td><strong>A/B/n</strong></td><td>Compare multiple test groups side by side</td><td>Screening several options at once</td><td>More comparisons → multiple-comparison correction needed; sample size is computed per group</td></tr>
+              <tr><td><strong>Holdout / holdout group</strong></td><td>Hold back a small share of users from the new strategy or ads for an extended period</td><td>Measuring overall incrementality and long-term effects</td><td>You sacrifice a small amount of revenue / experience; small sample but long duration; do not let major promotions contaminate the holdout</td></tr>
+              <tr><td><strong>Geo experiment</strong></td><td>Group by region and turn campaigns on or off in different regions</td><td>Ads you cannot randomize at the user level (brand, TV, out-of-home, platform-level strategies)</td><td>Regions must be comparable; synthetic controls / matched control regions can help; watch for spillover</td></tr>
+              <tr><td><strong>Switchback</strong></td><td>Alternate between on and off across time periods in the same region</td><td>Markets where both sides of supply interact (e.g., ride-hailing, food delivery)</td><td>Time periods must be long enough; watch for carryover and day-of-week effects</td></tr>
+              <tr><td><strong>Cluster randomization</strong></td><td>Randomize whole clusters — communities / teams / regions</td><td>Social influence, group features, offline settings</td><td>Samples within a cluster are not independent, so variance must be adjusted by cluster; the number of clusters matters more than cluster size</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>4. Six Pitfalls That Invalidate Your Conclusions</h3>
+        <div class="grid-2">
+          <div class="mini"><span class="tag">Pitfall 01</span><h4>Peeking and p-hacking</h4><p>Checking results every day and stopping as soon as something is significant drives the false-positive rate far above 5%. Fix the sample size and duration in advance; if you really need interim looks, use sequential testing / alpha spending and adjust for it.</p></div>
+          <div class="mini"><span class="tag">Pitfall 02</span><h4>Sample ratio mismatch (SRM)</h4><p>It should be 50 / 50, but you observe 53 / 47 and the deviation is statistically significant → your assignment or event tracking has a bug. Check the system first; do not interpret the results of a contaminated experiment. Run an A/A test before launch.</p></div>
+          <div class="mini"><span class="tag">Pitfall 03</span><h4>Multiple comparisons</h4><p>Watch 10 metrics and slice by 10 segments, and something will always be “significant.” Pre-specify one primary metric (OEC) and a small set of guardrail metrics; flag exploratory findings and confirm them (Bonferroni / BH correction).</p></div>
+          <div class="mini"><span class="tag">Pitfall 04</span><h4>Novelty effects and seasonality</h4><p>New creatives and features look great right after launch, then fade; big promotions and holidays shift the baseline. Run through a full cycle, look at sustained effects, and extend or re-test if needed.</p></div>
+          <div class="mini"><span class="tag">Pitfall 05</span><h4>Looking only at “people who actually saw the ad”</h4><p>After randomization, analyzing only those who were exposed or clicked breaks randomness (selection bias). Analyze by randomized group — an ITT (intention-to-treat) analysis; ad exposure is just an intermediate variable.</p></div>
+          <div class="mini"><span class="tag">Pitfall 06</span><h4>Treating “not significant” as “no effect”</h4><p>A small, underpowered experiment is likely to miss a real lift. Look at the confidence interval: if it is very wide (e.g., [−20%, +60%]), the data cannot support any conclusion yet.</p></div>
+        </div>
+        <div class="callout tip"><b class="t">Key takeaways</b>The quality of an experiment is decided before it starts: a clear hypothesis and primary metric, sufficient sample size and power, correct randomization, a fixed duration, analysis by ITT, and honest reporting of effect sizes and uncertainty. Platform attribution tells you how much the people who saw the ad converted; a well-designed controlled experiment tells you how much extra conversion happened because of the ad.</div>
+        <details class="qa"><summary>Self-check 1: When α = 0.05, what does p = 0.03 mean?</summary><div class="qa-body"><p>It means that, assuming H₀ is true (the two groups do not differ), the probability of observing a difference as large as the current one or larger is about 3%. Because 0.03 &lt; 0.05, we reject H₀ at significance level α = 0.05. It is <strong>not</strong> “the probability that H₀ is true is 3%,” and it is <strong>not</strong> “the probability that the test group is better is 97%.”</p></div></details>
+        <details class="qa"><summary>Self-check 2: Why can't “not significant” mean “no effect” when the sample is too small?</summary><div class="qa-body"><p>Because power 1−β may be very low: a small real lift is hard to detect in a small sample, so the experiment often returns “not significant.” The 95% confidence interval is more honest: if it is wide and crosses 0, the data are consistent with both “there is an effect” and “there is no effect” — you need more samples, or a larger MDE target.</p></div></details>
+        <details class="qa"><summary>Self-check 3: If you increase the sample per group from 5,000 to 20,000, how does the MDE change?</summary><div class="qa-body"><p>The sample size becomes about 4×, and the smallest detectable effect shrinks to about <strong>1/2</strong> (since n ∝ 1 / MDE², MDE ∝ 1 / √n). So “adding samples” lets you see smaller lifts, but at the cost of traffic and time: first decide how small a lift actually matters to the business.</p></div></details>
+      </div>
+
+      <div class="card reveal">
+        <h3>5. An Actionable Experiment Checklist (7 Steps)</h3>
+        <ol class="clean">
+          <li><strong>Define the question and hypothesis:</strong> What do we want to change? What are H₀ and H₁? Which direction do we expect?</li>
+          <li><strong>Choose the primary metric (OEC) and guardrail metrics:</strong> the primary metric decides success or failure; guardrail metrics (e.g., refund rate, latency, complaints, gross profit) prevent “winning the metric while losing the business.”</li>
+          <li><strong>Decide the randomization unit, split ratio, and sample size:</strong> user / device / region / group; use the lab above to estimate n and duration; register the plan before the experiment — do not change it afterward.</li>
+          <li><strong>Instrumentation and assignment parameters:</strong> include the experiment ID, variant, and exposure flag in your events; run an SRM check and an A/A test to confirm that assignment and metric definitions are correct.</li>
+          <li><strong>Launch and run the full cycle:</strong> avoid repeatedly changing the configuration mid-flight; do not stop “as soon as it is significant”; if you need an interim look, choose the correction method in advance.</li>
+          <li><strong>Analyze:</strong> analyze by randomized group (ITT) and report effect size (relative and absolute), confidence intervals, p-values, and sample size; examine the primary metric, guardrails, and heterogeneity (pre-planned segments).</li>
+          <li><strong>Decide and document:</strong> launch / scale / roll back; record the hypothesis, design, results, and limitations as the baseline for the next experiment.</li>
+        </ol>
+        <div class="callout info" style="margin-bottom:0"><b class="t">Back to advertising</b>This framework is the theoretical basis for the incrementality lab in Module 08 — and the reason a platform that reports only ROAS may be giving ads credit for organic conversions. To determine “whether the ad caused it,” design the experiment right first, then talk numbers.</div>
+      </div>
     </section>
     <footer class="page-foot">
       <span>Ad Tech 101 · Interactive Course · Built for learners and engineers</span>
