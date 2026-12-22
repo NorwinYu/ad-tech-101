@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>广告技术 101 · 互动教程 | 从投放、竞价到归因与埋点</title>
-<meta name="description" content="写给初学者和工程师的广告业务互动教程：13 个模块 + 3 个附录（实验设计统计、程序化 OpenRTB、反作弊与无效流量）、可动手的竞价/指标/归因/埋点实验，以及完整的广告系统投放动画，从 0 看懂一次广告投放。">
+<meta name="description" content="写给初学者和工程师的广告业务互动教程：13 个模块 + 4 个附录（实验设计统计、程序化 OpenRTB、反作弊与无效流量、术语表与公式速查）、可动手的竞价/指标/归因/埋点实验，以及完整的广告系统投放动画，从 0 看懂一次广告投放。">
 <meta name="theme-color" content="#141a3a">
 <link rel="alternate" hreflang="en" href="en/index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' font-weight='800' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
   <div class="top-progress">
     <span class="tptext">学习进度</span>
     <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="readbar"></div></div>
-    <span id="progtext">0 / 16</span>
+    <span id="progtext">0 / 17</span>
   </div>
   <a class="lang-switch" href="en/index.html" hreflang="en" lang="en" title="Switch to English">EN</a>
   <a class="top-cta" href="#m13">结业测验</a>
@@ -25,7 +25,7 @@
 
 <div class="shell">
   <aside class="sidebar" aria-label="模块导航">
-    <p class="side-title">13 个模块 + 3 附录</p>
+    <p class="side-title">13 个模块 + 4 附录</p>
     <div class="side-search"><input id="search-input" type="search" placeholder="搜索：eCPM、ttclid、归因…" autocomplete="off" aria-label="搜索知识点"><div id="search-results" class="search-results" hidden></div></div>
     <button type="button" class="print-trigger" title="打印或导出 PDF（会自动展开所有折叠内容）"><span aria-hidden="true">🖨️</span>打印 / 导出 PDF</button>
     <nav class="side-nav" id="sidenav">
@@ -45,6 +45,7 @@
       <a class="side-link" href="#m14" data-mod="m14"><span class="n">A1</span>附录 · 实验设计与统计<span class="dot"></span></a>
       <a class="side-link" href="#m15" data-mod="m15"><span class="n">A2</span>附录 · 程序化与 OpenRTB<span class="dot"></span></a>
       <a class="side-link" href="#m16" data-mod="m16"><span class="n">A3</span>附录 · 反作弊与无效流量<span class="dot"></span></a>
+      <a class="side-link" href="#m17" data-mod="m17"><span class="n">A4</span>附录 · 术语表与公式速查<span class="dot"></span></a>
     </nav>
     <p class="side-foot">广告技术是“业务 × 数据 × 工程”的交汇处。<br>这页教程不依赖任何外部库，所有交互都可以本地运行。<br><a href="#" id="resume-link" style="display:none;font-weight:700;color:var(--indigo)"></a></p>
   </aside>
@@ -58,7 +59,7 @@
           <h1>从“投一条广告”到<br><em>算清每一笔账</em></h1>
           <p class="lead">写给初学者和后端工程师的广告业务系统课：不讲玄学，用 13 个模块、可动手的小实验和一段完整的广告系统动画，把一次广告投放从创建、审核、竞价、展示到归因、计费与排障——每个流程都走通讲透。</p>
           <div class="hero-meta">
-            <span>🧩 13 个模块 + 3 附录</span><span>⏱️ 约 3.5 小时</span><span>🎬 广告系统全流程动画</span><span>🎛️ 10+ 互动实验</span><span>📝 20 题结业测验</span><span>📦 零依赖 · 可离线</span>
+            <span>🧩 13 个模块 + 4 附录</span><span>⏱️ 约 4 小时</span><span>🎬 广告系统全流程动画</span><span>🎛️ 10+ 互动实验</span><span>📝 20 题结业测验</span><span>📦 零依赖 · 可离线</span>
           </div>
           <div class="hero-cta">
             <a class="btn-primary-hero" href="#m1">开始学习 ↓</a>
@@ -2269,6 +2270,101 @@
         <details class="qa"><summary>自测 1：CTR 从 2% 涨到 7%，能直接断定是点击农场吗？</summary><div class="qa-body"><p>不能。CTR 升高可能来自素材 / 文案的显著改进、版位变化或归因口径变化；也可能是点击农场或点击注入。必须结合停留时长、可见性、点击节奏、CTIT、留存与 LTV 等多层信号，并和同一渠道的历史基线比较。单独用 CTR 做封杀，既会漏掉低 CTR 的曝光造假（例如广告堆叠），也会误伤真正有效的创意。</p></div></details>
         <details class="qa"><summary>自测 2：服务器校验收到了合法的 HMAC 回调，是不是就可以放心计费？</summary><div class="qa-body"><p>不是。合法签名只说明消息来自持有密钥的一方且未被篡改；它不能证明点击者是人，也不能证明安装是真实的。还要校验：点击是否早于安装、CTIT 是否合理、事件是否重复、是否来自已授权路径、设备 / 行为信号是否异常；并保留原始日志供事后审计与扣量。</p></div></details>
         <details class="qa"><summary>自测 3：某渠道 IVT 率高，正确的处置顺序是什么？</summary><div class="qa-body"><p>① 定位范围与分桶；② 冻结原始日志与证据；③ 对证据明确的高风险路径先暂停 / 降权并启用 pre-bid 过滤（证据不足的先限额并人工审查）；④ 用独立验证与 MMP / 留存数据交叉确认；⑤ 按合同对账、扣量或退款，把无效特征回流到名单与模型；⑥ 对渠道整改后的小流量复测，并评估对真实增量的影响。不要直接篡改历史报表，也不要在只有单一指标异常时就下结论。</p></div></details>
+      </div>
+    </section>
+
+    <!-- ============================== M17 · 附录 D 术语表与公式速查 ============================== -->
+    <section class="module" id="m17" data-mod="m17">
+      <div class="module-head">
+        <span class="mnum">A4</span>
+        <div>
+          <h2>附录 D · 术语表与公式速查：随手翻的一页</h2>
+          <p class="sub">55 个核心术语（可搜索、按类别筛选）、16 条公式与 10 组易混概念——每个条目都链回对应章节。</p>
+        </div>
+      </div>
+      <div class="goals"><span>用一句话说清核心术语</span><span>写出指标、竞价与统计公式并解释每个符号</span><span>快速区分 10 组最容易混的概念</span><span>把速查表当作复习与重要汇报前的最后一遍</span></div>
+
+      <div class="card reveal">
+        <h3>1. 公式速查卡</h3>
+        <p class="lead-p">这些是全书会用到的公式。不要死记：先想清楚“分子是什么、分母是什么、单位是什么”，再记下面的记忆点。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>指标 / 关系</th><th>公式</th><th>记忆点与常见坑</th><th>章节</th></tr></thead>
+            <tbody>
+              <tr><td><strong>CTR</strong></td><td><code>CTR = Clicks ÷ Impressions</code></td><td>百分比：2% = 0.02；算 CPC / eCPM 时用小数</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>CVR</strong></td><td><code>CVR = Conversions ÷ Clicks</code></td><td>分母是点击而不是曝光；与 CTR 相乘才是曝光到转化的整体效率</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>CPM</strong></td><td><code>CPM = Spend ÷ Impressions × 1000</code></td><td>每千次曝光的价格；<code>花费 = CPM × 曝光 ÷ 1000</code></td><td><a href="#m5">M05</a></td></tr>
+              <tr><td><strong>CPC</strong></td><td><code>CPC = Spend ÷ Clicks = CPM ÷ (CTR × 1000)</code></td><td>CTR 用小数：CPM ¥20、CTR 2% → CPC = 20 ÷ 20 = ¥1.00</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>CPA</strong></td><td><code>CPA = Spend ÷ Conversions = CPM ÷ (CTR × CVR × 1000)</code></td><td>CPM ¥20、CTR 2%、CVR 5% → CPA = 20 ÷ 1 = ¥20</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>AOV</strong></td><td><code>AOV = Revenue ÷ Orders</code></td><td>与转化率相乘决定每次转化的收入；客单价不同，同 CVR 的 ROAS 也不同</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>ROAS</strong></td><td><code>ROAS = Attributed Revenue ÷ Ad Spend</code></td><td>“每 1 元花费带来几元<b>归因</b>收入”；不是利润，也不是增量</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>保本 ROAS</strong></td><td><code>Break-even ROAS = 1 ÷ Gross Margin</code></td><td>毛利率 40% → 2.5；低于它，按毛利口径每单在亏钱（还没算运费等）</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>iROAS</strong></td><td><code>iROAS = Incremental Revenue ÷ Ad Spend</code></td><td>增量收入 = 实验组收入 − 对照组收入（去广告后的反事实）</td><td><a href="#m8">M08</a></td></tr>
+              <tr><td><strong>贡献毛利（每 1,000 花费）</strong></td><td><code>Profit = Revenue × Margin − 1,000</code></td><td>把归因收入换成毛利再减去广告费；“ROAS 高”不等于“赚钱”</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>eCPM（CPM 出价）</strong></td><td><code>eCPM = Bid<sub>CPM</sub></code></td><td>按千次曝光出价时，出价本身就是 eCPM</td><td><a href="#m5">M05</a></td></tr>
+              <tr><td><strong>eCPM（CPC 出价）</strong></td><td><code>eCPM = Bid<sub>CPC</sub> × pCTR × 1000</code></td><td>点击出价乘以预估点击率；预估越高，竞争力越强</td><td><a href="#m5">M05</a></td></tr>
+              <tr><td><strong>eCPM（oCPM / 转化出价）</strong></td><td><code>eCPM = Bid<sub>CPA</sub> × pCTR × pCVR × 1000</code></td><td>广告排序的核心公式；pCTR / pCVR 校准不准就会赢错或输错</td><td><a href="#m3">M03</a> / <a href="#m5">M05</a></td></tr>
+              <tr><td><strong>样本量与 MDE</strong></td><td><code>n ∝ 1 ÷ MDE²</code></td><td>MDE 减半 → 样本量约 ×4；MDE 降到 1/3 → 约 ×9</td><td><a href="#m14">A1</a></td></tr>
+              <tr><td><strong>双比例检验样本量（每组）</strong></td><td><code>n ≈ [ z<sub>1−α/2</sub>·√(2p̄(1−p̄)) + z<sub>1−β</sub>·√(p₁(1−p₁) + p₂(1−p₂)) ]² ÷ (p₂ − p₁)²</code></td><td>双侧、等分两组；p₂ = p₁ × (1 + 相对提升)，p̄ = (p₁ + p₂) ÷ 2</td><td><a href="#m14">A1</a></td></tr>
+              <tr><td><strong>Win 率与支付</strong></td><td><code>Win Rate = Wins ÷ Valid Bids</code></td><td>第一价格看“赢率 × 成交价 × 抽成”；第二价格只证明有效出价，不代表最终支付</td><td><a href="#m15">A2</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout info"><b class="t">关于“赚钱”的公式</b>如果你只能记住一句话：<strong>先算保本 ROAS，再看毛利率，最后才看 ROAS。</strong>ROAS 3.0 在 40% 毛利率下只是小赚（保本 2.5），在 20% 毛利率下则明显亏损（保本 5.0）。回看 <a href="#m6">模块 06 的 ROAS 拆解实验室</a>，拖动毛利率滑块观察结论如何翻转。</div>
+      </div>
+
+      <div class="card reveal">
+        <h3>2. 最容易混的 10 组概念</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>概念 A vs B</th><th>一句话区别</th><th>详见</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ROAS vs iROAS</strong></td><td>ROAS 是平台归因口径的收入 ÷ 花费；iROAS 是对照实验测出的真实增量收入 ÷ 花费。ROAS 好看可能只是把本来会转化的用户也算给了广告。</td><td><a href="#m6">M06</a> / <a href="#m8">M08</a></td></tr>
+              <tr><td><strong>CPM vs eCPM</strong></td><td>CPM 是实际计费的千次曝光成本；eCPM 是排序用的“预期千次曝光价值”，由出价 × 预估点击 / 转化率换算而来，不一定是实际扣费。</td><td><a href="#m5">M05</a></td></tr>
+              <tr><td><strong>CTR vs CVR</strong></td><td>CTR 是“有多少人愿意点”，CVR 是“点进来之后有多少人愿意买”。CTR 高 + CVR 低，先查素材与落地页是否一致。</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>第一价格 vs 第二价格</strong></td><td>第一价格付自己的出价；第二价格付 max(第二高有效出价, 底价)（以交易所规则为准）。第一价格下更需要 bid shading。</td><td><a href="#m15">A2</a></td></tr>
+              <tr><td><strong>Pixel vs Events API</strong></td><td>Pixel 在用户浏览器里上报，受拦截与同意影响；Events API 从服务器上报，更稳但需要自己管好去重与参数。两端常共用 <code>event_id</code>。</td><td><a href="#m9">M09</a></td></tr>
+              <tr><td><strong>ttclid vs event_id</strong></td><td><code>ttclid</code> 把一次广告点击与后续转化关联起来（点击标识）；<code>event_id</code> 标识同一次事件本身，用于跨端去重。前者管“归因链路”，后者管“事件唯一性”。</td><td><a href="#m9">M09</a></td></tr>
+              <tr><td><strong>Consent vs ATT</strong></td><td>Consent（如 TCF）管理网页 / App 中数据使用与标签加载的同意；ATT 是 iOS 的 App 跟踪授权弹窗。两者都与追踪有关，但不是同一个机制。</td><td><a href="#m10">M10</a></td></tr>
+              <tr><td><strong>GIVT vs SIVT</strong></td><td>GIVT 通常能用名单与规则识别（爬虫、数据中心流量）；SIVT 伪装成真人，需要多信号与行为分析（点击农场、点击注入、广告堆叠）。</td><td><a href="#m16">A3</a></td></tr>
+              <tr><td><strong>HMAC 签名 vs 流量有效</strong></td><td>签名只证明消息未被篡改且来自持有密钥的一方；它不能证明点击者是真人与转化是真实的。假量同样可以有合法签名。</td><td><a href="#m16">A3</a></td></tr>
+              <tr><td><strong>统计显著 vs 业务显著</strong></td><td>p &lt; α 只说明差异“不太像随机噪声”；效应可能小到不值得行动。要看效应量与置信区间，以及它对应的真实利润变化。</td><td><a href="#m14">A1</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="widget reveal" id="glossary">
+        <div class="widget-head"><span class="wi">📚</span><h3>互动速查：55 个术语，按类别筛选或直接搜索</h3><span class="hint">搜索 / 分类 · 每个术语都带章节链接</span></div>
+        <div class="widget-body">
+          <div class="gl-bar">
+            <div class="gl-search"><input id="glossary-q" type="search" placeholder="搜索：ROAS、eCPM、ttclid、CTIT、SIVT…" autocomplete="off" aria-label="搜索术语"></div>
+            <div class="gl-cats" id="glossary-cats" role="group" aria-label="术语类别">
+              <button type="button" data-cat="all" class="active">全部 <em>55</em></button>
+              <button type="button" data-cat="eco">生态与交易 <em>10</em></button>
+              <button type="button" data-cat="bid">竞价与计费 <em>10</em></button>
+              <button type="button" data-cat="met">指标、归因与统计 <em>16</em></button>
+              <button type="button" data-cat="trk">埋点与隐私 <em>9</em></button>
+              <button type="button" data-cat="ivt">反作弊与流量质量 <em>10</em></button>
+            </div>
+            <div class="gl-count" id="glossary-count" aria-live="polite">显示 55 / 55 个术语</div>
+          </div>
+          <div class="gl-grid" id="glossary-list"></div>
+          <div class="gl-empty" id="glossary-empty" hidden>没有匹配的术语。换个关键词，或切回「全部」。</div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>3. 把速查表变成自己的东西</h3>
+        <p class="lead-p">速查表的价值不在“看过”，而在“能合上它讲出来”。下面三个练习可以检验你是否真的掌握：</p>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">练习 1 · 费曼式</span><h4>用 3 句话讲清 eCPM</h4><p>它解决什么问题？公式里每个因子代表什么？为什么它不等于实际扣费？讲给完全没接触过广告的人听。</p></div>
+          <div class="mini"><span class="tag">练习 2 · 对照</span><h4>给一对易混概念各举一个例子</h4><p>从上面 10 组里选 3 组，各编一个“看起来对、其实错”的业务场景，并指出应该看哪个指标或信号。</p></div>
+          <div class="mini"><span class="tag">练习 3 · 推导</span><h4>从 CPA 反推所需 CTR 与 CVR</h4><p>目标是 CPA ≤ ¥20、AOV = ¥80、毛利率 40%、CPM = ¥15。至少需要怎样的 CTR 与 CVR 组合才能保本？用 <a href="#m6">ROAS 拆解实验室</a> 验证。</p></div>
+        </div>
+        <div class="callout tip"><b class="t">怎么用这份附录</b>① 第一次读完全书后，用本页做一次“扫雷”，把说不清的术语点回原章节；② 准备重要汇报前，只看“公式速查卡”和“易混概念”两张表；③ 真正做决策时，回到各模块的互动实验室算一遍，再读数字。</div>
+        <details class="qa"><summary>自测：不看书，写出 oCPM / 转化出价下的 eCPM 公式，并解释每一项。</summary><div class="qa-body"><p><code>eCPM = Bid<sub>CPA</sub> × pCTR × pCVR × 1000</code>。其中出价是广告主为每次转化愿意支付的金额；pCTR 是模型预估的点击概率，pCVR 是点击后发生目标转化的概率；两者相乘得到“每次曝光带来转化的期望值”，再乘以 1000 与出价一起换算成每千次曝光的期望价值，用于排序与竞价。</p></div></details>
+        <details class="qa"><summary>自测：为什么“这个素材 CTR 从 2% 涨到 6%，所以它一定更好”是错的？</summary><div class="qa-body"><p>CTR 只衡量点击意愿；业务结果还取决于 CVR、客单价、毛利率与获客成本。高 CTR 可能来自夸张承诺（导致 CVR 低、退货高），也可能是点击农场的假点击（需要看 CTIT、留存与设备指纹）。正确的判断是看增量利润 / iROAS，而不是单一比率。</p></div></details>
       </div>
     </section>
 

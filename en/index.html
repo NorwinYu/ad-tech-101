@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ad Tech 101 · Interactive Course | From Ad Serving and Auctions to Attribution and Tracking</title>
-<meta name="description" content="An interactive advertising-systems course for beginners and engineers: 13 modules plus three in-depth appendices (experiment design &amp; statistics, programmatic &amp; OpenRTB, ad fraud &amp; invalid traffic), hands-on labs on auctions, metrics, attribution and tracking, plus a complete animated walkthrough of how an ad is served, attributed and billed.">
+<meta name="description" content="An interactive advertising-systems course for beginners and engineers: 13 modules plus four in-depth appendices (experiment design &amp; statistics, programmatic &amp; OpenRTB, ad fraud &amp; invalid traffic, glossary &amp; formulas), hands-on labs on auctions, metrics, attribution and tracking, plus a complete animated walkthrough of how an ad is served, attributed and billed.">
 <meta name="theme-color" content="#141a3a">
 <link rel="alternate" hreflang="zh-CN" href="../index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' font-weight='800' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
   <div class="top-progress">
     <span class="tptext">Learning progress</span>
     <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="readbar"></div></div>
-    <span id="progtext">0 / 16</span>
+    <span id="progtext">0 / 17</span>
   </div>
   <a class="lang-switch" href="../index.html" hreflang="zh-CN" lang="zh-CN" title="切换到中文">中文</a>
   <a class="top-cta" href="#m13">Final quiz</a>
@@ -25,7 +25,7 @@
 
 <div class="shell">
   <aside class="sidebar" aria-label="Module navigation">
-    <p class="side-title">13 modules + 3 appendices</p>
+    <p class="side-title">13 modules + 4 appendices</p>
     <div class="side-search"><input id="search-input" type="search" placeholder="Search: eCPM, ttclid, attribution…" autocomplete="off" aria-label="Search topics"><div id="search-results" class="search-results" hidden></div></div>
     <button type="button" class="print-trigger" title="Print or export to PDF (expands all collapsed content automatically)"><span aria-hidden="true">🖨️</span>Print / Save as PDF</button>
     <nav class="side-nav" id="sidenav">
@@ -45,6 +45,7 @@
       <a class="side-link" href="#m14" data-mod="m14"><span class="n">A1</span>Appendix · Experiment Design<span class="dot"></span></a>
       <a class="side-link" href="#m15" data-mod="m15"><span class="n">A2</span>Appendix · Programmatic &amp; OpenRTB<span class="dot"></span></a>
       <a class="side-link" href="#m16" data-mod="m16"><span class="n">A3</span>Appendix · Fraud &amp; Invalid Traffic<span class="dot"></span></a>
+      <a class="side-link" href="#m17" data-mod="m17"><span class="n">A4</span>Appendix · Glossary &amp; Formulas<span class="dot"></span></a>
     </nav>
     <p class="side-foot">Where business × data × engineering meet.<br>This course has no external dependencies; every interaction runs locally.<br><a href="#" id="resume-link" style="display:none;font-weight:700;color:var(--indigo)"></a></p>
   </aside>
@@ -58,7 +59,7 @@
           <h1>From “run an ad” to<br><em>knowing what it really earned</em></h1>
           <p class="lead">An ad-systems course for beginners and backend engineers: no jargon mystique, just 13 modules, hands-on labs and a complete ad-serving animation that walk through the full lifecycle of a campaign — creation, review, auction, delivery, attribution, billing and troubleshooting — until every step makes sense.</p>
           <div class="hero-meta">
-            <span>🧩 13 modules + 3 appendices</span><span>⏱️ ~3.5 hours</span><span>🎬 Full ad-serving animation</span><span>🎛️ 10+ interactive labs</span><span>📝 20-question final quiz</span><span>📦 Zero dependencies · works offline</span>
+            <span>🧩 13 modules + 4 appendices</span><span>⏱️ ~4 hours</span><span>🎬 Full ad-serving animation</span><span>🎛️ 10+ interactive labs</span><span>📝 20-question final quiz</span><span>📦 Zero dependencies · works offline</span>
           </div>
           <div class="hero-cta">
             <a class="btn-primary-hero" href="#m1">Start learning ↓</a>
@@ -2254,6 +2255,101 @@
         <details class="qa"><summary>Self-check 1: CTR rises from 2% to 7%. Can you immediately conclude it is a click farm?</summary><div class="qa-body"><p>No. A higher CTR may come from a much better creative / copy, a change in placements, or a change in attribution definitions; it may also come from a click farm or click injection. You must combine multiple layers of signals—dwell time, viewability, click cadence, CTIT, retention, and LTV—and compare them with the historical baseline for the same channel. Blocking traffic on CTR alone will both miss low-CTR impression fraud (ad stacking, for example) and penalize creatives that are genuinely working.</p></div></details>
         <details class="qa"><summary>Self-check 2: The server validates a legitimate HMAC callback. Is it safe to bill?</summary><div class="qa-body"><p>No. A valid signature only shows that the message came from a party holding the key and has not been tampered with; it cannot prove that the clicker was human, nor that the install was real. You still need to check whether the click preceded the install, whether CTIT is plausible, whether the event is a duplicate, whether it came through an authorized path, and whether device / behavioral signals are abnormal; and you must retain raw logs for later audits and deductions.</p></div></details>
         <details class="qa"><summary>Self-check 3: A channel has a high IVT rate. What is the correct order of response?</summary><div class="qa-body"><p>① Scope the problem and bucket the traffic; ② freeze raw logs and evidence; ③ for high-risk paths with clear evidence, pause / downrank first and enable pre-bid filtering (where evidence is insufficient, cap spend and route to manual review); ④ cross-check with independent verification and MMP / retention data; ⑤ reconcile under the contract, deduct or refund, and feed invalid-traffic features back into lists and models; ⑥ after the channel remediates, retest at small volume and assess the impact on true incremental lift. Do not tamper with historical reports, and do not conclude from a single anomalous metric.</p></div></details>
+      </div>
+    </section>
+
+    <!-- ============================== M17 · Appendix D Glossary &amp; Formula Cheat Sheet ============================== -->
+    <section class="module" id="m17" data-mod="m17">
+      <div class="module-head">
+        <span class="mnum">A4</span>
+        <div>
+          <h2>Appendix D · Glossary &amp; Formula Cheat Sheet: The One Page to Keep Handy</h2>
+          <p class="sub">55 core terms (searchable, filterable by category), 16 formulas, and 10 commonly confused concept pairs — every entry links back to its chapter.</p>
+        </div>
+      </div>
+      <div class="goals"><span>Explain the core terms in one sentence</span><span>Write out the metric, auction, and statistics formulas and explain each symbol</span><span>Tell apart the 10 most commonly confused concept pairs at a glance</span><span>Use the cheat sheet as your final pass before a review or an important presentation</span></div>
+
+      <div class="card reveal">
+        <h3>1. Formula Cheat Sheet</h3>
+        <p class="lead-p">These are the formulas you will use throughout the book. Do not just memorize them: first work out what the numerator is, what the denominator is, and what the unit is — then learn the memory hooks below.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Metric / Relationship</th><th>Formula</th><th>Memory hook &amp; common pitfall</th><th>Module</th></tr></thead>
+            <tbody>
+              <tr><td><strong>CTR</strong></td><td><code>CTR = Clicks ÷ Impressions</code></td><td>As a percentage: 2% = 0.02; use the decimal when computing CPC / eCPM</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>CVR</strong></td><td><code>CVR = Conversions ÷ Clicks</code></td><td>The denominator is clicks, not impressions; multiply by CTR to get overall impression-to-conversion efficiency</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>CPM</strong></td><td><code>CPM = Spend ÷ Impressions × 1000</code></td><td>The price per thousand impressions; <code>Spend = CPM × Impressions ÷ 1000</code></td><td><a href="#m5">M05</a></td></tr>
+              <tr><td><strong>CPC</strong></td><td><code>CPC = Spend ÷ Clicks = CPM ÷ (CTR × 1000)</code></td><td>Use CTR as a decimal: CPM ¥20, CTR 2% → CPC = 20 ÷ 20 = ¥1.00</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>CPA</strong></td><td><code>CPA = Spend ÷ Conversions = CPM ÷ (CTR × CVR × 1000)</code></td><td>CPM ¥20, CTR 2%, CVR 5% → CPA = 20 ÷ 1 = ¥20</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>AOV</strong></td><td><code>AOV = Revenue ÷ Orders</code></td><td>Multiplied by CVR, it determines revenue per conversion; different AOVs mean different ROAS at the same CVR</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>ROAS</strong></td><td><code>ROAS = Attributed Revenue ÷ Ad Spend</code></td><td>How many yuan of <b>attributed</b> revenue each 1 yuan of spend brings in; not profit, and not incrementality</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>Break-even ROAS</strong></td><td><code>Break-even ROAS = 1 ÷ Gross Margin</code></td><td>A 40% gross margin → 2.5; below that, you lose money on every order on a gross-margin basis (before shipping, etc.)</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>iROAS</strong></td><td><code>iROAS = Incremental Revenue ÷ Ad Spend</code></td><td>Incremental revenue = treatment revenue − control revenue (the counterfactual without ads)</td><td><a href="#m8">M08</a></td></tr>
+              <tr><td><strong>Contribution margin (per 1,000 spend)</strong></td><td><code>Profit = Revenue × Margin − 1,000</code></td><td>Turn attributed revenue into gross profit, then subtract ad spend; “high ROAS” does not mean “profitable”</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>eCPM (CPM bid)</strong></td><td><code>eCPM = Bid<sub>CPM</sub></code></td><td>When bidding per thousand impressions, the bid itself is the eCPM</td><td><a href="#m5">M05</a></td></tr>
+              <tr><td><strong>eCPM (CPC bid)</strong></td><td><code>eCPM = Bid<sub>CPC</sub> × pCTR × 1000</code></td><td>Your click bid times predicted CTR; the higher the prediction, the stronger your competitiveness</td><td><a href="#m5">M05</a></td></tr>
+              <tr><td><strong>eCPM (oCPM / conversion bid)</strong></td><td><code>eCPM = Bid<sub>CPA</sub> × pCTR × pCVR × 1000</code></td><td>The core ad-ranking formula; miscalibrated pCTR / pCVR means you win the wrong auctions or lose the right ones</td><td><a href="#m3">M03</a> / <a href="#m5">M05</a></td></tr>
+              <tr><td><strong>Sample size and MDE</strong></td><td><code>n ∝ 1 ÷ MDE²</code></td><td>Halve the MDE → about ×4 the sample size; cut the MDE to 1/3 → about ×9</td><td><a href="#m14">A1</a></td></tr>
+              <tr><td><strong>Sample size for a two-proportion test (per arm)</strong></td><td><code>n ≈ [ z<sub>1−α/2</sub>·√(2p̄(1−p̄)) + z<sub>1−β</sub>·√(p₁(1−p₁) + p₂(1−p₂)) ]² ÷ (p₂ − p₁)²</code></td><td>Two-sided, equal split into two arms; p₂ = p₁ × (1 + relative lift), p̄ = (p₁ + p₂) ÷ 2</td><td><a href="#m14">A1</a></td></tr>
+              <tr><td><strong>Win rate and payment</strong></td><td><code>Win Rate = Wins ÷ Valid Bids</code></td><td>In a first-price auction, look at “win rate × clearing price × take rate”; in a second-price auction, winning only proves your bid was valid, not what you ultimately pay</td><td><a href="#m15">A2</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout info"><b class="t">The formula for “making money”</b>If you remember only one sentence, make it this: <strong>calculate break-even ROAS first, check your gross margin second, and look at ROAS last.</strong> A ROAS of 3.0 is only a slim profit at a 40% gross margin (break-even 2.5) and a clear loss at a 20% gross margin (break-even 5.0). Revisit <a href="#m6">Module 06's ROAS breakdown lab</a> and drag the gross-margin slider to see how the verdict flips.</div>
+      </div>
+
+      <div class="card reveal">
+        <h3>2. The 10 Most-Confused Concept Pairs</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Concept A vs B</th><th>The difference in one sentence</th><th>See</th></tr></thead>
+            <tbody>
+              <tr><td><strong>ROAS vs iROAS</strong></td><td>ROAS is revenue on the platform's attribution basis ÷ spend; iROAS is true incremental revenue from a controlled experiment ÷ spend. Good ROAS may simply mean the ad got credit for users who would have converted anyway.</td><td><a href="#m6">M06</a> / <a href="#m8">M08</a></td></tr>
+              <tr><td><strong>CPM vs eCPM</strong></td><td>CPM is the actual billed cost per thousand impressions; eCPM is the “expected value per thousand impressions” used for ranking, derived from bid × predicted click / conversion rate, and is not necessarily what you are actually charged.</td><td><a href="#m5">M05</a></td></tr>
+              <tr><td><strong>CTR vs CVR</strong></td><td>CTR is “how many people are willing to click”; CVR is “how many of those who click are willing to buy.” With high CTR + low CVR, first check whether the creative and the landing page match.</td><td><a href="#m6">M06</a></td></tr>
+              <tr><td><strong>First-price vs second-price</strong></td><td>In first-price you pay your own bid; in second-price you pay max(second-highest valid bid, reserve price) (subject to exchange rules). Bid shading matters more under first-price.</td><td><a href="#m15">A2</a></td></tr>
+              <tr><td><strong>Pixel vs Events API</strong></td><td>Pixel reports from the user's browser and is subject to blocking and consent; Events API reports from the server, which is more reliable but requires you to manage deduplication and parameters yourself. The two often share an <code>event_id</code>.</td><td><a href="#m9">M09</a></td></tr>
+              <tr><td><strong>ttclid vs event_id</strong></td><td><code>ttclid</code> links an ad click to later conversions (the click identifier); <code>event_id</code> identifies the event itself and is used for deduplication across browser and server. The former handles the “attribution chain,” the latter “event uniqueness.”</td><td><a href="#m9">M09</a></td></tr>
+              <tr><td><strong>Consent vs ATT</strong></td><td>Consent (e.g., TCF) governs consent for data use and tag loading on websites / in apps; ATT is iOS's App Tracking Transparency prompt. Both relate to tracking, but they are not the same mechanism.</td><td><a href="#m10">M10</a></td></tr>
+              <tr><td><strong>GIVT vs SIVT</strong></td><td>GIVT can usually be identified with lists and rules (bots, data-center traffic); SIVT disguises itself as real users and requires multiple signals and behavioral analysis (click farms, click injection, ad stacking).</td><td><a href="#m16">A3</a></td></tr>
+              <tr><td><strong>HMAC signature vs valid traffic</strong></td><td>A signature only proves the message was not tampered with and came from a party holding the key; it cannot prove the clicker is real or the conversion is genuine. Fraudulent traffic can carry a valid signature too.</td><td><a href="#m16">A3</a></td></tr>
+              <tr><td><strong>Statistical significance vs business significance</strong></td><td>p &lt; α only says the difference is “unlikely to be random noise”; the effect may be too small to act on. Look at the effect size and confidence interval, and at the real profit change they imply.</td><td><a href="#m14">A1</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="widget reveal" id="glossary">
+        <div class="widget-head"><span class="wi">📚</span><h3>Interactive quick reference: 55 terms — filter by category or search</h3><span class="hint">Search / category · every term links to its chapter</span></div>
+        <div class="widget-body">
+          <div class="gl-bar">
+            <div class="gl-search"><input id="glossary-q" type="search" placeholder="Search: ROAS, eCPM, ttclid, CTIT, SIVT…" autocomplete="off" aria-label="Search terms"></div>
+            <div class="gl-cats" id="glossary-cats" role="group" aria-label="Term categories">
+              <button type="button" data-cat="all" class="active">All <em>55</em></button>
+              <button type="button" data-cat="eco">Ecosystem &amp; Trading <em>10</em></button>
+              <button type="button" data-cat="bid">Auctions &amp; Billing <em>10</em></button>
+              <button type="button" data-cat="met">Metrics, Attribution &amp; Statistics <em>16</em></button>
+              <button type="button" data-cat="trk">Tracking &amp; Privacy <em>9</em></button>
+              <button type="button" data-cat="ivt">Anti-Fraud &amp; Traffic Quality <em>10</em></button>
+            </div>
+            <div class="gl-count" id="glossary-count" aria-live="polite">Showing 55 / 55 terms</div>
+          </div>
+          <div class="gl-grid" id="glossary-list"></div>
+          <div class="gl-empty" id="glossary-empty" hidden>No matching terms. Try a different keyword, or switch back to “All”.</div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>3. Make the Cheat Sheet Your Own</h3>
+        <p class="lead-p">The value of a cheat sheet isn't in having “seen” it — it's in being able to close it and explain it. These three exercises will show whether you truly know the material:</p>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">Exercise 1 · Feynman style</span><h4>Explain eCPM in 3 sentences</h4><p>What problem does it solve? What does each factor in the formula represent? Why isn't it the same as what you are actually charged? Explain it to someone who has never encountered advertising.</p></div>
+          <div class="mini"><span class="tag">Exercise 2 · Compare and contrast</span><h4>Give an example of each concept in a confusing pair</h4><p>Pick 3 of the 10 pairs above, invent a business scenario for each that “looks right but is actually wrong,” and point out which metric or signal you should look at instead.</p></div>
+          <div class="mini"><span class="tag">Exercise 3 · Work backward</span><h4>Work backward from CPA to the CTR and CVR you need</h4><p>Target CPA ≤ ¥20, AOV = ¥80, gross margin 40%, CPM = ¥15. What combination of CTR and CVR do you need at minimum to break even? Verify it in the <a href="#m6">ROAS breakdown lab</a>.</p></div>
+        </div>
+        <div class="callout tip"><b class="t">How to use this appendix</b>① After your first read-through of the book, use this page as a minefield sweep: for any term you can't explain, jump back to its chapter. ② Before an important presentation, review only the “Formula Cheat Sheet” and “Most-Confused Concepts” tables. ③ When you're making a real decision, run the numbers in each module's interactive lab before you trust them.</div>
+        <details class="qa"><summary>Self-check: Without looking, write the eCPM formula for oCPM / conversion bidding and explain each term.</summary><div class="qa-body"><p><code>eCPM = Bid<sub>CPA</sub> × pCTR × pCVR × 1000</code>. The bid is the amount the advertiser is willing to pay per conversion; pCTR is the model's predicted click probability and pCVR is the probability of the target conversion after a click. Multiplying the two gives the expected conversions per impression; multiply by 1000 and by the bid to express it as expected value per thousand impressions for ranking and bidding.</p></div></details>
+        <details class="qa"><summary>Self-check: Why is “this creative's CTR rose from 2% to 6%, so it must be better” wrong?</summary><div class="qa-body"><p>CTR measures only click intent; business results also depend on CVR, AOV, gross margin, and customer acquisition cost. A high CTR may come from exaggerated promises (leading to low CVR and high returns), or from fake clicks generated by click farms (check CTIT, retention, and device fingerprinting). The right call is to look at incremental profit / iROAS, not a single ratio.</p></div></details>
       </div>
     </section>
 

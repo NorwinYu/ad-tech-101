@@ -14,7 +14,7 @@
   /* ============================================================
      1. Global: scroll progress / sidebar highlighting / reveal / back to top
      ============================================================ */
-  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15', 'm16'];
+  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15', 'm16', 'm17'];
   const readSet = new Set();
   const PROGRESS_KEY = 'ad-tech-101-progress-v1';
   let lastActive = 'm1';
@@ -1750,6 +1750,102 @@
     window.addEventListener('afterprint', restore);
   })();
 
+  /* ============================================================
+     Appendix D · Glossary quick reference (search + category filter)
+     ============================================================ */
+  (function initGlossary() {
+    const root = id('glossary'); if (!root) return;
+    const G = [
+      ['DSP · Demand-Side Platform', 'Demand-Side Platform', 'eco', 'The buy-side platform that decides, in milliseconds, whether to bid and how much, and selects the creative, on behalf of advertisers.', '#m1', 'M01'],
+      ['SSP · Supply-Side Platform', 'Supply-Side Platform', 'eco', 'The publisher-side monetization platform that connects ad inventory to multiple demand sources, runs the auction, and manages inventory.', '#m1', 'M01'],
+      ['Ad Exchange', 'Ad Exchange', 'eco', 'The real-time trading venue connecting buyers and sellers, receiving BidRequests, collecting BidResponses, and picking a winner.', '#m15', 'A2'],
+      ['DMP · Data Management Platform', 'Data Management Platform', 'eco', 'A platform that aggregates and manages audience data and supplies audience segments for targeting and bidding (subject to privacy and consent constraints).', '#m1', 'M01'],
+      ['MMP · Mobile Measurement Partner', 'Mobile Measurement Partner', 'eco', 'A third party that attributes mobile app installs and downstream events, such as AppsFlyer, Adjust, and Singular.', '#m9', 'M09'],
+      ['CMP · Consent Management Platform', 'Consent Management Platform', 'eco', 'A system that collects and manages user consent and passes consent signals to tags and third parties.', '#m10', 'M10'],
+      ['OpenRTB', 'OpenRTB (IAB Tech Lab)', 'eco', 'The open real-time bidding specification maintained by IAB Tech Lab, describing an auction with BidRequest / BidResponse.', '#m15', 'A2'],
+      ['Header Bidding', 'Header Bidding', 'eco', 'A publisher lets multiple demand sources bid simultaneously in the page header (client-side or S2S), rather than going through a single ad server.', '#m15', 'A2'],
+      ['ads.txt / app-ads.txt', 'Authorized Digital Sellers', 'eco', 'A publicly posted list of authorized sellers on a publisher\'s domain, helping buyers identify unauthorized resale and domain spoofing.', '#m15', 'A2'],
+      ['schain · SupplyChain Object', 'SupplyChain Object', 'eco', 'The OpenRTB field that describes which intermediaries a request passed through, used for supply-chain transparency and verification.', '#m15', 'A2'],
+
+      ['CPM · Cost Per Mille', 'Cost Per Mille', 'bid', 'The ad cost per 1,000 impressions; also the pricing unit for price / bidfloor in OpenRTB.', '#m5', 'M05'],
+      ['CPC · Cost Per Click', 'Cost Per Click', 'bid', 'The cost per click; CPC = spend ÷ clicks = CPM ÷ (1000 × CTR).', '#m6', 'M06'],
+      ['CPA · Cost Per Acquisition / Action', 'Cost Per Acquisition / Action', 'bid', 'The cost per target conversion; CPA = spend ÷ conversions = CPM ÷ (1000 × CTR × CVR).', '#m6', 'M06'],
+      ['oCPM · Optimized CPM', 'Optimized CPM', 'bid', 'Bidding on an “optimized CPM” basis: bid to the conversion goal and pay per impression; eCPM = bid × pCTR × pCVR × 1000.', '#m5', 'M05'],
+      ['eCPM · Effective CPM', 'Effective CPM', 'bid', 'The “expected value per thousand impressions” used for ranking and bidding, derived from the bid and predicted click / conversion rates; it is not the amount actually billed.', '#m5', 'M05'],
+      ['bidfloor · Bid Floor', 'Bid Floor', 'bid', 'The lowest CPM the seller will accept; bids below the floor usually do not clear.', '#m15', 'A2'],
+      ['tmax · Maximum Auction Time', 'Maximum Auction Time', 'bid', 'The millisecond limit for an auction in an OpenRTB request; responses arriving after tmax are treated as no-bid.', '#m15', 'A2'],
+      ['First-Price Auction', 'First-Price Auction', 'bid', 'The winner pays its own bid; DSPs use bid shading to balance win rate against the cost of winning.', '#m15', 'A2'],
+      ['Second-Price Auction', 'Second-Price Auction', 'bid', 'The winner pays the greater of the second-highest valid bid and the reserve price; the exact clearing method varies by exchange.', '#m15', 'A2'],
+      ['Bid Shading', 'Bid Shading', 'bid', 'A DSP estimates the competitive price and shades its bid down to reduce the winner\'s curse and overpayment in first-price auctions.', '#m15', 'A2'],
+
+      ['CTR · Click-Through Rate', 'Click-Through Rate', 'met', 'Clicks ÷ impressions; measures how well the creative and placement attract clicks.', '#m6', 'M06'],
+      ['CVR · Conversion Rate', 'Conversion Rate', 'met', 'Conversions ÷ clicks; measures how well the landing page, price, and audience match convert clicks.', '#m6', 'M06'],
+      ['AOV · Average Order Value', 'Average Order Value', 'met', 'Revenue ÷ orders; a higher AOV increases the value of each conversion.', '#m6', 'M06'],
+      ['ROAS · Return on Ad Spend', 'Return on Ad Spend', 'met', 'Revenue attributed to ads ÷ ad spend; platform-reported ROAS may include organic conversions and is not the same as incremental return.', '#m6', 'M06'],
+      ['iROAS · Incremental ROAS', 'Incremental ROAS', 'met', 'Incremental revenue ÷ ad spend; can only be measured with a controlled experiment, a holdout, or a credible causal design.', '#m8', 'M08'],
+      ['Break-even ROAS', 'Break-even ROAS', 'met', 'The ROAS needed to cover the cost of goods, equal to 1 ÷ gross margin; for example, a 40% gross margin → break-even ROAS = 2.5.', '#m6', 'M06'],
+      ['LTV · Lifetime Value', 'Lifetime Value', 'met', 'The value (usually on a gross-margin basis) a user contributes over their entire lifetime, used to compare against acquisition cost.', '#m6', 'M06'],
+      ['CAC · Customer Acquisition Cost', 'Customer Acquisition Cost', 'met', 'The cost of acquiring one new paying user; often compared with LTV and considered alongside payback period.', '#m6', 'M06'],
+      ['Attribution Window', 'Attribution Window', 'met', 'How long after a click or impression a conversion still counts toward that ad touchpoint; longer windows usually capture more attributed conversions.', '#m8', 'M08'],
+      ['Last-click Attribution', 'Last-click Attribution', 'met', 'A model that gives all the credit to the last click before the conversion; simple, but it ignores earlier touchpoints.', '#m8', 'M08'],
+      ['Incrementality', 'Incrementality', 'met', 'The additional conversions an ad genuinely causes, rather than conversions that would have happened anyway; estimated with randomized controlled experiments and similar methods.', '#m8', 'M08'],
+      ['MMM · Marketing Mix Modeling', 'Marketing Mix Modeling', 'met', 'A statistical model that uses aggregated time-series data (including seasonality and macroeconomic factors) to estimate each channel\'s contribution, without user-level tracking.', '#m8', 'M08'],
+      ['p-value', 'p-value', 'met', 'The probability of seeing a difference at least this extreme if H₀ were true; it is not the probability that H₀ is true.', '#m14', 'A1'],
+      ['Statistical Power', '1 − β', 'met', 'The probability that an experiment correctly detects an effect that truly exists; commonly 80% or 90%.', '#m14', 'A1'],
+      ['MDE · Minimum Detectable Effect', 'Minimum Detectable Effect', 'met', 'The smallest lift reliably detectable given α, power, and sample size; sample size is inversely proportional to MDE squared.', '#m14', 'A1'],
+      ['SRM · Sample Ratio Mismatch', 'Sample Ratio Mismatch', 'met', 'The observed allocation ratio deviates significantly from the designed ratio (e.g., 50 / 50 designed but 53 / 47 observed), usually signaling a bug in assignment or tracking.', '#m14', 'A1'],
+
+      ['Pixel · Browser Pixel', 'Tracking Pixel', 'trk', 'Tracking code loaded on a web page that reports page events to the platform; on the browser side it is affected by iOS / Safari / consent settings.', '#m9', 'M09'],
+      ['Events API · Server-Side Events API', 'Events API / Conversions API', 'trk', 'An interface that sends events directly from your server to the platform; it often shares event_id with the browser Pixel for deduplication.', '#m9', 'M09'],
+      ['ttclid', 'TikTok Click ID', 'trk', 'The click identifier TikTok appends to the landing page URL to link an ad click to later conversions.', '#m9', 'M09'],
+      ['event_id · Event ID', 'Event ID', 'trk', 'A unique ID that identifies a single event (and supports deduplication); the same event sent by both Pixel and Events API should use the same value.', '#m9', 'M09'],
+      ['Consent · User Consent', 'Consent', 'trk', 'A user\'s permission for cookies, data use, or personalized ads; when consent is absent, related tags and data transfers should degrade or stop per policy.', '#m10', 'M10'],
+      ['TCF · Transparency and Consent Framework', 'Transparency and Consent Framework', 'trk', 'IAB Europe\'s consent-signal framework, commonly a TCF string, conveying consent purposes and scope to vendors.', '#m10', 'M10'],
+      ['ATT · App Tracking Transparency', 'App Tracking Transparency', 'trk', 'iOS\'s app-tracking authorization framework; if the user opts out, advertisers cannot access cross-app identifiers such as the IDFA.', '#m10', 'M10'],
+      ['SKAdNetwork / SKAN', 'StoreKit Ad Network', 'trk', 'Apple\'s privacy-preserving attribution framework: it does not expose user identifiers directly, using privacy-thresholded postbacks and aggregated reports to measure installs and conversions.', '#m10', 'M10'],
+      ['ITP · Intelligent Tracking Prevention', 'Intelligent Tracking Prevention', 'trk', 'Safari\'s anti-tracking mechanism, which restricts third-party cookies and the lifetime of script-written cookies, affecting web attribution.', '#m10', 'M10'],
+
+      ['IVT · Invalid Traffic', 'Invalid Traffic', 'ivt', 'Traffic that should not be billed or should be filtered / discounted, including general invalid traffic (GIVT) and sophisticated invalid traffic (SIVT).', '#m16', 'A3'],
+      ['GIVT · General Invalid Traffic', 'General Invalid Traffic', 'ivt', 'Invalid traffic usually identifiable from lists and rules, such as known bots, data-center bulk requests, and some proxy traffic.', '#m16', 'A3'],
+      ['SIVT · Sophisticated Invalid Traffic', 'Sophisticated Invalid Traffic', 'ivt', 'Invalid traffic disguised as real users that requires multiple signals and behavioral / device analysis, such as click farms, click injection, and ad stacking.', '#m16', 'A3'],
+      ['CTIT · Click-to-Install Time', 'Click-to-Install Time', 'ivt', 'The interval between click and install; click injection often shows extremely short CTIT, while click farms may cluster CTIT around a few tens of seconds.', '#m16', 'A3'],
+      ['Viewability', 'Viewability', 'ivt', 'Whether an ad actually enters the user\'s viewport; common MRC standards are 50% of pixels visible for ≥1 second for display and ≥2 seconds for video (check the latest definition).', '#m16', 'A3'],
+      ['HMAC Signature', 'Hash-based Message Authentication Code', 'ivt', 'A message authentication code generated from callback parameters with a shared secret, verifying integrity and origin; it does not prove the clicker is real or the conversion valid.', '#m16', 'A3'],
+      ['Replay Attack', 'Replay Attack', 'ivt', 'Intercepting and resending a valid request or callback to double-bill / double-count; defend with nonces, timestamp windows, and event_id idempotency.', '#m16', 'A3'],
+      ['Click Injection', 'Click Injection', 'ivt', 'An Android fraud that listens for the install broadcast and fabricates a “last click” just before install, stealing organic or other-channel attribution.', '#m16', 'A3'],
+      ['Click Flooding', 'Click Flooding', 'ivt', 'Flooding many clicks just before a conversion to push other channels out of last-click credit; shows up as abnormal click counts concentrated in a short window.', '#m16', 'A3'],
+      ['Ad Stacking', 'Ad Stacking', 'ivt', 'Overlapping or hiding multiple ads in invisible pixels while reporting multiple impressions; signals include very low viewability and concurrent multi-placement impressions on one device.', '#m16', 'A3']
+    ];
+    const input = id('glossary-q'), list = id('glossary-list'), cats = id('glossary-cats'), empty = id('glossary-empty'), count = id('glossary-count');
+    let cat = 'all';
+    const GESC = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const CAT_LABEL = { all: 'All', eco: 'Ecosystem & Trading', bid: 'Auctions & Billing', met: 'Metrics, Attribution & Statistics', trk: 'Tracking & Privacy', ivt: 'Anti-Fraud & Traffic Quality' };
+    $$('#glossary-cats button').forEach(b => {
+      const c = b.dataset.cat, n = c === 'all' ? G.length : G.filter(g => g[2] === c).length;
+      const em = b.querySelector('em'); if (em) em.textContent = n;
+    });
+    function render() {
+      const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const rows = G.filter(g => {
+        if (cat !== 'all' && g[2] !== cat) return false;
+        const hay = (g[0] + ' ' + g[1] + ' ' + g[3]).toLowerCase();
+        return terms.every(t => hay.indexOf(t) !== -1);
+      });
+      list.innerHTML = rows.map(g =>
+        '<article class="gl-card" data-cat="' + g[2] + '"><div class="gl-head"><b>' + GESC(g[0]) + '</b><span>' + GESC(g[1]) + '</span></div><p>' + GESC(g[3]) + '</p><a class="gl-ref" href="' + g[4] + '" title="Jump to ' + g[5] + '">' + g[5] + ' →</a></article>'
+      ).join('');
+      empty.hidden = rows.length > 0;
+      count.textContent = 'Showing ' + rows.length + ' / ' + G.length + ' terms' + (cat === 'all' ? '' : ' · ' + CAT_LABEL[cat]);
+    }
+    $$('#glossary-cats button').forEach(b => b.addEventListener('click', () => {
+      cat = b.dataset.cat;
+      $$('#glossary-cats button').forEach(x => x.classList.toggle('active', x === b));
+      render();
+    }));
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', e => { if (e.key === 'Escape') { input.value = ''; render(); } });
+    render();
+  })();
   // initial UI state
   updateProgressUI();
 })();

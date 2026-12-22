@@ -1109,6 +1109,8 @@ h3[id^="toc-"], h4[id^="toc-"] { scroll-margin-top: 84px; }
   html, body { background:#fff !important; }
   body { font-size:10.5pt; color:#111827; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
   .topbar, .sidebar, #toTop, .lang-switch, .print-trigger, .chapter-toc, .hero-cta, .top-cta { display:none !important; }
+  .reveal { opacity:1 !important; transform:none !important; transition:none !important; }
+  *, *::before, *::after { animation:none !important; transition:none !important; }
   .shell { display:block; max-width:none; margin:0; padding:0; }
   main { display:block; padding:0; }
   .hero { margin:0 0 14mm; padding:20mm 12mm !important; border-radius:7mm; break-inside:avoid; page-break-inside:avoid; box-shadow:none; }
@@ -1156,4 +1158,45 @@ h3[id^="toc-"], h4[id^="toc-"] { scroll-margin-top: 84px; }
   .quiz-review { border:1px solid #cbd5e1; }
   .qr-item { border:1px solid #e2e8f0; }
   .qr-list { max-height:none; overflow:visible; }
+}
+
+/* ---------- Appendix D · glossary & formula quick reference ---------- */
+.gl-bar { display:flex; flex-direction:column; gap:8px; margin-bottom:12px; }
+.gl-search { position:relative; }
+.gl-search::before { content:"🔍"; position:absolute; left:11px; top:50%; transform:translateY(-50%); font-size:12px; opacity:.55; pointer-events:none; }
+#glossary-q { width:100%; font:500 13px var(--sans); color:var(--ink); background:#fff; border:1px solid var(--line-2); border-radius:11px; padding:9px 12px 9px 33px; outline:none; transition:border-color .15s, box-shadow .15s; -webkit-appearance:none; }
+#glossary-q:focus { border-color:var(--indigo-2); box-shadow:0 0 0 3px rgba(99,102,241,.13); }
+.gl-cats { display:flex; flex-wrap:wrap; gap:6px; }
+.gl-cats button { border:1px solid var(--line-2); background:#fff; color:var(--ink-2); font:700 11.5px var(--sans); padding:5px 10px; border-radius:99px; cursor:pointer; transition:background .15s, color .15s, border-color .15s; white-space:nowrap; }
+.gl-cats button em { font-style:normal; font-family:var(--mono); font-size:10px; opacity:.65; margin-left:2px; }
+.gl-cats button:hover { border-color:#b9bdf8; }
+.gl-cats button.active { background:var(--ink); border-color:var(--ink); color:#fff; }
+.gl-cats button:focus-visible { outline:2px solid var(--indigo-2); outline-offset:2px; }
+.gl-count { font-size:11px; color:var(--muted); font-weight:600; }
+.gl-grid { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:8px; }
+.gl-card { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:12px; background:#fcfcfa; padding:10px 12px; min-width:0; transition:border-color .15s, box-shadow .15s; }
+.gl-card:hover { border-color:#c7cbf9; box-shadow:0 4px 14px -10px rgba(16,24,40,.25); }
+.gl-head { display:flex; flex-wrap:wrap; align-items:baseline; gap:3px 7px; }
+.gl-head b { font-size:12.5px; color:var(--ink); font-weight:800; }
+.gl-head span { font-family:var(--mono); font-size:10px; color:var(--muted); font-weight:600; }
+.gl-card p { margin:5px 0 8px; font-size:11.8px; line-height:1.65; color:var(--muted); flex:1; }
+.gl-ref { align-self:flex-start; font:700 10.5px var(--mono); color:var(--indigo); background:var(--indigo-soft); border-radius:99px; padding:2px 8px; }
+.gl-ref:hover { background:#e0e3ff; text-decoration:none; }
+.gl-empty { text-align:center; padding:24px 12px; color:var(--muted); font-size:12.5px; background:#fbfaf7; border:1px dashed var(--line-2); border-radius:12px; }
+@media (max-width: 640px) { .gl-grid { grid-template-columns:1fr; } }
+@media print {
+  .gl-grid { grid-template-columns:1fr 1fr; }
+  .gl-card { break-inside:avoid; page-break-inside:avoid; }
+  .gl-cats, .gl-search, .gl-count, .gl-empty { display:none !important; }
+}
+
+/* Print: interactive widgets become a compact note; full lab content stays in the web edition */
+@media print {
+  .widget { display:block !important; border:1px dashed #cbd5e1 !important; border-radius:10px !important; padding:10px 12px !important; margin:12px 0 !important; break-inside:avoid !important; page-break-inside:avoid !important; background:#fbfaf7 !important; box-shadow:none !important; }
+  .widget .widget-head { display:flex !important; flex-wrap:wrap; align-items:baseline; gap:6px; margin:0 !important; padding:0 !important; border:0 !important; background:none !important; }
+  .widget .widget-head h3 { font-size:11pt !important; color:#111827 !important; margin:0 !important; }
+  .widget .widget-head .hint { display:none !important; }
+  .widget .widget-head::after { content:"（互动实验 · 请在网页版体验）"; font-size:8.5pt; color:#64748b; font-weight:600; font-family:var(--sans); }
+  html[lang="en"] .widget .widget-head::after { content:" (Interactive lab — available in the web edition)"; }
+  .widget-body { display:none !important; }
 }

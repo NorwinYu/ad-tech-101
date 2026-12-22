@@ -14,7 +14,7 @@
   /* ============================================================
      1. 全局：滚动进度 / 侧栏高亮 / reveal / 回顶
      ============================================================ */
-  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15', 'm16'];
+  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15', 'm16', 'm17'];
   const readSet = new Set();
   const PROGRESS_KEY = 'ad-tech-101-progress-v1';
   let lastActive = 'm1';
@@ -1749,6 +1749,103 @@
     triggers.forEach(b => b.addEventListener('click', () => { openAll(); window.print(); }));
     window.addEventListener('beforeprint', openAll);
     window.addEventListener('afterprint', restore);
+  })();
+
+  /* ============================================================
+     附录 D · 术语表速查（搜索 + 分类）
+     ============================================================ */
+  (function initGlossary() {
+    const root = id('glossary'); if (!root) return;
+    const G = [
+      ['DSP · 需求方平台', 'Demand-Side Platform', 'eco', '代表广告主在毫秒内决定是否出价、出多少并选择素材的买方平台。', '#m1', 'M01'],
+      ['SSP · 供给方平台', 'Supply-Side Platform', 'eco', '媒体侧的变现技术平台，把广告位接入多个需求源、组织竞价并管理库存。', '#m1', 'M01'],
+      ['Ad Exchange · 广告交易所', 'Ad Exchange', 'eco', '连接买方与卖方的实时交易场所，接收 BidRequest、收集 BidResponse 并选胜。', '#m15', 'A2'],
+      ['DMP · 数据管理平台', 'Data Management Platform', 'eco', '聚合与管理受众数据、为定向与竞价提供人群标签的平台（受隐私与同意约束）。', '#m1', 'M01'],
+      ['MMP · 移动测量合作伙伴', 'Mobile Measurement Partner', 'eco', '归因移动 App 安装与后链路事件的第三方，如 AppsFlyer、Adjust、Singular 等。', '#m9', 'M09'],
+      ['CMP · 同意管理平台', 'Consent Management Platform', 'eco', '收集并管理用户同意，向标签与第三方传递同意信号的系统。', '#m10', 'M10'],
+      ['OpenRTB', 'OpenRTB (IAB Tech Lab)', 'eco', 'IAB Tech Lab 维护的实时竞价开放规范，用 BidRequest / BidResponse 描述一次竞价。', '#m15', 'A2'],
+      ['Header Bidding · 头部竞价', 'Header Bidding', 'eco', '媒体在页面头部同时让多个需求源竞价（浏览器端或 S2S），而不是只走一个广告服务器。', '#m15', 'A2'],
+      ['ads.txt / app-ads.txt', 'Authorized Digital Sellers', 'eco', '媒体在域名上公开授权的卖方清单，帮助买方识别未授权转售与域名欺骗。', '#m15', 'A2'],
+      ['schain · 供应链对象', 'SupplyChain Object', 'eco', 'OpenRTB 中描述一次请求经过哪些中间商的字段，用于供给链透明与验证。', '#m15', 'A2'],
+
+      ['CPM · 千次曝光成本', 'Cost Per Mille', 'bid', '每 1,000 次曝光的广告成本，也是 OpenRTB 中 price / bidfloor 的计价单位。', '#m5', 'M05'],
+      ['CPC · 单次点击成本', 'Cost Per Click', 'bid', '每次点击的成本；CPC = 花费 ÷ 点击 = CPM ÷（1000 × CTR）。', '#m6', 'M06'],
+      ['CPA · 单次转化成本', 'Cost Per Acquisition / Action', 'bid', '每次目标转化的成本；CPA = 花费 ÷ 转化 = CPM ÷（1000 × CTR × CVR）。', '#m6', 'M06'],
+      ['oCPM · 目标转化出价', 'Optimized CPM', 'bid', '以“优化后的千次曝光成本”出价：按转化目标竞价、按曝光计费；eCPM = 出价 × pCTR × pCVR × 1000。', '#m5', 'M05'],
+      ['eCPM · 有效千次曝光价值', 'Effective CPM', 'bid', '用于排序与竞价的“预期千次曝光价值”，由出价与预估点击 / 转化率换算而来，不等于实际计费金额。', '#m5', 'M05'],
+      ['bidfloor · 底价', 'Bid Floor', 'bid', '卖方愿意接受的最低 CPM；低于底价的出价通常不会成交。', '#m15', 'A2'],
+      ['tmax · 竞价时限', 'Maximum Auction Time', 'bid', 'OpenRTB 请求中允许竞价的毫秒上限；晚于 tmax 到达的响应视为无出价。', '#m15', 'A2'],
+      ['第一价格拍卖', 'First-price Auction', 'bid', '赢家支付自己的出价；DSP 需要通过 bid shading 平衡赢率与支付成本。', '#m15', 'A2'],
+      ['第二价格拍卖', 'Second-price Auction', 'bid', '赢家支付第二高有效出价与底价中的较大值；具体清算方式因交易所而异。', '#m15', 'A2'],
+      ['Bid Shading · 出价阴影', 'Bid Shading', 'bid', 'DSP 预估竞争价格并适度压低出价，以减少第一价格拍卖中的“赢家诅咒”与过度支付。', '#m15', 'A2'],
+
+      ['CTR · 点击率', 'Click-Through Rate', 'met', '点击 ÷ 曝光；衡量素材与版位吸引点击的能力。', '#m6', 'M06'],
+      ['CVR · 转化率', 'Conversion Rate', 'met', '转化 ÷ 点击；衡量点击之后的落地页、价格、受众匹配等承接能力。', '#m6', 'M06'],
+      ['AOV · 客单价', 'Average Order Value', 'met', '收入 ÷ 订单数；客单价提高会放大每次转化的价值。', '#m6', 'M06'],
+      ['ROAS · 广告支出回报', 'Return on Ad Spend', 'met', '归因到广告的收入 ÷ 广告花费；平台报表口径的 ROAS 可能把自然转化算进来，不等于增量回报。', '#m6', 'M06'],
+      ['iROAS · 增量支出回报', 'Incremental ROAS', 'met', '增量收入 ÷ 广告花费；只能通过对照实验、holdout 或可信的因果设计测量。', '#m8', 'M08'],
+      ['保本 ROAS', 'Break-even ROAS', 'met', '覆盖商品成本所需的 ROAS，等于 1 ÷ 毛利率；例如毛利率 40% → 保本 ROAS = 2.5。', '#m6', 'M06'],
+      ['LTV · 用户生命周期价值', 'Lifetime Value', 'met', '一个用户在整个生命周期内贡献的（通常是毛利口径的）价值，用来与获客成本对比。', '#m6', 'M06'],
+      ['CAC · 获客成本', 'Customer Acquisition Cost', 'met', '获得一个新付费用户所需的成本；常与 LTV 对比，并结合回收期一起看。', '#m6', 'M06'],
+      ['Attribution Window · 归因窗口', 'Attribution Window', 'met', '点击或曝光后多久之内发生的转化才计入某次广告触点；窗口越长，归因到的转化通常越多。', '#m8', 'M08'],
+      ['Last-click · 末次点击归因', 'Last-click Attribution', 'met', '把全部功劳给转化前最后一次点击的模型；简单但忽略前序触点。', '#m8', 'M08'],
+      ['Incrementality · 增量', 'Incrementality', 'met', '广告真正带来的额外转化，而不是本来就会发生的转化；靠随机对照实验等方法估计。', '#m8', 'M08'],
+      ['MMM · 营销组合模型', 'Marketing Mix Modeling', 'met', '用聚合时间序列数据（含季节、宏观因素）估计各渠道贡献的统计模型，不依赖用户级追踪。', '#m8', 'M08'],
+      ['p-value · p 值', 'p-value', 'met', '在 H₀ 为真的前提下，出现当前或更极端差异的概率；不是“H₀ 为真的概率”。', '#m14', 'A1'],
+      ['Statistical Power · 统计功效', '1 − β', 'met', '真实存在效应时，实验能正确检测到它的概率；常用 80% 或 90%。', '#m14', 'A1'],
+      ['MDE · 最小可检测效应', 'Minimum Detectable Effect', 'met', '在给定 α、功效与样本量下能够可靠检出的最小提升；样本量与 MDE 的平方成反比。', '#m14', 'A1'],
+      ['SRM · 样本比例失衡', 'Sample Ratio Mismatch', 'met', '实际分流比例显著偏离设计比例（如应为 50 / 50 却观察到 53 / 47），通常提示分流或埋点有 bug。', '#m14', 'A1'],
+
+      ['Pixel · 浏览器像素', 'Tracking Pixel', 'trk', '加载在网页中的跟踪代码，向平台上报页面事件；在浏览器端受 iOS / Safari / 同意设置等影响。', '#m9', 'M09'],
+      ['Events API · 服务端事件 API', 'Events API / Conversions API', 'trk', '从服务器直接上报事件到平台的接口；与浏览器 Pixel 常共用 event_id 去重。', '#m9', 'M09'],
+      ['ttclid', 'TikTok Click ID', 'trk', 'TikTok 加在落地页 URL 上的点击标识，用来把广告点击与后续转化关联起来。', '#m9', 'M09'],
+      ['event_id · 事件唯一标识', 'Event ID', 'trk', '区分一次事件（以及去重）的唯一 ID；同一事件由 Pixel 与 Events API 双报时应保持一致。', '#m9', 'M09'],
+      ['Consent · 用户同意', 'Consent', 'trk', '用户对 Cookie、数据使用或个性化广告的授权；未同意时应按政策降级或停止相关标签与数据传输。', '#m10', 'M10'],
+      ['TCF · 透明与同意框架', 'Transparency and Consent Framework', 'trk', 'IAB Europe 的同意信号框架，常见为 TCF 字符串，向供应商传递同意目的与范围。', '#m10', 'M10'],
+      ['ATT · 应用跟踪透明度', 'App Tracking Transparency', 'trk', 'iOS 的 App 跟踪授权框架；用户拒绝后，广告主无法获取 IDFA 等跨 App 追踪标识。', '#m10', 'M10'],
+      ['SKAdNetwork / SKAN', 'StoreKit Ad Network', 'trk', 'Apple 的隐私保护归因框架：不直接暴露用户标识，用带隐私阈值的回传与聚合报告衡量安装与转化。', '#m10', 'M10'],
+      ['ITP · 智能防跟踪', 'Intelligent Tracking Prevention', 'trk', 'Safari 的防跟踪机制，会限制第三方 Cookie 与脚本可写入 Cookie 的生存期，影响网页归因。', '#m10', 'M10'],
+
+      ['IVT · 无效流量', 'Invalid Traffic', 'ivt', '不应计入计费或应被过滤 / 折价的流量，包括一般无效流量（GIVT）与复杂无效流量（SIVT）。', '#m16', 'A3'],
+      ['GIVT · 一般无效流量', 'General Invalid Traffic', 'ivt', '通常可用名单与规则识别的无效流量，如已知爬虫、数据中心批量请求、部分代理流量。', '#m16', 'A3'],
+      ['SIVT · 复杂无效流量', 'Sophisticated Invalid Traffic', 'ivt', '伪装成真实用户、需要多信号与行为 / 设备分析识别的无效流量，如点击农场、点击注入、广告堆叠。', '#m16', 'A3'],
+      ['CTIT · 点击到安装时间', 'Click-to-Install Time', 'ivt', '点击与安装之间的时间间隔；点击注入常表现为极短 CTIT，点击农场可能把 CTIT 集中在几十秒区间。', '#m16', 'A3'],
+      ['Viewability · 可见性', 'Viewability', 'ivt', '广告是否真的进入用户视口；常见 MRC 标准为展示广告 50% 像素可见 ≥1 秒、视频 ≥2 秒（以最新口径为准）。', '#m16', 'A3'],
+      ['HMAC 签名', 'Hash-based Message Authentication Code', 'ivt', '用共享密钥对回调参数生成的消息认证码，验证完整性与来源；不证明点击者是真人与转化有效。', '#m16', 'A3'],
+      ['Replay Attack · 重放攻击', 'Replay Attack', 'ivt', '截获并重复发送合法请求或回调以重复计费 / 计数；用 nonce、时间戳窗口与 event_id 幂等防御。', '#m16', 'A3'],
+      ['Click Injection · 点击注入', 'Click Injection', 'ivt', 'Android 上监听安装广播并在安装前伪造“最后点击”，窃取自然量或其它渠道归因的作弊手法。', '#m16', 'A3'],
+      ['Click Flooding · 点击洪水', 'Click Flooding', 'ivt', '在转化前密集发送大量点击，以挤掉其它渠道的末次点击归因；表现为异常点击次数与短窗口集中。', '#m16', 'A3'],
+      ['Ad Stacking · 广告堆叠', 'Ad Stacking', 'ivt', '把多个广告重叠或藏进不可见像素，却上报多次曝光；信号包括极低可见性与单设备并发多版位曝光。', '#m16', 'A3']
+    ];
+    const input = id('glossary-q'), list = id('glossary-list'), cats = id('glossary-cats'), empty = id('glossary-empty'), count = id('glossary-count');
+    let cat = 'all';
+    const GESC = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const CAT_LABEL = { all: '全部', eco: '生态与交易', bid: '竞价与计费', met: '指标、归因与统计', trk: '埋点与隐私', ivt: '反作弊与流量质量' };
+    $$('#glossary-cats button').forEach(b => {
+      const c = b.dataset.cat, n = c === 'all' ? G.length : G.filter(g => g[2] === c).length;
+      const em = b.querySelector('em'); if (em) em.textContent = n;
+    });
+    function render() {
+      const terms = input.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      const rows = G.filter(g => {
+        if (cat !== 'all' && g[2] !== cat) return false;
+        const hay = (g[0] + ' ' + g[1] + ' ' + g[3]).toLowerCase();
+        return terms.every(t => hay.indexOf(t) !== -1);
+      });
+      list.innerHTML = rows.map(g =>
+        '<article class="gl-card" data-cat="' + g[2] + '"><div class="gl-head"><b>' + GESC(g[0]) + '</b><span>' + GESC(g[1]) + '</span></div><p>' + GESC(g[3]) + '</p><a class="gl-ref" href="' + g[4] + '" title="跳转到 ' + g[5] + '">' + g[5] + ' →</a></article>'
+      ).join('');
+      empty.hidden = rows.length > 0;
+      count.textContent = '显示 ' + rows.length + ' / ' + G.length + ' 个术语' + (cat === 'all' ? '' : ' · ' + CAT_LABEL[cat]);
+    }
+    $$('#glossary-cats button').forEach(b => b.addEventListener('click', () => {
+      cat = b.dataset.cat;
+      $$('#glossary-cats button').forEach(x => x.classList.toggle('active', x === b));
+      render();
+    }));
+    input.addEventListener('input', render);
+    input.addEventListener('keydown', e => { if (e.key === 'Escape') { input.value = ''; render(); } });
+    render();
   })();
 
   // initial UI state
