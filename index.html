@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>广告技术 101 · 互动教程 | 从投放、竞价到归因与埋点</title>
-<meta name="description" content="写给初学者和工程师的广告业务互动教程：13 个模块 + 实验设计附录、可动手的竞价/指标/归因/埋点实验，以及完整的广告系统投放动画，从 0 看懂一次广告投放。">
+<meta name="description" content="写给初学者和工程师的广告业务互动教程：13 个模块 + 2 个附录（实验设计统计、程序化 OpenRTB）、可动手的竞价/指标/归因/埋点实验，以及完整的广告系统投放动画，从 0 看懂一次广告投放。">
 <meta name="theme-color" content="#141a3a">
 <link rel="alternate" hreflang="en" href="en/index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' font-weight='800' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
   <div class="top-progress">
     <span class="tptext">学习进度</span>
     <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="readbar"></div></div>
-    <span id="progtext">0 / 14</span>
+    <span id="progtext">0 / 15</span>
   </div>
   <a class="lang-switch" href="en/index.html" hreflang="en" lang="en" title="Switch to English">EN</a>
   <a class="top-cta" href="#m13">结业测验</a>
@@ -25,7 +25,7 @@
 
 <div class="shell">
   <aside class="sidebar" aria-label="模块导航">
-    <p class="side-title">13 个模块 + 附录</p>
+    <p class="side-title">13 个模块 + 2 附录</p>
     <div class="side-search"><input id="search-input" type="search" placeholder="搜索：eCPM、ttclid、归因…" autocomplete="off" aria-label="搜索知识点"><div id="search-results" class="search-results" hidden></div></div>
     <nav class="side-nav" id="sidenav">
       <a class="side-link" href="#m1" data-mod="m1"><span class="n">01</span>广告生态地图<span class="dot"></span></a>
@@ -42,6 +42,7 @@
       <a class="side-link" href="#m12" data-mod="m12"><span class="n">12</span>TikTok 产品与术语<span class="dot"></span></a>
       <a class="side-link" href="#m13" data-mod="m13"><span class="n">13</span>结业测验<span class="dot"></span></a>
       <a class="side-link" href="#m14" data-mod="m14"><span class="n">A1</span>附录 · 实验设计与统计<span class="dot"></span></a>
+      <a class="side-link" href="#m15" data-mod="m15"><span class="n">A2</span>附录 · 程序化与 OpenRTB<span class="dot"></span></a>
     </nav>
     <p class="side-foot">广告技术是“业务 × 数据 × 工程”的交汇处。<br>这页教程不依赖任何外部库，所有交互都可以本地运行。<br><a href="#" id="resume-link" style="display:none;font-weight:700;color:var(--indigo)"></a></p>
   </aside>
@@ -55,7 +56,7 @@
           <h1>从“投一条广告”到<br><em>算清每一笔账</em></h1>
           <p class="lead">写给初学者和后端工程师的广告业务系统课：不讲玄学，用 13 个模块、可动手的小实验和一段完整的广告系统动画，把一次广告投放从创建、审核、竞价、展示到归因、计费与排障——每个流程都走通讲透。</p>
           <div class="hero-meta">
-            <span>🧩 13 个模块 + 附录</span><span>⏱️ 约 2.5 小时</span><span>🎬 广告系统全流程动画</span><span>🎛️ 10+ 互动实验</span><span>📝 10 题结业测验</span><span>📦 零依赖 · 可离线</span>
+            <span>🧩 13 个模块 + 2 附录</span><span>⏱️ 约 3 小时</span><span>🎬 广告系统全流程动画</span><span>🎛️ 10+ 互动实验</span><span>📝 10 题结业测验</span><span>📦 零依赖 · 可离线</span>
           </div>
           <div class="hero-cta">
             <a class="btn-primary-hero" href="#m1">开始学习 ↓</a>
@@ -1901,6 +1902,238 @@
           <li><strong>决策与记录：</strong>上线 / 推广 / 回滚；记录假设、设计、结果与局限，作为下一次实验的基线。</li>
         </ol>
         <div class="callout info" style="margin-bottom:0"><b class="t">回到广告</b>这个框架正是模块 08 增量实验室的理论基础：它也是为什么一个只报 ROAS 的平台，可能把自然转化的功劳算给了广告。要判断“是不是广告带来的”，先做对实验，再谈数字。</div>
+      </div>
+    </section>
+
+    <!-- ============================== M15 · 附录 B 程序化广告与 OpenRTB ============================== -->
+    <section class="module" id="m15" data-mod="m15">
+      <div class="module-head">
+        <span class="mnum">A2</span>
+        <div>
+          <h2>附录 B · 程序化广告与 OpenRTB：毫秒之间的买卖</h2>
+          <p class="sub">从一次 BidRequest 到成交与计费：协议对象、竞价机制、延迟预算、交易方式与供给链验证。</p>
+        </div>
+      </div>
+      <div class="goals"><span>画出 RTB 的 6 步时序</span><span>读懂 BidRequest / BidResponse 的关键字段</span><span>区分第一 / 第二价格、底价与交易方式</span><span>理解延迟、同意信号与 ads.txt / schain 的作用</span></div>
+
+      <div class="card reveal">
+        <p class="lead-p">模块 03 的“150 毫秒”发生在像 TikTok 这样的<strong>封闭平台内部</strong>：需求方、库存与数据在同一套系统里。开放互联网则不同——同一篇新闻网页的广告位，可能同时由多家广告网络、DSP 和交易平台竞争。让这些互不相识的系统用同一种语言在毫秒内完成买卖的，就是 <strong>OpenRTB</strong>（IAB Tech Lab 维护的开放实时竞价规范，目前广泛使用的是 2.x 系列，具体字段以官方最新版本为准）。</p>
+        <div class="callout info"><b class="t">先记住一个边界</b>OpenRTB 管的是<strong>每一次广告曝光机会的实时买卖</strong>（delivery-side），不是广告主平时用来建计划、改预算、拉报表的 <strong>Management API</strong>（如各平台的 Ads API）。前者像交易所的撮合协议，后者像券商的下单后台；两者常被统称为“广告 API”，但解决的问题完全不同。</div>
+        <h3>1. 先看全景：程序化生态里的角色</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>角色</th><th>代表买方还是卖方</th><th>在 RTB 里做什么</th></tr></thead>
+            <tbody>
+              <tr><td><strong>媒体 / 开发者</strong>（Publisher / App）</td><td>卖方</td><td>在网页或 App 中留出广告位；通过 Ad Server / SSP 接入程序化需求；希望库存变现效率高、体验不被破坏</td></tr>
+              <tr><td><strong>SSP / Ad Exchange</strong></td><td>卖方技术平台</td><td>把广告位变成 BidRequest 广播出去，收集 BidResponse，做校验、选胜与结算；有的 SSP 自身就是交易所</td></tr>
+              <tr><td><strong>DSP</strong></td><td>买方技术平台</td><td>代表广告主在毫秒内决定“是否出价、出多少、投什么素材”；连接 DMP / 数据、预算、频控与预估模型</td></tr>
+              <tr><td><strong>广告主 / 代理 / 交易台</strong></td><td>买方</td><td>设定目标、预算、受众、品牌安全与 KPI；在 DSP 上配置策略并复盘</td></tr>
+              <tr><td><strong>数据与身份</strong>（DMP、CDP、身份图谱、Clean Room）</td><td>两侧均可能</td><td>为定向与频控提供人群与信号；在同意与隐私约束下决定哪些数据可以进入竞价</td></tr>
+              <tr><td><strong>验证 / 品牌安全 / 测量方</strong></td><td>第三方</td><td>测量可见性（viewability）与无效流量（IVT）；提供品牌安全与语境分类；做独立归因与验证</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>一次 RTB 的 6 步时序</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>步</th><th>发生什么</th><th>关键点</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>用户打开页面 / App，广告位请求填充；页面或 Ad Server 把请求交给 SSP / Exchange</td><td>页面 URL、版位、尺寸、用户与设备信息被整理成库存信号</td></tr>
+              <tr><td>2</td><td>Exchange 组装 <strong>BidRequest</strong>，在 t = 0 时刻<strong>同时</strong>发给多家 DSP</td><td>携带 <code>imp</code>、<code>site</code>/<code>app</code>、<code>device</code>、<code>user</code>、<code>tmax</code>、<code>cur</code>、<code>regs</code> 等</td></tr>
+              <tr><td>3</td><td>各 DSP 在 <strong>tmax</strong> 内<strong>并行</strong>决策：是否出价、出多少、给什么素材</td><td>超时 = 没有出价（no-bid）；不投本身也是一种决策</td></tr>
+              <tr><td>4</td><td>Exchange 收齐响应后校验并选胜：底价、格式 / 尺寸、类目屏蔽、<code>dealid</code> 等，按拍卖规则确定成交价</td><td>晚于 tmax 到达的响应不参与本次竞价</td></tr>
+              <tr><td>5</td><td>返回素材并渲染；对赢家发 Win 通知（<code>nurl</code>），对未中标者可发 Loss 通知（<code>lurl</code>）</td><td>Win / Loss 通知是 DSP 校准出价与赢率的重要反馈</td></tr>
+              <tr><td>6</td><td>广告曝光、点击、转化；计费信标（如 <code>burl</code>）与第三方测量触发；预算扣减，数据回流入模型</td><td>曝光是否计费、何时计费，取决于交易规则与合同</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn"><b class="t">单位陷阱</b>OpenRTB 里的 <code>price</code> 与 <code>bidfloor</code> 都是 <strong>CPM（千次曝光价格）</strong>，币种由 <code>cur</code> 指示（缺省通常为 USD）。一次曝光 ¥2.20 的 CPM 出价意味着千次曝光出价 ¥2.20，而不是单次曝光付 ¥2.20。对账前先统一币种与 CPM / 总价口径。</div>
+      </div>
+
+      <div class="card reveal">
+        <h3>2. 读懂一次请求与响应：OpenRTB 关键对象</h3>
+        <p class="lead-p">不需要背下所有字段。作为后端工程师，先抓住三件事：<strong>这次要卖的是什么广告位</strong>、<strong>在什么约束内买</strong>、<strong>成交后怎么回传素材与信标</strong>。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>对象 / 字段</th><th>出现在</th><th>作用与注意事项</th></tr></thead>
+            <tbody>
+              <tr><td><code>id</code></td><td>请求、响应</td><td>请求唯一标识；BidResponse 的 <code>id</code> 必须与请求一致，用于匹配与排查</td></tr>
+              <tr><td><code>imp[]</code></td><td>BidRequest</td><td>本次请求包含的广告位。</td></tr>
+              <tr><td><code>imp.id</code>、<code>bid.impid</code></td><td>请求、响应</td><td>广告位编号；每个 Bid 的 <code>impid</code> 必须指向请求中的某个 <code>imp.id</code></td></tr>
+              <tr><td><code>imp.banner</code> / <code>video</code> / <code>native</code> / <code>audio</code></td><td>BidRequest</td><td>广告位类型与尺寸等约束（例如 300×250 banner）</td></tr>
+              <tr><td><code>imp.bidfloor</code>、<code>imp.pmp</code></td><td>BidRequest</td><td>底价（CPM）与私有交易设置；<code>pmp.deals[]</code> 里可带 <code>dealid</code>、<code>bidfloor</code>、<code>at</code></td></tr>
+              <tr><td><code>site</code> / <code>app</code>、<code>device</code>、<code>user</code></td><td>BidRequest</td><td>页面或 App、设备、用户标识等定向信号；<code>user.buyeruid</code> 是交易所视角下 DSP 的用户 ID；<code>user.ext</code> 可携带同意等扩展信息</td></tr>
+              <tr><td><code>tmax</code>、<code>at</code>、<code>cur</code></td><td>BidRequest</td><td>毫秒级竞拍时限；拍卖类型（1 = 第一价格，2 = 第二价格+，3 = 底价即成交价，其他值由交易所定义）；可接受币种</td></tr>
+              <tr><td><code>regs</code>（<code>coppa</code>、<code>ext</code>）</td><td>BidRequest</td><td>监管与隐私信号，例如 GDPR 适用于否；同意字符串常见于 <code>user.ext.consent</code> 或 <code>regs.ext</code>（以规范和交易平台约定为准）</td></tr>
+              <tr><td><code>bcat</code>、<code>badv</code></td><td>BidRequest</td><td>媒体不希望出现的类目 / 广告主域名黑名单；DSP 应据此过滤</td></tr>
+              <tr><td><code>seatbid[].seat</code>、<code>bid[]</code></td><td>BidResponse</td><td>买家席位与出价列表；同一响应可包含多个席位、多个出价</td></tr>
+              <tr><td><code>bid.price</code>、<code>bid.adm</code>、<code>bid.adomain</code>、<code>bid.crid</code></td><td>BidResponse</td><td>CPM 出价；素材标记或素材 URL；广告主域名；创意 ID（便于审核、去重与对账）</td></tr>
+              <tr><td><code>bid.dealid</code>、<code>bid.cat</code>、<code>bid.attr</code></td><td>BidResponse</td><td>私有交易 Deal 标识；创意类目；可选属性（如是否含视频、是否涉及用户数据）</td></tr>
+              <tr><td><code>bid.nurl</code>、<code>bid.burl</code>、<code>bid.lurl</code></td><td>BidResponse</td><td>Win 通知 URL、Billable 计费信标 URL、Loss 通知 URL；常带宏（如成交价）供 DSP 回填；<code>nurl</code> 也可用于按需返回素材</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre class="code-block">// BidRequest（节选）— 金额单位：CPM / USD；id 用于关联响应
+{
+  "id": "req-9f3a1c",
+  "imp": [{
+    "id": "1",
+    "banner": { "w": 300, "h": 250 },
+    "bidfloor": 1.50, "bidfloorcur": "USD"
+  }],
+  "site": { "id": "shop-42", "domain": "example-shop.com" },
+  "device": { "ua": "Mozilla/5.0 ...", "ip": "203.0.113.10" },
+  "user": { "id": "u-xyz", "buyeruid": "dsp-b-user-778", "ext": { "consent": "..." } },
+  "tmax": 120, "at": 1, "cur": ["USD"],
+  "regs": { "coppa": 0, "ext": { "gdpr": 1 } }
+}</pre>
+        <pre class="code-block">// BidResponse（节选）— 某 DSP 对上面请求的出价
+{
+  "id": "req-9f3a1c",
+  "cur": "USD",
+  "seatbid": [{
+    "seat": "dsp-b",
+    "bid": [{
+      "id": "bid-77",
+      "impid": "1",
+      "price": 2.20,
+      "adm": "&lt;a href='https://cdn.example/ad.js'&gt;...&lt;/a&gt;",
+      "adomain": ["brand.example"],
+      "crid": "cr-42",
+      "w": 300, "h": 250,
+      "dealid": "deal-01",
+      "nurl": "https://dsp-b.example/win?price=${AUCTION_PRICE}",
+      "burl": "https://dsp-b.example/bill",
+      "lurl": "https://dsp-b.example/loss"
+    }]
+  }]
+}</pre>
+        <ul class="clean">
+          <li><strong>规格与版本：</strong>上面是教学节选，省略了大量可选字段。线上实现必须按所用的 OpenRTB 版本、IAB 扩展（如 Consent / SupplyChain / AdCOM）与交易平台文档校验。</li>
+          <li><strong>无出价：</strong>常见做法是返回 HTTP <code>204 No Content</code>，或返回空的 <code>seatbid</code> / 携带 no-bid reason 的响应；具体约定以交易平台为准。不要用“HTTP 200 + 空 body”假定对方一定能解析。</li>
+          <li><strong>价格宏：</strong><code>${AUCTION_PRICE}</code> 这类宏由交易平台在触发通知时替换；使用前确认交易平台支持的宏列表，并防注入与重放。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h3>3. 拍卖机制：第一价格、第二价格、底价与 bid shading</h3>
+        <p class="lead-p">同样三个出价，换一种成交规则，赢家与收入都会变。下面用本附录的互动实验室来体会。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>概念</th><th>定义</th><th>对 DSP 的启示</th></tr></thead>
+            <tbody>
+              <tr><td><strong>第一价格</strong>（<code>at = 1</code>）</td><td>赢家支付<strong>自己的出价</strong></td><td>报出真实估值可能“多付”；需要 bid shading（预估竞争价、适度压低出价）并跟踪赢率与成交价</td></tr>
+              <tr><td><strong>第二价格+</strong>（<code>at = 2</code>）</td><td>赢家支付第二高有效出价与底价中的较大值；具体清算方式因交易所而异</td><td>理论上真实出价是弱占优策略；但仍需遵守底价、了解交易所规则，不能把第二价格当成永远便宜</td></tr>
+              <tr><td><strong>底价</strong> <code>bidfloor</code></td><td>卖方愿意接受的最低 CPM；低于底价的出价无效</td><td>底价过高会造成流拍，过低会让库存卖便宜；DSP 不应忽视底价</td></tr>
+              <tr><td><strong>流拍 / No-bid</strong></td><td>没有有效出价，则本次不成交；媒体可能用直投、其他网络或自家广告兜底</td><td>“流拍”不一定是事故；也可能是底价、定向或超时导致</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout case"><b class="t">算一遍 · 默认实验参数</b>DSP A 出价 ¥18（45ms），DSP B ¥22（60ms），DSP C ¥30（130ms）；tmax = 120ms，底价 ¥15。<br>→ C 超时，视为无出价；有效出价为 A ¥18、B ¥22。<br>→ <strong>第一价格</strong>：B 赢，成交价 ¥22；<strong>第二价格</strong>：B 仍赢，成交价 = max(18, 15) = ¥18。若只剩 B 一个有效出价，第二价格按底价 ¥15 成交。</div>
+        <p>真实世界里，交易所还在不断演化：不少交易平台转向第一价格后，DSP 普遍采用 bid shading；与此同时，赢率（win rate）、赢价与流量质量需要持续用 Win / Loss 通知和曝光数据校准。<strong>不要把课本上的“第二价格 = 真实报价”当作所有交易所都成立的定律。</strong></p>
+      </div>
+
+      <div class="widget reveal" id="rtb-lab">
+        <div class="widget-head"><span class="wi">⚡</span><h3>互动动画：一次 OpenRTB 竞价——120ms 内发生了什么？</h3><span class="hint">并行出价 · 超时 · 底价 · 第一 / 第二价格</span></div>
+        <div class="widget-body">
+          <div class="rtb-grid">
+            <div class="rtb-controls">
+              <div class="rtb-ctrl-head"><b>DSP 出价（CPM）与响应时延</b><span class="hint">拖动滑块 → 点击「发起竞价」</span></div>
+              <div class="rtb-dsp-row" data-dsp="a">
+                <span class="rtb-dsp-name"><i class="dA"></i>DSP A</span>
+                <label><span>出价</span><input type="range" id="rtb-a-bid" min="2" max="40" step="1" value="18" aria-label="DSP A 出价"><output id="rtb-a-bid-out">¥18</output></label>
+                <label><span>时延</span><input type="range" id="rtb-a-lat" min="10" max="200" step="5" value="45" aria-label="DSP A 时延"><output id="rtb-a-lat-out">45ms</output></label>
+              </div>
+              <div class="rtb-dsp-row" data-dsp="b">
+                <span class="rtb-dsp-name"><i class="dB"></i>DSP B</span>
+                <label><span>出价</span><input type="range" id="rtb-b-bid" min="2" max="40" step="1" value="22" aria-label="DSP B 出价"><output id="rtb-b-bid-out">¥22</output></label>
+                <label><span>时延</span><input type="range" id="rtb-b-lat" min="10" max="200" step="5" value="60" aria-label="DSP B 时延"><output id="rtb-b-lat-out">60ms</output></label>
+              </div>
+              <div class="rtb-dsp-row" data-dsp="c">
+                <span class="rtb-dsp-name"><i class="dC"></i>DSP C</span>
+                <label><span>出价</span><input type="range" id="rtb-c-bid" min="2" max="40" step="1" value="30" aria-label="DSP C 出价"><output id="rtb-c-bid-out">¥30</output></label>
+                <label><span>时延</span><input type="range" id="rtb-c-lat" min="10" max="200" step="5" value="130" aria-label="DSP C 时延"><output id="rtb-c-lat-out">130ms</output></label>
+              </div>
+              <div class="rtb-globals">
+                <div class="slider-row"><span>tmax 竞价上限</span><input type="range" id="rtb-tmax" min="60" max="200" step="10" value="120" aria-label="tmax 竞价上限"><output id="rtb-tmax-out">120ms</output></div>
+                <div class="slider-row"><span>底价 bidfloor</span><input type="range" id="rtb-floor" min="0" max="30" step="1" value="15" aria-label="底价 bidfloor"><output id="rtb-floor-out">¥15</output></div>
+                <div class="ss-segrow"><span class="hint">拍卖机制 at</span><div class="seg" id="rtb-at" role="group" aria-label="拍卖机制"><button type="button" data-at="1" class="active">第一价格 (1)</button><button type="button" data-at="2">第二价格 (2)</button></div></div>
+              </div>
+              <div class="ss-btns"><button class="btn primary small" id="rtb-run" type="button">▶ 发起竞价</button><button class="btn small" id="rtb-reset" type="button">↺ 重置</button></div>
+            </div>
+            <div class="rtb-stage">
+              <div class="rtb-tl-head"><b>竞价时间线</b><span class="rtb-tl-meta">虚线 = tmax <b id="rtb-tmax-tag">120ms</b> · <span id="rtb-clock">t = 0 ms</span></span></div>
+              <div class="rtb-timeline" id="rtb-timeline">
+                <div class="rtb-lanes">
+                  <div class="rtb-lane" data-dsp="a"><span class="rtb-lane-name"><i class="dA"></i>DSP A</span><div class="rtb-track"><span class="rtb-dot dA" id="rtb-dot-a"></span></div><span class="rtb-lane-state" id="rtb-label-a">待出价</span></div>
+                  <div class="rtb-lane" data-dsp="b"><span class="rtb-lane-name"><i class="dB"></i>DSP B</span><div class="rtb-track"><span class="rtb-dot dB" id="rtb-dot-b"></span></div><span class="rtb-lane-state" id="rtb-label-b">待出价</span></div>
+                  <div class="rtb-lane" data-dsp="c"><span class="rtb-lane-name"><i class="dC"></i>DSP C</span><div class="rtb-track"><span class="rtb-dot dC" id="rtb-dot-c"></span></div><span class="rtb-lane-state" id="rtb-label-c">待出价</span></div>
+                </div>
+                <div class="rtb-ticks" aria-hidden="true"><span style="left:0">0</span><span style="left:21.74%">50</span><span style="left:43.48%">100</span><span style="left:65.22%">150</span><span style="left:86.96%">200 ms</span></div>
+              </div>
+              <div class="rtb-result idle" id="rtb-result" aria-live="polite">调整参数后点击「发起竞价」，看哪家 DSP 赢下这次曝光。</div>
+              <div class="rtb-flow" id="rtb-flow">
+                <div class="rtb-fnode" data-step="0"><b>入价 &amp; 校验</b><span>底价 / 时延 / 格式</span></div>
+                <div class="rtb-fnode" data-step="1"><b>选胜 &amp; 成交价</b><span>拍卖机制决定</span></div>
+                <div class="rtb-fnode" data-step="2"><b>Win / Loss 通知</b><span>nurl / lurl</span></div>
+                <div class="rtb-fnode" data-step="3"><b>曝光 / 点击 / 计费</b><span>burl · 事后反馈</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="rtb-note" id="rtb-note">先猜谁会赢：DSP C 的出价 ¥30 最高，但它需要 130ms；tmax 只有 120ms。默认第一价格、底价 ¥15——把 DSP C 的时延降到 100ms，或把拍卖机制切到第二价格，再发起一次竞价，观察赢家与成交价怎样变化。</div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>4. 交易方式与供给链：不止“公开竞价”</h3>
+        <p class="lead-p">公开拍卖并不适合所有买卖：大客户想要保量，媒体想要保价，品牌想要安全的语境。程序化交易于是演化出多种交易方式（Deal 类型），并在供给链上加入了透明度机制。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>交易方式</th><th>怎么运作</th><th>谁适合</th><th>与 OpenRTB 的关系</th></tr></thead>
+            <tbody>
+              <tr><td><strong>公开竞价</strong> Open Auction</td><td>符合条件的买方都能对每次曝光机会竞价</td><td>效果类、长尾预算、测试新渠道</td><td>最常见的 RTB 请求；<code>pmp.private_auction = 0</code></td></tr>
+              <tr><td><strong>私有竞价</strong> Private Auction（PA）</td><td>只邀请部分买方，在受邀者之间竞价</td><td>希望保留竞争的媒体，有优先合作关系的买方</td><td><code>pmp.private_auction = 1</code>，<code>deals[]</code> 指定 <code>dealid</code> 与底价</td></tr>
+              <tr><td><strong>优先交易</strong> Preferred Deal（PD）</td><td>约定固定价格，买方获得优先购买权，但不保证量</td><td>需要优先锁量、固定价和较深数据合作的双方</td><td>Bid 携带 <code>dealid</code>；成交仍按协议</td></tr>
+              <tr><td><strong>程序化保量</strong> Programmatic Guaranteed（PG）</td><td>双方约定库存量、价格、周期与定向，媒体保证交付</td><td>品牌预算、重点档期、需要确定曝光量</td><td>可用 Deal 表达；实际执行可能跨多个系统与人工约定，以合同为准</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>Header Bidding、S2S 与 Supply Path Optimization</h4>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">Header Bidding</span><h4>多个需求源同时竞价</h4><p>媒体把多个 SSP / 广告网络接入页面头部竞价，而不是只走一个 Ad Server 的瀑布流。可以是浏览器端（如 Prebid.js 集成）或服务器端（S2S），让需求方站在更公平的起跑线上。</p></div>
+          <div class="mini"><span class="tag">Supply Path</span><h4>一次曝光经过几道转手？</h4><p>媒体 → SSP → 转售方（reseller）→ 交易所 → DSP 的每一跳都可能产生费用与延迟。路径越长，同一份库存被重复叫价、品牌安全被稀释的风险越高——于是出现路径优化（SPO）。</p></div>
+          <div class="mini"><span class="tag">透明与验证</span><h4>ads.txt / sellers.json / schain</h4><p><code>ads.txt</code>（App 对应 <code>app-ads.txt</code>）声明哪些卖方被媒体授权销售；<code>sellers.json</code> 帮助识别卖方身份；OpenRTB 的 <code>schain</code>（SupplyChain 对象）描述请求经过的供应链节点。</p></div>
+        </div>
+        <div class="callout tip"><b class="t">为什么同一版位的 CPM 对不上？</b>除了模块 05 的出价方式与模块 11 的口径差异，程序化交易还会叠加：技术费 / 数据费 / 转售分成、不同拍卖机制、底价与 Deal 价、无效流量扣量、不同币种与税费。<strong>先确认你比较的是成交价（clearing price）、账单价（billed CPM）还是媒体实收（net revenue）。</strong></div>
+      </div>
+
+      <div class="card reveal">
+        <h3>5. 延迟预算、隐私信号、品牌安全与工程清单</h3>
+        <h4>延迟不是平均值，而是尾延迟</h4>
+        <p>一次 RTB 的总预算通常只有<strong>几十到两百毫秒</strong>（<code>tmax</code> 随交易平台与场景不同；本实验室用 120ms 只是教学示例）。DSP 收到 BidRequest 后，要在同一份预算里完成数据查询、受众匹配、效果预估、预算 / 频控检查、出价计算和素材选择。工程上要关注 <strong>p99</strong> 而不只是平均值：1% 的请求慢 400ms，就足以让高价值库存大量流拍。常见手段：为每个子步骤设独立超时与降级、预计算特征、内存缓存、超时即返回 no-bid、熔断与限流、把慢依赖从主链路移走。</p>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">超时与降级</span><h4>宁可不出价，也别迟到</h4><p>超过 tmax 的响应没有价值。为预算、模型、素材服务设独立超时；必要时返回 no-bid，并在日志记录原因，避免超时率悄悄升高。</p></div>
+          <div class="mini"><span class="tag">No-bid 原因</span><h4>不出价也是决策</h4><p>频控已触达、预算耗尽、受众不匹配、创意尺寸没有、出价低于底价、用户未同意广告个性化……这些都应被分类记录，而不是只看“竞价成功率”。</p></div>
+          <div class="mini"><span class="tag">同会话延迟与校准</span><h4>赢率、赢价、预估偏差</h4><p>预估 pCTR / pCVR 偏高 → 出价过高 → 亏钱；偏低 → 赢不到量。用 Win / Loss 通知与曝光后的转化持续校准，而不是只看报表。</p></div>
+        </div>
+        <h4>隐私信号：从“能买”到“可以买吗”</h4>
+        <p>请求里的同意信号（例如 GDPR 适用标记、TCF 同意字符串、美国各州隐私信号 / GPP 等，具体字段随规范版本与平台而异）决定 DSP 能否使用某些标识做个性化或测量。工程原则：<strong>最小化请求中的个人数据</strong>、不传原始 PII、尊重信号（未同意时降级为上下文定向或不出价）、按用途验证同意范围。媒体侧则要确认放在页面上的标签是否在用户同意前加载（回看模块 10）。</p>
+        <h4>品牌安全与无效流量（IVT）</h4>
+        <p>媒体会在请求中给出不允许的类目 / 广告主（<code>bcat</code> / <code>badv</code>），买方也要用 <code>adomain</code> 声明推广的域名，用 <code>cat</code> 标注创意类目；第三方验证厂商测量可见性（例如 MRC 的常见标准：展示广告 50% 像素可见持续 ≥1 秒，视频 50% 像素持续 ≥2 秒；以 MRC 最新口径为准）与无效流量。常见的无效流量包括<b>一般无效流量（GIVT）</b>（爬虫、数据中心流量、已知机器人）与<b>复杂无效流量（SIVT）</b>（伪造曝光、域名欺骗、广告堆叠、点击农场等）。<code>ads.txt</code> / <code>sellers.json</code> / <code>schain</code> 是降低域名欺骗与路径不透明风险的基础设施，但不是万能药。</p>
+        <h4>给后端工程师的 7 条检查清单</h4>
+        <ol class="clean">
+          <li><strong>响应关联与幂等：</strong>BidResponse 的 <code>id</code> 与请求一致；重试不会重复计费；信标接收端按事件 ID 幂等。</li>
+          <li><strong>时间预算：</strong>为每个依赖设超时，p99 留出网络余量；保证超过 <code>tmax</code> 的请求走降级而非拖垮线程池。</li>
+          <li><strong>价格与币种：</strong>统一 CPM 口径，检查 <code>cur</code>、底价、Deal 价与汇率；别把 CPM 当成总价。</li>
+          <li><strong>过滤与一致：</strong>底价、类目、广告主域名、已屏蔽类目、地区限制在出价前校验，而不是渲染后才发现。</li>
+          <li><strong>通知与计费：</strong><code>nurl</code> / <code>burl</code> / <code>lurl</code> 触发条件与去重策略写清楚，和 SSP 账单按小时对账。</li>
+          <li><strong>隐私与合规：</strong>只传允许的数据；未同意时按策略降级；审计日志不留不必要的 PII。</li>
+          <li><strong>可观测性：</strong>记录每个子步骤耗时、no-bid 原因、赢率、赢价与预估偏差；按供应路径分别看，避免“全局平均”掩盖问题。</li>
+        </ol>
+        <div class="callout tip"><b class="t">本节小结</b>OpenRTB 是一套<strong>实时买卖语言</strong>：请求里装的是库存、约束和隐私信号，响应里装的是价格、素材与信标。工程上要同时打赢三场仗——<strong>速度</strong>（在 tmax 内完成并正确降级）、<strong>价格</strong>（懂得拍卖机制、底价与 bid shading）、<strong>信任</strong>（同意信号、供给链透明、无效流量治理）。</div>
+        <details class="qa"><summary>自测 1：DSP C 出价最高（¥30 CPM，130ms），tmax 是 120ms。第二价格拍卖下，赢家与成交价分别是什么？</summary><div class="qa-body"><p>C 晚于 tmax 到达，视为<strong>无出价</strong>，不参与竞争。有效出价为 DSP A ¥18、DSP B ¥22，因此 <strong>DSP B 获胜</strong>，按第二价格支付 max(第二高有效出价 ¥18, 底价 ¥15) = <strong>¥18 CPM</strong>。如果 C 的时延缩短到 100ms，C 才会以 ¥30 赢下第一价格（第二价格下为 ¥22）。</p></div></details>
+        <details class="qa"><summary>自测 2：为什么说 OpenRTB 不是 TikTok Ads API 那一类接口？</summary><div class="qa-body"><p>TikTok Ads API（以及 Google Ads、Meta Marketing API 等）主要解决<strong>管理侧</strong>问题：创建 Campaign / Ad Group / Ad、上传素材、设预算与定向、拉报表。OpenRTB 解决<strong>实时交付侧</strong>问题：一次曝光机会的广告位被编码成 BidRequest，DSP 在毫秒内回 BidResponse 完成竞价。二者可能出现在同一家公司或同一业务链路的不同环节，但协议对象、调用频率与失败处理完全不同。</p></div></details>
+        <details class="qa"><summary>自测 3：媒体发现同一个广告位的广告主报表曝光量比 Exchange 少 12%，先别急着归咎于某一方——应该依次查什么？</summary><div class="qa-body"><p>先确认口径：双方比较的是不是同一时段、同一时区、同一版位与设备范围；再查各环节漏斗——Exchange 的 Bid 成交数、返回素材数与 Win 通知数、媒体的渲染调用与可见曝光（viewability）、计费口径（<code>burl</code> 触发）与延迟回传；还要检查无效流量过滤与去重（同一 <code>event_id</code> 是否被重复计数）。用模块 11 的对账桥逐项归因，而不是直接认定某一方“漏量”。</p></div></details>
       </div>
     </section>
 

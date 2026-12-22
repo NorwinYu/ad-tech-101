@@ -14,7 +14,7 @@
   /* ============================================================
      1. Global: scroll progress / sidebar highlighting / reveal / back to top
      ============================================================ */
-  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14'];
+  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15'];
   const readSet = new Set();
   const PROGRESS_KEY = 'ad-tech-101-progress-v1';
   let lastActive = 'm1';
@@ -1375,6 +1375,158 @@
     root._render = render;
   })();
 
+  /* ============================================================
+     Appendix B · OpenRTB auction lab
+     ============================================================ */
+  (function initRtbLab() {
+    const root = id('rtb-lab'); if (!root) return;
+    const XMAX = 230;
+    const DSP = [{ k: 'a', name: 'DSP A' }, { k: 'b', name: 'DSP B' }, { k: 'c', name: 'DSP C' }];
+    let at = 1, raf = 0, timers = [];
+    function clearRun() { timers.forEach(t => clearTimeout(t)); timers = []; if (raf) cancelAnimationFrame(raf); raf = 0; }
+    function params() {
+      const o = { tmax: +id('rtb-tmax').value, floor: +id('rtb-floor').value, at: at, dsp: [] };
+      DSP.forEach(d => o.dsp.push({ k: d.k, name: d.name, bid: +id('rtb-' + d.k + '-bid').value, lat: +id('rtb-' + d.k + '-lat').value }));
+      return o;
+    }
+    function compute(o) {
+      const valid = [], timedOut = [], below = [];
+      o.dsp.forEach(d => {
+        if (d.lat > o.tmax) timedOut.push(d);
+        else if (d.bid < o.floor) below.push(d);
+        else valid.push(d);
+      });
+      valid.sort((x, y) => y.bid - x.bid || x.lat - y.lat);
+      const winner = valid[0] || null;
+      const clear = winner ? (o.at === 1 ? winner.bid : (valid[1] ? Math.max(o.floor, valid[1].bid) : o.floor)) : null;
+      return { valid: valid, timedOut: timedOut, below: below, winner: winner, clear: clear, losers: winner ? valid.slice(1) : [] };
+    }
+    function readout(o) {
+      id('rtb-tmax-out').textContent = o.tmax + 'ms';
+      id('rtb-tmax-tag').textContent = o.tmax + 'ms';
+      id('rtb-floor-out').textContent = '¥' + o.floor;
+      o.dsp.forEach(d => {
+        id('rtb-' + d.k + '-bid-out').textContent = '¥' + d.bid;
+        id('rtb-' + d.k + '-lat-out').textContent = d.lat + 'ms';
+      });
+    }
+    function resetVisual(o) {
+      clearRun();
+      o.dsp.forEach(d => {
+        id('rtb-dot-' + d.k).style.left = '0%';
+        id('rtb-label-' + d.k).textContent = 'Waiting';
+        root.querySelector('.rtb-lane[data-dsp="' + d.k + '"]').dataset.state = 'waiting';
+      });
+      root.querySelectorAll('.rtb-fnode').forEach(n => n.classList.remove('on'));
+      id('rtb-clock').textContent = 't = 0 ms';
+      id('rtb-timeline').style.setProperty('--dl', (o.tmax / XMAX * 100).toFixed(2) + '%');
+      const res = id('rtb-result'); res.className = 'rtb-result idle';
+      res.textContent = 'Adjust the parameters, then click “Run auction” to see which DSP wins this impression.';
+    }
+    function renderIdle() { const o = params(); readout(o); resetVisual(o); }
+    function noticeText(o, r) {
+      const lines = [];
+      r.valid.forEach(d => lines.push(d.name + ' bid ¥' + d.bid + ', arrived at ' + d.lat + 'ms, valid'));
+      r.below.forEach(d => lines.push(d.name + ' bid ¥' + d.bid + ', below the floor of ¥' + o.floor + ', filtered out'));
+      r.timedOut.forEach(d => lines.push(d.name + ' bid ¥' + d.bid + ', but ' + d.lat + 'ms > tmax ' + o.tmax + 'ms, timed out and treated as no bid'));
+      return lines;
+    }
+    function showResult(o, r) {
+      const res = id('rtb-result');
+      if (!r.winner) {
+        res.className = 'rtb-result nobid';
+        res.innerHTML = '<div class="rtb-res-head"><span class="rtb-badge no">No-bid</span><b>No valid bids — this impression goes unsold</b></div>' +
+          '<p>' + noticeText(o, r).join('; ') + '. The exchange returns an empty response to the publisher (commonly HTTP 204 No Content); the slot may be filled by direct-sold or other demand.</p>';
+        return;
+      }
+      const w = r.winner;
+      let rule;
+      if (o.at === 1) {
+        rule = 'First-price: the winner pays its own bid of ¥' + r.clear + '. Bid too high and you overpay; bid too low and you lose — you need bid shading and win-rate data.';
+      } else if (r.valid.length > 1) {
+        rule = 'Second-price: the winner pays max(second-highest bid ¥' + r.valid[1].bid + ', floor ¥' + o.floor + ') = ¥' + r.clear + '.';
+      } else {
+        rule = 'Second-price: there is only 1 valid bid, so the winner pays the floor of ¥' + r.clear + '.';
+      }
+      res.className = 'rtb-result win';
+      res.innerHTML = '<div class="rtb-res-head"><span class="rtb-badge win">Won</span><b>' + w.name + ' wins this impression</b><span class="rtb-tag">' + (o.at === 1 ? 'First-price at=1' : 'Second-price at=2') + '</span></div>' +
+        '<div class="rtb-res-nums"><div><span>Clearing price (CPM)</span><b>¥' + r.clear + '</b></div><div><span>' + (o.at === 1 ? 'Pay = own bid' : 'Pay = max(second-highest bid, floor)') + '</span><em>' + rule + '</em></div></div>' +
+        '<p>' + noticeText(o, r).join('; ') + '.</p>' +
+        '<p class="rtb-res-next">Next: the exchange fires a Win notice (nurl) to ' + w.name + ' and sends a Loss notice (lurl, if configured) to losing bidders; once the billing beacon burl fires, the impression enters reconciliation.</p>';
+    }
+    function runAuction() {
+      const o = params();
+      readout(o);
+      resetVisual(o);
+      const r = compute(o);
+      const res = id('rtb-result');
+      res.className = 'rtb-result running';
+      res.textContent = 'Auction in progress: DSPs return their bids in parallel within tmax...';
+      root.querySelector('.rtb-fnode[data-step="0"]').classList.add('on');
+      o.dsp.forEach(d => { id('rtb-label-' + d.k).textContent = 'Request sent'; });
+      const DUR = 2100, t0 = performance.now();
+      function frame(now) {
+        const p = Math.min(1, (now - t0) / DUR);
+        const simT = p * o.tmax;
+        id('rtb-clock').textContent = 't = ' + Math.round(simT) + ' ms';
+        o.dsp.forEach(d => {
+          const lane = root.querySelector('.rtb-lane[data-dsp="' + d.k + '"]');
+          const pos = Math.min(simT, d.lat, o.tmax);
+          id('rtb-dot-' + d.k).style.left = (pos / XMAX * 100).toFixed(2) + '%';
+          if (simT >= d.lat && d.lat <= o.tmax) {
+            if (d.bid < o.floor) {
+              if (lane.dataset.state !== 'below') { lane.dataset.state = 'below'; id('rtb-label-' + d.k).textContent = 'Below floor'; }
+            } else if (lane.dataset.state === 'waiting') {
+              lane.dataset.state = 'bid';
+              id('rtb-label-' + d.k).textContent = '¥' + d.bid + ' · ' + d.lat + 'ms';
+            }
+          }
+        });
+        if (p < 1) { raf = requestAnimationFrame(frame); return; }
+        raf = 0;
+        o.dsp.forEach(d => {
+          if (d.lat > o.tmax) {
+            const lane = root.querySelector('.rtb-lane[data-dsp="' + d.k + '"]');
+            lane.dataset.state = 'timeout';
+            id('rtb-label-' + d.k).textContent = 'Timeout · no bid';
+          }
+        });
+        if (r.winner) {
+          const wl = root.querySelector('.rtb-lane[data-dsp="' + r.winner.k + '"]');
+          wl.dataset.state = 'won';
+          id('rtb-label-' + r.winner.k).textContent = '🏆 Winner';
+          r.losers.forEach(d => {
+            const ll = root.querySelector('.rtb-lane[data-dsp="' + d.k + '"]');
+            ll.dataset.state = 'lost';
+            id('rtb-label-' + d.k).textContent = 'Lost';
+          });
+        }
+        root.querySelector('.rtb-fnode[data-step="1"]').classList.add('on');
+        showResult(o, r);
+        timers.push(setTimeout(() => { root.querySelector('.rtb-fnode[data-step="2"]').classList.add('on'); }, 240));
+        timers.push(setTimeout(() => { root.querySelector('.rtb-fnode[data-step="3"]').classList.add('on'); }, 520));
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    ['rtb-tmax', 'rtb-floor'].forEach(k => id(k).addEventListener('input', renderIdle));
+    DSP.forEach(d => ['bid', 'lat'].forEach(s => id('rtb-' + d.k + '-' + s).addEventListener('input', renderIdle)));
+    $$('#rtb-at button').forEach(b => b.addEventListener('click', () => {
+      at = +b.dataset.at;
+      $$('#rtb-at button').forEach(x => x.classList.toggle('active', x === b));
+      renderIdle();
+    }));
+    id('rtb-run').addEventListener('click', runAuction);
+    id('rtb-reset').addEventListener('click', () => {
+      id('rtb-a-bid').value = 18; id('rtb-a-lat').value = 45;
+      id('rtb-b-bid').value = 22; id('rtb-b-lat').value = 60;
+      id('rtb-c-bid').value = 30; id('rtb-c-lat').value = 130;
+      id('rtb-tmax').value = 120; id('rtb-floor').value = 15;
+      at = 1;
+      $$('#rtb-at button').forEach(x => x.classList.toggle('active', x.dataset.at === '1'));
+      renderIdle();
+    });
+    renderIdle();
+  })();
   // initial UI state
   updateProgressUI();
 })();

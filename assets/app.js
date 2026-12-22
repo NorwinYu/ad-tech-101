@@ -14,7 +14,7 @@
   /* ============================================================
      1. 全局：滚动进度 / 侧栏高亮 / reveal / 回顶
      ============================================================ */
-  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14'];
+  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15'];
   const readSet = new Set();
   const PROGRESS_KEY = 'ad-tech-101-progress-v1';
   let lastActive = 'm1';
@@ -1373,6 +1373,159 @@
     render(false);
     // expose for deterministic demo re-render
     root._render = render;
+  })();
+
+  /* ============================================================
+     附录 B · OpenRTB 竞价实验室
+     ============================================================ */
+  (function initRtbLab() {
+    const root = id('rtb-lab'); if (!root) return;
+    const XMAX = 230;
+    const DSP = [{ k: 'a', name: 'DSP A' }, { k: 'b', name: 'DSP B' }, { k: 'c', name: 'DSP C' }];
+    let at = 1, raf = 0, timers = [];
+    function clearRun() { timers.forEach(t => clearTimeout(t)); timers = []; if (raf) cancelAnimationFrame(raf); raf = 0; }
+    function params() {
+      const o = { tmax: +id('rtb-tmax').value, floor: +id('rtb-floor').value, at: at, dsp: [] };
+      DSP.forEach(d => o.dsp.push({ k: d.k, name: d.name, bid: +id('rtb-' + d.k + '-bid').value, lat: +id('rtb-' + d.k + '-lat').value }));
+      return o;
+    }
+    function compute(o) {
+      const valid = [], timedOut = [], below = [];
+      o.dsp.forEach(d => {
+        if (d.lat > o.tmax) timedOut.push(d);
+        else if (d.bid < o.floor) below.push(d);
+        else valid.push(d);
+      });
+      valid.sort((x, y) => y.bid - x.bid || x.lat - y.lat);
+      const winner = valid[0] || null;
+      const clear = winner ? (o.at === 1 ? winner.bid : (valid[1] ? Math.max(o.floor, valid[1].bid) : o.floor)) : null;
+      return { valid: valid, timedOut: timedOut, below: below, winner: winner, clear: clear, losers: winner ? valid.slice(1) : [] };
+    }
+    function readout(o) {
+      id('rtb-tmax-out').textContent = o.tmax + 'ms';
+      id('rtb-tmax-tag').textContent = o.tmax + 'ms';
+      id('rtb-floor-out').textContent = '¥' + o.floor;
+      o.dsp.forEach(d => {
+        id('rtb-' + d.k + '-bid-out').textContent = '¥' + d.bid;
+        id('rtb-' + d.k + '-lat-out').textContent = d.lat + 'ms';
+      });
+    }
+    function resetVisual(o) {
+      clearRun();
+      o.dsp.forEach(d => {
+        id('rtb-dot-' + d.k).style.left = '0%';
+        id('rtb-label-' + d.k).textContent = '待出价';
+        root.querySelector('.rtb-lane[data-dsp="' + d.k + '"]').dataset.state = 'waiting';
+      });
+      root.querySelectorAll('.rtb-fnode').forEach(n => n.classList.remove('on'));
+      id('rtb-clock').textContent = 't = 0 ms';
+      id('rtb-timeline').style.setProperty('--dl', (o.tmax / XMAX * 100).toFixed(2) + '%');
+      const res = id('rtb-result'); res.className = 'rtb-result idle';
+      res.textContent = '调整参数后点击「发起竞价」，看哪家 DSP 赢下这次曝光。';
+    }
+    function renderIdle() { const o = params(); readout(o); resetVisual(o); }
+    function noticeText(o, r) {
+      const lines = [];
+      r.valid.forEach(d => lines.push(d.name + ' 出价 ¥' + d.bid + '，' + d.lat + 'ms 到达，有效'));
+      r.below.forEach(d => lines.push(d.name + ' 出价 ¥' + d.bid + '，低于底价 ¥' + o.floor + '，被过滤'));
+      r.timedOut.forEach(d => lines.push(d.name + ' 出价 ¥' + d.bid + '，但 ' + d.lat + 'ms > tmax ' + o.tmax + 'ms，超时视为无出价'));
+      return lines;
+    }
+    function showResult(o, r) {
+      const res = id('rtb-result');
+      if (!r.winner) {
+        res.className = 'rtb-result nobid';
+        res.innerHTML = '<div class="rtb-res-head"><span class="rtb-badge no">No-bid</span><b>无有效出价——本次曝光不成交</b></div>' +
+          '<p>' + noticeText(o, r).join('；') + '。交易平台会向媒体返回空响应（常见为 HTTP 204 No Content）；广告位可能由直投或其他需求兜底。</p>';
+        return;
+      }
+      const w = r.winner;
+      let rule;
+      if (o.at === 1) {
+        rule = '第一价格：赢家支付自己的出价 ¥' + r.clear + '。出价过高会多付，出价过低会输——需要 bid shading 与赢率数据。';
+      } else if (r.valid.length > 1) {
+        rule = '第二价格：赢家支付 max(第二高出价 ¥' + r.valid[1].bid + ', 底价 ¥' + o.floor + ') = ¥' + r.clear + '。';
+      } else {
+        rule = '第二价格：只有 1 个有效出价，赢家支付底价 ¥' + r.clear + '。';
+      }
+      res.className = 'rtb-result win';
+      res.innerHTML = '<div class="rtb-res-head"><span class="rtb-badge win">成交</span><b>' + w.name + ' 赢得本次曝光</b><span class="rtb-tag">' + (o.at === 1 ? '第一价格 at=1' : '第二价格 at=2') + '</span></div>' +
+        '<div class="rtb-res-nums"><div><span>成交价（CPM）</span><b>¥' + r.clear + '</b></div><div><span>' + (o.at === 1 ? '支付 = 自己的出价' : '支付 = max(第二高价, 底价)') + '</span><em>' + rule + '</em></div></div>' +
+        '<p>' + noticeText(o, r).join('；') + '。</p>' +
+        '<p class="rtb-res-next">随后：交易平台向 ' + w.name + ' 触发 Win 通知（nurl），向未中标者发送 Loss 通知（lurl，若配置了）；计费信标 burl 触发后进入对账。</p>';
+    }
+    function runAuction() {
+      const o = params();
+      readout(o);
+      resetVisual(o);
+      const r = compute(o);
+      const res = id('rtb-result');
+      res.className = 'rtb-result running';
+      res.textContent = '竞价进行中：DSP 在 tmax 内并行返回出价……';
+      root.querySelector('.rtb-fnode[data-step="0"]').classList.add('on');
+      o.dsp.forEach(d => { id('rtb-label-' + d.k).textContent = '请求已发送'; });
+      const DUR = 2100, t0 = performance.now();
+      function frame(now) {
+        const p = Math.min(1, (now - t0) / DUR);
+        const simT = p * o.tmax;
+        id('rtb-clock').textContent = 't = ' + Math.round(simT) + ' ms';
+        o.dsp.forEach(d => {
+          const lane = root.querySelector('.rtb-lane[data-dsp="' + d.k + '"]');
+          const pos = Math.min(simT, d.lat, o.tmax);
+          id('rtb-dot-' + d.k).style.left = (pos / XMAX * 100).toFixed(2) + '%';
+          if (simT >= d.lat && d.lat <= o.tmax) {
+            if (d.bid < o.floor) {
+              if (lane.dataset.state !== 'below') { lane.dataset.state = 'below'; id('rtb-label-' + d.k).textContent = '低于底价'; }
+            } else if (lane.dataset.state === 'waiting') {
+              lane.dataset.state = 'bid';
+              id('rtb-label-' + d.k).textContent = '¥' + d.bid + ' · ' + d.lat + 'ms';
+            }
+          }
+        });
+        if (p < 1) { raf = requestAnimationFrame(frame); return; }
+        raf = 0;
+        o.dsp.forEach(d => {
+          if (d.lat > o.tmax) {
+            const lane = root.querySelector('.rtb-lane[data-dsp="' + d.k + '"]');
+            lane.dataset.state = 'timeout';
+            id('rtb-label-' + d.k).textContent = '超时 · 无出价';
+          }
+        });
+        if (r.winner) {
+          const wl = root.querySelector('.rtb-lane[data-dsp="' + r.winner.k + '"]');
+          wl.dataset.state = 'won';
+          id('rtb-label-' + r.winner.k).textContent = '🏆 赢家';
+          r.losers.forEach(d => {
+            const ll = root.querySelector('.rtb-lane[data-dsp="' + d.k + '"]');
+            ll.dataset.state = 'lost';
+            id('rtb-label-' + d.k).textContent = '未中标';
+          });
+        }
+        root.querySelector('.rtb-fnode[data-step="1"]').classList.add('on');
+        showResult(o, r);
+        timers.push(setTimeout(() => { root.querySelector('.rtb-fnode[data-step="2"]').classList.add('on'); }, 240));
+        timers.push(setTimeout(() => { root.querySelector('.rtb-fnode[data-step="3"]').classList.add('on'); }, 520));
+      }
+      raf = requestAnimationFrame(frame);
+    }
+    ['rtb-tmax', 'rtb-floor'].forEach(k => id(k).addEventListener('input', renderIdle));
+    DSP.forEach(d => ['bid', 'lat'].forEach(s => id('rtb-' + d.k + '-' + s).addEventListener('input', renderIdle)));
+    $$('#rtb-at button').forEach(b => b.addEventListener('click', () => {
+      at = +b.dataset.at;
+      $$('#rtb-at button').forEach(x => x.classList.toggle('active', x === b));
+      renderIdle();
+    }));
+    id('rtb-run').addEventListener('click', runAuction);
+    id('rtb-reset').addEventListener('click', () => {
+      id('rtb-a-bid').value = 18; id('rtb-a-lat').value = 45;
+      id('rtb-b-bid').value = 22; id('rtb-b-lat').value = 60;
+      id('rtb-c-bid').value = 30; id('rtb-c-lat').value = 130;
+      id('rtb-tmax').value = 120; id('rtb-floor').value = 15;
+      at = 1;
+      $$('#rtb-at button').forEach(x => x.classList.toggle('active', x.dataset.at === '1'));
+      renderIdle();
+    });
+    renderIdle();
   })();
 
   // initial UI state

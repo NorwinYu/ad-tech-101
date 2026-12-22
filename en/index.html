@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ad Tech 101 · Interactive Course | From Ad Serving and Auctions to Attribution and Tracking</title>
-<meta name="description" content="An interactive advertising-systems course for beginners and engineers: 13 modules plus an experiment-design appendix, hands-on labs on auctions, metrics, attribution and tracking, plus a complete animated walkthrough of how an ad is served, attributed and billed.">
+<meta name="description" content="An interactive advertising-systems course for beginners and engineers: 13 modules plus two in-depth appendices (experiment design &amp; statistics, programmatic &amp; OpenRTB), hands-on labs on auctions, metrics, attribution and tracking, plus a complete animated walkthrough of how an ad is served, attributed and billed.">
 <meta name="theme-color" content="#141a3a">
 <link rel="alternate" hreflang="zh-CN" href="../index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' font-weight='800' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
   <div class="top-progress">
     <span class="tptext">Learning progress</span>
     <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="readbar"></div></div>
-    <span id="progtext">0 / 14</span>
+    <span id="progtext">0 / 15</span>
   </div>
   <a class="lang-switch" href="../index.html" hreflang="zh-CN" lang="zh-CN" title="切换到中文">中文</a>
   <a class="top-cta" href="#m13">Final quiz</a>
@@ -25,7 +25,7 @@
 
 <div class="shell">
   <aside class="sidebar" aria-label="Module navigation">
-    <p class="side-title">13 modules + appendix</p>
+    <p class="side-title">13 modules + 2 appendices</p>
     <div class="side-search"><input id="search-input" type="search" placeholder="Search: eCPM, ttclid, attribution…" autocomplete="off" aria-label="Search topics"><div id="search-results" class="search-results" hidden></div></div>
     <nav class="side-nav" id="sidenav">
       <a class="side-link" href="#m1" data-mod="m1"><span class="n">01</span>The Ad Ecosystem<span class="dot"></span></a>
@@ -42,6 +42,7 @@
       <a class="side-link" href="#m12" data-mod="m12"><span class="n">12</span>TikTok Products &amp; Glossary<span class="dot"></span></a>
       <a class="side-link" href="#m13" data-mod="m13"><span class="n">13</span>Final Quiz<span class="dot"></span></a>
       <a class="side-link" href="#m14" data-mod="m14"><span class="n">A1</span>Appendix · Experiment Design<span class="dot"></span></a>
+      <a class="side-link" href="#m15" data-mod="m15"><span class="n">A2</span>Appendix · Programmatic &amp; OpenRTB<span class="dot"></span></a>
     </nav>
     <p class="side-foot">Where business × data × engineering meet.<br>This course has no external dependencies; every interaction runs locally.<br><a href="#" id="resume-link" style="display:none;font-weight:700;color:var(--indigo)"></a></p>
   </aside>
@@ -55,7 +56,7 @@
           <h1>From “run an ad” to<br><em>knowing what it really earned</em></h1>
           <p class="lead">An ad-systems course for beginners and backend engineers: no jargon mystique, just 13 modules, hands-on labs and a complete ad-serving animation that walk through the full lifecycle of a campaign — creation, review, auction, delivery, attribution, billing and troubleshooting — until every step makes sense.</p>
           <div class="hero-meta">
-            <span>🧩 13 modules + appendix</span><span>⏱️ ~2.5 hours</span><span>🎬 Full ad-serving animation</span><span>🎛️ 10+ interactive labs</span><span>📝 10-question final quiz</span><span>📦 Zero dependencies · works offline</span>
+            <span>🧩 13 modules + 2 appendices</span><span>⏱️ ~3 hours</span><span>🎬 Full ad-serving animation</span><span>🎛️ 10+ interactive labs</span><span>📝 10-question final quiz</span><span>📦 Zero dependencies · works offline</span>
           </div>
           <div class="hero-cta">
             <a class="btn-primary-hero" href="#m1">Start learning ↓</a>
@@ -1888,6 +1889,237 @@
           <li><strong>Decide and document:</strong> launch / scale / roll back; record the hypothesis, design, results, and limitations as the baseline for the next experiment.</li>
         </ol>
         <div class="callout info" style="margin-bottom:0"><b class="t">Back to advertising</b>This framework is the theoretical basis for the incrementality lab in Module 08 — and the reason a platform that reports only ROAS may be giving ads credit for organic conversions. To determine “whether the ad caused it,” design the experiment right first, then talk numbers.</div>
+      </div>
+    </section>
+    <!-- ============================== M15 · Appendix B · Programmatic Advertising & OpenRTB ============================== -->
+    <section class="module" id="m15" data-mod="m15">
+      <div class="module-head">
+        <span class="mnum">A2</span>
+        <div>
+          <h2>Appendix B · Programmatic Advertising &amp; OpenRTB: Buying and Selling in Milliseconds</h2>
+          <p class="sub">From a single BidRequest to clearing and billing: protocol objects, auction mechanics, latency budgets, deal types, and supply-chain verification.</p>
+        </div>
+      </div>
+      <div class="goals"><span>Map the 6-step RTB sequence</span><span>Read the key BidRequest / BidResponse fields</span><span>Distinguish first- and second-price auctions, floors, and deal types</span><span>Understand the role of latency, consent signals, and ads.txt / schain</span></div>
+
+      <div class="card reveal">
+        <p class="lead-p">Module 03's “150 milliseconds” happens <strong>inside a closed platform</strong> such as TikTok: demand, inventory, and data all live in the same system. The open internet is different—an ad slot on a single news page may be contested at once by several ad networks, DSPs, and trading platforms. What lets these systems, which have never met, buy and sell in milliseconds in a common language is <strong>OpenRTB</strong> (the open real-time bidding specification maintained by IAB Tech Lab; the 2.x series is the most widely deployed today, and the latest official version is authoritative for field details).</p>
+        <div class="callout info"><b class="t">Draw the boundary first</b>OpenRTB governs the <strong>real-time trading of each individual ad impression opportunity</strong> (the delivery side), not the <strong>Management API</strong> that advertisers use day to day to build campaigns, change budgets, and pull reports (such as each platform's Ads API). The former is like an exchange's matching protocol; the latter is like a broker's order-entry back office. Both are often lumped together as “ad APIs,” but they solve entirely different problems.</div>
+        <h3>1. The big picture: roles in the programmatic ecosystem</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Role</th><th>Buy side or sell side</th><th>What it does in RTB</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Publisher / developer</strong> (Publisher / App)</td><td>Sell side</td><td>Creates ad slots on web pages or in apps; brings in programmatic demand through an Ad Server / SSP; wants efficient monetization without hurting the user experience</td></tr>
+              <tr><td><strong>SSP / Ad Exchange</strong></td><td>Sell-side technology platform</td><td>Turns ad slots into BidRequests and broadcasts them, collects BidResponses, and handles validation, winner selection, and settlement; some SSPs are exchanges themselves</td></tr>
+              <tr><td><strong>DSP</strong></td><td>Buy-side technology platform</td><td>Decides on the advertiser's behalf, in milliseconds, whether to bid, how much, and which creative to serve; connects DMP / data, budgets, frequency caps, and prediction models</td></tr>
+              <tr><td><strong>Advertiser / agency / trading desk</strong></td><td>Buy side</td><td>Sets objectives, budgets, audiences, brand safety, and KPIs; configures strategies in a DSP and reviews performance</td></tr>
+              <tr><td><strong>Data and identity</strong> (DMP, CDP, identity graph, Clean Room)</td><td>Either side</td><td>Supplies audiences and signals for targeting and frequency capping; decides, under consent and privacy constraints, which data may enter the auction</td></tr>
+              <tr><td><strong>Verification / brand safety / measurement</strong></td><td>Third party</td><td>Measures viewability and invalid traffic (IVT); provides brand-safety and contextual classification; performs independent attribution and verification</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>The 6-step RTB sequence</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Step</th><th>What happens</th><th>Key point</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>The user opens a page or app and an ad slot requests an ad; the page or Ad Server passes the request to an SSP / Exchange</td><td>Page URL, placement, size, and user and device information are assembled into inventory signals</td></tr>
+              <tr><td>2</td><td>The Exchange builds a <strong>BidRequest</strong> and sends it <strong>simultaneously</strong> to several DSPs at t = 0</td><td>Carries <code>imp</code>, <code>site</code>/<code>app</code>, <code>device</code>, <code>user</code>, <code>tmax</code>, <code>cur</code>, <code>regs</code>, and more</td></tr>
+              <tr><td>3</td><td>Each DSP decides <strong>in parallel</strong> within <strong>tmax</strong>: whether to bid, how much, and which creative to serve</td><td>A timeout equals no bid (no-bid); not bidding is itself a decision</td></tr>
+              <tr><td>4</td><td>The Exchange collects the responses, validates them, and picks a winner: floor, format / size, category blocks, <code>dealid</code>, and so on; it sets the clearing price according to the auction rules</td><td>Responses that arrive after tmax do not take part in this auction</td></tr>
+              <tr><td>5</td><td>The creative is returned and rendered; the winner receives a Win notice (<code>nurl</code>), and losing bidders may receive a Loss notice (<code>lurl</code>)</td><td>Win / Loss notices are vital feedback for DSPs calibrating bids and win rates</td></tr>
+              <tr><td>6</td><td>The ad is shown, clicked, and converted; billing beacons (such as <code>burl</code>) and third-party measurement fire; the budget is decremented and data flows back into the models</td><td>Whether and when an impression is billed depends on the deal terms and the contract</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn"><b class="t">The unit trap</b>In OpenRTB, <code>price</code> and <code>bidfloor</code> are both <strong>CPM (cost per thousand impressions)</strong>, and the currency is indicated by <code>cur</code> (usually USD by default). A CPM bid of ¥2.20 means ¥2.20 per thousand impressions, not ¥2.20 for a single impression. Before reconciling, align on currency and on the CPM / total-cost basis.</div>
+      </div>
+
+      <div class="card reveal">
+        <h3>2. Reading a request and a response: the key OpenRTB objects</h3>
+        <p class="lead-p">You do not need to memorize every field. As a backend engineer, start with three questions: <strong>what exactly is for sale</strong>, <strong>what constraints apply to the buy</strong>, and <strong>how the creative and beacons are returned after the sale</strong>.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Object / field</th><th>Appears in</th><th>Purpose and caveats</th></tr></thead>
+            <tbody>
+              <tr><td><code>id</code></td><td>Request, response</td><td>Unique request identifier; the BidResponse <code>id</code> must match the request, for correlation and troubleshooting</td></tr>
+              <tr><td><code>imp[]</code></td><td>BidRequest</td><td>The ad slots included in this request.</td></tr>
+              <tr><td><code>imp.id</code>, <code>bid.impid</code></td><td>Request, response</td><td>Placement ID; each Bid's <code>impid</code> must point to one of the request's <code>imp.id</code> values</td></tr>
+              <tr><td><code>imp.banner</code> / <code>video</code> / <code>native</code> / <code>audio</code></td><td>BidRequest</td><td>Placement type and size constraints (for example, a 300×250 banner)</td></tr>
+              <tr><td><code>imp.bidfloor</code>, <code>imp.pmp</code></td><td>BidRequest</td><td>The floor (CPM) and private-marketplace settings; <code>pmp.deals[]</code> can carry <code>dealid</code>, <code>bidfloor</code>, and <code>at</code></td></tr>
+              <tr><td><code>site</code> / <code>app</code>, <code>device</code>, <code>user</code></td><td>BidRequest</td><td>Targeting signals such as the site or app, device, and user identifiers; <code>user.buyeruid</code> is the DSP's user ID from the exchange's perspective; <code>user.ext</code> may carry extensions such as consent</td></tr>
+              <tr><td><code>tmax</code>, <code>at</code>, <code>cur</code></td><td>BidRequest</td><td>Auction time limit in milliseconds; auction type (1 = first-price, 2 = second-price plus, 3 = the floor is the clearing price, other values are exchange-defined); accepted currencies</td></tr>
+              <tr><td><code>regs</code> (<code>coppa</code>, <code>ext</code>)</td><td>BidRequest</td><td>Regulatory and privacy signals, such as whether GDPR applies; the consent string usually appears in <code>user.ext.consent</code> or <code>regs.ext</code> (per the specification and the trading platform's conventions)</td></tr>
+              <tr><td><code>bcat</code>, <code>badv</code></td><td>BidRequest</td><td>Blocked categories / advertiser domains the publisher does not want; the DSP should filter on them</td></tr>
+              <tr><td><code>seatbid[].seat</code>, <code>bid[]</code></td><td>BidResponse</td><td>Buyer seats and their bid lists; one response may contain multiple seats and multiple bids</td></tr>
+              <tr><td><code>bid.price</code>, <code>bid.adm</code>, <code>bid.adomain</code>, <code>bid.crid</code></td><td>BidResponse</td><td>The CPM bid; creative markup or creative URL; advertiser domain; creative ID (for review, deduplication, and reconciliation)</td></tr>
+              <tr><td><code>bid.dealid</code>, <code>bid.cat</code>, <code>bid.attr</code></td><td>BidResponse</td><td>Private deal identifier; creative category; optional attributes (such as whether it contains video or involves user data)</td></tr>
+              <tr><td><code>bid.nurl</code>, <code>bid.burl</code>, <code>bid.lurl</code></td><td>BidResponse</td><td>Win notice URL, billable billing-beacon URL, Loss notice URL; these often carry macros (such as the clearing price) for the DSP to fill in; <code>nurl</code> can also be used to return the creative on demand</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre class="code-block">// BidRequest (excerpt) — amounts in CPM / USD; id links the response
+{
+  "id": "req-9f3a1c",
+  "imp": [{
+    "id": "1",
+    "banner": { "w": 300, "h": 250 },
+    "bidfloor": 1.50, "bidfloorcur": "USD"
+  }],
+  "site": { "id": "shop-42", "domain": "example-shop.com" },
+  "device": { "ua": "Mozilla/5.0 ...", "ip": "203.0.113.10" },
+  "user": { "id": "u-xyz", "buyeruid": "dsp-b-user-778", "ext": { "consent": "..." } },
+  "tmax": 120, "at": 1, "cur": ["USD"],
+  "regs": { "coppa": 0, "ext": { "gdpr": 1 } }
+}</pre>
+        <pre class="code-block">// BidResponse (excerpt) — one DSP's bid for the request above
+{
+  "id": "req-9f3a1c",
+  "cur": "USD",
+  "seatbid": [{
+    "seat": "dsp-b",
+    "bid": [{
+      "id": "bid-77",
+      "impid": "1",
+      "price": 2.20,
+      "adm": "&lt;a href='https://cdn.example/ad.js'&gt;...&lt;/a&gt;",
+      "adomain": ["brand.example"],
+      "crid": "cr-42",
+      "w": 300, "h": 250,
+      "dealid": "deal-01",
+      "nurl": "https://dsp-b.example/win?price=${AUCTION_PRICE}",
+      "burl": "https://dsp-b.example/bill",
+      "lurl": "https://dsp-b.example/loss"
+    }]
+  }]
+}</pre>
+        <ul class="clean">
+          <li><strong>Spec and version:</strong> The sample above is a teaching excerpt with many optional fields omitted. A production implementation must be validated against the OpenRTB version in use, the IAB extensions involved (such as Consent / SupplyChain / AdCOM), and the trading platform's documentation.</li>
+          <li><strong>No bid:</strong> Common approaches are to return HTTP <code>204 No Content</code>, or an empty <code>seatbid</code> / a response carrying a no-bid reason; follow the trading platform's convention. Do not assume that “HTTP 200 + empty body” will always be parsed correctly by the other side.</li>
+          <li><strong>Price macros:</strong> Macros such as <code>${AUCTION_PRICE}</code> are substituted by the trading platform when the notice fires; check the platform's supported macro list before use, and guard against injection and replay.</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h3>3. Auction mechanics: first-price, second-price, floors, and bid shading</h3>
+        <p class="lead-p">The same three bids can produce a different winner and different revenue under a different clearing rule. Try it in this appendix's interactive lab below.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Concept</th><th>Definition</th><th>Implication for DSPs</th></tr></thead>
+            <tbody>
+              <tr><td><strong>First-price</strong> (<code>at = 1</code>)</td><td>The winner pays <strong>its own bid</strong></td><td>Bidding your true valuation can mean overpaying; you need bid shading (estimating the competitive price and shading your bid down) and must track win rate and clearing price</td></tr>
+              <tr><td><strong>Second-price plus</strong> (<code>at = 2</code>)</td><td>The winner pays the greater of the second-highest valid bid and the floor; the exact clearing mechanics vary by exchange</td><td>Bidding truthfully is theoretically a weakly dominant strategy; even so, you must respect the floor and know the exchange's rules—second-price is not always cheaper</td></tr>
+              <tr><td><strong>Floor</strong> <code>bidfloor</code></td><td>The lowest CPM the seller will accept; bids below the floor are invalid</td><td>A floor set too high causes no-bids, while one set too low sells inventory cheaply; DSPs should not ignore the floor</td></tr>
+              <tr><td><strong>No sale / No-bid</strong></td><td>With no valid bid, the impression goes unsold; the publisher may fall back on direct-sold demand, other networks, or house ads</td><td>A no-sale is not necessarily an incident; it can also result from the floor, targeting, or a timeout</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout case"><b class="t">Work it through · default lab parameters</b>DSP A bids ¥18 (45ms), DSP B ¥22 (60ms), DSP C ¥30 (130ms); tmax = 120ms, floor ¥15.<br>→ C times out and is treated as no bid; the valid bids are A at ¥18 and B at ¥22.<br>→ <strong>First-price</strong>: B wins at a clearing price of ¥22; <strong>second-price</strong>: B still wins, at a clearing price of max(18, 15) = ¥18. If B is the only valid bidder, the second-price auction clears at the floor of ¥15.</div>
+        <p>In the real world, exchanges keep evolving: after many trading platforms moved to first-price, DSPs widely adopted bid shading; meanwhile, win rate, winning price, and traffic quality must be continuously calibrated with Win / Loss notices and impression data. <strong>Do not treat the textbook maxim “second-price = bid your true value” as a law that holds at every exchange.</strong></p>
+      </div>
+
+      <div class="widget reveal" id="rtb-lab">
+        <div class="widget-head"><span class="wi">⚡</span><h3>Interactive animation: One OpenRTB auction — what happens inside 120 ms?</h3><span class="hint">Parallel bidding · Timeouts · Floor · First- / second-price</span></div>
+        <div class="widget-body">
+          <div class="rtb-grid">
+            <div class="rtb-controls">
+              <div class="rtb-ctrl-head"><b>DSP bids (CPM) and response latency</b><span class="hint">Drag the sliders → click “Run auction”</span></div>
+              <div class="rtb-dsp-row" data-dsp="a">
+                <span class="rtb-dsp-name"><i class="dA"></i>DSP A</span>
+                <label><span>Bid</span><input type="range" id="rtb-a-bid" min="2" max="40" step="1" value="18" aria-label="DSP A bid"><output id="rtb-a-bid-out">¥18</output></label>
+                <label><span>Latency</span><input type="range" id="rtb-a-lat" min="10" max="200" step="5" value="45" aria-label="DSP A latency"><output id="rtb-a-lat-out">45ms</output></label>
+              </div>
+              <div class="rtb-dsp-row" data-dsp="b">
+                <span class="rtb-dsp-name"><i class="dB"></i>DSP B</span>
+                <label><span>Bid</span><input type="range" id="rtb-b-bid" min="2" max="40" step="1" value="22" aria-label="DSP B bid"><output id="rtb-b-bid-out">¥22</output></label>
+                <label><span>Latency</span><input type="range" id="rtb-b-lat" min="10" max="200" step="5" value="60" aria-label="DSP B latency"><output id="rtb-b-lat-out">60ms</output></label>
+              </div>
+              <div class="rtb-dsp-row" data-dsp="c">
+                <span class="rtb-dsp-name"><i class="dC"></i>DSP C</span>
+                <label><span>Bid</span><input type="range" id="rtb-c-bid" min="2" max="40" step="1" value="30" aria-label="DSP C bid"><output id="rtb-c-bid-out">¥30</output></label>
+                <label><span>Latency</span><input type="range" id="rtb-c-lat" min="10" max="200" step="5" value="130" aria-label="DSP C latency"><output id="rtb-c-lat-out">130ms</output></label>
+              </div>
+              <div class="rtb-globals">
+                <div class="slider-row"><span>tmax auction limit</span><input type="range" id="rtb-tmax" min="60" max="200" step="10" value="120" aria-label="tmax auction limit"><output id="rtb-tmax-out">120ms</output></div>
+                <div class="slider-row"><span>Floor (bidfloor)</span><input type="range" id="rtb-floor" min="0" max="30" step="1" value="15" aria-label="Floor (bidfloor)"><output id="rtb-floor-out">¥15</output></div>
+                <div class="ss-segrow"><span class="hint">Auction type at</span><div class="seg" id="rtb-at" role="group" aria-label="Auction type"><button type="button" data-at="1" class="active">First-price (1)</button><button type="button" data-at="2">Second-price (2)</button></div></div>
+              </div>
+              <div class="ss-btns"><button class="btn primary small" id="rtb-run" type="button">▶ Run auction</button><button class="btn small" id="rtb-reset" type="button">↺ Reset</button></div>
+            </div>
+            <div class="rtb-stage">
+              <div class="rtb-tl-head"><b>Auction timeline</b><span class="rtb-tl-meta">Dashed line = tmax <b id="rtb-tmax-tag">120ms</b> · <span id="rtb-clock">t = 0 ms</span></span></div>
+              <div class="rtb-timeline" id="rtb-timeline">
+                <div class="rtb-lanes">
+                  <div class="rtb-lane" data-dsp="a"><span class="rtb-lane-name"><i class="dA"></i>DSP A</span><div class="rtb-track"><span class="rtb-dot dA" id="rtb-dot-a"></span></div><span class="rtb-lane-state" id="rtb-label-a">Waiting</span></div>
+                  <div class="rtb-lane" data-dsp="b"><span class="rtb-lane-name"><i class="dB"></i>DSP B</span><div class="rtb-track"><span class="rtb-dot dB" id="rtb-dot-b"></span></div><span class="rtb-lane-state" id="rtb-label-b">Waiting</span></div>
+                  <div class="rtb-lane" data-dsp="c"><span class="rtb-lane-name"><i class="dC"></i>DSP C</span><div class="rtb-track"><span class="rtb-dot dC" id="rtb-dot-c"></span></div><span class="rtb-lane-state" id="rtb-label-c">Waiting</span></div>
+                </div>
+                <div class="rtb-ticks" aria-hidden="true"><span style="left:0">0</span><span style="left:21.74%">50</span><span style="left:43.48%">100</span><span style="left:65.22%">150</span><span style="left:86.96%">200 ms</span></div>
+              </div>
+              <div class="rtb-result idle" id="rtb-result" aria-live="polite">Adjust the parameters, then click “Run auction” to see which DSP wins this impression.</div>
+              <div class="rtb-flow" id="rtb-flow">
+                <div class="rtb-fnode" data-step="0"><b>Bid intake &amp; validation</b><span>Floor / latency / format</span></div>
+                <div class="rtb-fnode" data-step="1"><b>Winner selection &amp; clearing price</b><span>Determined by the auction type</span></div>
+                <div class="rtb-fnode" data-step="2"><b>Win / Loss notices</b><span>nurl / lurl</span></div>
+                <div class="rtb-fnode" data-step="3"><b>Impression / click / billing</b><span>burl · post-auction feedback</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="rtb-note" id="rtb-note">Guess who wins first: DSP C has the highest bid at ¥30, but it needs 130ms, and tmax is only 120ms. The defaults are first-price and a ¥15 floor—lower DSP C's latency to 100ms, or switch the auction type to second-price, then run the auction again and watch how the winner and clearing price change.</div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>4. Deal types and the supply chain: beyond the “open auction”</h3>
+        <p class="lead-p">The open auction does not suit every transaction: major buyers want guaranteed volume, publishers want price protection, and brands want a safe context. Programmatic trading therefore evolved several deal types and added transparency mechanisms to the supply chain.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Deal type</th><th>How it works</th><th>Best suited to</th><th>OpenRTB representation</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Open Auction</strong></td><td>Any qualifying buyer can bid on every impression opportunity</td><td>Performance campaigns, long-tail budgets, testing new channels</td><td>The most common RTB request; <code>pmp.private_auction = 0</code></td></tr>
+              <tr><td><strong>Private Auction</strong> (PA)</td><td>Only selected buyers are invited, and they bid among themselves</td><td>Publishers that want to preserve competition; buyers with preferred relationships</td><td><code>pmp.private_auction = 1</code>, with <code>deals[]</code> specifying the <code>dealid</code> and floor</td></tr>
+              <tr><td><strong>Preferred Deal</strong> (PD)</td><td>A fixed price is agreed; the buyer gets priority access, but volume is not guaranteed</td><td>Both sides that need priority volume access, fixed pricing, and deeper data collaboration</td><td>The Bid carries a <code>dealid</code>; the transaction still follows the agreement</td></tr>
+              <tr><td><strong>Programmatic Guaranteed</strong> (PG)</td><td>Both sides agree on volume, price, term, and targeting, and the publisher guarantees delivery</td><td>Brand budgets, key flight dates, and plans that need guaranteed impressions</td><td>Can be expressed as a deal; execution may span multiple systems and manual arrangements, and the contract governs</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>Header bidding, S2S, and supply path optimization</h4>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">Header Bidding</span><h4>Many demand sources bid at once</h4><p>A publisher connects multiple SSPs / ad networks to header bidding on the page instead of relying on a single Ad Server's waterfall. It can run in the browser (for example, a Prebid.js integration) or server-side (S2S), giving demand partners a fairer starting line.</p></div>
+          <div class="mini"><span class="tag">Supply Path</span><h4>How many hops does an impression make?</h4><p>Every hop—publisher → SSP → reseller → exchange → DSP—can add fees and latency. The longer the path, the greater the risk that the same inventory is bid on repeatedly and that brand safety is diluted; hence supply path optimization (SPO).</p></div>
+          <div class="mini"><span class="tag">Transparency and verification</span><h4>ads.txt / sellers.json / schain</h4><p><code>ads.txt</code> (for apps, <code>app-ads.txt</code>) declares which sellers a publisher has authorized to sell its inventory; <code>sellers.json</code> helps identify those sellers; OpenRTB's <code>schain</code> (the SupplyChain object) describes the supply-chain nodes a request has passed through.</p></div>
+        </div>
+        <div class="callout tip"><b class="t">Why do CPMs for the same placement never match?</b>Beyond the bidding methods in Module 05 and the definitional differences in Module 11, programmatic trading adds layer upon layer: technology / data fees, reseller commissions, different auction types, floors and deal prices, invalid-traffic deductions, currencies, and taxes. <strong>First confirm whether you are comparing clearing price, billed CPM, or publisher net revenue.</strong></div>
+      </div>
+
+      <div class="card reveal">
+        <h3>5. Latency budgets, privacy signals, brand safety, and an engineering checklist</h3>
+        <h4>Latency is about the tail, not the average</h4>
+        <p>An RTB transaction's total budget is usually only <strong>tens to two hundred milliseconds</strong> (<code>tmax</code> varies by trading platform and scenario; the 120ms used in this lab is only a teaching example). After receiving a BidRequest, a DSP must fit data lookups, audience matching, performance prediction, budget / frequency-cap checks, bid calculation, and creative selection into that same budget. In engineering, watch <strong>p99</strong>, not just the average: if 1% of requests take 400ms longer, that is enough to leave a large share of valuable inventory unsold. Common measures: give each substep its own timeout and fallback, precompute features, cache in memory, return no-bid on timeout, apply circuit breakers and rate limiting, and move slow dependencies off the critical path.</p>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">Timeouts and fallbacks</span><h4>Better no bid than a late bid</h4><p>A response that arrives after tmax is worthless. Set independent timeouts for the budget, model, and creative services; return no-bid when necessary, and log the reason so that timeout rates do not creep up unnoticed.</p></div>
+          <div class="mini"><span class="tag">No-bid reasons</span><h4>No bid is a decision too</h4><p>The frequency cap has been reached, the budget is exhausted, the audience does not match, no creative has the right size, the bid is below the floor, the user has not consented to ad personalization... Each should be recorded by category, rather than looking only at “auction win rate.”</p></div>
+          <div class="mini"><span class="tag">Same-session latency and calibration</span><h4>Win rate, winning price, prediction bias</h4><p>If predicted pCTR / pCVR is too high → the bid is too high → you lose money; too low → you win too little volume. Calibrate continuously with Win / Loss notices and post-impression conversions, rather than reading reports alone.</p></div>
+        </div>
+        <h4>Privacy signals: from “can we buy?” to “may we buy?”</h4>
+        <p>Consent signals in the request—such as GDPR applicability flags, TCF consent strings, US state privacy signals / GPP, and so on; the exact fields vary by specification version and platform—determine whether a DSP may use certain identifiers for personalization or measurement. Engineering principles: <strong>minimize personal data in the request</strong>, never send raw PII, honor the signals (fall back to contextual targeting or no-bid when consent is absent), and verify the scope of consent for each purpose. Publishers should confirm whether tags placed on the page load before the user consents (see Module 10).</p>
+        <h4>Brand safety and invalid traffic (IVT)</h4>
+        <p>Publishers state disallowed categories / advertisers in the request (<code>bcat</code> / <code>badv</code>), and buyers must declare the advertised domain with <code>adomain</code> and label the creative category with <code>cat</code>. Third-party verification vendors measure viewability (for example, the common MRC standard: a display ad is viewable when 50% of its pixels are in view for ≥1 second, and a video when 50% of its pixels are in view for ≥2 seconds; the latest MRC definition governs) and invalid traffic. Invalid traffic commonly includes <b>general invalid traffic (GIVT)</b> (crawlers, data-center traffic, known bots) and <b>sophisticated invalid traffic (SIVT)</b> (faked impressions, domain spoofing, ad stacking, click farms, and more). <code>ads.txt</code> / <code>sellers.json</code> / <code>schain</code> are infrastructure that reduces the risk of domain spoofing and opaque paths, but they are not a cure-all.</p>
+        <h4>A 7-point checklist for backend engineers</h4>
+        <ol class="clean">
+          <li><strong>Response correlation and idempotency:</strong> The BidResponse <code>id</code> matches the request; retries do not cause duplicate billing; beacon receivers are idempotent on event ID.</li>
+          <li><strong>Time budget:</strong> Set a timeout for every dependency and leave network headroom in p99; make sure requests that exceed <code>tmax</code> take the fallback path rather than exhausting the thread pool.</li>
+          <li><strong>Price and currency:</strong> Align on the CPM basis and check <code>cur</code>, the floor, deal prices, and exchange rates; do not treat CPM as total cost.</li>
+          <li><strong>Filtering and consistency:</strong> Validate the floor, category, advertiser domain, blocked categories, and geo restrictions before bidding—not after the ad has rendered.</li>
+          <li><strong>Notices and billing:</strong> Document the trigger conditions and deduplication strategy for <code>nurl</code> / <code>burl</code> / <code>lurl</code>, and reconcile against the SSP's invoice hourly.</li>
+          <li><strong>Privacy and compliance:</strong> Send only permitted data; fall back per policy when consent is absent; keep unnecessary PII out of audit logs.</li>
+          <li><strong>Observability:</strong> Record per-substep latency, no-bid reasons, win rate, winning price, and prediction bias; break them down by supply path so that “global averages” do not hide problems.</li>
+        </ol>
+        <div class="callout tip"><b class="t">Key takeaways</b>OpenRTB is a <strong>language for real-time trading</strong>: requests carry inventory, constraints, and privacy signals; responses carry prices, creatives, and beacons. Engineering has to win three battles at once—<strong>speed</strong> (finish within tmax and degrade gracefully), <strong>price</strong> (understand auction mechanics, floors, and bid shading), and <strong>trust</strong> (consent signals, supply-chain transparency, and invalid-traffic management).</div>
+        <details class="qa"><summary>Self-check 1: DSP C places the highest bid (¥30 CPM, 130ms), and tmax is 120ms. In a second-price auction, who wins and at what clearing price?</summary><div class="qa-body"><p>C arrives after tmax and is treated as <strong>no bid</strong>, so it does not compete. The valid bids are DSP A at ¥18 and DSP B at ¥22; therefore <strong>DSP B wins</strong> and pays, under second-price, max(second-highest valid bid ¥18, floor ¥15) = <strong>¥18 CPM</strong>. If C's latency were reduced to 100ms, C would win at ¥30 in a first-price auction (¥22 under second-price).</p></div></details>
+        <details class="qa"><summary>Self-check 2: Why is OpenRTB not the same kind of interface as the TikTok Ads API?</summary><div class="qa-body"><p>The TikTok Ads API (like Google Ads, the Meta Marketing API, and others) mainly addresses the <strong>management side</strong>: creating Campaign / Ad Group / Ad, uploading creatives, setting budgets and targeting, and pulling reports. OpenRTB addresses the <strong>real-time delivery side</strong>: an individual impression opportunity's ad slot is encoded as a BidRequest, and a DSP returns a BidResponse within milliseconds to complete the auction. The two may appear in the same company or at different points in the same business flow, but their protocol objects, call frequency, and failure handling are entirely different.</p></div></details>
+        <details class="qa"><summary>Self-check 3: A publisher finds that advertiser-reported impressions for the same placement are 12% lower than the Exchange's. Before blaming either side, what should you check, in order?</summary><div class="qa-body"><p>First confirm the definitions: are both sides comparing the same period, time zone, placement, and device scope? Then walk the funnel at each stage—the Exchange's won-bid count, creatives returned, and Win notices; the publisher's render calls and viewable impressions (viewability); the billing basis (<code>burl</code> triggers) and delayed callbacks. Also check invalid-traffic filtering and deduplication (whether the same <code>event_id</code> has been counted twice). Attribute each gap with the reconciliation bridge from Module 11 instead of jumping to the conclusion that one side is “losing volume.”</p></div></details>
       </div>
     </section>
     <footer class="page-foot">
