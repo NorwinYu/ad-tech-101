@@ -947,7 +947,17 @@
     { q: 'A site does not load the TikTok Pixel when the user has not consented to cookies. What is the most direct consequence?', opts: ['Users cannot check out', 'The ad is guaranteed to be rejected in review', 'The platform automatically backfills all conversions for these users', 'TikTok is missing impression/conversion data for these users, so reports may undercount'], a: 3, expl: 'If the tag is not loaded without consent, the platform simply cannot see these users\' behavior → missing data and under-attribution. This is not the platform "cheating"; it is the necessary cost of privacy rules. Consent mode or server-side backfill can help.' },
     { q: 'An ad has a high CTR but a low CVR. Which cause is most likely?', opts: ['The bid is set too low', 'Impressions are too low', 'The creative is compelling enough to earn clicks, but the landing page / price / audience does not match the promise', 'The attribution window is too long'], a: 2, expl: 'A high CTR means the creative\'s "hook" is strong; a low CVR means what happens after the click is not landing: a slow or inconsistent landing page, price/stock/audience mismatch, or a cumbersome checkout. Break it down to see where the biggest drop-off is: click → add to cart → checkout → payment.' },
     { q: 'Since iOS 14.5, which two things mainly affect app ad attribution?', opts: ['HTTPS and CDN', 'ATT authorization + SKAdNetwork (SKAN)', 'TCP slow start', 'localStorage capacity'], a: 1, expl: 'iOS requires apps to request tracking permission through the <b>ATT</b> prompt; if the user declines, person-level tracking is limited and attribution relies on Apple\'s <b>SKAdNetwork / SKAN</b>: aggregated data, delays, and limited conversion values.' },
-    { q: 'What is the most accurate statement about ROAS = 3.5?', opts: ['The ads generate 3.5x incremental profit', 'Gross profit per order is ¥3.5', 'The click-through rate is 3.5%', 'Every ¥1 of ad spend is attributed to ¥3.5 of revenue'], a: 3, expl: 'ROAS = attributed revenue ÷ spend, so 3.5 means every ¥1 of spend is attributed to ¥3.5 of revenue. It does not subtract product cost, shipping, or returns, and it is not incremental profit — look at gross profit, LTV, and iROAS.' }
+    { q: 'What is the most accurate statement about ROAS = 3.5?', opts: ['The ads generate 3.5x incremental profit', 'Gross profit per order is ¥3.5', 'The click-through rate is 3.5%', 'Every ¥1 of ad spend is attributed to ¥3.5 of revenue'], a: 3, expl: 'ROAS = attributed revenue ÷ spend, so 3.5 means every ¥1 of spend is attributed to ¥3.5 of revenue. It does not subtract product cost, shipping, or returns, and it is not incremental profit — look at gross profit, LTV, and iROAS.' },
+    { q: 'With a 4% baseline conversion rate, you want to detect a 10% relative lift at α = 0.05 and 80% power. If the target becomes a 5% relative lift (everything else unchanged), roughly how large does the required sample per group become?', opts: ['About half', 'About 2×', 'About 4×', 'Unchanged'], a: 2, expl: 'Sample size is inversely proportional to the square of the effect size: n ∝ 1 ÷ (p₂ − p₁)². Halving the relative lift from 10% to 5% makes the required sample about 4× larger (Appendix A lab: 39,475 → 154,304 per group).' },
+    { q: 'An experiment reports p = 0.03 with α = 0.05. What is the most accurate interpretation?', opts: ['If H₀ is true, the probability of observing a difference at least this extreme is about 3%', 'The probability that H₀ is true is 3%', 'The probability that H₁ is true is 97%', 'The effect size is 3%'], a: 0, expl: 'The p-value is the probability of observing the current or a more extreme difference assuming H₀ is true. p = 0.03 does not mean “H₀ is true with probability 3%”, nor is it the effect size. Because 0.03 &lt; 0.05, we reject H₀ at α = 0.05.' },
+    { q: 'An A/B test intended a 50 / 50 split, but with a large sample you observe 53% / 47%. What should you do first?', opts: ['Declare the treatment group the winner immediately', 'Switch to revenue as the primary metric', 'Top up the smaller group to 50 / 50 and compute', 'Check the split and tracking for sample ratio mismatch (SRM)'], a: 3, expl: 'A large deviation from the intended split (53 / 47 instead of 50 / 50) signals SRM and usually points to a bug in randomization, tracking, or bot traffic. Diagnose the system first; do not interpret results from a contaminated experiment.' },
+    { q: 'A BidRequest sets tmax = 120 ms, but a DSP returns its BidResponse at 135 ms. What does the exchange typically do?', opts: ['Still accept it, but make the DSP pay a higher price', 'Treat it as a no-bid for this auction', 'Accept half of its bid', 'Cache it for the next impression'], a: 1, expl: 'OpenRTB tmax is the auction deadline. A BidResponse that arrives after tmax does not take part in this auction; the exchange treats that DSP as having submitted no bid (no-bid).' },
+    { q: 'OpenRTB CPM bids: DSP A ¥18 at 45 ms, DSP B ¥22 at 60 ms, DSP C ¥30 at 130 ms; tmax = 120 ms, floor = ¥15, first-price auction (at = 1). Who wins and what is the clearing price?', opts: ['DSP C, ¥30', 'DSP B, ¥22', 'DSP C, ¥22', 'DSP B, ¥18'], a: 1, expl: 'DSP C missed the 120 ms deadline (130 ms &gt; 120 ms) and is treated as no-bid. The valid bids are DSP A ¥18 and DSP B ¥22. Under first-price, the highest valid bidder — DSP B — wins and pays its own bid, ¥22 CPM.' },
+    { q: 'What does imp.bidfloor mean in an OpenRTB BidRequest?', opts: ['The minimum cost-per-click bid', 'A fixed budget per impression', 'The minimum viewability ratio for the placement', 'The seller’s floor price in CPM'], a: 3, expl: 'imp.bidfloor is the seller’s minimum acceptable CPM (same unit as price, set by bidfloorcur). Bids below the floor do not win. It is not a CPC bid, a per-impression budget, or a viewability ratio.' },
+    { q: 'In OpenRTB, what are nurl, lurl and burl commonly used for in a BidResponse?', opts: ['nurl notifies the publisher site, lurl records conversions, burl records clicks', 'nurl is the win notice / optional markup-on-win URL, lurl is the loss notice, burl is the billing notice', 'They are three aliases for the same notification URL', 'nurl controls budget, lurl controls frequency caps, burl controls the bid price'], a: 1, expl: 'nurl is the win notice URL called when the bid wins (and is also used to return markup on win); lurl is the loss notice URL (if configured); burl is the billing notice URL fired when a winning impression becomes billable. Exact firing rules depend on the exchange.' },
+    { q: 'What problem do ads.txt, sellers.json and schain primarily address?', opts: ['Speeding up creative loading', 'Reducing iOS install attribution delay', 'Verifying seller authorization, identity and supply-chain transparency', 'Encrypting user IDs to prevent leaks'], a: 2, expl: 'ads.txt / app-ads.txt declare which sellers are authorized to sell a publisher’s inventory; sellers.json helps verify seller identity; OpenRTB’s schain describes the intermediaries a request has passed through. Together they improve supply-chain transparency and reduce domain spoofing and unauthorized resale risk.' },
+    { q: 'A channel’s CTR rises from 2% to 8% and installs increase, but D7 retention drops from 28% to 3% and CTIT clusters at 30–45 seconds after the click. What is the most reasonable conclusion?', opts: ['Investigate as SIVT (e.g., click farm or click injection): cap spend first and verify CTIT, device fingerprints and retention', 'High CTR proves the creative is working — scale the budget', 'Rising installs prove real incrementality — no further checks needed', 'This is normal noise caused by iOS ATT and cannot be investigated'], a: 0, expl: 'A rising CTR together with collapsing D7 retention and a tightly clustered 30–45 second CTIT is a classic combination of signals for SIVT such as click farms or click injection. Throttle spend, freeze raw logs, and verify with device fingerprints, retention and independent measurement before scaling — never judge by install volume alone.' },
+    { q: 'A server-to-server postback passes HMAC signature verification. Which statement is most accurate?', opts: ['It proves the click came from a real human', 'It guarantees the install cannot be deducted', 'It proves the conversion will be attributed to TikTok', 'It only proves the message was not tampered with and came from a party holding the key — not that the traffic is valid'], a: 3, expl: 'An HMAC signature proves message integrity and that the sender holds the shared secret. It does not prove the clicker is human or the install is genuine; device farms can also produce validly signed callbacks. Combine it with CTIT, device fingerprints, retention, duplicate checks and supply-chain authorization.' }
   ];
   (function initQuiz() {
     const list = id('quiz-list'); if (!list) return;
@@ -971,12 +981,12 @@
       if (done === QUIZ.length) {
         const s = score();
         let title, msg;
-        if (s >= 9) { title = 'Ad Tech Rising Star ✨'; msg = 'Almost perfect. You can already explain auctions, attribution pipelines, and troubleshooting clearly — now apply them to real accounts and real data.'; }
-        else if (s >= 7) { title = 'Solid Foundations 👍'; msg = 'You have most concepts down. Revisit the modules for any missed questions, paying close attention to formulas, attribution, and tracking.'; }
-        else if (s >= 5) { title = 'Passing — Keep Going 💪'; msg = 'The framework is in place. We suggest revisiting Modules 05 (auctions), 06 (metrics), 08 (attribution), and 09 (tracking) to redo the interactive experiments.'; }
+        if (s >= 18) { title = 'Ad Tech Rising Star ✨'; msg = 'Almost perfect. You can already explain auctions, attribution pipelines, and troubleshooting clearly — now apply them to real accounts and real data.'; }
+        else if (s >= 14) { title = 'Solid Foundations 👍'; msg = 'You have most concepts down. Revisit the modules for any missed questions, paying close attention to formulas, attribution, and tracking.'; }
+        else if (s >= 10) { title = 'Passing — Keep Going 💪'; msg = 'The framework is in place. We suggest revisiting Modules 05 (auctions), 06 (metrics), 08 (attribution), and 09 (tracking) to redo the interactive experiments.'; }
         else { title = 'Another Round Will Help 🌱'; msg = 'No rush — ad tech is a new field for most people. Walk through from Module 01 again and try each experiment hands-on before moving on.'; }
         fin.style.display = '';
-        fin.innerHTML = '<div class="badge">' + s + '<small>/ 10</small></div><h4 style="font-size:18px;margin:4px 0 6px">' + title + '</h4><p>' + msg + '</p>';
+        fin.innerHTML = '<div class="badge">' + s + '<small>/ 20</small></div><h4 style="font-size:18px;margin:4px 0 6px">' + title + '</h4><p>' + msg + '</p>';
       } else {
         fin.style.display = 'none'; fin.innerHTML = '';
       }
@@ -1679,6 +1689,24 @@
     id('ivt-run').addEventListener('click', scan);
     id('ivt-reset').addEventListener('click', () => { cur = 'normal'; renderProfile(); });
     renderProfile();
+  })();
+
+
+  /* ============================================================
+     Print / export to PDF: open all <details> while printing, then restore
+     ============================================================ */
+  (function initPrint() {
+    const triggers = $$('.print-trigger');
+    if (!triggers.length) return;
+    function openAll() {
+      $$('details').forEach(d => { if (!d.open) { d.dataset.printClosed = '1'; d.open = true; } });
+    }
+    function restore() {
+      $$('details[data-print-closed]').forEach(d => { d.open = false; delete d.dataset.printClosed; });
+    }
+    triggers.forEach(b => b.addEventListener('click', () => { openAll(); window.print(); }));
+    window.addEventListener('beforeprint', openAll);
+    window.addEventListener('afterprint', restore);
   })();
 
   // initial UI state

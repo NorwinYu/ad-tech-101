@@ -1093,3 +1093,47 @@ h3[id^="toc-"], h4[id^="toc-"] { scroll-margin-top: 84px; }
   .ivt-sig { grid-template-columns:22px minmax(0,1fr) 48px; gap:6px; }
   .ivt-risk-head b { font-size:22px; }
 }
+
+/* ---------- Print / Save as PDF ---------- */
+.print-trigger { display:flex; align-items:center; justify-content:center; gap:6px; width:100%; margin:0 0 12px; padding:8px 10px; font:700 12px var(--sans); color:var(--ink-2); background:#fff; border:1px solid var(--line-2); border-radius:10px; cursor:pointer; transition: background .15s, border-color .15s, color .15s; }
+.print-trigger:hover { background:var(--indigo-soft); border-color:#c7cbf9; color:var(--indigo); }
+.print-trigger:focus-visible { outline:2px solid var(--indigo-2); outline-offset:2px; }
+.page-foot .print-trigger { display:none; width:auto; margin:0; padding:5px 11px; }
+@media (max-width: 900px) {
+  .page-foot .print-trigger { display:inline-flex; }
+}
+
+@media print {
+  @page { size: A4; margin: 14mm 12mm 15mm; }
+  html { scroll-behavior:auto; }
+  html, body { background:#fff !important; }
+  body { font-size:10.5pt; color:#111827; -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+  .topbar, .sidebar, #toTop, .lang-switch, .print-trigger, .chapter-toc, .hero-cta, .top-cta { display:none !important; }
+  .shell { display:block; max-width:none; margin:0; padding:0; }
+  main { display:block; padding:0; }
+  .hero { margin:0 0 14mm; padding:20mm 12mm !important; border-radius:7mm; break-inside:avoid; page-break-inside:avoid; box-shadow:none; }
+  .hero .eyebrow i { animation:none; }
+  .hero h1 { font-size:30pt; }
+  .module { margin-top:0; padding-top:0; break-before:page; page-break-before:always; }
+  .module-head, .goals { break-inside:avoid; page-break-inside:avoid; }
+  .module-head { break-after:avoid; page-break-after:avoid; }
+  .card, .widget { box-shadow:none !important; }
+  h2, h3, h4 { break-after:avoid; page-break-after:avoid; }
+  p, li { orphans:3; widows:3; }
+  .qa, .mini, .callout, .qcard, .qhead, .ivt-sig, .ivt-m-out, .rtb-result, .rtb-fnode, .hero-funnel, .lift-groups, .lift-results, .roas-top, .roas-profit, .ss-metrics, .ss-note, .rtb-timeline, .ivt-out, .ss-legend, .sim-feedback, .phone { break-inside:avoid; page-break-inside:avoid; }
+  tr, th, td { break-inside:avoid; page-break-inside:avoid; }
+  .table-wrap { overflow:visible !important; }
+  table { font-size:9pt; }
+  a { color:#111827 !important; text-decoration:none !important; }
+  input[type="range"], .seg, .ss-btns, .roas-levers, .lift-actions, .btn { display:none !important; }
+  .widget { border:1px solid #d1d5db; }
+  .widget-head .hint { display:none; }
+  .qa > summary { list-style:none; }
+  .qa > summary::before { content:"▸ "; color:#6b7280; }
+  .qa[open] > summary::before { content:"▾ "; }
+  .qa > summary::-webkit-details-marker { display:none; }
+  .widget, .lesson-summary { break-inside:auto; }
+  .sim-controls, .sim-speed, .sim-hint, .sim-rail { display:none !important; }
+  .hero-funnel, .phone { box-shadow:none; }
+  .page-foot { margin-top:10mm; padding-top:4mm; font-size:9pt; }
+}

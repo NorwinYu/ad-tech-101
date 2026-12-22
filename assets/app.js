@@ -947,7 +947,17 @@
     { q: '用户未同意 Cookie 时，某站点不加载 TikTok Pixel。最直接的后果是？', opts: ['用户无法下单', '广告一定被拒审', '平台会自动补全这些用户的全部转化', 'TikTok 在这些用户上的曝光/转化数据缺失，报表可能低估'], a: 3, expl: '未同意就不加载标签，平台当然就看不到这些人的行为 → 数据缺失、归因偏低。这不是平台“作弊”，而是隐私规则下的必然代价；可用同意模式或服务端补报改善。' },
     { q: '某广告 CTR 很高，但 CVR 很低。以下哪个原因最可能？', opts: ['出价设得太低', '曝光量太小', '素材很吸引点击，但落地页 / 价格 / 受众与承诺不匹配', '归因窗口太长'], a: 2, expl: 'CTR 高说明素材“钩子”强；CVR 低说明点进来之后的事没接住：落地页慢或不一致、价格/库存/受众不符、结账太麻烦。拆开看点击→加购→结账→支付哪段漏最多。' },
     { q: 'iOS 14.5 之后，App 广告归因主要受哪两项影响？', opts: ['HTTPS 与 CDN', 'ATT 授权 + SKAdNetwork（SKAN）', 'TCP 慢启动', 'LocalStorage 容量'], a: 1, expl: 'iOS 要求 App 通过 <b>ATT</b> 弹窗获得追踪许可；用户拒绝后个人级追踪受限，归因依赖 Apple 的 <b>SKAdNetwork / SKAN</b>：数据聚合、延迟、转化值有限。' },
-    { q: 'ROAS = 3.5 最准确的说法是？', opts: ['广告带来的增量利润是 3.5 倍', '每单的毛利是 3.5 元', '点击率是 3.5%', '每 1 元广告花费被归因到 3.5 元收入'], a: 3, expl: 'ROAS = 归因收入 ÷ 花费，所以 3.5 表示每 1 元花费“被归因到” 3.5 元收入。它没扣商品成本/运费/退货，也不等于增量利润——要看毛利润、LTV 和 iROAS。' }
+    { q: 'ROAS = 3.5 最准确的说法是？', opts: ['广告带来的增量利润是 3.5 倍', '每单的毛利是 3.5 元', '点击率是 3.5%', '每 1 元广告花费被归因到 3.5 元收入'], a: 3, expl: 'ROAS = 归因收入 ÷ 花费，所以 3.5 表示每 1 元花费“被归因到” 3.5 元收入。它没扣商品成本/运费/退货，也不等于增量利润——要看毛利润、LTV 和 iROAS。' },
+    { q: '基线转化率 4%，希望检测 10% 的相对提升（α = 0.05，功效 80%）。如果把目标改为 5% 的相对提升（其他条件不变），每组所需样本量大约变为？', opts: ['约一半', '约 2 倍', '约 4 倍', '不变'], a: 2, expl: '样本量与效应大小的平方成反比：n ∝ 1 ÷ (p₂ − p₁)²。相对提升从 10% 减半到 5%，所需样本量约变为 4 倍（附录 A 实验室：39,475 → 154,304 人 / 组）。' },
+    { q: '实验报告 p = 0.03，α = 0.05。以下哪种解释最准确？', opts: ['若 H₀ 为真，观察到当前或更极端差异的概率约为 3%', 'H₀ 为真的概率是 3%', 'H₁ 为真的概率是 97%', '效应量的大小是 3%'], a: 0, expl: 'p 值是在“H₀ 为真”的假设下，观察到当前或更极端差异的概率。p = 0.03 不是“H₀ 为真的概率”，也不等于效应量；因为 0.03 &lt; 0.05，在 α = 0.05 下拒绝 H₀。' },
+    { q: 'A/B 实验原定按 50 / 50 分流，但大样本下实际看到 53% / 47%。你首先应该做什么？', opts: ['立即宣布实验组胜出', '直接把主指标换成收入', '把较少的一组补到 50 / 50 再算', '先检查分流与埋点是否存在样本比例失衡（SRM）'], a: 3, expl: '大幅偏离预期分流（53 / 47 而非 50 / 50）提示 SRM，通常意味着分流、埋点或机器人流量出了问题。先查系统与数据，不要解读一个被污染实验的结果。' },
+    { q: 'BidRequest 中 tmax = 120ms，某 DSP 在 135ms 才返回 BidResponse。交易平台通常会怎么处理？', opts: ['仍参与本次竞价，但要支付更高价格', '视为本次无出价（no-bid）', '以出价的一半参与竞价', '缓存到下一次曝光再试'], a: 1, expl: 'OpenRTB 的 tmax 是竞价截止时间。超过 tmax 才到达的响应不参与本次竞价，交易平台视为该 DSP 此次没有出价（no-bid）。' },
+    { q: 'OpenRTB 竞价：DSP A 出价 ¥18（45ms）、DSP B ¥22（60ms）、DSP C ¥30（130ms）；tmax = 120ms、底价 ¥15，拍卖机制为第一价格（at = 1）。赢家与成交价是？', opts: ['DSP C，¥30', 'DSP B，¥22', 'DSP C，¥22', 'DSP B，¥18'], a: 1, expl: 'DSP C 的 130ms 超过 120ms 上限，视为无出价；有效出价为 A ¥18 与 B ¥22。第一价格（at = 1）下出价最高的有效者 DSP B 获胜，并支付自己的出价 ¥22 CPM。' },
+    { q: 'OpenRTB BidRequest 中的 imp.bidfloor 指的是？', opts: ['最低点击出价', '每次曝光的固定预算', '广告位的最低可见性比例', '卖方要求的 CPM 底价'], a: 3, expl: 'imp.bidfloor 是卖方愿意接受的最低 CPM 底价（与 price 同单位，由 bidfloorcur 指定币种）。低于底价的出价不会成交；它不是 CPC 出价、单次曝光预算或可见性比例。' },
+    { q: 'OpenRTB 的 BidResponse 中，nurl、lurl 与 burl 常见的用途分别是？', opts: ['nurl 通知源站，lurl 记录转化，burl 记录点击', 'nurl 用于 Win 通知 / 按需返回素材，lurl 用于 Loss 通知，burl 用于计费通知', '三者只是同一个通知 URL 的别名', 'nurl 控预算，lurl 控频控，burl 控出价'], a: 1, expl: 'nurl 是中标时触发的 Win 通知 URL，也可用于中标后按需返回素材；lurl 是未中标时的 Loss 通知 URL（如配置了）；burl 是计费通知 URL，在赢得的曝光进入可计费状态时触发。具体触发规则因交易平台而异。' },
+    { q: 'ads.txt、sellers.json 与 schain 共同解决的主要问题是？', opts: ['提升素材加载速度', '降低 iOS 安装归因延迟', '验证卖方授权、身份与供给链的透明度', '加密用户 ID 防止泄露'], a: 2, expl: 'ads.txt / app-ads.txt 声明哪些卖方被授权销售媒体的库存；sellers.json 帮助验证卖方身份；OpenRTB 的 schain 描述请求经过的中间商。三者共同提升供应链透明度，降低域名欺骗与未授权转售风险。' },
+    { q: '某渠道 CTR 从 2% 涨到 8%、安装量上升，但 D7 留存从 28% 跌到 3%，CTIT 集中在点击后 30–45 秒。最合理的判断是？', opts: ['按 SIVT 调查（如点击农场 / 点击注入）：先限流，并核验 CTIT、设备指纹与留存', 'CTR 高说明素材非常成功，应追加预算', '安装量上升说明一定是真实增量，无需再查', '这是 iOS ATT 导致的正常波动，无法调查'], a: 0, expl: 'CTR 升高叠加 D7 留存崩塌、CTIT 高度集中在 30–45 秒，是点击农场或点击注入等 SIVT 的典型组合信号。应先限流、冻结原始日志，并用设备指纹、留存与独立验证复核，而不是只看安装量追加预算。' },
+    { q: '某服务端 postback 通过了 HMAC 签名校验。以下哪项最准确？', opts: ['说明这次点击一定来自真实用户', '说明这笔安装一定不能被扣量', '说明这笔转化一定归因给 TikTok', '只证明消息未被篡改且来自持有密钥的一方，不代表流量真实有效'], a: 3, expl: 'HMAC 签名证明消息完整且来自持有共享密钥的一方，但不能证明点击者是人、安装是真实的；设备农场同样可以产生签名合法的回调。还要结合 CTIT、设备指纹、留存、重复事件与授权链综合判断。' }
   ];
   (function initQuiz() {
     const list = id('quiz-list'); if (!list) return;
@@ -971,12 +981,12 @@
       if (done === QUIZ.length) {
         const s = score();
         let title, msg;
-        if (s >= 9) { title = '广告技术新星 ✨'; msg = '几乎全对。你已能把竞价、归因链路和排障思路讲清楚——接下来把它们用到真实账户与真实数据上。'; }
-        else if (s >= 7) { title = '基础扎实 👍'; msg = '大部分概念都掌握了。答错的题回到对应模块再看一遍，重点关注公式、归因与埋点。'; }
-        else if (s >= 5) { title = '及格，继续加油 💪'; msg = '框架已经有了。建议回到模块 05（竞价）、06（指标）、08（归因）和 09（埋点）重做互动实验。'; }
+        if (s >= 18) { title = '广告技术新星 ✨'; msg = '几乎全对。你已能把竞价、归因链路和排障思路讲清楚——接下来把它们用到真实账户与真实数据上。'; }
+        else if (s >= 14) { title = '基础扎实 👍'; msg = '大部分概念都掌握了。答错的题回到对应模块或附录再看一遍，重点关注公式、归因、埋点、实验与协议。'; }
+        else if (s >= 10) { title = '及格，继续加油 💪'; msg = '框架已经有了。建议回到模块 05（竞价）、06（指标）、08（归因）和 09（埋点）重做互动实验。'; }
         else { title = '再学一轮会更好 🌱'; msg = '别急，广告技术本来就是新领域。从模块 01 重走一遍，每个实验都亲手点一点再继续。'; }
         fin.style.display = '';
-        fin.innerHTML = '<div class="badge">' + s + '<small>/ 10</small></div><h4 style="font-size:18px;margin:4px 0 6px">' + title + '</h4><p>' + msg + '</p>';
+        fin.innerHTML = '<div class="badge">' + s + '<small>/ 20</small></div><h4 style="font-size:18px;margin:4px 0 6px">' + title + '</h4><p>' + msg + '</p>';
       } else {
         fin.style.display = 'none'; fin.innerHTML = '';
       }
@@ -1680,6 +1690,24 @@
     id('ivt-run').addEventListener('click', scan);
     id('ivt-reset').addEventListener('click', () => { cur = 'normal'; renderProfile(); });
     renderProfile();
+  })();
+
+
+  /* ============================================================
+     Print / export to PDF: open all <details> while printing, then restore
+     ============================================================ */
+  (function initPrint() {
+    const triggers = $$('.print-trigger');
+    if (!triggers.length) return;
+    function openAll() {
+      $$('details').forEach(d => { if (!d.open) { d.dataset.printClosed = '1'; d.open = true; } });
+    }
+    function restore() {
+      $$('details[data-print-closed]').forEach(d => { d.open = false; delete d.dataset.printClosed; });
+    }
+    triggers.forEach(b => b.addEventListener('click', () => { openAll(); window.print(); }));
+    window.addEventListener('beforeprint', openAll);
+    window.addEventListener('afterprint', restore);
   })();
 
   // initial UI state
