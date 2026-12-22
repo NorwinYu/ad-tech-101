@@ -889,3 +889,12 @@ h3[id^="toc-"], h4[id^="toc-"] { scroll-margin-top: 84px; }
   .fl-time, .fl-desc { display:inline; margin-right:8px; }
   .fl-time { display:inline-block; }
 }
+
+/* ---------- language switch ---------- */
+.lang-switch { font-size: 12px; font-weight: 800; color: var(--ink-2); border: 1px solid var(--line-2); border-radius: 8px; padding: 4px 9px; background: #fff; white-space: nowrap; line-height: 1.4; transition: background .15s, color .15s, border-color .15s; }
+.lang-switch:hover { background: var(--indigo-soft); color: var(--indigo); border-color: #c7cbf9; text-decoration: none; }
+@media (max-width: 560px) {
+  .top-cta { display: none; }
+  .bar-track { width: 66px; }
+  .lang-switch { padding: 3px 7px; }
+}

@@ -1,0 +1,171 @@
+# Ad Tech 101 · Interactive Course
+
+[中文](README.md) · **English**
+
+> From “run an ad” to “knowing what it really earned” — a systems course in advertising for beginners and engineers.
+
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-English-0d9488?style=flat-square)](https://norwinyu.github.io/ad-tech-101/en/)
+[![中文版](https://img.shields.io/badge/Live%20Demo-中文-4f46e5?style=flat-square)](https://norwinyu.github.io/ad-tech-101/)
+[![Static](https://img.shields.io/badge/site-pure%20HTML%20%C2%B7%20CSS%20%C2%B7%20JS-f59e0b?style=flat-square)](#architecture)
+[![No Build](https://img.shields.io/badge/build-none-64748b?style=flat-square)](#run-locally)
+
+**Ad Tech 101** is an open, interactive course on digital advertising. Organized around the full lifecycle of a campaign, it weaves 13 modules, 4 animated simulations and 10+ hands-on labs into one connected body of knowledge: the ad ecosystem, campaign workflow, auctions and billing, core metrics, targeting and audiences, attribution and measurement, event tracking, privacy and consent, troubleshooting, and TikTok’s product landscape.
+
+Unlike explainers that stop at definitions, this course is structured like a **textbook**. Every module contains learning objectives, an interactive lab, an in-depth section (definitions, principles, formula derivations, worked numerical examples and common pitfalls), a summary, and self-check questions with hidden answers. Readers don’t just “get the idea” — they leave with a framework they can apply to account diagnostics, attribution reconciliation and technical troubleshooting.
+
+![Course home preview](assets/preview.png)
+
+---
+
+## Contents
+
+- [Live editions](#live-editions)
+- [Highlights](#highlights)
+- [Curriculum](#curriculum)
+- [Animations and interactive labs](#animations-and-interactive-labs)
+- [Learning experience](#learning-experience)
+- [Architecture](#architecture)
+- [Run locally](#run-locally)
+- [Project structure](#project-structure)
+- [Extending the course](#extending-the-course)
+- [Quality assurance](#quality-assurance)
+- [Editorial notes and scope](#editorial-notes-and-scope)
+- [License and usage](#license-and-usage)
+
+---
+
+## Live editions
+
+| Edition | URL |
+|---|---|
+| English | https://norwinyu.github.io/ad-tech-101/en/ |
+| Chinese (中文) | https://norwinyu.github.io/ad-tech-101/ |
+| Chinese README | [README.md](README.md) |
+
+Both editions cover the same syllabus one-to-one and can be switched from the top bar (`EN` / `中文`).
+
+## Highlights
+
+- **Structured progression** — ecosystem → campaign flow → auctions → metrics → targeting → attribution → tracking → privacy → troubleshooting → platform products, with modules cross-referencing each other.
+- **Textbook format** — 13 modules, each with an introduction, interactive lab, deep dive, summary and self-check. Includes formula derivations, worked numeric examples, glossary tables, definition-alignment checklists and runbooks.
+- **Animation-driven explanations** — an ad-serving simulation, a three-lane online / nearline / offline data-flow animation, a randomized incrementality lab, and a ROAS decomposition lab make abstract mechanics visible and manipulable.
+- **Engineering depth** — not only *what* a concept is, but where the data comes from, why definitions diverge, how the system implements it, and how to prove and fix discrepancies.
+- **Practice-oriented** — ROAS and break-even economics, reconciliation bridges, event-schema design, a 12-point tracking QA checklist, runbooks for five failure classes, and a professional troubleshooting report template.
+- **Zero dependencies** — plain HTML, CSS and JavaScript; no framework, no build step, no external fonts or CDNs. Clone and open, or read fully offline.
+- **Bilingual** — complete Chinese and English editions with dedicated pages and interaction scripts kept in parity.
+
+## Curriculum
+
+| # | Module | What you will learn | Interactive element |
+|---|---|---|---|
+| 01 | The Ad Ecosystem | Advertisers, agencies, platforms, users, DSPs / SSPs / AdX, MMPs, verification and data tools; first-, second- and third-party data; money, attention and data flows; closed platforms vs open programmatic | Click the ecosystem map to inspect each role |
+| 02 | The Campaign Journey | The 9-step workflow, team responsibilities (RACI), the learning phase and campaign lifecycle, a 6-question retrospective | 9-step flow with autoplay and stepping |
+| 03 | How an Ad Is Chosen Inside TikTok | Four pre-launch gates; request → retrieval → ranking (pCTR / pCVR / eCPM) → auction filtering → rendering → feedback learning; why production systems add coarse ranking and multi-path retrieval; online / nearline / offline compute | **Full ad-serving simulation** (~15 s; play / pause / single-step / speed / replay) and a **three-network data-flow animation** |
+| 04 | Account Structure & Goals | Responsibility boundaries of Campaign → Ad Group → Ad; translating business goals into optimization events; the learning phase; common misconfigurations | Click the three-level tree to inspect configuration |
+| 05 | Billing & Auctions | CPM / CPC / CPA / oCPM; eCPM derivation; first-price, second-price and generalized auctions; the 8-step charge pipeline; bidding strategies and budget pacing; diagnosing under- and overspend | Adjust bid, pCTR and pCVR to see eCPM and a three-way auction |
+| 06 | Metrics Lab | CTR, CVR, CPM, CPC, CPA, ROAS, iROAS, LTV / CAC; ROAS decomposition; break-even ROAS = 1 ÷ gross margin; a diagnostic table | Six linked metric calculators; **ROAS Decomposition Lab** with a break-even line and a per-¥1,000 P&L |
+| 07 | Targeting & Audiences | Platform vs first-party vs third-party data; interest and behavior, lookalikes, retargeting, exclusions; the trade-off between reach, precision and cost; frequency and overlap; privacy constraints | Five audience pools, layer by layer |
+| 08 | Attribution & Measurement | The counterfactual problem; touchpoint, window and model; eight attribution models compared; platform attribution vs self-attribution vs incrementality experiments vs MMM; how not to be misled | An attribution walkthrough on a multi-touch journey; **Incrementality Lab** (randomized control, iROAS, z-test) |
+| 09 | Tracking & Data Pipeline | Event data model; Pixel / Events API / MMP; anonymous ID, hashed PII and `event_id` deduplication; lifecycle of a single event; a 12-point QA checklist; error → symptom → fix | Three reporting pipelines; dual-path deduplication; `ttclid` relay vs loss |
+| 10 | Privacy & Consent | GDPR / CCPA / ATT / SKAN / ITP; the consent state machine; technical responses to signal loss; Clean Rooms and modeling | Before- vs after-consent tag loading |
+| 11 | Troubleshooting Lab | Ten items to align definitions; a 150-vs-110 reconciliation bridge; runbooks for five failure classes; a professional report template | A three-step, retryable case exercise |
+| 12 | TikTok Products & Glossary | Twelve product surfaces; four conversion paths and their tracking requirements; standard web events; reporting vocabulary; glossary; official resources | Comparison tables and expandable glossary |
+| 13 | Final Quiz & Self-Assessment | Ten multiple-choice questions with instant explanations; three comprehensive exercises (metrics, reconciliation, attribution); a 24-item skills checklist; a 12-stop journey of one order | Instant scoring, retake; tickable skills checklist |
+
+## Animations and interactive labs
+
+**Four animated simulations**
+
+1. **Inside ad serving (M03)** — the four pre-launch gates light up; a phone feed requests an ad; five candidate ads are retrieved, scored by pCTR / pCVR and re-sorted as eCPM bars grow; candidates failing budget or frequency capping are excluded; the winner flies into the phone as a *Sponsored* post; then the post-click feedback loop lights up step by step. Includes a synchronized millisecond clock, narration, timeline and worked formula.
+2. **Three networks (M03)** — three lanes for online (milliseconds), nearline (seconds–minutes) and offline (hours–days) show continuous data flow at visibly different speeds, illustrating how real-time serving, fresh counters and model training collaborate.
+3. **Incrementality Lab (M08)** — randomized control vs treatment groups; adjustable conversion rates, sample size, AOV and ad spend; animated bars and count-ups; platform-attributed ROAS beside true incremental iROAS; a built-in two-proportion z-test flags when a difference is not statistically significant.
+4. **ROAS Decomposition Lab (M06)** — adjust CTR / CVR / AOV / CPM / gross margin and watch ROAS, the break-even line and a per-¥1,000 P&L update; one-click “+10%” levers demonstrate sensitivity.
+
+**Other interactive work**: ecosystem map, 9-step campaign flow, account-structure tree, eCPM auction, metrics lab, audience pools, attribution models and windows, three reporting pipelines, dual-path dedup, `ttclid` relay, before/after consent, troubleshooting case, skills checklist and final quiz.
+
+## Learning experience
+
+- **Auto-generated chapter contents** — every module has a collapsible outline linking directly to widgets and deep-dive sections.
+- **Topic search** — type `eCPM`, `ttclid`, `attribution`, `consent` and similar terms in the sidebar to locate and jump to sections across all 13 modules.
+- **Local learning progress** — read modules and the last location are saved in browser `localStorage`; on return the course restores progress and offers “Continue where you left off”. Data never leaves the browser.
+- **Instructional scaffolding** — “You will learn” objectives, collapsible self-check questions with answers, skills checklist, final quiz and comprehensive exercises.
+- **Accessibility & responsiveness** — semantic landmarks, `aria-label` / `aria-live` announcements, keyboard-operable diagram nodes, `prefers-reduced-motion` fallbacks, responsive layouts for desktop and mobile.
+
+## Architecture
+
+| Item | Detail |
+|---|---|
+| Stack | HTML5, CSS3 (custom properties, Grid / Flexbox, keyframes, `prefers-reduced-motion`), vanilla JavaScript (ES6+, no dependencies) |
+| Build | None. Static files are the product |
+| Chinese edition | [`index.html`](index.html) + `assets/style.css` + `assets/app.js` |
+| English edition | [`en/index.html`](en/index.html) + `assets/style.css` + `assets/app-en.js` (referenced via `../assets/`) |
+| Deployment | GitHub Actions → GitHub Pages; pushing to `main` publishes automatically |
+| Data & privacy | No backend, no cookies, no third-party analytics; only `localStorage` for local progress |
+| Browsers | Modern evergreen browsers (recent Chrome / Edge / Safari / Firefox) |
+
+## Run locally
+
+No installation or build step is required:
+
+```bash
+# Option 1 — open directly
+open index.html
+# English edition: open en/index.html
+
+# Option 2 (recommended) — local static server
+python3 -m http.server 8080
+# Chinese: http://localhost:8080/
+# English: http://localhost:8080/en/
+```
+
+## Project structure
+
+```text
+.
+├── index.html                      # Chinese edition: 13 modules (section#m1..#m13)
+├── en/
+│   └── index.html                  # English edition (same structure)
+├── assets/
+│   ├── style.css                   # design tokens, layout, animations, responsive & a11y fallbacks
+│   ├── app.js                      # Chinese interaction logic
+│   ├── app-en.js                   # English interaction logic (same architecture & behavior)
+│   └── preview.png                 # README preview image
+├── .github/workflows/pages.yml     # automated GitHub Pages deployment
+├── .nojekyll                       # serve static files as-is
+├── README.md                       # Chinese README
+└── README.en.md                    # this file
+```
+
+## Extending the course
+
+- **Add a module**: follow the existing `<section class="module" id="mN" data-mod="mN">` pattern in `index.html`, then update the sidebar `.side-link`, the `moduleIds` array at the top of `assets/app.js`, and the progress total / `#progtext`. Mirror the changes in `en/index.html` and `assets/app-en.js`.
+- **Add a quiz item**: append `{ q, opts, a, expl }` to `QUIZ` in both `assets/app.js` and `assets/app-en.js` (`a` is the correct option index).
+- **Tune the ad-serving animation**: candidates live in `SIM_ADS` (bid, pCTR, pCVR, eligibility); phase durations and narration live in `PHASES`; visuals live in the `adsim` section of `assets/style.css`.
+- **Add an interactive lab**: follow the existing pattern — locate by `id`, listen to `input` / `click`, announce results with `aria-live="polite"`; prefer CSS transitions / keyframes and honor `prefers-reduced-motion`.
+- **Tip**: when adding Chinese content, update the English edition in the same change; if an update must be staged, record the gap in the editorial notes of this README.
+
+## Quality assurance
+
+The development edition was verified with Playwright at desktop (1440 × 950) and mobile (390 × 844) viewports; test scripts are not committed to the repository:
+
+- **Core regression**: 54 assertions covering module structure, all interactive controls (auction, metrics, attribution, tracking, consent, troubleshooting, quiz, skills checklist), computed values and the progress bar.
+- **Animation checks**: all 7 phases of the ad-serving simulation, single-stepping, 2× playback and terminal state; the three-network flow widget; the Incrementality Lab in four scenarios (positive, zero, negative lift, insufficient sample); ROAS Lab defaults, levers and break-even verdict.
+- **Navigation & persistence**: 13 auto-generated outlines, no duplicate ids, search jumps, `localStorage` progress restore and “continue where you left off”.
+- **Bilingual parity**: the English edition shares the same DOM ids, component structure and interaction assertions as the Chinese edition; language-switch links work both ways.
+- **Responsive**: no horizontal overflow on mobile; both editions share one design system.
+
+## Editorial notes and scope
+
+- **Teaching simplifications**: formulas, auction mechanics, attribution and window definitions are distilled for understanding. Rules, default windows, product names and billing details of real platforms (TikTok, Google, Meta, etc.) change over time; rely on each platform’s official help center / Ads Manager / documentation.
+- **Animations are conceptual**: candidate counts, the ~150 ms timeline, competitor bids and model details in M03 are simplified. Production system boundaries, latency and rules vary by platform; multi-path retrieval, coarse / fine ranking and online / nearline / offline compute are common industry practice.
+- **Field-observation cases**: the examples in M09 / M10 (cross-page loss of `ttclid`, tag-loading differences before and after consent, a server-side tag sharing an `event_id` with a browser pixel, anonymous events without `external_id`) come from a one-off observation of public websites via a US egress on 2026-12-22. They illustrate phenomena only and **do not represent any brand’s complete or current configuration**, nor do they assert anything about tracking compliance.
+- **Privacy and compliance**: privacy rules and consent mechanisms evolve continuously; references to legislation and platform capabilities are for technical discussion and are not legal advice.
+- **Numbers**: every amount, conversion rate, sample size and z-test output is a teaching example and does not correspond to a real account.
+
+## License and usage
+
+Course content and code are shared for learning and reference. Please contact the author before republishing, commercial use or distribution in paid training; forking for personal study is welcome — please keep a link back to the original.
+
+---
+
+**Built with care for people who want to understand how advertising actually works.**

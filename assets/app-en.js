@@ -1,0 +1,1273 @@
+/* ============================================================
+   Ad Tech 101 · Interactive Tutorial — interactions
+   Vanilla JS. No dependencies.
+   ============================================================ */
+(function () {
+  'use strict';
+
+  const $ = (sel, root = document) => root.querySelector(sel);
+  const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
+  const id = (x) => document.getElementById(x);
+  const fmt = (n, d = 2) => (isFinite(n) ? n.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) : '—');
+  const clamp = (n, a, b) => Math.min(b, Math.max(a, n));
+
+  /* ============================================================
+     1. Global: scroll progress / sidebar highlighting / reveal / back to top
+     ============================================================ */
+  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13'];
+  const readSet = new Set();
+  const PROGRESS_KEY = 'ad-tech-101-progress-v1';
+  let lastActive = 'm1';
+  let resumeTarget = null;
+  let lastSavedSig = '';
+
+  function loadProgress() {
+    try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  (function restoreProgress() {
+    const d = loadProgress();
+    (Array.isArray(d.read) ? d.read : []).forEach(m => { if (moduleIds.indexOf(m) !== -1) readSet.add(m); });
+    if (typeof d.last === 'string' && moduleIds.indexOf(d.last) !== -1) {
+      lastActive = d.last; resumeTarget = d.last;
+    }
+  })();
+  function saveProgress() {
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify({ read: Array.from(readSet), last: lastActive })); } catch (e) {}
+  }
+  function renderResumeLink() {
+    const link = id('resume-link'); if (!link) return;
+    if (!resumeTarget) { link.style.display = 'none'; return; }
+    const a = $('#sidenav .side-link[data-mod="' + resumeTarget + '"]');
+    const label = a ? a.textContent.replace(/^\s*\d+\s*/, '').trim() : '';
+    link.href = '#' + resumeTarget;
+    link.textContent = '→ Resume: ' + label;
+    link.style.display = 'inline';
+  }
+
+  function updateProgressUI() {
+    const n = readSet.size;
+    id('readbar').style.width = (n / moduleIds.length * 100) + '%';
+    id('progtext').textContent = n + ' / ' + moduleIds.length;
+    $$('.side-link').forEach(a => {
+      const m = a.dataset.mod;
+      a.classList.toggle('read', readSet.has(m));
+    });
+    renderResumeLink();
+  }
+
+  function onScroll() {
+    const vh = window.innerHeight || 800;
+    let active = moduleIds[0];
+    for (const m of moduleIds) {
+      const el = id(m);
+      if (!el) continue;
+      const r = el.getBoundingClientRect();
+      if (r.top <= 150) active = m;
+      if (r.top < vh * 0.55 && r.bottom > 0) readSet.add(m);
+    }
+    if (window.scrollY > 150) lastActive = active;
+    $$('.side-link').forEach(a => a.classList.toggle('active', a.dataset.mod === active));
+    updateProgressUI();
+    id('toTop').classList.toggle('show', window.scrollY > 800);
+    const sig = readSet.size + '|' + lastActive;
+    if (sig !== lastSavedSig) { lastSavedSig = sig; saveProgress(); }
+  }
+  let ticking = false;
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      ticking = true;
+      requestAnimationFrame(() => { ticking = false; onScroll(); });
+    }
+  }, { passive: true });
+  window.addEventListener('resize', onScroll);
+  id('toTop').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+  // reveal on scroll
+  const revealIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('in');
+        // trigger any width-based fills inside (funnel, etc.)
+        $$('[data-w]', e.target).forEach((el, i) => {
+          if (el.dataset.filled) return;
+          el.dataset.filled = '1';
+          setTimeout(() => { el.style.width = el.dataset.w + '%'; }, 120 + i * 80);
+        });
+        revealIO.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  $$('.reveal').forEach(el => revealIO.observe(el));
+
+  // hero funnel animation on load
+  window.addEventListener('load', () => {
+    $$('.hf-fill').forEach((el, i) => {
+      setTimeout(() => { el.style.width = el.dataset.w + '%'; }, 260 + i * 140);
+    });
+    onScroll();
+  });
+
+  /* ============================================================
+     2. M01 The advertising ecosystem
+     ============================================================ */
+  const ECO = {
+    advertiser: {
+      tag: 'Advertiser', title: 'Advertiser (brand / merchant / app)',
+      body: 'The party willing to pay for traffic and conversions. Their goal may be selling products, generating leads, driving app installs, or simply raising awareness.',
+      list: ['Define the goal: impressions, clicks, purchases, sign-ups, installs…', 'Set the budget, bid, audience, and creative', 'Provide the landing page (website / app / form)', 'Read the data and decide: scale up, cut back, or swap creative'],
+      tryNote: 'From the advertiser\'s point of view: spend ¥10,000 and what matters is how many orders / customers it brings back.'
+    },
+    agency: {
+      tag: 'Agency', title: 'Agency / media buying team',
+      body: 'A professional team that runs ad accounts on behalf of advertisers: media buying, creative production, and day-to-day optimization, usually paid a monthly fee or a percentage of spend.',
+      list: ['Help advertisers set strategy and allocate budgets', 'Open accounts on multiple platforms, build campaigns, and optimize', 'Produce creative, write copy, and build reports', 'Liaise between advertiser and platform: policies, support, and credits'],
+      tryNote: 'Many brands run their ads through agencies; when platforms work with customers on technical integration and delivery, the people they deal with are often agencies.'
+    },
+    platform: {
+      tag: 'Platform · Publisher', title: 'Platform (e.g. TikTok, Google, Meta)',
+      body: 'The party that owns user attention and also provides the buying interface: advertisers set goals, bid, choose audiences, and view reports here.',
+      list: ['Monetize ad slots in content, social, and search', 'Use auctions to decide which ad gets each impression', 'Collect clicks, conversions, and other data; run attribution, fraud prevention, and reporting', 'Provide Pixel / SDK / Events API tools for advertisers to integrate'],
+      tryNote: 'A platform has to balance three parties: advertisers finding it effective, users finding it acceptable, and its own revenue growing.'
+    },
+    user: {
+      tag: 'User · Audience', title: 'User (audience)',
+      body: 'The person who sees an ad, may tap through, and may or may not buy. They give up attention and data (with consent) in exchange for content and product information.',
+      list: ['Generate impressions, clicks, dwell time, add-to-carts, purchases, and other actions', 'Shape what the data looks like: consent to or decline tracking, block ads', 'Platforms earn from them; advertisers close sales through them', 'The people privacy rules protect: ATT, GDPR, CCPA'],
+      tryNote: 'Every technical metric is ultimately an approximate measurement of user behavior. Don\'t forget there is a real person behind the screen.'
+    },
+    data: {
+      tag: 'Data / Attribution · Data', title: 'Data and attribution tools (MMP, analytics, tag management)',
+      body: 'The role that keeps the books for advertisers: records clicks and conversions, assigns credit to ads, and validates data. Common examples include MMPs (AppsFlyer, Adjust), web analytics (GA4), and tag management (GTM, Tealium).',
+      list: ['MMP: install and in-app event attribution for mobile apps, plus fraud prevention', 'Web analytics: visits, conversions, and channel sources', 'Tag management: manage Pixels/scripts in one place and control load order (e.g. Adobe Launch, Tealium, GTM)', 'Attribution, reconciliation, and experiments: tell advertisers what the true incremental impact is'],
+      tryNote: 'This is the main arena for tracking / attribution / A/B experiments — and the focus of the second half of this tutorial.'
+    }
+  };
+  const ecoInfo = id('eco-info');
+  if (ecoInfo) {
+    const defaultEco = '<span class="who">Meet the players first</span><h4>Click a role in the diagram on the left</h4><p>No single player in the ad ecosystem keeps all the money. Advertisers pay, platforms supply traffic, users supply attention, and agencies and attribution tools sit in between to provide services and keep the books.</p><ul><li><strong>Money</strong>: Advertiser → Platform</li><li><strong>Impressions / clicks</strong>: Platform → User</li><li><strong>Data</strong>: User behavior → Platform / attribution tools → Advertiser</li></ul><div class="try">Want to understand a new term fast? First ask: whose job does it do in this diagram?</div>';
+    ecoInfo.innerHTML = defaultEco;
+    const nodes = $$('.eco-node');
+    const edges = $$('.eco-edge');
+    function selectEco(key) {
+      nodes.forEach(n => n.classList.toggle('active', n.dataset.node === key));
+      edges.forEach(e => e.classList.toggle('lit', e.dataset.from === key || e.dataset.to === key));
+      const d = ECO[key];
+      ecoInfo.innerHTML = '<span class="who">' + d.tag + '</span><h4>' + d.title + '</h4><p>' + d.body + '</p><ul>' + d.list.map(x => '<li>' + x + '</li>').join('') + '</ul><div class="try">💡 ' + d.tryNote + '</div>';
+    }
+    nodes.forEach(n => {
+      n.addEventListener('click', () => selectEco(n.dataset.node));
+      n.addEventListener('keydown', (ev) => {
+        if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); selectEco(n.dataset.node); }
+      });
+    });
+  }
+
+  /* ============================================================
+     3. M02 The full delivery workflow
+     ============================================================ */
+  const JOURNEY = [
+    { short: 'Goal', emoji: '🎯', title: 'Set the goal: what outcome do you actually want?', text: 'Sell products (purchases), capture leads, drive app installs, or just build awareness? The goal determines which event gets optimized, how you are charged, and how success is measured.', eg: 'Example: a $49.99 pair of clogs targeting first-time buyers → goal "Purchase", optimization event = Purchase / CompletePayment.' },
+    { short: 'Budget', emoji: '💳', title: 'Set budget and bid: how much are you willing to spend', text: 'Daily or lifetime budget is the most you are willing to spend; the bid is how much you are willing to pay for the action you want. The bidding strategy determines how the platform competes for impressions on your behalf (see Module 05).', eg: 'Example: ¥1,000 daily budget, oCPM bid ¥20 (the expected bid per purchase).' },
+    { short: 'Targeting', emoji: '🎛️', title: 'Choose who sees it — and who doesn\'t', text: 'Build audiences using location, age, interests, behaviors, custom lists, and lookalikes; and don\'t forget to exclude existing customers.', eg: 'Example: women 18–34 interested in fashion/shopping who viewed a product page in the last 30 days but didn\'t buy; exclude anyone who purchased in the last 30 days.' },
+    { short: 'Creative', emoji: '🎨', title: 'Create the ad and landing page: what stops the scroll and where the click lands', text: 'The creative stops people and earns the click (CTR); the landing page turns them into add-to-carts and orders (CVR). The two must agree: what the video promises is what the page delivers.', eg: 'Example: a 15-second video whose first 3 seconds show "Winter arrivals, 20% off 2 pairs" → taps land on the same product page, with the discount and sizes above the fold.' },
+    { short: 'Auction', emoji: '⚖️', title: 'Auction and impression: the ad system decides who gets this one', text: 'The moment a user opens the app, the platform ranks candidate ads by eCPM: bid × predicted CTR × predicted CVR. The winning ad is shown and its budget is charged.', eg: 'Example: you and two rivals compete for the same impression; your eCPM ¥52 > A ¥45 > B ¥38 → you get the impression.' },
+    { short: 'Click', emoji: '👆', title: 'The user clicks and lands on the page', text: 'A click incurs CPC spend (under click-based billing). The URL usually carries a click ID (ttclid on TikTok) and UTM parameters that tie this click to later conversions.', eg: 'Example: the user taps through to the product page, URL = /p/classic-clog?cid=001&ttclid=…; the page\'s JS writes ttclid to a cookie.' },
+    { short: 'Conversion', emoji: '🛒', title: 'Conversions on the landing page: add to cart, checkout, purchase', text: 'Every user action is reported to the platform and your analytics tools through tracking: Pageview, ViewContent, AddToCart, InitiateCheckout, Purchase… Parameters (value, content_id, currency) must be accurate.', eg: 'Example: the user picks a size → AddToCart → InitiateCheckout → enters payment → Purchase (value=49.99).' },
+    { short: 'Attribution', emoji: '🧾', title: 'Attribution: whose order is this?', text: 'The platform links the payment to earlier clicks or impressions and decides which ad, creative, and campaign get the credit. Attribution window and click/view models change the answer.', eg: 'Example: the last click within the attribution window came from a TikTok ad → 1 Purchase is recorded; even if the server and browser both report it, event_id ensures it counts only once.' },
+    { short: 'Review', emoji: '🔄', title: 'Review and optimize: go around again', text: 'Read the data to find the problem: is the creative not stopping the scroll, is the landing page not converting, is the audience too broad, or is an event not firing? Adjust and run for another 1–3 days; the platform also keeps learning from conversion data.', eg: 'Example: CTR is only 0.8% → swap the first-3-second hook; CVR is low with many add-to-carts → fix price/shipping display; ROAS is high but refunds are heavy → look at net revenue and repeat purchases.' }
+  ];
+  (function initJourney() {
+    const stepsEl = id('journey-steps'); if (!stepsEl) return;
+    const panel = id('journey-panel');
+    let cur = 0, timer = null;
+    JOURNEY.forEach((s, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'step-pill'; b.dataset.i = i;
+      b.innerHTML = '<span class="sn">' + (i + 1) + '</span>' + s.short;
+      b.setAttribute('role', 'tab');
+      b.addEventListener('click', () => { stopPlay(); go(i); });
+      stepsEl.appendChild(b);
+    });
+    function render() {
+      const s = JOURNEY[cur];
+      panel.innerHTML = '<div class="jp-emoji">' + s.emoji + '</div><div class="jp-step">Step ' + (cur + 1) + ' / ' + JOURNEY.length + '</div><h4>' + s.title + '</h4><p>' + s.text + '</p><div class="jp-eg">' + s.eg + '</div>';
+      panel.classList.remove('swap'); void panel.offsetWidth; panel.classList.add('swap');
+      $$('.step-pill', stepsEl).forEach((b, i) => {
+        b.classList.toggle('active', i === cur);
+        b.classList.toggle('done', i < cur);
+        b.setAttribute('aria-selected', i === cur ? 'true' : 'false');
+      });
+      id('j-count').textContent = (cur + 1) + ' / ' + JOURNEY.length;
+      id('j-prog').style.width = ((cur + 1) / JOURNEY.length * 100) + '%';
+      id('j-prev').disabled = cur === 0;
+      id('j-next').disabled = cur === JOURNEY.length - 1;
+    }
+    function go(i) {
+      cur = clamp(i, 0, JOURNEY.length - 1);
+      render();
+      const act = $$('.step-pill', stepsEl)[cur];
+      if (act && act.scrollIntoView) act.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+    function stopPlay() {
+      if (timer) { clearInterval(timer); timer = null; }
+      id('j-play').textContent = '▶ Autoplay';
+      id('j-play').classList.remove('on');
+    }
+    id('j-prev').addEventListener('click', () => { stopPlay(); go(cur - 1); });
+    id('j-next').addEventListener('click', () => { stopPlay(); go(cur + 1); });
+    id('j-play').addEventListener('click', () => {
+      if (timer) { stopPlay(); return; }
+      if (cur === JOURNEY.length - 1) cur = 0;
+      id('j-play').textContent = '⏸ Pause';
+      id('j-play').classList.add('on');
+      go(cur);
+      timer = setInterval(() => {
+        if (cur >= JOURNEY.length - 1) { stopPlay(); return; }
+        go(cur + 1);
+      }, 3600);
+    });
+    render();
+  })();
+
+  /* ============================================================
+     4. M03 Account structure tree
+     ============================================================ */
+  const TREE = {
+    campaign: {
+      tag: 'Layer 1 · Campaign', title: 'Campaign',
+      text: 'One campaign = one business goal + one overall budget. This layer decides what the platform optimizes for.',
+      list: ['Objective: awareness / traffic / sales / leads / app installs', 'Overall budget and schedule (daily spend vs. one-time)', 'Every ad group in the campaign shares this objective'],
+      eg: 'Example (TikTok): the "Campaign" objective is set to "Website conversions", with a ¥1,000 daily budget.'
+    },
+    adgroup: {
+      tag: 'Layer 2 · Ad Group / Ad Set', title: 'Ad Group / Ad Set',
+      text: 'Decides who sees the ad, where, how much you are willing to pay, and which event to optimize for. This is the layer you adjust most often.',
+      list: ['Audience: location, age, interests, behaviors, lookalike/retargeting, exclusions', 'Placements: TikTok feed, Pangle, search, and so on (platform-dependent)', 'Bid strategy + optimization event: CPC / oCPM / conversion goal', 'Ad group budget, schedule, frequency cap, etc.'],
+      eg: 'Example: women 18–34 with fashion interests; placement TikTok; optimization event "Purchase"; oCPM bid ¥20.'
+    },
+    ad: {
+      tag: 'Layer 3 · Ad', title: 'Ad',
+      text: 'What the user actually sees: video/image, headline, button, and where the click leads.',
+      list: ['Creative: video, image, carousel, Spark Ads, etc.', 'Copy, headline, CTA button (Shop Now / Learn More)', 'Landing page: product page, campaign page, App Store, or a form', 'Run multiple creatives at once and let the platform learn A/B'],
+      eg: 'Example: three 15-second videos + headline "Winter arrivals, 20% off 2 pairs" → landing on the same product page.'
+    }
+  };
+  (function initTree() {
+    const wrap = id('tree-info'); if (!wrap) return;
+    function render(key) {
+      const t = TREE[key];
+      wrap.innerHTML = '<div class="ti-tag">' + t.tag + '</div><h4>' + t.title + '</h4><p>' + t.text + '</p><div class="kv">' + t.list.map(x => '<span>' + x + '</span>').join('') + '</div><p style="margin-top:10px;color:#4f46e5;font-size:12.5px">' + t.eg + '</p>';
+    }
+    $$('#tree .tree-node').forEach(b => b.addEventListener('click', () => {
+      $$('#tree .tree-node').forEach(x => x.classList.toggle('active', x === b));
+      render(b.dataset.level);
+    }));
+    render('campaign');
+  })();
+
+  /* ============================================================
+     5. M04 Billing and auctions
+     ============================================================ */
+  (function initAuction() {
+    const bidEl = id('auc-bid'); if (!bidEl) return;
+    const modes = {
+      cpm: { label: 'CPM bid', bid: 40, min: 5, max: 200, step: 1, unit: '¥ / 1,000 impressions' },
+      cpc: { label: 'CPC bid', bid: 1.5, min: 0.2, max: 10, step: 0.1, unit: '¥ / click' },
+      cpa: { label: 'CPA bid', bid: 20, min: 1, max: 100, step: 1, unit: '¥ / conversion' }
+    };
+    let mode = 'cpc';
+    function bidOut(v) { return mode === 'cpc' ? '¥' + Number(v).toFixed(2) : '¥' + Math.round(v); }
+    function setMode(m) {
+      mode = m;
+      const c = modes[m];
+      bidEl.min = c.min; bidEl.max = c.max; bidEl.step = c.step; bidEl.value = c.bid;
+      id('auc-bid-label').textContent = c.label;
+      $$('#auc-mode button').forEach(b => b.classList.toggle('active', b.dataset.mode === m));
+      resetOut();
+      calc();
+    }
+    function compute() {
+      const c = modes[mode];
+      const bid = +bidEl.value, ctr = +id('auc-ctr').value / 100, cvr = +id('auc-cvr').value / 100;
+      let ecpm, eq;
+      if (mode === 'cpm') { ecpm = bid; eq = 'eCPM = CPM bid = ¥' + bid.toFixed(2); }
+      else if (mode === 'cpc') { ecpm = bid * ctr * 1000; eq = 'eCPM = CPC bid ' + bidOut(bid) + ' × pCTR ' + (ctr * 100).toFixed(1) + '% × 1000'; }
+      else { ecpm = bid * ctr * cvr * 1000; eq = 'eCPM = CPA bid ' + bidOut(bid) + ' × pCTR ' + (ctr * 100).toFixed(1) + '% × pCVR ' + (cvr * 100).toFixed(1) + '% × 1000'; }
+      return { ecpm, eq, cpc: ecpm / (1000 * ctr), cpa: ecpm / (1000 * ctr * cvr) };
+    }
+    function bars(ecpm, animate) {
+      const max = Math.max(60, ecpm, 45, 38) * 1.06;
+      const setW = (el, v) => { el.style.width = clamp(v / max * 100, 0, 100) + '%'; };
+      if (animate) { ['bar-you', 'bar-A', 'bar-B'].forEach(x => id(x).style.width = '0%'); setTimeout(() => { setW(id('bar-you'), ecpm); setW(id('bar-A'), 45); setW(id('bar-B'), 38); }, 40); }
+      else { setW(id('bar-you'), ecpm); setW(id('bar-A'), 45); setW(id('bar-B'), 38); }
+    }
+    function resetOut() {
+      $$('.bid-row').forEach(r => r.classList.remove('win'));
+      const out = id('auc-out'); out.className = 'arena-result';
+      out.textContent = 'Set the parameters on the left, then click "Run auction" to see who wins this impression.';
+    }
+    function calc(animate) {
+      const r = compute();
+      id('auc-bid-out').textContent = bidOut(bidEl.value);
+      id('auc-ctr-out').textContent = (+id('auc-ctr').value).toFixed(1) + '%';
+      id('auc-cvr-out').textContent = (+id('auc-cvr').value).toFixed(1) + '%';
+      id('auc-ecpm').textContent = '¥' + r.ecpm.toFixed(2);
+      id('auc-eq').textContent = r.eq + ' = ¥' + r.ecpm.toFixed(2);
+      id('auc-cpc').textContent = '¥' + r.cpc.toFixed(2);
+      id('auc-cpa').textContent = '¥' + r.cpa.toFixed(2);
+      id('val-you').textContent = '¥' + r.ecpm.toFixed(2);
+      bars(r.ecpm, !!animate);
+      return r;
+    }
+    $$('#auc-mode button').forEach(b => b.addEventListener('click', () => setMode(b.dataset.mode)));
+    ['auc-bid', 'auc-ctr', 'auc-cvr'].forEach(x => id(x).addEventListener('input', () => { resetOut(); calc(); }));
+    id('auc-go').addEventListener('click', () => {
+      const r = calc(true);
+      const out = id('auc-out');
+      $$('.bid-row').forEach(x => x.classList.remove('win'));
+      if (r.ecpm > 45) {
+        out.className = 'arena-result win';
+        out.innerHTML = '🏆 You win! Your eCPM ¥' + r.ecpm.toFixed(1) + ' > A ¥45 > B ¥38 — this impression is yours.';
+        $('.bid-row.you').classList.add('win');
+      } else {
+        out.className = 'arena-result lose';
+        out.innerHTML = 'Not this time: rival A has the highest eCPM at ¥45. Raise your bid, pCTR, or pCVR and try again.';
+        $('.bid-row.rivalA').classList.add('win');
+      }
+    });
+    calc();
+    // animate bars the first time the widget scrolls into view
+    const io = new IntersectionObserver((es) => {
+      es.forEach(e => { if (e.isIntersecting) { calc(true); io.disconnect(); } });
+    }, { threshold: 0.25 });
+    io.observe(id('bar-you'));
+  })();
+
+  /* ============================================================
+     6. M05 Metrics lab
+     ============================================================ */
+  (function initMetrics() {
+    const ins = ['mi', 'mc', 'mv', 'msp', 'mrev'].map(id); if (!ins[0]) return;
+    function val(el) { const n = parseFloat(el.value); return isFinite(n) && n >= 0 ? n : 0; }
+    function calc() {
+      const imp = val(id('mi')), clk = val(id('mc')), conv = val(id('mv')), spend = val(id('msp')), rev = val(id('mrev'));
+      id('o-ctr').innerHTML = imp > 0 ? (clk / imp * 100).toFixed(2) + '<small>%</small>' : '—';
+      id('o-cvr').innerHTML = clk > 0 ? (conv / clk * 100).toFixed(2) + '<small>%</small>' : '—';
+      id('o-cpm').innerHTML = imp > 0 ? '¥' + fmt(spend / imp * 1000) : '—';
+      id('o-cpc').innerHTML = clk > 0 ? '¥' + fmt(spend / clk) : '—';
+      id('o-cpa').innerHTML = conv > 0 ? '¥' + fmt(spend / conv) : '—';
+      id('o-roas').innerHTML = spend > 0 ? fmt(rev / spend) + '<small>x</small>' : '—';
+    }
+    ins.forEach(el => el.addEventListener('input', calc));
+    calc();
+  })();
+
+  /* ============================================================
+     7. M06 Targeting and audiences
+     ============================================================ */
+  const AUD = [
+    { name: 'Broad / system expansion', width: 100, val: '10M', desc: 'No extra interest targeting; let the platform find people based on your conversion goal and learn as it spends.', need: 'No strict data requirement (the system learns fastest when the Pixel / SDK sends back conversions).', eg: 'Launching a new product and wanting conversion data quickly; or handing most exploration to the platform\'s automated delivery.', pit: 'Learning costs are higher early on and results fluctuate; creative and event quality determine how fast it learns.' },
+    { name: 'Interest / Behavior', width: 36, val: '3.6M', desc: 'Target by users\' interest labels, content they have viewed, and categories they have bought from.', need: 'Platform-native behavioral data; you don\'t need your own list.', eg: 'Women who recently viewed running shoes or have recent e-commerce purchases.', pit: 'Stack too many conditions → the audience gets too narrow, CPMs rise, and there isn\'t enough data to learn from.' },
+    { name: 'Lookalike audience', width: 12, val: '1.2M', desc: 'Use the profile of a seed audience (e.g. existing customers) to find similar people on the platform.', need: 'A high-quality seed: minimum sizes vary by platform, usually a few hundred to a few thousand records; can come from hashed emails/phone numbers or Pixel audiences.', eg: 'Upload 2,000 existing customers → generate a 1% lookalike audience to scale.', pit: 'A poor seed (e.g. giveaway entrants) → inaccurate expansion; audiences that are too big or too small both underperform.' },
+    { name: 'Retargeting', width: 5, val: '500K', desc: 'Bring back people who have interacted with you: viewed a product, added to cart without buying, signed up without paying.', need: 'On-site behavior collected by the Pixel / SDK, or a list you upload yourself.', eg: '"Added to cart in the last 7 days but did not purchase" → send a coupon or show the same product.', pit: 'Keep the window short (audiences go stale); too much frequency annoys users; remember to exclude purchasers.' },
+    { name: 'Exclusion', width: 8, val: '800K', desc: 'Don\'t show ads to them: existing purchasers, registered users, employees, unsubscribers.', need: 'Your own customer/order list, or a CompletePayment audience from the Pixel.', eg: 'Exclude "purchased in the last 30 days" from new-customer campaigns so you don\'t pay to reach them again.', pit: 'An overly broad exclusion leaves too few or skewed users; keep the list updated.' }
+  ];
+  (function initAudience() {
+    const pool = id('aud-pool'); if (!pool) return;
+    const info = id('aud-info');
+    let cur = 0;
+    AUD.forEach((a, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'aud-item'; b.dataset.i = i;
+      b.innerHTML = '<span class="an">' + a.name + '</span><span class="abar"><i data-w="' + a.width + '"></i></span><span class="av">' + a.val + '</span>';
+      b.addEventListener('click', () => select(i));
+      pool.appendChild(b);
+    });
+    function select(i) {
+      cur = i;
+      $$('.aud-item', pool).forEach((b, j) => b.classList.toggle('active', j === i));
+      const a = AUD[i];
+      info.innerHTML = '<div class="ai-k">Audience layer ' + (i + 1) + ' / ' + AUD.length + ' · Illustrative size ' + a.val + '</div><h4>' + a.name + '</h4><p>' + a.desc + '</p><div class="ai-label">What data it needs</div><div class="ai-val">' + a.need + '</div><div class="ai-label">Example</div><div class="ai-val">' + a.eg + '</div><div class="ai-label">Common pitfalls</div><div class="ai-val">' + a.pit + '</div>';
+      // emphasise the selected bar
+      $$('.aud-item .abar i', pool).forEach((bar, j) => { bar.style.width = j === i ? Math.min(100, AUD[j].width + 4) + '%' : AUD[j].width + '%'; bar.style.opacity = j === i ? '1' : '.5'; });
+    }
+    // animate widths once when visible
+    const io = new IntersectionObserver((es) => {
+      es.forEach(e => {
+        if (e.isIntersecting) {
+          $$('.aud-item .abar i', pool).forEach((bar, j) => { bar.style.width = AUD[j].width + '%'; });
+          io.disconnect();
+        }
+      });
+    }, { threshold: 0.25 });
+    io.observe(pool);
+    select(0);
+    // re-apply widths after initial zero transition
+    setTimeout(() => { if (pool.getBoundingClientRect().top < window.innerHeight) $$('.aud-item .abar i', pool).forEach((bar, j) => { bar.style.width = AUD[j].width + '%'; }); }, 300);
+  })();
+
+  /* ============================================================
+     8. M07 Attribution
+     ============================================================ */
+  (function initAttribution() {
+    const bar = id('credit-bar'); if (!bar) return;
+    const TOUCH = [
+      { day: 0, ch: 'TikTok', kind: 'click', name: 'TikTok ad click', cls: 'click' },
+      { day: 2, ch: 'Google Ads', kind: 'click', name: 'Google Ads ad click', cls: 'click' },
+      { day: 4, ch: 'Meta', kind: 'view', name: 'Meta ad impression', cls: 'view' },
+      { day: 5, ch: 'Purchase', kind: 'purchase', name: 'Purchase', cls: 'purchase' }
+    ];
+    const PURCHASE_DAY = 5, VIEW_WINDOW = 1;
+    let model = 'last', clickWindow = 7;
+    function elig(t) { return (t.kind === 'click' && PURCHASE_DAY - t.day <= clickWindow) || (t.kind === 'view' && PURCHASE_DAY - t.day <= VIEW_WINDOW); }
+    function credits() {
+      const out = {};
+      const eClicks = TOUCH.filter(t => t.kind === 'click' && elig(t)).sort((a, b) => a.day - b.day);
+      const eViews = TOUCH.filter(t => t.kind === 'view' && elig(t)).sort((a, b) => a.day - b.day);
+      const add = (k, v) => { out[k] = (out[k] || 0) + v; };
+      if (model === 'last') { if (eClicks.length) add(eClicks[eClicks.length - 1].ch, 100); else add('none', 100); }
+      else if (model === 'first') { if (eClicks.length) add(eClicks[0].ch, 100); else add('none', 100); }
+      else if (model === 'linear') { const all = eClicks.concat(eViews); if (all.length) all.forEach(t => add(t.ch, 100 / all.length)); else add('none', 100); }
+      else if (model === 'view') { if (eViews.length) add(eViews[eViews.length - 1].ch, 100); else add('none', 100); }
+      return out;
+    }
+    function verdict(cred) {
+      const eClicks = TOUCH.filter(t => t.kind === 'click' && elig(t)).sort((a, b) => a.day - b.day);
+      const eViews = TOUCH.filter(t => t.kind === 'view' && elig(t));
+      if (model === 'last') {
+        if (eClicks.length) return '<b>Last-click</b>: within the ' + clickWindow + '-day click window, the last attributable click is <b>' + eClicks[eClicks.length - 1].ch + ' (Day ' + eClicks[eClicks.length - 1].day + ')</b>, and it takes 100% of the credit.' + (eClicks.length > 1 ? 'The earlier TikTok click is still inside the window, but "last" wins, so it gets nothing.' : '');
+        return '<b>Last-click</b>: there are <strong>no attributable clicks</strong> inside the ' + clickWindow + '-day click window (the most recent click was on Day 2, 3 days before purchase) → this order is recorded as organic / unattributed. Raise the window above 3 days for Google Ads to earn credit again.';
+      }
+      if (model === 'first') {
+        if (eClicks.length) return '<b>First-click</b>: within the ' + clickWindow + '-day click window, the earliest click is <b>' + eClicks[0].ch + ' (Day ' + eClicks[0].day + ')</b>, and it takes 100% of the credit.' + (eClicks.length === 1 && clickWindow < 5 ? 'TikTok\'s Day 0 click falls outside the ' + clickWindow + '-day window, so it doesn\'t count.' : '');
+        return '<b>First-click</b>: no qualifying clicks in the ' + clickWindow + '-day window → unattributed.';
+      }
+      if (model === 'linear') {
+        const parts = [];
+        eClicks.forEach(t => parts.push(t.ch + ' (Day ' + t.day + ' click)'));
+        eViews.forEach(t => parts.push(t.ch + ' (Day ' + t.day + ' impression)'));
+        if (parts.length) return '<b>Linear</b>: the ' + parts.length + ' valid touchpoints in the window split 100% of the credit equally → ' + parts.join(' + ') + ', each getting <b>' + (100 / parts.length).toFixed(1) + '%</b>. This also depends on whether impressions count as touchpoints — platforms and models define it differently.';
+        return '<b>Linear</b>: no valid touchpoints in the window → unattributed.';
+      }
+      if (eViews.length) return '<b>View-through</b>: Meta\'s Day 4 <strong>impression</strong> is 1 day before the purchase, right inside the ' + VIEW_WINDOW + '-day view window → Meta takes 100% of the credit. The user <strong>never clicked</strong> the Meta ad and it still counts — that is the huge difference between view-through and the other models.';
+      return '<b>View-through</b>: no impression falls inside the view window → unattributed.';
+    }
+    function render() {
+      id('attr-window-out').textContent = clickWindow + ' days';
+      // timeline
+      id('attr-timeline').innerHTML = TOUCH.map(t => {
+        const isPurchase = t.kind === 'purchase';
+        const ok = !isPurchase && elig(t);
+        const extra = isPurchase ? '' : (ok ? 'eligible' : 'excluded');
+        let tag, tagCls = '';
+        if (isPurchase) tag = '🎯 Conversion event';
+        else if (t.kind === 'click') tag = ok ? '✓ Inside click window' : '✗ Outside click window';
+        else tag = ok ? '✓ Inside view window' : '✗ Outside view window';
+        if (!isPurchase && !ok) tagCls = 'bad';
+        return '<div class="atp ' + t.cls + ' ' + extra + '"><div class="dot"></div><div class="ad">' + t.name + '</div><div class="dd">Day ' + t.day + '</div><div class="tt ' + tagCls + '">' + tag + '</div></div>';
+      }).join('');
+      // credits
+      const cr = credits();
+      const order = ['TikTok', 'Google Ads', 'Meta', 'none'];
+      const names = { 'TikTok': 'TikTok', 'Google Ads': 'Google Ads', 'Meta': 'Meta', 'none': 'Unattributed' };
+      const cls = { 'TikTok': 'tiktok', 'Google Ads': 'google', 'Meta': 'meta', 'none': 'none' };
+      const segs = order.filter(k => (cr[k] || 0) > 0.01);
+      bar.innerHTML = segs.map(k => '<div class="cs ' + cls[k] + '" data-p="' + cr[k] + '" style="width:0%">' + (cr[k] >= 11 ? names[k] + ' ' + Math.round(cr[k]) + '%' : '') + '</div>').join('');
+      requestAnimationFrame(() => { requestAnimationFrame(() => { $$('.cs', bar).forEach(el => { el.style.width = el.dataset.p + '%'; }); }); });
+      id('attr-verdict').innerHTML = verdict(cr) + '<br><span class="hint">Tip: drag the "Click attribution window" slider to see when the Day 0 and Day 2 clicks expire.</span>';
+    }
+    $$('#attr-models button').forEach(b => b.addEventListener('click', () => {
+      model = b.dataset.model;
+      $$('#attr-models button').forEach(x => x.classList.toggle('active', x === b));
+      render();
+    }));
+    id('attr-window').addEventListener('input', (e) => { clickWindow = +e.target.value; render(); });
+    render();
+  })();
+
+  /* ============================================================
+     9. M08 Data pipeline: pipeline / dedupe / ttclid trail
+     ============================================================ */
+  const PIPE = {
+    pixel: {
+      stages: [
+        { k: '01 · Trigger', t: 'JavaScript on the page', d: 'ttq.load(pixelId); ttq.track("CompletePayment", {value, currency})' },
+        { k: '02 · Transport', t: 'Browser HTTPS POST', d: 'analytics.tiktok.com/api/v2/pixel, carrying event_id, context.ad.callback(ttclid), and anonymous IDs' },
+        { k: '03 · Receive', t: 'TikTok Pixel service', d: 'Validates, deduplicates, and stores events (the same event_id counts only once)' },
+        { k: '04 · Result', t: 'Events Manager & reporting', d: 'Attributed to the ad/creative/campaign; usable as an optimization event' }
+      ],
+      note: '✅ Pros: fast to integrate, with access to page context such as ttclid, URL, and referrer.<br>⚠️ Cons: affected by ad blockers / ITP / withheld consent / slow connections; when the SDK loads slowly or the page navigates away too quickly, above-the-fold events are easily missed.'
+    },
+    server: {
+      stages: [
+        { k: '01 · Trigger', t: 'Your server', d: 'Order payment succeeds; the server assembles the event: event, event_id, event_time, value, currency, hashed email…' },
+        { k: '02 · Transport', t: 'HTTPS POST → Events API', d: 'business-api.tiktok.com (with access token); can include ttclid / hashed email/phone as matching fields' },
+        { k: '03 · Receive', t: 'TikTok Events API', d: 'Deduplicated against the same Pixel event by event_id' },
+        { k: '04 · Result', t: 'Attribution & reporting', d: 'More stable; can backfill missed events and support offline conversions' }
+      ],
+      note: '✅ Pros: not blocked by browsers, so data is more complete; supports backfilling and offline conversions; can send hashed emails/phone numbers.<br>⚠️ Cons: you must maintain the access token, field mapping, server-side tracking, and secure storage; if the request has no ttclid, it still cannot be attributed to a click.'
+    },
+    app: {
+      stages: [
+        { k: '01 · Trigger', t: 'In-app event', d: 'Install, sign-up, trial, payment, subscription…' },
+        { k: '02 · Transport', t: 'SDK → MMP', d: 'AppsFlyer / Adjust / Branch and similar tools collect device information and events, then forward them to the ad platform' },
+        { k: '03 · Receive', t: 'MMP + platform', d: 'Install attribution, in-app event forwarding, fraud prevention (click injection / fake installs)' },
+        { k: '04 · Result', t: 'SKAN / platform reporting', d: 'iOS is subject to ATT authorization; once declined, it relies on SKAdNetwork\'s aggregated and delayed data' }
+      ],
+      note: '✅ Pros: the most complete view of in-app behavior; MMPs handle cross-channel attribution and fraud prevention.<br>⚠️ Cons: since iOS ATT, person-level data is limited, and SKAN has delays, conversion windows, and privacy thresholds — app ad attribution is getting "fuzzier" all the time.'
+    }
+  };
+  (function initPipeline() {
+    const stagesEl = id('pipe-stages'); if (!stagesEl) return;
+    const pipeline = id('pipeline');
+    function renderPipe(key) {
+      stagesEl.innerHTML = PIPE[key].stages.map(s => '<div class="pipe-stage"><div class="ps-k">' + s.k + '</div><div class="ps-t">' + s.t + '</div><div class="ps-d">' + s.d + '</div></div>').join('');
+      id('pipe-note').innerHTML = PIPE[key].note;
+      pipeline.classList.remove('playing'); void pipeline.offsetWidth; pipeline.classList.add('playing');
+    }
+    $$('#pipe-tabs button').forEach(b => b.addEventListener('click', () => {
+      $$('#pipe-tabs button').forEach(x => x.classList.toggle('active', x === b));
+      renderPipe(b.dataset.pipe);
+    }));
+    renderPipe('pixel');
+
+    // dedupe
+    let same = true;
+    function renderDedupe() {
+      const idA = id('dt-id-a'), idB = id('dt-id-b');
+      const tokPix = id('dt-pixel'), tokSrv = id('dt-server'), res = id('dt-result');
+      const extra = id('dt-extra');
+      tokPix.classList.remove('same', 'diff'); tokSrv.classList.remove('same', 'diff');
+      if (same) {
+        idA.textContent = 'evt_9f2a'; idB.textContent = 'evt_9f2a';
+        tokPix.classList.add('same'); tokSrv.classList.add('same');
+        res.className = 'dt-result one';
+        res.innerHTML = 'Result: same event_id → deduplicated to <b>1 order</b>';
+        id('dedupe-note').innerHTML = 'Correct: the browser and the server use the <strong>same event_id</strong>. The platform deduplicates by event_id and counts the purchase only once.';
+        extra.style.display = 'none';
+      } else {
+        idA.textContent = 'evt_9f2a-7c'; idB.textContent = 'evt_9f2a-b3';
+        tokPix.classList.add('diff'); tokSrv.classList.add('diff');
+        res.className = 'dt-result two';
+        res.innerHTML = 'Result: mismatched event_id → counted as <b>2 orders</b> (double-counted)';
+        id('dedupe-note').innerHTML = 'Incident: one purchase is counted twice → CPA looks lower, ROAS looks inflated, and the optimization model learns from a false signal. Fix: share the same event_id as the unique key on both sides.';
+        extra.style.display = 'none';
+      }
+      $$('#dedupe-toggle button').forEach(x => x.classList.toggle('active', (x.dataset.same === 'yes') === same));
+    }
+    $$('#dedupe-toggle button').forEach(b => b.addEventListener('click', () => { same = b.dataset.same === 'yes'; renderDedupe(); }));
+    renderDedupe();
+
+    // ttclid trail
+    let trailMode = 'good';
+    function renderTrail() {
+      const stops = ['Landing page', 'Category page', 'Product page', 'Checkout page'];
+      const good = trailMode === 'good';
+      id('trail').innerHTML = stops.map((name, i) => {
+        const ok = good || i === 0;
+        const badge = good ? '✓ ttclid carried' : (i === 0 ? '✓ ttclid read from URL' : '✗ No callback — lost');
+        const note = good ? (i === 0 ? 'Read URL → write first-party cookie' : 'Read from cookie → set context.ad.callback') : (i === 0 ? 'Only read the URL on the landing page' : 'URL has no ttclid, and the code never reads the cookie');
+        return '<div class="trail-stop ' + (ok ? '' : 'lost') + '"><div class="ts-day">' + (i === 0 ? 'Day 0 · Ad click' : 'On-site step ' + i) + '</div><div class="ts-name">' + name + '</div><span class="ts-badge ' + (ok ? 'ok' : 'lost') + '">' + badge + '</span><span class="ts-note">' + note + '</span></div>';
+      }).join('');
+      id('trail-note').innerHTML = good
+        ? '✅ The landing page writes the ttclid from the URL into a first-party cookie; every later page reads it from the cookie and places it in <code>context.ad.callback</code>. The click ID has to relay all the way to Purchase for attribution to work.'
+        : '❌ Reading the URL only on the landing page: once the user moves to the next page, the URL no longer carries ttclid, and later events have no callback. <strong>Even if the cookie still holds ttclid, it doesn\'t help</strong> — the code never reads it. This is exactly what we observed on a footwear brand\'s direct-to-consumer site, and it breaks attribution across pages.';
+      $$('#trail-toggle button').forEach(x => x.classList.toggle('active', x.dataset.trail === trailMode));
+    }
+    $$('#trail-toggle button').forEach(b => b.addEventListener('click', () => { trailMode = b.dataset.trail; renderTrail(); }));
+    renderTrail();
+  })();
+
+  /* ============================================================
+     10. M09 Privacy and consent
+     ============================================================ */
+  (function initConsent() {
+    const pool = id('vendor-pool'); if (!pool) return;
+    const BEFORE = ['Meta', 'Google Ads', 'GTM'];
+    const AFTER = ['Meta', 'Google Ads', 'GTM', 'TikTok', 'Pinterest', 'Reddit', 'Microsoft Ads', 'TTD', 'Amazon Ads'];
+    let state = 'before';
+    function chip(name, delay) {
+      const sp = document.createElement('span');
+      sp.className = 'vchip' + (name === 'TikTok' ? ' tiktok' : '');
+      if (delay !== undefined) { sp.classList.add('enter'); sp.style.animationDelay = delay + 'ms'; }
+      sp.innerHTML = '<span class="vd"></span>' + name;
+      return sp;
+    }
+    function render() {
+      pool.innerHTML = '';
+      (state === 'before' ? BEFORE : AFTER).forEach((n, i) => { pool.appendChild(chip(n, state === 'after' ? i * 55 : undefined)); });
+      $$('#consent-toggle button').forEach(x => x.classList.toggle('active', x.dataset.consent === state));
+      const t = state === 'after';
+      id('cm-tiktok').textContent = t ? '100%' : '0%';
+      id('cm-attr').textContent = t ? '100% (illustrative)' : '0%';
+      id('cm-bar-tiktok').style.width = t ? '100%' : '0%';
+      id('cm-bar-attr').style.width = t ? '100%' : '0%';
+      id('consent-note').innerHTML = t
+        ? '<strong>After consent:</strong> TikTok Pixel loads alongside Pinterest, Reddit, Microsoft Ads, TTD, Amazon Ads, and others, and TikTok starts receiving page events. Most sites only load these tags after the user accepts cookies — so the consent rate directly limits how much traffic can be attributed.'
+        : '<strong>Before consent:</strong> the page has only fired basic tags such as Meta, Google Ads, and GTM; <strong>the TikTok Pixel hasn\'t loaded yet</strong> — which is why a site can "look like it has a Pixel" while TikTok-attributed conversions may still be missing from reports.';
+    }
+    $$('#consent-toggle button').forEach(b => b.addEventListener('click', () => { state = b.dataset.consent; render(); }));
+    render();
+  })();
+
+  /* ============================================================
+     11. M10 Troubleshooting lab
+     ============================================================ */
+  const CASE = [
+    {
+      q: 'The advertiser says: TikTok reports 120 orders, but our own backend shows only 80. What is your first step?',
+      opts: [
+        { t: 'Immediately advise the client to cut bids by 40%', ok: false },
+        { t: 'First align definitions: conversion definition, attribution model, attribution window, time zone, and refund rules', ok: true },
+        { t: 'Just tell the client "platform data is never wrong"', ok: false },
+        { t: 'Delete the Pixel and reinstall it', ok: false }
+      ],
+      explOk: 'Correct. Without aligned definitions, every later reconciliation is wasted effort. Start by making "the platform\'s 120 orders" and "the client\'s 80 orders" mean the same thing.',
+      explNo: 'Don\'t change delivery or reinstall tracking yet. The first step is always to align definitions — the two sides may define conversions, attribution windows, time zones, and refund rules differently.'
+    },
+    {
+      q: 'After aligning definitions, the gap falls into two buckets: ① delayed conversions that are inside the attribution window but counted by the client on the order date; ② a subset that happens on the cart/checkout pages where neither the Pixel nor the Events API receives the event. What do you check next?',
+      opts: [
+        { t: 'Whether ttclid is only read on the landing page so later pages lose the callback — and whether checkout events are covered', ok: true },
+        { t: 'Halve the bids and wait a week', ok: false },
+        { t: 'Change the attribution window to 30 days', ok: false },
+        { t: 'Swap in a new batch of creative', ok: false }
+      ],
+      explOk: 'Correct. For delayed conversions, align the time window first; for missing checkout events, focus on where the click ID chain breaks (ttclid not stored in a cookie / not passed on later pages) and whether the checkout page fires a Purchase event.',
+      explNo: 'Delivery changes (bids, creative, window) cannot fix the fact that events are missing. Since the gap is already localized to the data pipeline, investigate ttclid propagation and checkout event coverage.'
+    },
+    {
+      q: 'After fixing ttclid and checkout events, the client asks: "Why does TikTok count only 1 order when both the Pixel and the Events API report the Purchase?" What do you say?',
+      opts: [
+        { t: 'It\'s a platform bug that swallows half the conversions', ok: false },
+        { t: 'Because both requests use the same event_id, and the platform deduplicates by event_id, counting the purchase only once — that is correct behavior', ok: true },
+        { t: 'You must delete one of them, or it will never count more than 1 order', ok: false },
+        { t: 'Rename the two events differently and it will count 2 orders', ok: false }
+      ],
+      explOk: 'Correct. When reporting on two paths, using the same event_id for deduplication is standard practice; only mismatched event_ids get counted as two orders, inflating conversions.',
+      explNo: 'Counting only 1 order is exactly deduplication working: two reports sharing the same event_id are one purchase. Deleting one side loses a layer of data coverage; only two different event_ids would cause double counting.'
+    }
+  ];
+  (function initCase() {
+    const box = id('case-box'); if (!box) return;
+    let qIdx = 0, chosen = null, done = false;
+    function render() {
+      if (done) {
+        box.innerHTML = '<div class="case-final"><div class="big">🎉</div><h4>Investigation complete: this path is worth memorizing</h4><p><strong>Definitions → sample → pipeline → deduplication → evidence and fixes</strong><br>First agree on what you are measuring, then find which stage the gap comes from, and finally use event_id / ttclid / event logs as evidence.</p><button class="btn primary small" id="case-restart" type="button">↺ Run it again</button></div>';
+        id('case-restart').addEventListener('click', () => { qIdx = 0; chosen = null; done = false; render(); });
+        return;
+      }
+      const q = CASE[qIdx];
+      const steps = CASE.map((_, i) => '<i class="' + (i < qIdx ? 'done' : (i === qIdx ? 'now' : '')) + '"></i>').join('');
+      const opts = q.opts.map((o, i) => {
+        let cls = '';
+        if (chosen !== null) { cls = o.ok ? 'correct' : (i === chosen ? 'wrong' : 'dim'); }
+        return '<button type="button" class="case-opt ' + cls + '" data-o="' + i + '"' + (chosen !== null ? ' disabled' : '') + '><span class="ol">' + 'ABCD'[i] + '</span><span>' + o.t + '</span></button>';
+      }).join('');
+      let fb = '';
+      if (chosen !== null) {
+        const right = q.opts[chosen].ok;
+        fb = '<div class="case-feedback ' + (right ? 'ok' : 'no') + '">' + (right ? '✅ ' + q.explOk : '🤔 ' + q.explNo) + '</div>';
+        fb += '<div class="case-next">' + (right ? '<button type="button" class="btn primary small" id="case-next">' + (qIdx === CASE.length - 1 ? 'Finish investigation →' : 'Next step →') + '</button>' : '<button type="button" class="btn small" id="case-retry">Think again and pick another answer</button>') + '</div>';
+      }
+      box.innerHTML = '<div class="case-steps">' + steps + '</div><div class="hint" style="font-weight:700;margin-bottom:4px">Step ' + (qIdx + 1) + ' / ' + CASE.length + '</div><div class="case-q">' + q.q + '</div><div class="case-opts">' + opts + '</div>' + fb;
+      $$('.case-opt', box).forEach(b => b.addEventListener('click', () => { if (chosen !== null) return; chosen = +b.dataset.o; render(); }));
+      const next = id('case-next'); if (next) next.addEventListener('click', () => { if (qIdx === CASE.length - 1) { done = true; } else { qIdx++; chosen = null; } render(); });
+      const retry = id('case-retry'); if (retry) retry.addEventListener('click', () => { chosen = null; render(); });
+    }
+    render();
+  })();
+
+  /* ============================================================
+     M03 Inside the ad system: how one ad gets picked
+     ============================================================ */
+  (function initAdSim() {
+    const root = id('adsim'); if (!root) return;
+    const phone = id('phone'), adSlot = id('ad-slot');
+    const candsEl = id('sim-cands');
+    const D = (a, b) => a * b;
+
+    /* 5 illustrative candidate ads (all conversion-bid; eCPM = bid × pCTR × pCVR × 1000) */
+    const SIM_ADS = [
+      { id: 'fitpulse', name: 'FitPulse Fitness App', bid: 12, pctr: 2.8, pcvr: 3.1, eligible: true },
+      { id: 'glowskin', name: 'GlowSkin Repair Serum', bid: 20, pctr: 3.4, pcvr: 4.2, eligible: true },
+      { id: 'nimbus', name: 'Nimbus Cloud Notes', bid: 30, pctr: 1.2, pcvr: 1.8, eligible: true },
+      { id: 'lazycat', name: 'LazyCat Cat Food', bid: 18, pctr: 2.2, pcvr: 2.6, eligible: false, reason: 'Frequency cap: already shown 3 times today' },
+      { id: 'tasty', name: 'TastyBite Snacks', bid: 15, pctr: 4.0, pcvr: 3.5, eligible: false, reason: 'Budget exhausted' }
+    ];
+    SIM_ADS.forEach(a => { a.ecpm = a.bid * (a.pctr / 100) * (a.pcvr / 100) * 1000; });
+    const maxEcpm = Math.max.apply(null, SIM_ADS.map(a => a.ecpm));
+    const SORTED = SIM_ADS.slice().sort((a, b) => b.ecpm - a.ecpm);
+    const WINNER = SORTED.filter(a => a.eligible)[0];
+
+    const MS_RANGE = { request: [0, 15], retrieve: [15, 45], rank: [45, 95], filter: [95, 120], render: [120, 150] };
+    const PHASES = [
+      { key: 'prep', dur: 2600, tick: 'Before launch', k: 'Before launch · Advertiser\'s ad manager', title: 'First, there has to be an ad ready to run', text: 'In Ads Manager, the advertiser picks an objective, sets the budget and bid, chooses an audience, and uploads the video creative. The creative must pass machine and human review (violations are rejected); the platform also transcodes the video into multiple resolutions, generates a cover image, and runs safety checks. Only after all of that does the ad enter the deliverable ad pool.' },
+      { key: 'request', dur: 1800, tick: 'Request', k: 'Real time · t = 0 ms', title: 'The user swipes to refresh and the app sends an ad request', text: 'Every time you open the app or swipe to refresh, you see a dozen or so posts, with ads mixed in. The app immediately sends a request to the ad server: who I am (device, region, language, etc.), what content I am viewing, how large the ad slot is, and how many ads can be placed this time.' },
+      { key: 'retrieve', dur: 2000, tick: 'Retrieval', k: 'Real time · t ≈ 15 ms', title: 'Retrieval: a first pass over millions of ads', text: 'There are millions of active ads in the pool. The system first uses fast, cheap filters to narrow them down: whose targeting matches this user? Whose budget is not exhausted? Who has not hit a frequency cap? Do the placement and creative format fit? This shrinks the candidates from millions to hundreds or thousands. The animation shows only 5 for illustration.' },
+      { key: 'rank', dur: 2300, tick: 'Ranking', k: 'Real time · t ≈ 45 ms', title: 'Ranking: the model scores every ad', text: 'For each candidate, the system uses models to predict pCTR — the probability this user clicks — and pCVR — the probability of converting after a click. Multiplying the bid by both predictions gives the expected value per thousand impressions: eCPM = bid × pCTR × pCVR × 1000 (under conversion-based bidding). The more accurate the predictions, the better the ranking.' },
+      { key: 'filter', dur: 2100, tick: 'Auction', k: 'Real time · t ≈ 95 ms', title: 'Auction & filtering: the final gate on budget, frequency, and quality', text: 'A high score is not enough: ads whose budget is exhausted (TastyBite) cannot run, and ads that have already been shown to this user 3 times today and hit the frequency cap (LazyCat) are out too. Among the rest, the winner with the highest eCPM and acceptable quality and relevance (GlowSkin) gets this impression.' },
+      { key: 'render', dur: 1900, tick: 'Render', k: 'Real time · t ≈ 120–150 ms', title: 'Return & render: the ad appears on your screen', text: 'The server sends the winner\'s creative URL, headline, CTA button, and impression tracking URLs back to the app. The app inserts the ad into the feed and renders it to look almost like an ordinary video, with just a small "Sponsored" label. From request to display usually takes 100–200 milliseconds.' },
+      { key: 'feedback', dur: 3000, tick: 'Feedback', k: 'After the impression', title: 'An impression is not the finish line: feedback makes the next one more accurate', text: 'You pause to watch, tap the CTA, visit the landing page, add to cart, and pay — these actions are reported back through the Pixel, SDK, or Events API. The platform attributes conversions to the right impressions or clicks and builds reports; at the same time, it feeds these real outcomes — who clicks, who buys — back into the model. On the next request, pCTR and pCVR predictions are more accurate. This is the loop that makes the ad system understand you better the longer it runs.' }
+    ];
+    let acc = 0;
+    PHASES.forEach(p => { p.start = acc; acc += p.dur; });
+    const TOTAL = acc;
+
+    let playing = false, elapsed = 0, lastTs = 0, rafId = 0, speed = 1, curKey = 'idle';
+
+    // timeline ticks
+    const ticksEl = id('sim-tl-ticks');
+    ticksEl.innerHTML = PHASES.map(p => '<span style="left:' + (p.start / TOTAL * 100) + '%">' + p.tick + '</span>').join('');
+
+    function candHTML() {
+      return SIM_ADS.map(a => {
+        const w = Math.max(8, Math.round(a.ecpm / maxEcpm * 100));
+        return '<div class="sim-cand" data-ad="' + a.id + '" style="--w:' + w + '%">' +
+          '<div class="sc-top"><span class="sc-rank"></span><span class="sc-name">' + a.name + '</span><span class="sc-status"></span></div>' +
+          '<div class="sc-meta"><span>Bid ¥' + a.bid + '</span><span>pCTR ' + a.pctr.toFixed(1) + '%</span><span>pCVR ' + a.pcvr.toFixed(1) + '%</span><span>eCPM <b>¥' + a.ecpm.toFixed(2) + '</b></span></div>' +
+          '<div class="sc-bar"><i></i></div></div>';
+      }).join('');
+    }
+    function resetCands() { candsEl.innerHTML = candHTML(); }
+
+    function setNarration(k, title, text) {
+      id('sn-k').textContent = k; id('sn-title').textContent = title; id('sn-text').textContent = text;
+      const box = id('sim-narration'); box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap');
+    }
+    function setTip(t) { id('sim-tip').textContent = t; }
+    function setCaption(t) { id('phone-caption').textContent = t; }
+    function updatePlayBtn() {
+      const b = id('sim-play-btn');
+      b.textContent = playing ? '⏸ Pause' : (elapsed >= TOTAL ? '▶ Replay' : (elapsed > 0 ? '▶ Resume' : '▶ Play animation'));
+    }
+    function updateTicks(idx) {
+      $$('#sim-tl-ticks span').forEach((s, i) => s.classList.toggle('active', i === idx));
+    }
+    function updatePreflight(p) {
+      const n = Math.min(4, Math.floor(p * 4) + 1);
+      $$('.pf-chip', root).forEach((c, i) => c.classList.toggle('lit', i < n));
+    }
+    function updateFeedback(p) {
+      const step = Math.min(4, Math.floor(p * 5));
+      $$('.fb-node', root).forEach((n, i) => n.classList.toggle('lit', i <= step));
+    }
+    function flipReorder(container, sorted) {
+      const kids = Array.from(container.children);
+      const before = {};
+      kids.forEach(k => { before[k.dataset.ad] = k.getBoundingClientRect().top; });
+      sorted.forEach(a => { const el = container.querySelector('.sim-cand[data-ad="' + a.id + '"]'); if (el) container.appendChild(el); });
+      Array.from(container.children).forEach(el => {
+        const dy = before[el.dataset.ad] - el.getBoundingClientRect().top;
+        el.style.transition = 'none'; el.style.transitionDelay = '0ms';
+        el.style.transform = 'translateY(' + dy + 'px)';
+        void el.offsetHeight;
+        requestAnimationFrame(() => {
+          el.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1)';
+          el.style.transform = 'translateY(0)';
+          setTimeout(() => { el.style.transition = ''; el.style.transform = ''; }, 700);
+        });
+      });
+    }
+    function flyPacket(fromEl, toEl) {
+      const grid = $('.sim-grid', root); if (!grid || !fromEl || !toEl || !grid.animate) return;
+      const g = grid.getBoundingClientRect(), f = fromEl.getBoundingClientRect(), t = toEl.getBoundingClientRect();
+      const dot = document.createElement('div'); dot.className = 'sim-packet';
+      const x0 = f.right - g.left - 12, y0 = f.top - g.top + f.height / 2 - 7;
+      const x1 = t.left - g.left + t.width / 2 - 7, y1 = t.top - g.top + 90;
+      dot.style.left = x0 + 'px'; dot.style.top = y0 + 'px';
+      grid.appendChild(dot);
+      if (!dot.animate) { dot.remove(); return; }
+      const dx = x1 - x0, dy = y1 - y0;
+      const anim = dot.animate([
+        { transform: 'translate(0,0) scale(.8)', opacity: .3 },
+        { transform: 'translate(' + (dx * 0.55) + 'px,' + (dy * 0.2 - 30) + 'px) scale(1.15)', opacity: 1, offset: .55 },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.55)', opacity: .15 }
+      ], { duration: 950, easing: 'cubic-bezier(.3,.1,.2,1)' });
+      anim.onfinish = () => dot.remove();
+      setTimeout(() => dot.remove(), 1400);
+    }
+
+    function enterPhase(key) {
+      const idx = PHASES.findIndex(x => x.key === key);
+      const ph = PHASES[idx]; if (!ph) return;
+      setNarration(ph.k, ph.title, ph.text);
+      const stageIdx = { request: 0, retrieve: 1, rank: 2, filter: 3, render: 4 }[key];
+      $$('.sim-stage', root).forEach((s, i) => {
+        s.classList.toggle('active', i === stageIdx);
+        s.classList.toggle('done', stageIdx !== undefined && i < stageIdx);
+      });
+
+      if (key === 'prep') {
+        setTip('Before launch: the ad is being polished in the background and has not entered the real-time pipeline yet');
+        setCaption('The advertiser is preparing creative and settings in the ad platform');
+      }
+      if (key === 'request') {
+        $$('.pf-chip', root).forEach(c => c.classList.add('lit'));
+        phone.classList.remove('swiping'); void phone.offsetWidth; phone.classList.add('swiping');
+        id('sim-poolhint').classList.remove('hide');
+        setTip('📲 Request sent: who is watching, what they are viewing, and how big the ad slot is');
+        setCaption('Swipe to refresh → ad request sent');
+      }
+      if (key === 'retrieve') {
+        resetCands();
+        const els = $$('.sim-cand', candsEl);
+        els.forEach((el, i) => { el.style.transitionDelay = (i * 70) + 'ms'; requestAnimationFrame(() => el.classList.add('enter')); });
+        setTimeout(() => els.forEach(el => { el.style.transitionDelay = '0ms'; }), 800);
+        id('sim-poolhint').classList.add('hide');
+        adSlot.className = 'ad-slot loading';
+        setTip('Retrieval: 5 candidate ads come in (illustrative; a real system has hundreds to thousands)');
+        setCaption('The feed is waiting for an ad…');
+      }
+      if (key === 'rank') {
+        const ranks = {}; SORTED.forEach((a, i) => { ranks[a.id] = i + 1; });
+        $$('.sim-cand', candsEl).forEach(el => {
+          el.querySelector('.sc-rank').textContent = ranks[el.dataset.ad];
+          el.classList.add('scored');
+        });
+        flipReorder(candsEl, SORTED);
+        setTip('Ranking: eCPM = bid × pCTR × pCVR × 1000 — the model scores every ad');
+        setCaption('The feed is waiting for an ad…');
+      }
+      if (key === 'filter') {
+        $$('.sim-cand', candsEl).forEach(el => {
+          const a = SIM_ADS.find(x => x.id === el.dataset.ad);
+          const st = el.querySelector('.sc-status');
+          if (!a.eligible) { el.classList.add('excluded'); st.textContent = a.reason; }
+          else if (a.id === WINNER.id) { el.classList.add('winner'); st.textContent = '🏆 Winner'; }
+        });
+        setTip('Auction & filtering: budgets exhausted or frequency caps hit → out of the auction; the compliant ad with the highest eCPM gets the impression');
+        setCaption('Almost there…');
+      }
+      if (key === 'render') {
+        adSlot.className = 'ad-slot show';
+        setCaption('The ad appears in the feed · Sponsored');
+        setTip('Return & render: creative + headline + CTA go back to the app, and the ad slots into the feed');
+        setTimeout(() => { const wEl = candsEl.querySelector('.sim-cand.winner'); flyPacket(wEl, phone); }, 320);
+      }
+      if (key === 'feedback') {
+        phone.classList.remove('swiping');
+        phone.classList.add('tapped');
+        adSlot.classList.add('show');
+        $$('.sim-stage', root).forEach(s => { s.classList.remove('active'); s.classList.add('done'); });
+        setTip('After the impression: view / click / purchase → events reported → attribution → model learning');
+        setCaption('User taps the CTA → events reported → the model gets smarter');
+      }
+    }
+
+    function renderAt(t) {
+      let idx = PHASES.length - 1, start = 0;
+      for (let i = 0; i < PHASES.length; i++) {
+        if (t < PHASES[i].start + PHASES[i].dur) { idx = i; break; }
+      }
+      const ph = PHASES[idx]; const p = clamp((t - ph.start) / ph.dur, 0, 1);
+      if (ph.key !== curKey) { curKey = ph.key; enterPhase(ph.key); }
+      updateTicks(idx);
+      id('sim-tl-fill').style.width = (t / TOTAL * 100) + '%';
+      id('sim-elapsed').textContent = (t / 1000).toFixed(1);
+      if (ph.key === 'prep') { id('sim-clock').textContent = 'Before launch'; updatePreflight(p); }
+      else if (ph.key === 'feedback') { id('sim-clock').textContent = 'After the impression'; updateFeedback(p); }
+      else { const r = MS_RANGE[ph.key]; id('sim-clock').textContent = 't = ' + Math.round(r[0] + (r[1] - r[0]) * p) + ' ms'; }
+    }
+
+    function stopLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+    function pause() { if (!playing) return; playing = false; stopLoop(); root.classList.add('paused'); updatePlayBtn(); }
+    function loop(ts) {
+      if (!playing) return;
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(120, ts - lastTs); lastTs = ts;
+      elapsed = Math.min(TOTAL, elapsed + dt * speed);
+      renderAt(elapsed);
+      if (elapsed >= TOTAL) { playing = false; stopLoop(); root.classList.add('paused'); updatePlayBtn(); }
+      else rafId = requestAnimationFrame(loop);
+    }
+    function start() {
+      if (elapsed >= TOTAL) resetAll();
+      if (!playing) {
+        root.classList.remove('paused');
+        playing = true; lastTs = 0; updatePlayBtn();
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+    function resetAll() {
+      playing = false; stopLoop(); elapsed = 0; curKey = 'idle';
+      root.classList.add('paused');
+      $$('.pf-chip', root).forEach(c => c.classList.remove('lit'));
+      $$('.sim-stage', root).forEach(s => s.classList.remove('active', 'done'));
+      $$('.fb-node', root).forEach(n => n.classList.remove('lit'));
+      phone.classList.remove('swiping', 'tapped');
+      adSlot.className = 'ad-slot';
+      resetCands();
+      id('sim-poolhint').classList.remove('hide');
+      id('sim-tip').textContent = '—';
+      id('sim-clock').textContent = 't = —';
+      id('sim-elapsed').textContent = '0.0';
+      id('sim-tl-fill').style.width = '0%';
+      $$('#sim-tl-ticks span').forEach(s => s.classList.remove('active'));
+      setCaption('Open the app and get ready to refresh');
+      setNarration('Ready', 'Click "Play animation" to see how an ad is chosen', 'From an advertiser creating an ad to it appearing in your feed, being clicked, converting, and feeding back into learning — the full pipeline takes about 15 seconds.');
+      updateTicks(-1);
+      updatePlayBtn();
+    }
+    function stepToNext() {
+      if (playing) pause();
+      if (elapsed >= TOTAL) { resetAll(); }
+      let idx = 0;
+      if (elapsed > 0) {
+        let cur = PHASES.length - 1;
+        for (let i = 0; i < PHASES.length; i++) { if (elapsed < PHASES[i].start + PHASES[i].dur) { cur = i; break; } }
+        idx = Math.min(PHASES.length - 1, cur + 1);
+      }
+      elapsed = Math.min(TOTAL, PHASES[idx].start + 1);
+      root.classList.add('paused');
+      renderAt(elapsed);
+      updatePlayBtn();
+    }
+
+    id('sim-play-btn').addEventListener('click', () => { if (playing) pause(); else start(); });
+    id('sim-step-btn').addEventListener('click', stepToNext);
+    id('sim-replay-btn').addEventListener('click', () => { resetAll(); start(); });
+    $$('#sim-speed button').forEach(b => b.addEventListener('click', () => {
+      speed = parseFloat(b.dataset.speed) || 1;
+      $$('#sim-speed button').forEach(x => x.classList.toggle('active', x === b));
+    }));
+    resetAll();
+  })();
+
+  /* ============================================================
+     12. M12 Final quiz
+     ============================================================ */
+  const QUIZ = [
+    { q: 'A campaign delivers 1,000,000 impressions and generates 20,000 clicks. What is the CTR?', opts: ['2%', '0.2%', '20%', '5%'], a: 0, expl: 'CTR = Clicks ÷ Impressions = 20,000 ÷ 1,000,000 = 0.02 = <b>2%</b>.' },
+    { q: 'CPM is ¥50 and CTR is 2%. Under CPM billing, what is the effective cost per click (CPC)?', opts: ['¥0.10', '¥1.00', '¥2.50', '¥25.00'], a: 2, expl: 'CPC = CPM ÷ (1000 × CTR) = 50 ÷ (1000 × 0.02) = 50 ÷ 20 = <b>¥2.50</b>.' },
+    { q: 'With a CPC bid of ¥2 and platform predictions pCTR = 3% and pCVR = 5%, roughly what is this ad\'s eCPM?', opts: ['¥0.30', '¥3.00', '¥60.00', '¥200.00'], a: 2, expl: 'Under CPC bidding: eCPM = bid × pCTR × 1000 = 2 × 0.03 × 1000 = <b>¥60</b>. pCVR affects downstream CPA/conversions; it does not change eCPM under click-based billing.' },
+    { q: 'To measure the true incremental revenue generated by ads, which method is the most direct?', opts: ['Look at ROAS', 'Look at CTR and impressions', 'Run a controlled experiment and compute iROAS = incremental revenue ÷ spend', 'Look at clicks'], a: 2, expl: 'ROAS uses all attributed revenue, which may include people who would have bought anyway. Measuring true incrementality requires a <b>holdout experiment</b> (seeing ads vs. not seeing ads), measured with <b>iROAS</b>.' },
+    { q: 'When the same purchase is reported by both the Pixel and the Events API, what does the platform primarily deduplicate on?', opts: ['ttclid', 'event_id', 'User IP', 'Order value'], a: 1, expl: 'The platform deduplicates by <b>event_id</b>: if both sides use the same event_id, it counts once; only a mismatch is treated as two purchases. <code>ttclid</code> links clicks to conversions; it does not deduplicate events.' },
+    { q: 'What is the primary role of the ttclid on a landing page URL?', opts: ['Link this ad click to subsequent conversions', 'Encrypt the user\'s email', 'Determine how much you bid', 'Prevent the creative from being rejected in review'], a: 0, expl: '<b>ttclid</b> is TikTok\'s click ID: it tells the platform which later actions came from this click. So it must be written to a cookie and passed back in later events (context.ad.callback); lose it across pages and attribution breaks.' },
+    { q: 'A site does not load the TikTok Pixel when the user has not consented to cookies. What is the most direct consequence?', opts: ['Users cannot check out', 'The ad is guaranteed to be rejected in review', 'The platform automatically backfills all conversions for these users', 'TikTok is missing impression/conversion data for these users, so reports may undercount'], a: 3, expl: 'If the tag is not loaded without consent, the platform simply cannot see these users\' behavior → missing data and under-attribution. This is not the platform "cheating"; it is the necessary cost of privacy rules. Consent mode or server-side backfill can help.' },
+    { q: 'An ad has a high CTR but a low CVR. Which cause is most likely?', opts: ['The bid is set too low', 'Impressions are too low', 'The creative is compelling enough to earn clicks, but the landing page / price / audience does not match the promise', 'The attribution window is too long'], a: 2, expl: 'A high CTR means the creative\'s "hook" is strong; a low CVR means what happens after the click is not landing: a slow or inconsistent landing page, price/stock/audience mismatch, or a cumbersome checkout. Break it down to see where the biggest drop-off is: click → add to cart → checkout → payment.' },
+    { q: 'Since iOS 14.5, which two things mainly affect app ad attribution?', opts: ['HTTPS and CDN', 'ATT authorization + SKAdNetwork (SKAN)', 'TCP slow start', 'localStorage capacity'], a: 1, expl: 'iOS requires apps to request tracking permission through the <b>ATT</b> prompt; if the user declines, person-level tracking is limited and attribution relies on Apple\'s <b>SKAdNetwork / SKAN</b>: aggregated data, delays, and limited conversion values.' },
+    { q: 'What is the most accurate statement about ROAS = 3.5?', opts: ['The ads generate 3.5x incremental profit', 'Gross profit per order is ¥3.5', 'The click-through rate is 3.5%', 'Every ¥1 of ad spend is attributed to ¥3.5 of revenue'], a: 3, expl: 'ROAS = attributed revenue ÷ spend, so 3.5 means every ¥1 of spend is attributed to ¥3.5 of revenue. It does not subtract product cost, shipping, or returns, and it is not incremental profit — look at gross profit, LTV, and iROAS.' }
+  ];
+  (function initQuiz() {
+    const list = id('quiz-list'); if (!list) return;
+    let answers = new Array(QUIZ.length).fill(-1);
+    function score() { return answers.reduce((s, a, i) => s + (a === QUIZ[i].a ? 1 : 0), 0); }
+    function renderAll() {
+      list.innerHTML = QUIZ.map((q, i) => {
+        const chosen = answers[i], done = chosen !== -1;
+        const opts = q.opts.map((o, j) => {
+          let cls = '';
+          if (done) cls = j === q.a ? 'ok' : (j === chosen ? 'no' : '');
+          return '<button type="button" class="qopt ' + cls + '" data-q="' + i + '" data-o="' + j + '"' + (done ? ' disabled' : '') + '><span class="ol">' + 'ABCD'[j] + '</span><span>' + o + '</span></button>';
+        }).join('');
+        const expl = done ? '<div class="qexpl"><b>' + (chosen === q.a ? '✅ Correct.' : '❌ The correct answer is ' + 'ABCD'[q.a] + '.') + '</b> ' + q.expl + '</div>' : '';
+        return '<div class="qcard ' + (done ? (chosen === q.a ? 'ok' : 'no') : '') + ' answered" data-q="' + i + '"><div class="qhead"><span class="qnum">' + (i + 1) + '</span><div class="qtext">' + q.q + '</div></div><div class="qopts">' + opts + '</div>' + expl + '</div>';
+      }).join('');
+      id('quiz-score').textContent = score();
+      const done = answers.filter(a => a !== -1).length;
+      id('quiz-hint').textContent = done === QUIZ.length ? 'All questions answered. Here is your score.' : ('Answered ' + done + ' / ' + QUIZ.length + ' questions');
+      const fin = id('quiz-final');
+      if (done === QUIZ.length) {
+        const s = score();
+        let title, msg;
+        if (s >= 9) { title = 'Ad Tech Rising Star ✨'; msg = 'Almost perfect. You can already explain auctions, attribution pipelines, and troubleshooting clearly — now apply them to real accounts and real data.'; }
+        else if (s >= 7) { title = 'Solid Foundations 👍'; msg = 'You have most concepts down. Revisit the modules for any missed questions, paying close attention to formulas, attribution, and tracking.'; }
+        else if (s >= 5) { title = 'Passing — Keep Going 💪'; msg = 'The framework is in place. We suggest revisiting Modules 05 (auctions), 06 (metrics), 08 (attribution), and 09 (tracking) to redo the interactive experiments.'; }
+        else { title = 'Another Round Will Help 🌱'; msg = 'No rush — ad tech is a new field for most people. Walk through from Module 01 again and try each experiment hands-on before moving on.'; }
+        fin.style.display = '';
+        fin.innerHTML = '<div class="badge">' + s + '<small>/ 10</small></div><h4 style="font-size:18px;margin:4px 0 6px">' + title + '</h4><p>' + msg + '</p>';
+      } else {
+        fin.style.display = 'none'; fin.innerHTML = '';
+      }
+    }
+    list.addEventListener('click', (ev) => {
+      const b = ev.target.closest('.qopt'); if (!b) return;
+      const qi = +b.dataset.q, oi = +b.dataset.o;
+      if (answers[qi] !== -1) return;
+      answers[qi] = oi;
+      renderAll();
+      // scroll newly rendered card slightly into view so the explanation is visible
+      const card = list.querySelector('.qcard[data-q="' + qi + '"]');
+      if (card) requestAnimationFrame(() => { const r = card.getBoundingClientRect(); if (r.bottom > window.innerHeight - 20) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+    });
+    id('quiz-reset').addEventListener('click', () => { answers = new Array(QUIZ.length).fill(-1); renderAll(); id('m13').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    renderAll();
+  })();
+
+
+  /* ============================================================
+     M13 Skills self-check checklist
+     ============================================================ */
+  (function initSkills() {
+    const wrap = id('skills'); if (!wrap) return;
+    const items = $$('.skill-item', wrap);
+    function update() {
+      const on = items.filter(b => b.classList.contains('on')).length;
+      id('skill-count').textContent = on;
+      id('skill-bar').style.width = (on / items.length * 100) + '%';
+    }
+    items.forEach(b => {
+      b.setAttribute('aria-pressed', 'false');
+      b.addEventListener('click', () => {
+        const on = !b.classList.contains('on');
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        update();
+      });
+    });
+    update();
+  })();
+
+  /* ============================================================
+     M08 Incrementality Lab
+     ============================================================ */
+  (function initLiftLab() {
+    const root = id('lift-lab'); if (!root) return;
+    const el = (x) => id(x);
+    let raf = 0;
+    function read() {
+      const pc = +el('lift-cvr-c').value, pt = +el('lift-cvr-t').value;
+      const n = Math.round(+el('lift-n').value * 1000);
+      const aov = +el('lift-aov').value, spend = +el('lift-spend').value;
+      return { pc, pt, n, aov, spend };
+    }
+    function calc() {
+      const { pc, pt, n, aov, spend } = read();
+      const convC = Math.round(n * pc / 100), convT = Math.round(n * pt / 100);
+      const inc = convT - convC;
+      const naiveRev = convT * aov, incrRev = inc * aov;
+      const roas = naiveRev / spend, iroas = incrRev / spend;
+      const p1 = convT / n, p2 = convC / n;
+      const se = Math.sqrt(p1 * (1 - p1) / n + p2 * (1 - p2) / n);
+      const z = se > 0 ? (p1 - p2) / se : 0;
+      return { pc, pt, n, aov, spend, convC, convT, inc, naiveRev, incrRev, roas, iroas, z };
+    }
+    const money = (x) => '¥' + Math.round(x).toLocaleString('en-US');
+    function renderValues(v, override) {
+      const o = override || v;
+      el('lift-conv-c').textContent = Math.round(o.convC).toLocaleString('en-US');
+      el('lift-conv-t').textContent = Math.round(o.convT).toLocaleString('en-US');
+      el('lr-naive-conv').textContent = Math.round(o.convT).toLocaleString('en-US') + ' orders';
+      const incShown = Math.abs(Math.round(o.inc !== undefined ? o.inc : v.inc));
+      el('lr-incr-conv').textContent = (v.inc >= 0 ? '' : '−') + incShown.toLocaleString('en-US') + ' orders';
+      el('lr-naive-rev').textContent = money(o.naiveRev);
+      el('lr-incr-rev').textContent = (v.incrRev < 0 ? '−' : '') + money(Math.abs(o.incrRev));
+      el('lr-roas').textContent = o.roas.toFixed(2);
+      el('lr-iroas').textContent = (v.iroas < 0 ? '−' : '') + Math.abs(o.iroas).toFixed(2);
+    }
+    function render(animate) {
+      const v = calc();
+      el('lift-cvr-c-out').textContent = v.pc.toFixed(1) + '%';
+      el('lift-cvr-t-out').textContent = v.pt.toFixed(1) + '%';
+      el('lift-n-out').textContent = v.n.toLocaleString('en-US') + ' people';
+      el('lift-aov-out').textContent = '¥' + v.aov;
+      el('lift-spend-out').textContent = '¥' + v.spend.toLocaleString('en-US');
+      el('lg-people-c').textContent = v.n.toLocaleString('en-US');
+      el('lg-people-t').textContent = v.n.toLocaleString('en-US');
+      el('lg-rate-c').textContent = 'Conversion rate ' + v.pc.toFixed(1) + '%';
+      el('lg-rate-t').textContent = 'Conversion rate ' + v.pt.toFixed(1) + '%';
+      const scale = (p) => Math.max(0, Math.min(100, p / 10 * 100));
+      const neg = v.pt < v.pc;
+      const basePart = neg ? v.pt : v.pc;
+      const incPart = neg ? 0 : (v.pt - v.pc);
+      const tg = el('lift-g-treat');
+      tg.classList.toggle('negative', neg);
+      el('lift-bar-c').style.width = scale(v.pc) + '%';
+      el('lift-bar-tbase').style.width = scale(basePart) + '%';
+      el('lift-bar-inc').style.width = scale(incPart) + '%';
+      el('lg-note-t').textContent = neg ? 'The treatment group converts worse: the ad is producing negative lift' : (incPart === 0 ? 'Both groups are identical: zero lift (only the control group\'s organic conversions)' : 'Conversions = control baseline (blue) + incremental lift from ads (green)');
+      const pill = el('lift-inc-pill');
+      pill.className = v.inc > 0 ? '' : (v.inc < 0 ? 'negative' : 'zero');
+      pill.textContent = v.inc > 0 ? 'Incremental lift +' + v.inc.toLocaleString('en-US') + ' orders' : (v.inc < 0 ? 'Negative lift ' + v.inc.toLocaleString('en-US') + ' orders' : 'Zero lift');
+      const vd = el('lift-verdict');
+      const sig = Math.abs(v.z) >= 1.96;
+      const zb = sig ? '<span class="zbadge ok">Significant · z≈' + Math.abs(v.z).toFixed(2) + '</span>' : '<span class="zbadge bad">Not enough sample · z≈' + Math.abs(v.z).toFixed(2) + '</span>';
+      vd.className = 'lift-verdict' + (v.inc < 0 ? ' neg' : '');
+      if (!sig) {
+        vd.innerHTML = zb + 'The difference between the two groups is <b>not statistically significant</b> (|z| &lt; 1.96, about 95% confidence): the gap today may just be random noise. When the sample is too small, don\'t rush to conclude that ads "work / don\'t work" — add more people per group and look again.';
+      } else if (v.inc > 0) {
+        vd.innerHTML = zb + 'Platform attribution gives ads credit for all <b>' + v.convT.toLocaleString('en-US') + ' orders</b> in the treatment group (ROAS <b>' + v.roas.toFixed(2) + '</b>); but the control group shows that even without ads there are <b>' + v.convC.toLocaleString('en-US') + ' orders</b>. The ads genuinely brought in <b class="hl">' + v.inc.toLocaleString('en-US') + ' extra orders</b>, so true incremental return iROAS is only <b class="hl">' + v.iroas.toFixed(2) + '</b>. Attributed ROAS counts organic conversions as ad results.';
+      } else if (v.inc < 0) {
+        vd.innerHTML = zb + 'The treatment group converted <b>' + Math.abs(v.inc).toLocaleString('en-US') + ' orders</b> fewer than the control group: the ads produced no lift — incremental impact is negative (iROAS ' + v.iroas.toFixed(2) + '). Platform-attributed ROAS alone would never reveal this.';
+      } else {
+        vd.innerHTML = zb + 'Both groups converted identically: the ads produced no lift, and iROAS = 0. Even if the platform-attributed ROAS looks good, it is simply assigning conversions that would have happened anyway to the ads.';
+      }
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      if (!animate) { renderValues(v); return; }
+      renderValues(v, { convC: 0, convT: 0, naiveRev: 0, incrRev: 0, roas: 0, iroas: 0, inc: 0 });
+      el('lift-bar-c').style.width = '0%';
+      el('lift-bar-tbase').style.width = '0%'; el('lift-bar-inc').style.width = '0%';
+      void root.offsetWidth;
+      requestAnimationFrame(() => {
+        el('lift-bar-c').style.width = scale(v.pc) + '%';
+        el('lift-bar-tbase').style.width = scale(basePart) + '%';
+        el('lift-bar-inc').style.width = scale(incPart) + '%';
+        const t0 = performance.now(), dur = 800;
+        (function tick(now) {
+          const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+          renderValues(v, { convC: v.convC * e, convT: v.convT * e, naiveRev: v.naiveRev * e, incrRev: v.incrRev * e, roas: v.roas * e, iroas: v.iroas * e, inc: v.inc * e });
+          if (k < 1) raf = requestAnimationFrame(tick); else { raf = 0; renderValues(v); }
+        })(performance.now());
+      });
+      const res = el('lift-results'); res.classList.remove('flash'); void res.offsetWidth; res.classList.add('flash');
+    }
+    ['lift-cvr-c', 'lift-cvr-t', 'lift-n', 'lift-aov', 'lift-spend'].forEach(x => el(x).addEventListener('input', () => render(false)));
+    el('lift-run').addEventListener('click', () => render(true));
+    el('lift-reset').addEventListener('click', () => {
+      const defaults = { 'lift-cvr-c': '4', 'lift-cvr-t': '5', 'lift-n': '10', 'lift-aov': '80', 'lift-spend': '10000' };
+      Object.keys(defaults).forEach(k => { el(k).value = defaults[k]; });
+      render(true);
+    });
+    render(false);
+  })();
+
+  /* ============================================================
+     1b. Auto-generated chapter contents + sidebar knowledge search
+     ============================================================ */
+  (function initTocAndSearch() {
+    const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const sections = $$('section.module');
+    const index = [];
+    sections.forEach(sec => {
+      const mod = sec.id;
+      const mnum = sec.querySelector('.mnum') ? sec.querySelector('.mnum').textContent.trim() : mod.toUpperCase();
+      const h2 = sec.querySelector('.module-head h2');
+      const modTitle = h2 ? h2.textContent.trim() : mod;
+      const nodes = Array.from(new Set(Array.from(sec.querySelectorAll(':scope > .card > h3, :scope > .card.deep > h4, :scope > .widget > .widget-head > h3'))));
+      const items = [];
+      nodes.forEach((h, i) => {
+        if (!h.id) h.id = 'toc-' + mod + '-' + (i + 1);
+        const label = h.textContent.replace(/^📖\s*/, '').replace(/\s+/g, ' ').trim();
+        if (!label) return;
+        items.push({ id: h.id, label, tag: h.tagName });
+        index.push({ id: h.id, label, mnum, modTitle, mod });
+      });
+      if (items.length >= 2) {
+        const det = document.createElement('details');
+        det.className = 'chapter-toc';
+        det.innerHTML = '<summary>Chapter contents <span>' + items.length + ' sections · Click to jump</span></summary><ol>' + items.map(it => '<li class="' + (it.tag === 'H4' ? 'sub' : '') + '"><a href="#' + it.id + '">' + esc(it.label) + '</a></li>').join('') + '</ol>';
+        const goals = sec.querySelector('.goals');
+        if (goals) goals.insertAdjacentElement('afterend', det);
+      }
+    });
+    const input = id('search-input'), box = id('search-results');
+    if (!input || !box) return;
+    function close() { box.hidden = true; }
+    function render(q) {
+      const query = q.trim().toLowerCase();
+      if (query.length < 2) { close(); return; }
+      const terms = query.split(/\s+/).filter(Boolean);
+      const scored = [];
+      index.forEach((it, gi) => {
+        const hay = (it.label + ' ' + it.modTitle).toLowerCase();
+        if (!terms.every(t => hay.indexOf(t) !== -1)) return;
+        let score = 0;
+        if (it.label.toLowerCase().indexOf(query) === 0) score += 3;
+        if (it.label.toLowerCase().indexOf(query) !== -1) score += 2;
+        scored.push({ it: it, score: score, gi: gi });
+      });
+      scored.sort((a, b) => b.score - a.score || a.gi - b.gi);
+      if (!scored.length) {
+        box.innerHTML = '<div class="sr-empty">No sections found for "' + esc(q) + '".<br>Try keywords like eCPM, ttclid, attribution, ROAS, consent, or event.</div>';
+        box.hidden = false; return;
+      }
+      box.innerHTML = '<div class="sr-head">' + scored.length + ' sections found · Click to jump</div>' + scored.slice(0, 9).map(s => '<button type="button" class="sr-item" data-target="' + s.it.id + '"><small>' + esc(s.it.mnum) + ' · ' + esc(s.it.modTitle) + '</small>' + esc(s.it.label) + '</button>').join('');
+      box.hidden = false;
+    }
+    input.addEventListener('input', () => render(input.value));
+    input.addEventListener('focus', () => { if (input.value.trim().length >= 2) render(input.value); });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Escape') { input.value = ''; close(); input.blur(); } });
+    box.addEventListener('mousedown', (e) => {
+      const b = e.target.closest('.sr-item'); if (!b) return;
+      e.preventDefault();
+      const target = b.dataset.target;
+      close(); input.value = '';
+      const t = document.getElementById(target);
+      if (t) {
+        if (history.replaceState) history.replaceState(null, '', '#' + target);
+        t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.side-search')) close(); });
+  })();
+
+  /* ============================================================
+     M06 ROAS breakdown lab
+     ============================================================ */
+  (function initRoasLab() {
+    const root = id('roas-lab'); if (!root) return;
+    const defaults = { ctr: 2, cvr: 3.8, aov: 60, cpm: 12, margin: 40 };
+    let roasRaf = 0, shownRoas = 0;
+    function read() {
+      return { ctr: +id('roas-ctr').value, cvr: +id('roas-cvr').value, aov: +id('roas-aov').value, cpm: +id('roas-cpm').value, margin: +id('roas-margin').value };
+    }
+    const fmtY = (x) => (x < 0 ? '−' : '') + '¥' + Math.abs(Math.round(x)).toLocaleString('en-US');
+    function render(animate) {
+      const d = read();
+      id('roas-ctr-out').textContent = d.ctr.toFixed(2) + '%';
+      id('roas-cvr-out').textContent = d.cvr.toFixed(1) + '%';
+      id('roas-aov-out').textContent = '¥' + d.aov;
+      id('roas-cpm-out').textContent = '¥' + d.cpm;
+      id('roas-margin-out').textContent = d.margin + '%';
+      const roas = 1000 * (d.ctr / 100) * (d.cvr / 100) * d.aov / d.cpm;
+      const be = 100 / d.margin;
+      const cpc = d.cpm / (1000 * d.ctr / 100);
+      const cpa = d.cpm / (1000 * d.ctr / 100 * d.cvr / 100);
+      const rev = roas * 1000, gp = rev * d.margin / 100, profit = gp - 1000;
+      id('roas-break').textContent = be.toFixed(2);
+      id('roas-margin-note').textContent = 'Gross margin ' + d.margin + '% → 1 ÷ gross margin';
+      id('roas-cpa').textContent = '¥' + cpa.toFixed(2);
+      id('roas-cpc').textContent = 'CPA / CPC: CPC ¥' + cpc.toFixed(2);
+      id('roas-delta').textContent = 'Per ¥1,000 of spend → attributed revenue ¥' + Math.round(rev).toLocaleString('en-US');
+      id('rp-rev').textContent = fmtY(rev);
+      id('rp-gp').textContent = fmtY(gp);
+      id('rp-spend').textContent = '−¥1,000';
+      const profEl = id('rp-profit');
+      profEl.textContent = (profit >= 0 ? '+' : '−') + '¥' + Math.abs(Math.round(profit)).toLocaleString('en-US');
+      profEl.classList.toggle('neg', profit < 0);
+      const good = roas >= be;
+      const fill = id('roas-fill'); fill.classList.toggle('bad', !good);
+      const vd = id('roas-verdict'); vd.className = 'roas-verdict ' + (good ? 'good' : 'bad');
+      vd.innerHTML = good
+        ? '✅ ROAS <b>' + roas.toFixed(2) + '</b> is above the break-even line of <b>' + be.toFixed(2) + '</b>: every ¥1,000 of ad spend brings ¥' + Math.round(rev).toLocaleString('en-US') + ' in attributed revenue and ' + fmtY(gp) + ' in gross profit; after subtracting ad spend, contribution margin is <b>+' + Math.round(profit).toLocaleString('en-US') + '</b>. This still excludes shipping, returns, payment fees, and so on.'
+        : '⚠️ ROAS <b>' + roas.toFixed(2) + '</b> is below the break-even line of <b>' + be.toFixed(2) + '</b>: every ¥1,000 of ad spend brings only ' + fmtY(gp) + ' in gross profit, leaving a loss of <b>' + fmtY(Math.abs(profit)) + '</b> after ad spend (before shipping, returns, etc.). Either raise ROAS or raise gross margin.';
+      const scaleMax = Math.max(8, Math.ceil(Math.max(roas, be) * 1.15));
+      const pct = (x) => Math.max(0, Math.min(100, x / scaleMax * 100));
+      const fillW = pct(roas) + '%';
+      fill.style.width = animate ? '0%' : fillW;
+      id('roas-breakmark').style.left = pct(be) + '%';
+      id('rm-scale').innerHTML = [0, .25, .5, .75, 1].map((k, i) => '<span>' + (i === 4 ? '≥' : '') + (scaleMax * k).toFixed(scaleMax <= 10 ? 1 : 0) + '</span>').join('');
+      if (roasRaf) cancelAnimationFrame(roasRaf);
+      const main = id('roas-main');
+      if (!animate) { main.textContent = roas.toFixed(2); shownRoas = roas; fill.style.width = fillW; return; }
+      const topEl = root.querySelector('.roas-top');
+      topEl.classList.remove('flash'); void topEl.offsetWidth; topEl.classList.add('flash');
+      const from = shownRoas, to = roas, t0 = performance.now(), dur = 520;
+      requestAnimationFrame(() => { fill.style.width = fillW; });
+      (function tick(now) {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        main.textContent = (from + (to - from) * e).toFixed(2);
+        shownRoas = from + (to - from) * e;
+        if (k < 1) roasRaf = requestAnimationFrame(tick); else { roasRaf = 0; shownRoas = to; main.textContent = to.toFixed(2); }
+      })(performance.now());
+    }
+    ['ctr', 'cvr', 'aov', 'cpm', 'margin'].forEach(k => id('roas-' + k).addEventListener('input', () => render(false)));
+    const cfg = { ctr: { min: .2, max: 5, step: .05 }, cvr: { min: .5, max: 10, step: .1 }, aov: { min: 20, max: 200, step: 5 }, cpm: { min: 5, max: 60, step: 1 } };
+    $$('.roas-levers button[data-lever]', root).forEach(b => b.addEventListener('click', () => {
+      const k = b.dataset.lever, el = id('roas-' + k), c = cfg[k];
+      let v = +el.value * (k === 'cpm' ? 0.9 : 1.1);
+      v = Math.round(v / c.step) * c.step;
+      el.value = String(Math.max(c.min, Math.min(c.max, +v.toFixed(2))));
+      render(true);
+    }));
+    id('roas-reset').addEventListener('click', () => {
+      Object.keys(defaults).forEach(k => { id('roas-' + k).value = defaults[k]; });
+      shownRoas = 0; render(true);
+    });
+    shownRoas = 0; render(true);
+  })();
+
+  // initial UI state
+  updateProgressUI();
+})();
