@@ -14,7 +14,7 @@
   /* ============================================================
      1. 全局：滚动进度 / 侧栏高亮 / reveal / 回顶
      ============================================================ */
-  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12'];
+  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13'];
   const readSet = new Set();
 
   function updateProgressUI() {
@@ -90,7 +90,7 @@
       tag: '代理商 · Agency', title: '代理商 / 代投团队',
       body: '替广告主操盘投放账户的专业团队：做媒介采购、素材创意、日常调优，通常按月费或投放额抽成。',
       list: ['帮广告主制定投放策略与预算分配', '在多个平台开户、搭建账户、调优', '制作素材、写文案、做报表', '在广告主和平台之间传话：要政策、要支持、要优惠'],
-      tryNote: '很多品牌的广告由代理代投；平台 SE 平时沟通的“客户方技术/投放”，不少就来自代理。'
+      tryNote: '很多品牌的广告由代理代投；平台对接客户技术与投放时，打交道的不少就是代理。'
     },
     platform: {
       tag: '平台 · 媒体 / Publisher', title: '平台（例如 TikTok、Google、Meta）',
@@ -108,7 +108,7 @@
       tag: '数据 / 归因 · Data', title: '数据与归因工具（MMP、分析、标签管理）',
       body: '帮广告主“记账”的角色：记录点击和转化、把功劳分给广告、校验数据。常见的有 MMP（AppsFlyer、Adjust）、网站分析（GA4）、标签管理（GTM、Tealium）。',
       list: ['MMP：移动 App 的安装与 in-app 事件归因，防作弊', '网站分析：看访问、转化、渠道来源', '标签管理：统一管理 Pixel/代码、控制加载顺序（如 Adobe Launch、Tealium、GTM）', '归因与对账、实验：告诉广告主真实增量是多少'],
-      tryNote: '这就是“埋点 / 归因 / A-B 实验”这些技术岗位的主战场——也是本教程后半段的重点。'
+      tryNote: '这就是“埋点 / 归因 / A-B 实验”的主战场——也是本教程后半段的重点。'
     }
   };
   const ecoInfo = id('eco-info');
@@ -648,6 +648,262 @@
   })();
 
   /* ============================================================
+     M03 广告系统内部动画：一条广告怎么被选出来
+     ============================================================ */
+  (function initAdSim() {
+    const root = id('adsim'); if (!root) return;
+    const phone = id('phone'), adSlot = id('ad-slot');
+    const candsEl = id('sim-cands');
+    const D = (a, b) => a * b;
+
+    /* 5 条示意候选广告（全部按转化出价；eCPM = 出价 × pCTR × pCVR × 1000） */
+    const SIM_ADS = [
+      { id: 'fitpulse', name: 'FitPulse 健身 App', bid: 12, pctr: 2.8, pcvr: 3.1, eligible: true },
+      { id: 'glowskin', name: 'GlowSkin 修护精华', bid: 20, pctr: 3.4, pcvr: 4.2, eligible: true },
+      { id: 'nimbus', name: 'Nimbus 云笔记', bid: 30, pctr: 1.2, pcvr: 1.8, eligible: true },
+      { id: 'lazycat', name: 'LazyCat 猫粮', bid: 18, pctr: 2.2, pcvr: 2.6, eligible: false, reason: '频控：今天已看过 3 次' },
+      { id: 'tasty', name: 'TastyBite 零食', bid: 15, pctr: 4.0, pcvr: 3.5, eligible: false, reason: '预算已用尽' }
+    ];
+    SIM_ADS.forEach(a => { a.ecpm = a.bid * (a.pctr / 100) * (a.pcvr / 100) * 1000; });
+    const maxEcpm = Math.max.apply(null, SIM_ADS.map(a => a.ecpm));
+    const SORTED = SIM_ADS.slice().sort((a, b) => b.ecpm - a.ecpm);
+    const WINNER = SORTED.filter(a => a.eligible)[0];
+
+    const MS_RANGE = { request: [0, 15], retrieve: [15, 45], rank: [45, 95], filter: [95, 120], render: [120, 150] };
+    const PHASES = [
+      { key: 'prep', dur: 2600, tick: '上线前', k: '上线前 · 广告主后台', title: '先有一条能投的广告', text: '广告主在 Ads Manager 里选目标、定预算与出价、选受众、上传视频素材。素材要过机器 + 人工审核（违规会被拒审），平台还会把视频转码成不同清晰度、生成封面并做安全检测。全部通过后，这条广告才进入“可投放的广告池”。' },
+      { key: 'request', dur: 1800, tick: '请求', k: '实时 · t = 0 ms', title: '用户上滑刷新，App 发起广告请求', text: '每次打开 App 或上滑刷新，你会看到十几条内容，其中穿插着广告。App 立刻向广告服务器发出请求：我是谁（设备、地区、语言等）、我正在看什么内容、广告位多大、这次能放几条广告。' },
+      { key: 'retrieve', dur: 2000, tick: '召回', k: '实时 · t ≈ 15 ms', title: '召回 Retrieval：从几百万条里“海选”', text: '广告池里有海量在投广告。系统先用又快又便宜的方式粗筛：谁的定向匹配这个用户？谁的预算还没花完？谁没有触发频控？广告位和素材格式是否合适？这一步把候选从几百万缩到几百～几千条。动画里只拿 5 条做示意。' },
+      { key: 'rank', dur: 2300, tick: '排序', k: '实时 · t ≈ 45 ms', title: '排序 Ranking：模型给每条广告打分', text: '对每个候选广告，系统用模型预估这个用户点击它的概率 pCTR，以及点击后还会转化的概率 pCVR。把出价和两个预估值相乘，就得到每千次曝光的预期价值 eCPM = 出价 × pCTR × pCVR × 1000（按转化出价时）。预估越准，排序越靠谱。' },
+      { key: 'filter', dur: 2100, tick: '竞价', k: '实时 · t ≈ 95 ms', title: '竞价 & 过滤：预算、频控、质量的最后一关', text: '分数高还不够：预算已经花光的（TastyBite）不能投；同一个用户今天已经看过 3 次、触发频控的（LazyCat）也要出局。剩下的广告里 eCPM 最高、质量与相关性达标的赢家（GlowSkin）拿到这次曝光。' },
+      { key: 'render', dur: 1900, tick: '渲染', k: '实时 · t ≈ 120–150 ms', title: '返回 & 渲染：广告出现在你的屏幕上', text: '服务器把赢家的素材地址、标题、CTA 按钮、曝光监测地址等返回给 App。App 把广告插进信息流，渲染成和普通视频几乎一样的样子，只多了一个小小的 “Sponsored” 标识。从请求到展示，通常就在 100～200 毫秒内完成。' },
+      { key: 'feedback', dur: 3000, tick: '反馈', k: '展示之后', title: '展示不是终点：反馈让下一次更准', text: '你停留观看、点击 CTA、进落地页、加购、付款——这些动作会通过 Pixel、SDK 或 Events API 回传。平台把转化归到合适的曝光/点击上，生成报表；同时把这些“谁会点、谁会买”的真实结果喂回模型。下一次请求时，pCTR / pCVR 的预估会更准。这就是广告系统越投越“懂你”的循环。' }
+    ];
+    let acc = 0;
+    PHASES.forEach(p => { p.start = acc; acc += p.dur; });
+    const TOTAL = acc;
+
+    let playing = false, elapsed = 0, lastTs = 0, rafId = 0, speed = 1, curKey = 'idle';
+
+    // 时间轴刻度
+    const ticksEl = id('sim-tl-ticks');
+    ticksEl.innerHTML = PHASES.map(p => '<span style="left:' + (p.start / TOTAL * 100) + '%">' + p.tick + '</span>').join('');
+
+    function candHTML() {
+      return SIM_ADS.map(a => {
+        const w = Math.max(8, Math.round(a.ecpm / maxEcpm * 100));
+        return '<div class="sim-cand" data-ad="' + a.id + '" style="--w:' + w + '%">' +
+          '<div class="sc-top"><span class="sc-rank"></span><span class="sc-name">' + a.name + '</span><span class="sc-status"></span></div>' +
+          '<div class="sc-meta"><span>出价 ¥' + a.bid + '</span><span>pCTR ' + a.pctr.toFixed(1) + '%</span><span>pCVR ' + a.pcvr.toFixed(1) + '%</span><span>eCPM <b>¥' + a.ecpm.toFixed(2) + '</b></span></div>' +
+          '<div class="sc-bar"><i></i></div></div>';
+      }).join('');
+    }
+    function resetCands() { candsEl.innerHTML = candHTML(); }
+
+    function setNarration(k, title, text) {
+      id('sn-k').textContent = k; id('sn-title').textContent = title; id('sn-text').textContent = text;
+      const box = id('sim-narration'); box.classList.remove('swap'); void box.offsetWidth; box.classList.add('swap');
+    }
+    function setTip(t) { id('sim-tip').textContent = t; }
+    function setCaption(t) { id('phone-caption').textContent = t; }
+    function updatePlayBtn() {
+      const b = id('sim-play-btn');
+      b.textContent = playing ? '⏸ 暂停' : (elapsed >= TOTAL ? '▶ 重播' : (elapsed > 0 ? '▶ 继续' : '▶ 播放动画'));
+    }
+    function updateTicks(idx) {
+      $$('#sim-tl-ticks span').forEach((s, i) => s.classList.toggle('active', i === idx));
+    }
+    function updatePreflight(p) {
+      const n = Math.min(4, Math.floor(p * 4) + 1);
+      $$('.pf-chip', root).forEach((c, i) => c.classList.toggle('lit', i < n));
+    }
+    function updateFeedback(p) {
+      const step = Math.min(4, Math.floor(p * 5));
+      $$('.fb-node', root).forEach((n, i) => n.classList.toggle('lit', i <= step));
+    }
+    function flipReorder(container, sorted) {
+      const kids = Array.from(container.children);
+      const before = {};
+      kids.forEach(k => { before[k.dataset.ad] = k.getBoundingClientRect().top; });
+      sorted.forEach(a => { const el = container.querySelector('.sim-cand[data-ad="' + a.id + '"]'); if (el) container.appendChild(el); });
+      Array.from(container.children).forEach(el => {
+        const dy = before[el.dataset.ad] - el.getBoundingClientRect().top;
+        el.style.transition = 'none'; el.style.transitionDelay = '0ms';
+        el.style.transform = 'translateY(' + dy + 'px)';
+        void el.offsetHeight;
+        requestAnimationFrame(() => {
+          el.style.transition = 'transform .6s cubic-bezier(.2,.8,.2,1)';
+          el.style.transform = 'translateY(0)';
+          setTimeout(() => { el.style.transition = ''; el.style.transform = ''; }, 700);
+        });
+      });
+    }
+    function flyPacket(fromEl, toEl) {
+      const grid = $('.sim-grid', root); if (!grid || !fromEl || !toEl || !grid.animate) return;
+      const g = grid.getBoundingClientRect(), f = fromEl.getBoundingClientRect(), t = toEl.getBoundingClientRect();
+      const dot = document.createElement('div'); dot.className = 'sim-packet';
+      const x0 = f.right - g.left - 12, y0 = f.top - g.top + f.height / 2 - 7;
+      const x1 = t.left - g.left + t.width / 2 - 7, y1 = t.top - g.top + 90;
+      dot.style.left = x0 + 'px'; dot.style.top = y0 + 'px';
+      grid.appendChild(dot);
+      if (!dot.animate) { dot.remove(); return; }
+      const dx = x1 - x0, dy = y1 - y0;
+      const anim = dot.animate([
+        { transform: 'translate(0,0) scale(.8)', opacity: .3 },
+        { transform: 'translate(' + (dx * 0.55) + 'px,' + (dy * 0.2 - 30) + 'px) scale(1.15)', opacity: 1, offset: .55 },
+        { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(.55)', opacity: .15 }
+      ], { duration: 950, easing: 'cubic-bezier(.3,.1,.2,1)' });
+      anim.onfinish = () => dot.remove();
+      setTimeout(() => dot.remove(), 1400);
+    }
+
+    function enterPhase(key) {
+      const idx = PHASES.findIndex(x => x.key === key);
+      const ph = PHASES[idx]; if (!ph) return;
+      setNarration(ph.k, ph.title, ph.text);
+      const stageIdx = { request: 0, retrieve: 1, rank: 2, filter: 3, render: 4 }[key];
+      $$('.sim-stage', root).forEach((s, i) => {
+        s.classList.toggle('active', i === stageIdx);
+        s.classList.toggle('done', stageIdx !== undefined && i < stageIdx);
+      });
+
+      if (key === 'prep') {
+        setTip('上线前：广告在后台被打磨，还没有进入实时链路');
+        setCaption('广告主正在后台准备素材与配置');
+      }
+      if (key === 'request') {
+        $$('.pf-chip', root).forEach(c => c.classList.add('lit'));
+        phone.classList.remove('swiping'); void phone.offsetWidth; phone.classList.add('swiping');
+        id('sim-poolhint').classList.remove('hide');
+        setTip('📲 请求发出：谁在看、正在看什么、广告位多大');
+        setCaption('上滑刷新 → 发出广告请求');
+      }
+      if (key === 'retrieve') {
+        resetCands();
+        const els = $$('.sim-cand', candsEl);
+        els.forEach((el, i) => { el.style.transitionDelay = (i * 70) + 'ms'; requestAnimationFrame(() => el.classList.add('enter')); });
+        setTimeout(() => els.forEach(el => { el.style.transitionDelay = '0ms'; }), 800);
+        id('sim-poolhint').classList.add('hide');
+        adSlot.className = 'ad-slot loading';
+        setTip('召回：5 条候选进入（示意；真实系统是几百～几千条）');
+        setCaption('Feed 正在等广告…');
+      }
+      if (key === 'rank') {
+        const ranks = {}; SORTED.forEach((a, i) => { ranks[a.id] = i + 1; });
+        $$('.sim-cand', candsEl).forEach(el => {
+          el.querySelector('.sc-rank').textContent = ranks[el.dataset.ad];
+          el.classList.add('scored');
+        });
+        flipReorder(candsEl, SORTED);
+        setTip('排序：eCPM = 出价 × pCTR × pCVR × 1000，模型给每条广告打分');
+        setCaption('Feed 正在等广告…');
+      }
+      if (key === 'filter') {
+        $$('.sim-cand', candsEl).forEach(el => {
+          const a = SIM_ADS.find(x => x.id === el.dataset.ad);
+          const st = el.querySelector('.sc-status');
+          if (!a.eligible) { el.classList.add('excluded'); st.textContent = a.reason; }
+          else if (a.id === WINNER.id) { el.classList.add('winner'); st.textContent = '🏆 赢家'; }
+        });
+        setTip('竞价 & 过滤：预算用完、频控触发 → 不参与竞价；eCPM 最高且合规的赢家拿到曝光');
+        setCaption('很快就好…');
+      }
+      if (key === 'render') {
+        adSlot.className = 'ad-slot show';
+        setCaption('广告出现在信息流里 · Sponsored');
+        setTip('返回 & 渲染：素材 + 标题 + CTA 回到 App，广告插进信息流');
+        setTimeout(() => { const wEl = candsEl.querySelector('.sim-cand.winner'); flyPacket(wEl, phone); }, 320);
+      }
+      if (key === 'feedback') {
+        phone.classList.remove('swiping');
+        phone.classList.add('tapped');
+        adSlot.classList.add('show');
+        $$('.sim-stage', root).forEach(s => { s.classList.remove('active'); s.classList.add('done'); });
+        setTip('展示之后：观看 / 点击 / 下单 → 事件回传 → 归因 → 模型学习');
+        setCaption('用户点了 CTA → 回传事件 → 模型变聪明');
+      }
+    }
+
+    function renderAt(t) {
+      let idx = PHASES.length - 1, start = 0;
+      for (let i = 0; i < PHASES.length; i++) {
+        if (t < PHASES[i].start + PHASES[i].dur) { idx = i; break; }
+      }
+      const ph = PHASES[idx]; const p = clamp((t - ph.start) / ph.dur, 0, 1);
+      if (ph.key !== curKey) { curKey = ph.key; enterPhase(ph.key); }
+      updateTicks(idx);
+      id('sim-tl-fill').style.width = (t / TOTAL * 100) + '%';
+      id('sim-elapsed').textContent = (t / 1000).toFixed(1);
+      if (ph.key === 'prep') { id('sim-clock').textContent = '上线前'; updatePreflight(p); }
+      else if (ph.key === 'feedback') { id('sim-clock').textContent = '展示之后'; updateFeedback(p); }
+      else { const r = MS_RANGE[ph.key]; id('sim-clock').textContent = 't = ' + Math.round(r[0] + (r[1] - r[0]) * p) + ' ms'; }
+    }
+
+    function stopLoop() { if (rafId) { cancelAnimationFrame(rafId); rafId = 0; } }
+    function pause() { if (!playing) return; playing = false; stopLoop(); root.classList.add('paused'); updatePlayBtn(); }
+    function loop(ts) {
+      if (!playing) return;
+      if (!lastTs) lastTs = ts;
+      const dt = Math.min(120, ts - lastTs); lastTs = ts;
+      elapsed = Math.min(TOTAL, elapsed + dt * speed);
+      renderAt(elapsed);
+      if (elapsed >= TOTAL) { playing = false; stopLoop(); root.classList.add('paused'); updatePlayBtn(); }
+      else rafId = requestAnimationFrame(loop);
+    }
+    function start() {
+      if (elapsed >= TOTAL) resetAll();
+      if (!playing) {
+        root.classList.remove('paused');
+        playing = true; lastTs = 0; updatePlayBtn();
+        rafId = requestAnimationFrame(loop);
+      }
+    }
+    function resetAll() {
+      playing = false; stopLoop(); elapsed = 0; curKey = 'idle';
+      root.classList.add('paused');
+      $$('.pf-chip', root).forEach(c => c.classList.remove('lit'));
+      $$('.sim-stage', root).forEach(s => s.classList.remove('active', 'done'));
+      $$('.fb-node', root).forEach(n => n.classList.remove('lit'));
+      phone.classList.remove('swiping', 'tapped');
+      adSlot.className = 'ad-slot';
+      resetCands();
+      id('sim-poolhint').classList.remove('hide');
+      id('sim-tip').textContent = '—';
+      id('sim-clock').textContent = 't = —';
+      id('sim-elapsed').textContent = '0.0';
+      id('sim-tl-fill').style.width = '0%';
+      $$('#sim-tl-ticks span').forEach(s => s.classList.remove('active'));
+      setCaption('打开 App，准备刷新');
+      setNarration('准备就绪', '点“播放动画”，看一条广告如何被选中', '从广告主创建广告开始，到它出现在你的信息流里并被点击、转化、回传学习——完整链路约 15 秒。');
+      updateTicks(-1);
+      updatePlayBtn();
+    }
+    function stepToNext() {
+      if (playing) pause();
+      if (elapsed >= TOTAL) { resetAll(); }
+      let idx = 0;
+      if (elapsed > 0) {
+        let cur = PHASES.length - 1;
+        for (let i = 0; i < PHASES.length; i++) { if (elapsed < PHASES[i].start + PHASES[i].dur) { cur = i; break; } }
+        idx = Math.min(PHASES.length - 1, cur + 1);
+      }
+      elapsed = Math.min(TOTAL, PHASES[idx].start + 1);
+      root.classList.add('paused');
+      renderAt(elapsed);
+      updatePlayBtn();
+    }
+
+    id('sim-play-btn').addEventListener('click', () => { if (playing) pause(); else start(); });
+    id('sim-step-btn').addEventListener('click', stepToNext);
+    id('sim-replay-btn').addEventListener('click', () => { resetAll(); start(); });
+    $$('#sim-speed button').forEach(b => b.addEventListener('click', () => {
+      speed = parseFloat(b.dataset.speed) || 1;
+      $$('#sim-speed button').forEach(x => x.classList.toggle('active', x === b));
+    }));
+    resetAll();
+  })();
+
+  /* ============================================================
      12. M12 结业测验
      ============================================================ */
   const QUIZ = [
@@ -684,10 +940,10 @@
       if (done === QUIZ.length) {
         const s = score();
         let title, msg;
-        if (s >= 9) { title = '广告技术新星 ✨'; msg = '几乎全对。你已经有能力跟面试官聊清竞价、归因链路和排障思路了——剩下的是把它们用到真实账户上。'; }
-        else if (s >= 7) { title = '基础扎实 👍'; msg = '大部分概念都掌握了。把答错的题对应的模块再读一遍，重点看公式与归因/埋点部分。'; }
-        else if (s >= 5) { title = '及格，继续加油 💪'; msg = '框架有了。建议回到模块 04（竞价）、05（指标）、07（归因）和 08（埋点）重新做一遍互动实验。'; }
-        else { title = '再学一轮会更好 🌱'; msg = '别急，这本来就是新领域。从模块 01 重新走一遍，每个实验都亲手点一点再继续。'; }
+        if (s >= 9) { title = '广告技术新星 ✨'; msg = '几乎全对。你已能把竞价、归因链路和排障思路讲清楚——接下来把它们用到真实账户与真实数据上。'; }
+        else if (s >= 7) { title = '基础扎实 👍'; msg = '大部分概念都掌握了。答错的题回到对应模块再看一遍，重点关注公式、归因与埋点。'; }
+        else if (s >= 5) { title = '及格，继续加油 💪'; msg = '框架已经有了。建议回到模块 05（竞价）、06（指标）、08（归因）和 09（埋点）重做互动实验。'; }
+        else { title = '再学一轮会更好 🌱'; msg = '别急，广告技术本来就是新领域。从模块 01 重走一遍，每个实验都亲手点一点再继续。'; }
         fin.style.display = '';
         fin.innerHTML = '<div class="badge">' + s + '<small>/ 10</small></div><h4 style="font-size:18px;margin:4px 0 6px">' + title + '</h4><p>' + msg + '</p>';
       } else {
@@ -704,7 +960,7 @@
       const card = list.querySelector('.qcard[data-q="' + qi + '"]');
       if (card) requestAnimationFrame(() => { const r = card.getBoundingClientRect(); if (r.bottom > window.innerHeight - 20) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
     });
-    id('quiz-reset').addEventListener('click', () => { answers = new Array(QUIZ.length).fill(-1); renderAll(); id('m12').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    id('quiz-reset').addEventListener('click', () => { answers = new Array(QUIZ.length).fill(-1); renderAll(); id('m13').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     renderAll();
   })();
 

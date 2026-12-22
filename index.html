@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>广告技术 101 · 互动教程 | 从投放、竞价到归因与埋点</title>
-<meta name="description" content="写给初学者和工程师的广告业务互动教程：13 个模块、可动手的竞价/指标/归因/埋点实验，从 0 看懂一次广告投放。">
+<meta name="description" content="写给初学者和工程师的广告业务互动教程：13 个模块、可动手的竞价/指标/归因/埋点实验，以及完整的广告系统投放动画，从 0 看懂一次广告投放。">
 <meta name="theme-color" content="#141a3a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' font-weight='800' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
 <link rel="stylesheet" href="assets/style.css">
@@ -16,27 +16,28 @@
   <div class="top-progress">
     <span class="tptext">学习进度</span>
     <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="readbar"></div></div>
-    <span id="progtext">0 / 12</span>
+    <span id="progtext">0 / 13</span>
   </div>
-  <a class="top-cta" href="#m12">结业测验</a>
+  <a class="top-cta" href="#m13">结业测验</a>
 </header>
 
 <div class="shell">
   <aside class="sidebar" aria-label="模块导航">
-    <p class="side-title">12 个模块</p>
+    <p class="side-title">13 个模块</p>
     <nav class="side-nav" id="sidenav">
       <a class="side-link" href="#m1" data-mod="m1"><span class="n">01</span>广告生态地图<span class="dot"></span></a>
       <a class="side-link" href="#m2" data-mod="m2"><span class="n">02</span>一次投放的全流程<span class="dot"></span></a>
-      <a class="side-link" href="#m3" data-mod="m3"><span class="n">03</span>账户结构与投放目标<span class="dot"></span></a>
-      <a class="side-link" href="#m4" data-mod="m4"><span class="n">04</span>计费与竞价<span class="dot"></span></a>
-      <a class="side-link" href="#m5" data-mod="m5"><span class="n">05</span>核心指标实验室<span class="dot"></span></a>
-      <a class="side-link" href="#m6" data-mod="m6"><span class="n">06</span>定向与受众<span class="dot"></span></a>
-      <a class="side-link" href="#m7" data-mod="m7"><span class="n">07</span>归因与度量<span class="dot"></span></a>
-      <a class="side-link" href="#m8" data-mod="m8"><span class="n">08</span>埋点与数据链路<span class="dot"></span></a>
-      <a class="side-link" href="#m9" data-mod="m9"><span class="n">09</span>隐私与同意<span class="dot"></span></a>
-      <a class="side-link" href="#m10" data-mod="m10"><span class="n">10</span>排障实验室<span class="dot"></span></a>
-      <a class="side-link" href="#m11" data-mod="m11"><span class="n">11</span>TikTok 广告与 SE 岗位<span class="dot"></span></a>
-      <a class="side-link" href="#m12" data-mod="m12"><span class="n">12</span>结业测验<span class="dot"></span></a>
+      <a class="side-link" href="#m3" data-mod="m3"><span class="n">03</span>广告系统内部动画<span class="dot"></span></a>
+      <a class="side-link" href="#m4" data-mod="m4"><span class="n">04</span>账户结构与投放目标<span class="dot"></span></a>
+      <a class="side-link" href="#m5" data-mod="m5"><span class="n">05</span>计费与竞价<span class="dot"></span></a>
+      <a class="side-link" href="#m6" data-mod="m6"><span class="n">06</span>核心指标实验室<span class="dot"></span></a>
+      <a class="side-link" href="#m7" data-mod="m7"><span class="n">07</span>定向与受众<span class="dot"></span></a>
+      <a class="side-link" href="#m8" data-mod="m8"><span class="n">08</span>归因与度量<span class="dot"></span></a>
+      <a class="side-link" href="#m9" data-mod="m9"><span class="n">09</span>埋点与数据链路<span class="dot"></span></a>
+      <a class="side-link" href="#m10" data-mod="m10"><span class="n">10</span>隐私与同意<span class="dot"></span></a>
+      <a class="side-link" href="#m11" data-mod="m11"><span class="n">11</span>排障实验室<span class="dot"></span></a>
+      <a class="side-link" href="#m12" data-mod="m12"><span class="n">12</span>TikTok 产品与术语<span class="dot"></span></a>
+      <a class="side-link" href="#m13" data-mod="m13"><span class="n">13</span>结业测验<span class="dot"></span></a>
     </nav>
     <p class="side-foot">广告技术是“业务 × 数据 × 工程”的交汇处。<br>这页教程不依赖任何外部库，所有交互都可以本地运行。</p>
   </aside>
@@ -48,13 +49,13 @@
         <div>
           <span class="eyebrow"><i></i>Ad Tech 101 · 互动教程</span>
           <h1>从“投一条广告”到<br><em>算清每一笔账</em></h1>
-          <p class="lead">写给初学者和后端工程师：不讲玄学，用 12 个模块 + 可动手的小实验，把一次广告投放的完整链路——生态、竞价、指标、定向、归因、埋点与排障——走一遍。</p>
+          <p class="lead">写给初学者和后端工程师的广告业务系统课：不讲玄学，用 13 个模块、可动手的小实验和一段完整的广告系统动画，把一次广告投放从创建、审核、竞价、展示到归因、计费与排障——每个流程都走通讲透。</p>
           <div class="hero-meta">
-            <span>🧩 12 个模块</span><span>⏱️ 约 60 分钟</span><span>🎛️ 8 个互动实验</span><span>📝 10 题结业测验</span><span>📦 零依赖 · 可离线</span>
+            <span>🧩 13 个模块</span><span>⏱️ 约 90 分钟</span><span>🎬 广告系统全流程动画</span><span>🎛️ 9 个互动实验</span><span>📝 10 题结业测验</span><span>📦 零依赖 · 可离线</span>
           </div>
           <div class="hero-cta">
             <a class="btn-primary-hero" href="#m1">开始学习 ↓</a>
-            <a class="btn-ghost-hero" href="#m12">直接测验</a>
+            <a class="btn-ghost-hero" href="#m13">直接测验</a>
           </div>
         </div>
         <div class="hero-funnel" aria-label="广告漏斗示意：从曝光到购买逐层流失">
@@ -144,7 +145,7 @@
         </div>
       </div>
 
-      <div class="callout tip reveal"><b class="t">记住这张图</b>你以后在广告岗位遇到的每一个名词（DSP、SSP、CDP、MMP、CMP…），都可以先问一句：<strong>它在这张图里替谁干活？</strong>答得出来，就不会被缩写吓到。</div>
+      <div class="callout tip reveal"><b class="t">记住这张图</b>你以后遇到的每一个广告名词（DSP、SSP、CDP、MMP、CMP…），都可以先问一句：<strong>它在这张图里替谁干活？</strong>答得出来，就不会被缩写吓到。</div>
     </section>
 
     <!-- ============================== M2 ============================== -->
@@ -181,10 +182,180 @@
       <div class="callout info reveal"><b class="t">前 4 步决定上限，后 5 步决定实际结果</b>目标、预算、定向、素材定好了“天花板”；竞价、点击、转化、归因、复盘则决定你最终拿到多少。优化不是投完才做，而是<strong>每 1–3 天一个循环</strong>。</div>
     </section>
 
-    <!-- ============================== M3 ============================== -->
+    <!-- ============================== M3 · 广告系统内部动画 ============================== -->
     <section class="module" id="m3" data-mod="m3">
       <div class="module-head">
         <span class="mnum">M03</span>
+        <div>
+          <h2>一条广告在 TikTok 内部是怎么被选出来的</h2>
+          <p class="sub">上线前 4 关 → 一次 Feed 刷新（约 150ms）→ 展示 → 反馈学习：完整动画 + 专业拆解。</p>
+        </div>
+      </div>
+      <div class="goals"><span>说出广告上线前要过的 4 关</span><span>理解召回 → 排序 → 竞价 → 渲染</span><span>知道模型如何靠反馈越学越准</span></div>
+
+      <div class="card reveal">
+        <p class="lead-p">你刷一次信息流只要一个上滑动作；但在屏幕背后，平台可能只用了大约 <strong>0.1 秒</strong>，就完成了“海选 + 考试 + 拍卖”三件事：从几百万条在投广告里捞出可能适合你的几百条（<strong>召回</strong>），用模型预测你会不会点、会不会买（<strong>排序</strong>），再淘汰预算/频控不合格的、选出 eCPM 最高的那一条（<strong>竞价与过滤</strong>），最后交给你的手机<strong>渲染</strong>成信息流里那条带“Sponsored”标识的广告。</p>
+        <p>而在这之前，广告主还得先完成<strong>上线前</strong>的关卡：在后台搭建广告、通过机器 + 人工审核、完成素材处理，才能真正进入“广告池”。<strong>下面这段动画会按时间把两条线连起来</strong>：先看广告怎么被“造出来”，再看它怎么在 150 毫秒里被“选出来”。</p>
+        <div class="callout info" style="margin-bottom:0"><b class="t">看动画前先记住三个词</b><strong>召回</strong>（先捞出一批候选）→ <strong>排序</strong>（模型给每条打分）→ <strong>竞价</strong>（eCPM 高者 + 通过预算/频控/质量门槛的赢）。模型里的 pCTR、pCVR 就是“这个用户点它的概率”“点完还会转化的概率”。</div>
+      </div>
+
+      <div class="widget adsim reveal" id="adsim">
+        <div class="widget-head"><span class="wi">🎬</span><h3>动画：一次 Feed 刷新里，广告是怎么出来的？</h3><span class="hint">约 15 秒 · 可暂停 / 单步 / 重播</span></div>
+        <div class="widget-body">
+          <div class="preflight" id="preflight">
+            <span class="pf-label">上线前</span>
+            <div class="pf-chips">
+              <span class="pf-chip" data-pf="0"><b>① 创建广告</b><em>Campaign · Ad Group · Ad · 素材</em></span><span class="pf-arrow">→</span>
+              <span class="pf-chip" data-pf="1"><b>② 审核</b><em>机器 + 人工：合规？拒审 / 通过</em></span><span class="pf-arrow">→</span>
+              <span class="pf-chip" data-pf="2"><b>③ 素材处理</b><em>转码多清晰度 · 封面 · 安全检测</em></span><span class="pf-arrow">→</span>
+              <span class="pf-chip" data-pf="3"><b>④ 进入广告池</b><em>可投：定向 / 出价 / 预算 / 审核通过</em></span>
+            </div>
+          </div>
+
+          <div class="sim-grid">
+            <div class="sim-stages" id="sim-stages">
+              <div class="sim-stage" data-stage="request"><span class="ss-n">01</span><div><b>广告请求 <em>0 ms</em></b><p>App 带上用户、场景、广告位信息</p></div></div>
+              <div class="sim-stage" data-stage="retrieve"><span class="ss-n">02</span><div><b>召回 <em>≈ 15 ms</em></b><p>从广告池快速筛出候选：定向 / 预算 / 频控 / 规格</p></div></div>
+              <div class="sim-stage" data-stage="rank"><span class="ss-n">03</span><div><b>排序 <em>≈ 45 ms</em></b><p>模型预估 pCTR、pCVR，算出每条 eCPM</p></div></div>
+              <div class="sim-stage" data-stage="filter"><span class="ss-n">04</span><div><b>竞价 &amp; 过滤 <em>≈ 95 ms</em></b><p>eCPM 排序；淘汰预算耗尽 / 频控 / 质量不达标</p></div></div>
+              <div class="sim-stage" data-stage="render"><span class="ss-n">05</span><div><b>返回 &amp; 渲染 <em>≈ 120 ms</em></b><p>把赢家的素材、标题、CTA 交给 App，出现在 Feed 里</p></div></div>
+            </div>
+
+            <div class="sim-center">
+              <div class="sim-center-head"><span>候选广告 · 一轮竞价</span><span class="sim-clock" id="sim-clock">t = —</span></div>
+              <div class="sim-poolhint" id="sim-poolhint"><span class="sph-ic">🗂️</span>广告池：数百万条在投广告<br><small>等待一次 Feed 请求…</small></div>
+              <div class="sim-cands" id="sim-cands"></div>
+              <div class="sim-center-foot" id="sim-tip">—</div>
+            </div>
+
+            <div class="sim-phone-wrap">
+              <div class="phone" id="phone">
+                <div class="phone-notch"></div>
+                <div class="phone-screen">
+                  <div class="phone-status"><span>9:41</span><span>5G ▰▰▰</span></div>
+                  <div class="phone-feed" id="phone-feed">
+                    <div class="feed-card fc-a"><div class="fc-deco d1"></div><div class="fc-deco d2"></div><div class="fc-caption"><b>@daily.style</b><span>3 个早春搭配灵感 🌸</span></div></div>
+                    <div class="ad-slot" id="ad-slot">
+                      <div class="ad-loading"><span class="ad-spinner"></span><span>正在为你的 Feed 匹配广告…</span></div>
+                      <div class="ad-card">
+                        <div class="ad-video">
+                          <span class="ad-badge">Sponsored</span>
+                          <div class="ad-glow"></div>
+                          <div class="ad-bottle"><i></i></div>
+                          <div class="ad-brandline">GLOWSKIN</div>
+                          <div class="ad-video-copy">修护精华<br><small>新人首单 8 折</small></div>
+                        </div>
+                        <div class="ad-bottom">
+                          <div class="ad-user"><span class="ad-avatar">G</span><span><b>@glowskin</b><em>Sponsored · Shop Now</em></span></div>
+                          <button class="ad-cta" type="button" tabindex="-1">Shop Now</button>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="feed-card fc-b"><div class="fc-deco d1"></div><div class="fc-deco d2"></div><div class="fc-caption"><b>@weekend.plan</b><span>周末去哪儿 · 城市散步地图</span></div></div>
+                  </div>
+                  <div class="phone-rail"><span>♥</span><span>💬</span><span>↗</span></div>
+                  <div class="phone-nav"><span>⌂</span><span>⟡</span><span class="plus">＋</span><span>✉</span><span>◉</span></div>
+                  <div class="phone-swipe-hint" id="swipe-hint">↑ 上滑刷新</div>
+                </div>
+              </div>
+              <div class="phone-caption" id="phone-caption">打开 App，准备刷新</div>
+            </div>
+          </div>
+
+          <div class="sim-feedback" id="sim-feedback">
+            <span class="fb-node" data-fb="0">👁 展示 / 观看</span><span class="fb-arrow">→</span>
+            <span class="fb-node" data-fb="1">👆 点击 CTA</span><span class="fb-arrow">→</span>
+            <span class="fb-node" data-fb="2">📡 事件回传</span><span class="fb-arrow">→</span>
+            <span class="fb-node" data-fb="3">🧾 归因 &amp; 报表</span><span class="fb-arrow">→</span>
+            <span class="fb-node fb-loop" data-fb="4">🧠 模型学习 · 下一轮更准 ↺</span>
+          </div>
+
+          <div class="sim-controls">
+            <button class="btn small primary" id="sim-play-btn" type="button">▶ 播放动画</button>
+            <button class="btn small" id="sim-step-btn" type="button">单步 →</button>
+            <button class="btn small" id="sim-replay-btn" type="button">↻ 重播</button>
+            <span class="seg sim-speed" id="sim-speed" role="group" aria-label="播放速度">
+              <button type="button" data-speed="1" class="active">1×</button>
+              <button type="button" data-speed="1.5">1.5×</button>
+              <button type="button" data-speed="2">2×</button>
+            </span>
+            <span class="spacer"></span>
+            <span class="sim-time">动画时间 <b id="sim-elapsed">0.0</b> s</span>
+          </div>
+          <div class="sim-timeline"><div class="sim-tl-track"><div class="sim-tl-fill" id="sim-tl-fill"></div></div><div class="sim-tl-ticks" id="sim-tl-ticks"></div></div>
+
+          <div class="sim-narration" id="sim-narration" aria-live="polite">
+            <div class="sn-k" id="sn-k">准备就绪</div>
+            <h4 id="sn-title">点“播放动画”，看一条广告如何被选中</h4>
+            <p id="sn-text">从广告主创建广告开始，到它出现在你的信息流里并被点击、转化、回传学习——完整链路约 15 秒。</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>专业视角：真实系统比动画多了哪几步？</h3>
+        <p>动画为了好懂，把实时链路压成了 5 步。在工业级广告系统里，一次广告请求通常会经过下面这条更细的管道：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>环节</th><th>行话 / 英文</th><th>系统在做什么</th><th>典型产出</th></tr></thead>
+            <tbody>
+              <tr><td><strong>广告请求</strong></td><td>Ad Request / Bid Request</td><td>App 每次刷新时带上：用户标识、设备、地区、语言、上下文（正在看的内容）、广告位规格与数量、可用的用户标识；同时开始计时（延迟预算）</td><td>一次请求 + 延迟预算（常见为 100–200ms 级别）</td></tr>
+              <tr><td><strong>召回</strong></td><td>Retrieval / Candidate Generation</td><td>从整个可投广告池快速筛出候选：定向匹配、预算 / 排期、审核状态、频控、地域 / 语言 / 素材规格。工业界常做多路召回：规则匹配 + 倒排索引 + 向量 / 特征召回</td><td>几百 ～ 几千条候选</td></tr>
+              <tr><td><strong>粗排</strong></td><td>Coarse Ranking / Pre-ranking</td><td>用更轻的模型或更少的特征，把几千条压到几百条；只求“别漏掉好的”，保证延迟</td><td>几百条</td></tr>
+              <tr><td><strong>精排</strong></td><td>Fine Ranking / Ranking</td><td>用较大的模型（深度学习 / Embedding / 行为序列等）对每条广告预估 pCTR、pCVR、观看 / 完播、价值等多个目标；输出排序分与 eCPM</td><td>每条广告的预估分 + 排序</td></tr>
+              <tr><td><strong>竞价与过滤</strong></td><td>Auction / Filtering</td><td>按 eCPM 排序；执行预算节奏（pacing）、频控、质量 / 相关性门槛、去重与多样性、品牌安全等；选出赢家并决定计费事件</td><td>赢家、曝光 / 点击监测 URL</td></tr>
+              <tr><td><strong>渲染</strong></td><td>Rendering / Ad Serving</td><td>把赢家的素材地址（视频 / 图片、封面、标题、CTA、着陆页 / 商品 Feed）返回 App；App 下载、起播并渲染模板，触发曝光计数</td><td>一次曝光 + 展示日志</td></tr>
+              <tr><td><strong>反馈学习</strong></td><td>Feedback / Learning</td><td>点击 / 观看 / 转化日志 → 归因 → 构造训练样本（特征 + 标签）→ 训练并更新 pCTR / pCVR 模型；处理延迟转化、校准与选择偏差</td><td>更准的模型、更稳的投放</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">不同平台的模块划分和命名不完全一样（例如有的合称“检索”、有的把粗排和精排合并），但“召回 → 排序 → 竞价 → 渲染 → 学习”这条逻辑是共通的。</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>在线、近线、离线：一个广告系统要同时跑好三张网</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>时间尺度</th><th>时机 / 延迟</th><th>负责什么</th><th>发生什么</th></tr></thead>
+            <tbody>
+              <tr><td><strong>在线 Online</strong></td><td>一次请求内 · 几十到几百毫秒</td><td>请求、召回、粗排、精排、竞价、过滤、渲染</td><td>延迟是第一约束：特征要能从内存 / 缓存 / 预计算里秒取；模型要快；预算与频控要能实时判断</td></tr>
+              <tr><td><strong>近线 Nearline</strong></td><td>秒 ～ 分钟级</td><td>实时日志、计数器更新、监控告警</td><td>点击 / 曝光日志流式写入；预算已消耗多少、同一用户已看几次、实时报表；常用消息队列 + 流处理（如 Kafka、Flink）</td></tr>
+              <tr><td><strong>离线 Offline</strong></td><td>小时 ～ 天级</td><td>训练样本、模型训练、归因结算、对账、报表</td><td>把日志进数据仓库，回填特征，产出样本训练新模型；做归因、结算与账单；跑实验分析；数据延迟与口径问题也常出在这里</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>一句话：<strong>在线决定“快不快、准不准”，离线决定“算得清不清楚”；</strong>两者之间靠日志和特征管道连接。线上模型用的可能是几小时 / 一天前训练的版本，而回归实验则看更长期的效果。</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>把镜头拉回广告主：一条 TikTok 广告从 0 到可投的 7 步</h3>
+        <ol class="clean">
+          <li><strong>选目标 Objective。</strong> TikTok 广告后台的常见大类包括品牌曝光、流量、视频观看、互动、App 推广、线索收集、网站转化、商品销量等（名称会随产品版本变化）。目标决定平台优化什么。</li>
+          <li><strong>建 Campaign：</strong>目标 + 总预算或日预算 + 排期；部分平台提供自动出价 / 自动预算等简化方案。</li>
+          <li><strong>建 Ad Group：</strong>地点、语言、年龄、性别、兴趣 / 行为；自定义受众、相似受众、排除受众；版位（TikTok 推荐流、搜索等以及合作流量）；出价策略与优化事件（例如点击、到达、加购、下单、注册）；频控与排期。</li>
+          <li><strong>创建 Ad：</strong>视频 / 图片 / 标题 / CTA 按钮 / 落地页（或 TikTok Shop 商品、即时表单、App）。可以同时放多条素材让系统做创意组合与 A/B 学习。</li>
+          <li><strong>提交审核：</strong>机器自动检查（素材、文案、类目、合规、落地页）+ 必要时人工复核；可能被拒审或要求修改；<strong>审核通过</strong>才可能被投放。</li>
+          <li><strong>起量与学习：</strong>系统需要足够的转化事件来学习（学习期 / Learning Phase）；观察花费、CPA、ROAS、频次；按规则调预算 / 出价 / 受众 / 素材，不要今天调出价、明天换受众。</li>
+          <li><strong>复盘与迭代：</strong>按事件、归因窗口、价值、受众、素材、版位拆报表；做 A/B 或留出实验验证增量；把赢的素材/人群放大，把不行的关掉。</li>
+        </ol>
+        <div class="callout warn"><b class="t">创建了 ≠ 会被投</b>预算不足、审核没过、定向太窄、频控、素材被拒、出价太低、学习样本不足，都会让广告“投不出去”或“投不满”。<strong>广告是否会被展示，是每一次请求时重新决定的</strong>——这就是实时竞价。</div>
+      </div>
+
+      <div class="card reveal">
+        <h3>为什么同一时间、每个人刷到的广告不一样？</h3>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">模型估得不一样</span><h4>同一条广告，对不同人 pCTR / pCVR 不同</h4><p>用户的历史行为、兴趣、活跃时段、设备都会进入特征，模型给出的预估概率不同，eCPM 排序自然不同。</p></div>
+          <div class="mini"><span class="tag">能不能投不一样</span><h4>定向、预算、频控是每次现算的</h4><p>今天的预算是否够了？这个用户今天已经看过几次？地区 / 语言 / 设备的定向是否匹配？每次请求都会重新判断。</p></div>
+          <div class="mini"><span class="tag">竞争不一样</span><h4>每次竞价对手都不一样</h4><p>同样的广告，在不同时段、不同用户面前遇到的竞争广告不同；出价、素材、实验分组都在变。所以“每次都是一次新的拍卖”。</p></div>
+        </div>
+        <div class="callout info" style="margin-bottom:0"><b class="t">这解释了一个常见困惑</b>“为什么我的广告突然不跑了？”先看：预算 / 排期、审核状态、定向是不是太窄、有没有触达频控、是否在学习期、竞争和出价有没有变化——而不是只看素材。</div>
+      </div>
+    </section>
+
+    <!-- ============================== M4 (old M3) ============================== -->
+    <section class="module" id="m4" data-mod="m4">
+      <div class="module-head">
+        <span class="mnum">M04</span>
         <div>
           <h2>账户结构与投放目标：Campaign → Ad Group → Ad</h2>
           <p class="sub">几乎所有广告平台都是三层结构；理解了它，后台菜单就不再眼花。</p>
@@ -228,10 +399,10 @@
       </div>
     </section>
 
-    <!-- ============================== M4 ============================== -->
-    <section class="module" id="m4" data-mod="m4">
+    <!-- ============================== M5 (old M4) ============================== -->
+    <section class="module" id="m5" data-mod="m5">
       <div class="module-head">
-        <span class="mnum">M04</span>
+        <span class="mnum">M05</span>
         <div>
           <h2>计费与竞价：广告系统怎么决定“这次曝光给谁”</h2>
           <p class="sub">记住一个数：eCPM。它把所有出价方式拉到同一张桌子上比较。</p>
@@ -258,7 +429,7 @@
           </div>
           <div>
             <h3>eCPM：每千次曝光的“预期价值”</h3>
-            <p>平台每分钟要在一千个广告里挑一个。怎么比？把所有出价换算成“<strong>这次曝光预期能挣多少</strong>”，这就是 eCPM：</p>
+            <p>每一次广告位出现，平台都要从众多候选里挑一条。怎么比？把所有出价换算成“<strong>这次曝光预期能挣多少</strong>”，这就是 eCPM：</p>
             <div class="callout info" style="margin:8px 0"><code>eCPM = 出价 × pCTR × pCVR × 1000</code><br><span class="hint">按点击出价时没有 pCVR；按曝光出价时只有出价本身。pCTR/pCVR 是系统的<strong>预估</strong>概率。</span></div>
             <p><strong>eCPM 越高，曝光越可能给你</strong>——这就是“竞价”。真实系统还叠加质量/相关性、预算节奏、频控、用户体验等因素，但 eCPM 是核心。</p>
           </div>
@@ -306,10 +477,10 @@
       <div class="callout tip reveal"><b class="t">把公式倒过来用</b>CPC 出价下：<code>CPC = eCPM ÷ (1000 × pCTR)</code>。所以<strong>“出价”不等于“你实际付的单价”</strong>；系统预估的 CTR 越高，你按点击实际付的钱越便宜。这也是为什么好素材能省钱。</div>
     </section>
 
-    <!-- ============================== M5 ============================== -->
-    <section class="module" id="m5" data-mod="m5">
+    <!-- ============================== M6 (old M5) ============================== -->
+    <section class="module" id="m6" data-mod="m6">
       <div class="module-head">
-        <span class="mnum">M05</span>
+        <span class="mnum">M06</span>
         <div>
           <h2>核心指标实验室：六个数字看懂一次投放</h2>
           <p class="sub">填一填、拖一拖，看 CTR、CVR、CPM、CPC、CPA、ROAS 怎么联动。</p>
@@ -330,7 +501,7 @@
       </div>
 
       <div class="card reveal">
-        <h3>公式表（面试前瞄一眼）</h3>
+        <h3>公式表（随时查）</h3>
         <div class="table-wrap">
           <table>
             <thead><tr><th>指标</th><th>公式</th><th>回答什么问题</th></tr></thead>
@@ -373,10 +544,10 @@
       <div class="callout warn reveal"><b class="t">ROAS 高 ≠ 赚钱</b>ROAS 只看“归因收入 ÷ 广告花费”，没减去<strong>商品成本、物流、退货、平台佣金</strong>；而且归因收入里可能混着“本来就会买的人”。判断要不要加投，要看<strong>毛利、复购/LTV 和增量（iROAS）</strong>。同理，<strong>CTR 高但 CVR 低</strong>，通常是素材太勾人但落地页/价格/受众不匹配。</div>
     </section>
 
-    <!-- ============================== M6 ============================== -->
-    <section class="module" id="m6" data-mod="m6">
+    <!-- ============================== M7 (old M6) ============================== -->
+    <section class="module" id="m7" data-mod="m7">
       <div class="module-head">
-        <span class="mnum">M06</span>
+        <span class="mnum">M07</span>
         <div>
           <h2>定向与受众：把广告给“对的人”看</h2>
           <p class="sub">定向不是“越精准越好”——人越少，eCPM 越贵，学习样本也越少。</p>
@@ -407,10 +578,10 @@
       <div class="callout info reveal"><b class="t">预算一定时，先投哪层？</b>冷启动/上新：先用<strong>兴趣+行为</strong>或平台自动扩量跑出数据；有足够转化样本（通常每千次曝光几十次以上）后，用<strong>相似受众</strong>放大；老客用<strong>再营销</strong>收口（加购未购、浏览未购）；已购用户放<strong>排除</strong>。层与层之间互斥、可叠加，具体用哪个要看目标与数据量。</div>
     </section>
 
-    <!-- ============================== M7 ============================== -->
-    <section class="module" id="m7" data-mod="m7">
+    <!-- ============================== M8 (old M7) ============================== -->
+    <section class="module" id="m8" data-mod="m8">
       <div class="module-head">
-        <span class="mnum">M07</span>
+        <span class="mnum">M08</span>
         <div>
           <h2>归因与度量：这笔订单到底算谁的？</h2>
           <p class="sub">广告里最容易吵架的话题。同一条用户旅程，换个模型，功劳就换了人。</p>
@@ -451,13 +622,13 @@
       </div>
     </section>
 
-    <!-- ============================== M8 ============================== -->
-    <section class="module" id="m8" data-mod="m8">
+    <!-- ============================== M9 (old M8) ============================== -->
+    <section class="module" id="m9" data-mod="m9">
       <div class="module-head">
-        <span class="mnum">M08</span>
+        <span class="mnum">M09</span>
         <div>
           <h2>埋点与数据链路：广告系统怎么“看见”一次转化</h2>
-          <p class="sub">这是 Solution Engineer 最常动手的地方：Pixel、Events API、MMP、click ID、event_id。</p>
+          <p class="sub">这是广告技术人最常动手的地方：Pixel、Events API、MMP、click ID、event_id。</p>
         </div>
       </div>
       <div class="goals"><span>说清 Pixel / Events API / MMP 的区别</span><span>理解 click ID 与 event_id 的作用</span><span>排查“转化没记上/记重了”</span></div>
@@ -532,10 +703,10 @@
       <div class="callout case reveal"><b class="t">来自真实巡查</b>在某鞋类品牌独立站的实测里：带 <code>ttclid</code> 的落地页上，所有 TikTok 事件的 <code>context.ad.callback</code> 都带着点击标识；但用户站内导航到品类页、搜索页、商品页后，<strong>即使 cookie 还在，后续事件也不带 callback 了</strong>。不管根因在站点代码还是 SDK 行为，结果都是<strong>归因断链</strong>——这是做厂商对比时最值得标红的问题之一。</div>
     </section>
 
-    <!-- ============================== M9 ============================== -->
-    <section class="module" id="m9" data-mod="m9">
+    <!-- ============================== M10 (old M9) ============================== -->
+    <section class="module" id="m10" data-mod="m10">
       <div class="module-head">
-        <span class="mnum">M09</span>
+        <span class="mnum">M10</span>
         <div>
           <h2>隐私与同意：为什么“同意前”和“同意后”是两个世界</h2>
           <p class="sub">GDPR、CCPA、ATT、ITP…… 它们不是让你背条文，而是改变“能拿到多少数据”。</p>
@@ -578,13 +749,13 @@
       </div>
     </section>
 
-    <!-- ============================== M10 ============================== -->
-    <section class="module" id="m10" data-mod="m10">
+    <!-- ============================== M11 (old M10) ============================== -->
+    <section class="module" id="m11" data-mod="m11">
       <div class="module-head">
-        <span class="mnum">M10</span>
+        <span class="mnum">M11</span>
         <div>
           <h2>排障实验室：广告主说“平台多算了 40 单”</h2>
-          <p class="sub">SE 面试最爱问的场景题。先别急着改代码，跟着三步选择你的排查动作。</p>
+          <p class="sub">真实工作里最常遇到的场景题。先别急着改代码，跟着三步选择你的排查动作。</p>
         </div>
       </div>
       <div class="goals"><span>掌握“先口径、再样本、后链路”的顺序</span><span>能解释平台与自家后台为何对不上</span><span>知道 event_id 是双路径去重关键</span></div>
@@ -614,60 +785,96 @@
       </div>
     </section>
 
-    <!-- ============================== M11 ============================== -->
-    <section class="module" id="m11" data-mod="m11">
+    <!-- ============================== M12 · TikTok 广告产品与术语 ============================== -->
+    <section class="module" id="m12" data-mod="m12">
       <div class="module-head">
-        <span class="mnum">M11</span>
+        <span class="mnum">M12</span>
         <div>
-          <h2>TikTok 广告特有词汇 & Solution Engineer 在做什么</h2>
-          <p class="sub">把前面的通用知识挂到 TikTok 上；再送一份面试速答。</p>
+          <h2>TikTok 广告产品地图 &amp; 术语手册</h2>
+          <p class="sub">把通用原理落到 TikTok 的具体产品上：有哪些广告形态、四条转化路径怎么埋点、报表里的词什么意思。</p>
         </div>
       </div>
-      <div class="goals"><span>认识 TikTok 常见产品形态</span><span>说清 SE 的 5 类日常职责</span><span>能用 1 分钟回答 5 个高频问题</span></div>
+      <div class="goals"><span>认识 TikTok 常见广告产品</span><span>分清四条转化路径与对应埋点</span><span>读懂 TikTok 报表与专业术语</span></div>
 
       <div class="card reveal">
-        <h3>TikTok 广告产品速览（知道是什么、干什么用即可）</h3>
+        <h3>产品速览：TikTok 广告能长成什么样</h3>
         <div class="feature-grid" style="margin-top:10px">
-          <div class="feat"><div class="ft-ic">🎬</div><h4>Spark Ads</h4><p>把自然流量帖子加热成广告，保留账号与点赞评论，更像“原生内容”。</p></div>
-          <div class="feat"><div class="ft-ic">🛍️</div><h4>Video Shopping Ads / Shop Ads</h4><p>短视频或直播挂商品，用户可在 TikTok 内完成购买（TikTok Shop）。</p></div>
-          <div class="feat"><div class="ft-ic">📦</div><h4>Product Feed / Catalog</h4><p>商品目录驱动动态广告，自动匹配商品与素材，常用于电商大促。</p></div>
-          <div class="feat"><div class="ft-ic">🚀</div><h4>GMV Max</h4><p>平台自动优化商品成交（类似 Meta Advantage+），减少手工调优。</p></div>
-          <div class="feat"><div class="ft-ic">🎨</div><h4>Creative Center</h4><p>官方创意/趋势中心：爆款模板、热门音乐、趋势话题，做素材前先看。</p></div>
-          <div class="feat"><div class="ft-ic">🔎</div><h4>Search Ads</h4><p>用户在 TikTok 内搜索时的广告位，承接主动意图，和“推荐流”不同。</p></div>
-          <div class="feat"><div class="ft-ic">📡</div><h4>TikTok Pixel</h4><p>网页端 JS 埋点：Pageview、ViewContent、AddToCart、InitiateCheckout、CompletePayment 等。</p></div>
-          <div class="feat"><div class="ft-ic">🛰️</div><h4>Events API</h4><p>服务端直接上报事件，不依赖浏览器；更稳、可补报，需要 access token 与安全存储。</p></div>
-          <div class="feat"><div class="ft-ic">🧮</div><h4>Attribution</h4><p>把点击/曝光与转化关联起来：点击归因窗口、曝光归因窗口、View-through，具体在后台设置。</p></div>
+          <div class="feat"><div class="ft-ic">🧭</div><h4>Ads Manager 投放后台</h4><p>Campaign → Ad Group → Ad 三级：选目标、预算、出价、受众、版位、创意与落地页，看报表。</p></div>
+          <div class="feat"><div class="ft-ic">🎬</div><h4>Spark Ads</h4><p>把自然流量帖子加热成广告，保留账号身份与点赞 / 评论，素材更像原生内容。</p></div>
+          <div class="feat"><div class="ft-ic">🛍️</div><h4>Video Shopping Ads / Shop Ads</h4><p>短视频挂商品卡，用户可在 TikTok Shop 内完成购买；也可引流到独立站商品页。</p></div>
+          <div class="feat"><div class="ft-ic">📺</div><h4>Live Shopping Ads</h4><p>为直播间引流：用户在信息流里看到直播预告 / 直播中内容，点进去观看与下单。</p></div>
+          <div class="feat"><div class="ft-ic">📦</div><h4>Product Feed / Catalog</h4><p>用商品目录驱动动态广告：自动匹配商品与模板，适合电商大促与再营销。</p></div>
+          <div class="feat"><div class="ft-ic">🚀</div><h4>GMV Max</h4><p>面向商品成交的平台自动优化方案：自动组合商品、受众与创意，减少手工调优。</p></div>
+          <div class="feat"><div class="ft-ic">🔎</div><h4>Search Ads</h4><p>用户在 TikTok 内搜索时的广告位，承接主动意图，和推荐流“被动刷到”不同。</p></div>
+          <div class="feat"><div class="ft-ic">📝</div><h4>Lead Generation / Instant Forms</h4><p>站内即时表单收集线索（预约、咨询、留资）；也可把流量导向站外表单。</p></div>
+          <div class="feat"><div class="ft-ic">🎨</div><h4>Creative Center</h4><p>官方创意 / 趋势中心：爆款模板、热门音乐、话题与素材灵感，做创意前先看。</p></div>
+          <div class="feat"><div class="ft-ic">📡</div><h4>TikTok Pixel</h4><p>网页端 JS 埋点：Pageview、ViewContent、Search、AddToCart、InitiateCheckout、CompletePayment 等。</p></div>
+          <div class="feat"><div class="ft-ic">🛰️</div><h4>Events API</h4><p>服务端直接上报事件：不依赖浏览器、更稳、可补报；需要 access token 与安全存储。</p></div>
+          <div class="feat"><div class="ft-ic">🧮</div><h4>MMP &amp; Attribution</h4><p>App 归因由 AppsFlyer / Adjust 等 MMP 回传；平台的点击 / 曝光归因窗口与 View-through 在后台设置。</p></div>
         </div>
-        <p class="hint" style="margin-top:10px">产品名与功能会更新，功能以官方帮助中心/Ads Manager 当前说明为准。此处用于建立“ Ads 产品地图”的感觉。</p>
+        <p class="hint" style="margin-top:10px">产品名称与功能会随版本更新，具体功能、默认归因窗口与可用版位以 TikTok 官方帮助中心 / Ads Manager 当前说明为准。</p>
       </div>
 
       <div class="card reveal">
-        <h3>Solution Engineer 到底每天做什么？</h3>
-        <div class="grid-2" style="margin-top:10px">
-          <div class="mini"><span class="tag">01 接入</span><h4>让数据流起来</h4><p>帮客户装 Pixel/SDK、配置 Events API、埋标准事件、验证参数、设置转化目标。</p></div>
-          <div class="mini"><span class="tag">02 排障</span><h4>让账对得上</h4><p>事件没触发、value 为空、转化重复、归因窗口不一致、与客户后台差 40 单——都是日常。</p></div>
-          <div class="mini"><span class="tag">03 方案</span><h4>从目标倒推设计</h4><p>客户要“拉新/复购/GMV”，你决定埋哪些事件、用哪种归因、怎么设测试与目标。</p></div>
-          <div class="mini"><span class="tag">04 优化建议</span><h4>不止修 bug</h4><p>看数据指出：素材前 3 秒、受众过窄、落地页加载、事件覆盖不足、结账漏事件等。</p></div>
-          <div class="mini"><span class="tag">05 沟通</span><h4>翻译与证据</h4><p>把技术语言翻译给市场团队；用 HAR、事件日志、对比报表提供证据，不靠感觉。</p></div>
-          <div class="mini"><span class="tag">06 产品反馈</span><h4>带回一线</h4><p>把客户反复遇到的问题、竞品差异、需求整理好反馈给产品和工程团队。</p></div>
+        <h3>四条转化路径：终点不同，技术方案完全不同</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>路径</th><th>最终在哪成交 / 转化</th><th>关键埋点与数据</th><th>归因与注意事项</th></tr></thead>
+            <tbody>
+              <tr><td><strong>① TikTok Shop 站内闭环</strong></td><td>在 TikTok Shop 内下单、支付</td><td>Shop 商品与店铺；平台自己拥有浏览、加购、下单事件；商家侧一般无需自建 Pixel 才能让平台看到成交</td><td>数据在平台内闭环；商家看订单、GMV、退款；留意佣金、结算、发货时效</td></tr>
+              <tr><td><strong>② 独立站 / 官网（DTC）</strong></td><td>站外网站结账</td><td>TikTok Pixel（浏览器）+ Events API（服务端）；<code>ttclid</code>、<code>event_id</code>、<code>value</code> / <code>currency</code>；Tag Manager / CMP</td><td>归因窗口在后台设置；处理跨页 <code>ttclid</code>、Pixel 与服务端去重、consent；与自家后台对账</td></tr>
+              <tr><td><strong>③ App 推广</strong></td><td>App Store / Google Play 下载，App 内注册、付费</td><td>App 内嵌 MMP SDK（AppsFlyer、Adjust 等）回传 install 与 in-app event；iOS 还需 SKAdNetwork / SKAN</td><td>受 ATT 授权影响；SKAN 有延迟、聚合、窗口限制；平台报表、MMP 报表与 App 后台要对账</td></tr>
+              <tr><td><strong>④ 线索 / 表单</strong></td><td>站内 Instant Form 或站外落地页表单</td><td>站内表单由平台收集并回传；站外表单需埋 <code>Lead</code> / <code>SubmitForm</code> 类事件（并做校验 / 去重）</td><td>线索质量（无效、重复）与隐私同意；站外表单别把提交成功当成“看到感谢页”误报</td></tr>
+            </tbody>
+          </table>
         </div>
+        <p class="hint">这四条路径决定了你要不要装 Pixel、要不要接 Events API、要不要用 MMP——技术方案从“终点”倒推，而不是先装一堆工具。</p>
       </div>
 
       <div class="card reveal">
-        <h3>面试速答 · 点开看参考答案</h3>
-        <details class="qa"><summary>广告主说：“TikTok 后台 120 单，我自己后台只有 80 单”，你怎么查？</summary><div class="qa-body"><p>先对齐口径（转化定义、归因模型、归因窗口、时区、退款），再固定同一时间窗与样本（订单号/用户），沿链路逐段对账。重点查：归因窗口内延迟转化、view-through 计入、Pixel 与服务端重复上报（event_id 是否一致）、跨页 ttclid 丢失、以及退款/取消是否回传。最后给出证据和修复建议。</p></div></details>
-        <details class="qa"><summary>CTR 很高但转化很低，可能是什么原因？</summary><div class="qa-body"><p>素材“标题党”或钩子与商品不符，用户进来就跳；目标受众太泛；落地页加载慢、价格/库存不符、结账步骤太多；Pixel 事件没覆盖到购买（数据看起来低）；或加购后流失严重。拆开看：点击→加购、加购→结账、结账→支付哪一段掉得最多，再对症下药。</p></div></details>
-        <details class="qa"><summary>什么是 eCPM？为什么按转化出价的广告也能和 CPM 比？</summary><div class="qa-body"><p>eCPM 是每千次曝光的预期价值。按 CPM 出价时就是出价本身；按点击/转化出价时，系统用预估点击率 pCTR、预估转化率 pCVR 换算成“这一千次曝光预期值多少钱”：eCPM ≈ 出价 × pCTR × pCVR × 1000。所有广告在同一把尺子下排序。</p></div></details>
-        <details class="qa"><summary>Pixel 和 Events API 都报同一个购买，平台会算两次吗？</summary><div class="qa-body"><p>正确做法是让两次请求带同一个 event_id，平台会按 event_id 去重，只算一次。如果 event_id 不一致或缺失，就可能被当成两次购买，导致转化虚高。排查时就对比两边 payload 的 event_id。</p></div></details>
-        <details class="qa"><summary>为什么我的 TikTok 广告几乎没有转化数据？</summary><div class="qa-body"><p>按优先级查：① Pixel/事件是否真的触发（Network 里看 analytics.tiktok.com 的请求、SDK 是否加载成功）；② 是否有 consent 同意后才加载；③ 事件参数是否正确（value、currency、event 名称）；④ 点击标识 ttclid 是否在后续页面丢失；⑤ 是否只在单页有事件、结账页没埋；⑥ App 是否受 ATT/SKAN 影响；⑦ 归因窗口设置是否过短。</p></div></details>
-        <details class="qa"><summary>你会怎样评估一次优化（比如换了素材）是否真的有效？</summary><div class="qa-body"><p>看增量而不是只看投放后的总量：用 A/B 或留出对照组，保证同一时间、人群、预算，比较 CTR/CVR/CPA 和 iROAS；同时检查统计显著性、样本量、周期（排除大促、周末）；如果是平台内实验，注意平台归因偏向。最终以增量利润/LTV 判断。</p></div></details>
+        <h3>从点击到成交：TikTok 网页标准事件一页纸</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>阶段</th><th>TikTok 网页标准事件</th><th>它在漏斗里的作用</th><th>常见坑</th></tr></thead>
+            <tbody>
+              <tr><td>落地</td><td><code>Pageview</code>、<code>ViewContent</code></td><td>页面访问、看过商品 / 内容</td><td>首页/商品页是否都埋？SPA 路由切换是否触发？</td></tr>
+              <tr><td>找货</td><td><code>Search</code></td><td>站内搜索行为；可做搜索 / 商品优化信号</td><td>query 与 contents 参数是否一致；是否有多余触发</td></tr>
+              <tr><td>加购</td><td><code>AddToCart</code>、<code>AddToWishlist</code></td><td>加入购物车 / 心愿单</td><td>数量、价格、商品 ID；是否误用货币符号</td></tr>
+              <tr><td>结账</td><td><code>InitiateCheckout</code>、<code>AddPaymentInfo</code></td><td>开始结账、填写支付信息</td><td>只在进入收银台时触发；同一流程被刷新重复触发</td></tr>
+              <tr><td>成交</td><td><code>CompletePayment</code>（购买完成）</td><td>核心转化；常被设为优化事件</td><td>value 为空 / 0；下单后未回传；重复计单</td></tr>
+              <tr><td>注册 / 留资</td><td><code>CompleteRegistration</code>、<code>Lead</code>、<code>SubmitForm</code>、<code>Contact</code>、<code>Subscribe</code></td><td>注册、线索、联系、订阅</td><td>提交失败也触发；表单重复提交；未做测试邮箱排除</td></tr>
+              <tr><td>内容 / 行为</td><td><code>ClickButton</code>、<code>Download</code> 等</td><td>按钮点击、下载等辅助行为</td><td>命名不统一；浏览器自动触发（如 SDK 自动事件）混入统计</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">事件名称以 TikTok 官方文档为准；不同版本的可用事件、参数与命名可能有差异。原则是：<strong>一个业务动作只报一次；事件名稳定；参数（value / currency / content_id）齐全；双路径共享 event_id。</strong></p>
+      </div>
+
+      <div class="card reveal">
+        <h3>读 TikTok 报表时最常见的词</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>报表字段 / 术语</th><th>含义</th><th>报表字段 / 术语</th><th>含义</th></tr></thead>
+            <tbody>
+              <tr><td>Impressions 展示</td><td>广告被展示的次数</td><td>Reach 触达</td><td>看到广告的去重人数</td></tr>
+              <tr><td>Frequency 频次</td><td>人均看到几次（展示 ÷ 触达）</td><td>Spend / Cost 消耗</td><td>这段时间花掉的广告费</td></tr>
+              <tr><td>Clicks 点击</td><td>点击广告的次数</td><td>CTR 点击率</td><td>点击 ÷ 展示</td></tr>
+              <tr><td>CPM</td><td>每千次展示成本</td><td>CPC</td><td>每次点击成本</td></tr>
+              <tr><td>Conversions 转化</td><td>归因到该广告的转化事件数</td><td>CVR 转化率</td><td>转化 ÷ 点击（口径以报表说明为准）</td></tr>
+              <tr><td>CPA / Cost per Conversion</td><td>每次转化成本</td><td>ROAS</td><td>归因收入 ÷ 广告花费</td></tr>
+              <tr><td>Results 结果</td><td>按所选目标计（观看、点击、转化等）</td><td>GMV</td><td>成交总额（需扣退款、运费等才是净额）</td></tr>
+              <tr><td>Video Views / 完播</td><td>视频观看、2 秒 / 6 秒 / 完播等指标（字段随报表而定）</td><td>Engagement 互动</td><td>点赞、评论、分享、关注等</td></tr>
+              <tr><td>Attribution Settings</td><td>归因窗口与归因方式（点击 / 曝光）</td><td>Billing / Balance</td><td>计费方式与账户余额、账单</td></tr>
+            </tbody>
+          </table>
+        </div>
       </div>
 
       <div class="card reveal">
         <h3>术语速查表</h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>缩写</th><th>一句话</th><th>缩写</th><th>一句话</th></tr></thead>
+            <thead><tr><th>缩写 / 术语</th><th>一句话</th><th>缩写 / 术语</th><th>一句话</th></tr></thead>
             <tbody>
               <tr><td><code>CPM / CPC / CPA</code></td><td>千次曝光 / 点击 / 转化 计费</td><td><code>oCPM</code></td><td>按曝光计费、按转化目标优化</td></tr>
               <tr><td><code>CTR / CVR</code></td><td>点击率 / 转化率</td><td><code>ROAS / iROAS</code></td><td>归因收入回报 / 增量回报</td></tr>
@@ -677,16 +884,32 @@
               <tr><td><code>Pixel / Events API</code></td><td>浏览器埋点 / 服务端上报</td><td><code>event_id</code></td><td>事件唯一 ID，用于去重</td></tr>
               <tr><td><code>Last-click / View-through</code></td><td>末次点击归因 / 曝光归因</td><td><code>Incrementality / MMM</code></td><td>对照实验增量 / 营销组合模型</td></tr>
               <tr><td><code>Retargeting / Lookalike</code></td><td>再营销 / 相似受众</td><td><code>Consent / CMP</code></td><td>用户同意 / 同意管理平台</td></tr>
+              <tr><td><code>Pacing</code></td><td>预算节奏：让预算在投放期内平滑花完</td><td><code>Frequency cap</code></td><td>频次上限：同一用户一段时间内最多看几次</td></tr>
+              <tr><td><code>Learning phase</code></td><td>平台需要积累转化样本来学习投放的时期</td><td><code>Placement</code></td><td>广告出现的版位（推荐流、搜索等）</td></tr>
+              <tr><td><code>Objective / Optimization goal</code></td><td>投放目标 / 平台要优化的具体事件</td><td><code>Creative</code></td><td>创意素材（视频、图片、标题、CTA）</td></tr>
+              <tr><td><code>DCO / Creative fatigue</code></td><td>动态创意组合 / 创意疲劳</td><td><code>Hashed PII / Clean room</code></td><td>哈希个人信息 / 数据洁净室</td></tr>
             </tbody>
           </table>
         </div>
       </div>
+
+      <div class="card reveal">
+        <h3>官方入口与延伸阅读</h3>
+        <ul class="clean">
+          <li><a href="https://ads.tiktok.com/help/" target="_blank" rel="noopener noreferrer">TikTok 广告帮助中心</a> — 产品功能、审核政策、Pixel / Events API、归因设置等官方文档入口。</li>
+          <li><a href="https://www.tiktok.com/business/" target="_blank" rel="noopener noreferrer">TikTok for Business</a> — 产品介绍与营销解决方案。</li>
+          <li><a href="https://support.google.com/google-ads" target="_blank" rel="noopener noreferrer">Google Ads Help</a>、<a href="https://www.facebook.com/business/help" target="_blank" rel="noopener noreferrer">Meta Business Help Center</a> — 对照学习账户结构、竞价与归因。</li>
+          <li><a href="https://developer.apple.com/documentation/storekit/skadnetwork" target="_blank" rel="noopener noreferrer">Apple SKAdNetwork</a> — iOS 隐私时代的 App 安装归因规范。</li>
+          <li><a href="https://iabtechlab.com/standards/openrtb/" target="_blank" rel="noopener noreferrer">IAB Tech Lab · OpenRTB</a> — 开放网络程序化交易的竞价请求 / 响应标准。</li>
+        </ul>
+        <p class="hint">以上均为官方网站入口；具体政策、字段与默认值以你查阅时的文档版本为准。</p>
+      </div>
     </section>
 
-    <!-- ============================== M12 ============================== -->
-    <section class="module" id="m12" data-mod="m12">
+    <!-- ============================== M13 (old M12) ============================== -->
+    <section class="module" id="m13" data-mod="m13">
       <div class="module-head">
-        <span class="mnum">M12</span>
+        <span class="mnum">M13</span>
         <div>
           <h2>结业测验：10 题检查一下学会了没</h2>
           <p class="sub">选择一个答案立即看到解析；答完 10 题自动出分。可以重复挑战。</p>
@@ -704,7 +927,7 @@
         <div class="quiz-final" id="quiz-final" style="display:none"></div>
       </div>
 
-      <div class="callout tip reveal"><b class="t">接下来</b>在广告岗位里，知识只是入场券。最快的进阶方式是<strong>拿一个真实广告账户或一张真实网站的 HAR</strong>，把模块 4、5、7、8、10 各走一遍；遇到对不上的地方，用“口径 → 样本 → 链路”的方法写下来。你会发现每解决一次对账，理解就深一层。</div>
+      <div class="callout tip reveal"><b class="t">接下来</b>知识只是第一步。最快的进阶方式是<strong>拿一个真实广告账户或一张真实网站的 HAR</strong>，把模块 05、06、08、09、11 各走一遍；遇到对不上的地方，用“口径 → 样本 → 链路”的方法写下来。每解决一次对账，理解就深一层。</div>
     </section>
 
     <footer class="page-foot">
