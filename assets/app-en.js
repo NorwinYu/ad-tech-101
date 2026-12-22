@@ -961,8 +961,17 @@
   ];
   (function initQuiz() {
     const list = id('quiz-list'); if (!list) return;
+    const STORE_KEY = 'ad-tech-101-quiz-v1';
     let answers = new Array(QUIZ.length).fill(-1);
+    (function restore() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+        if (Array.isArray(saved) && saved.length === QUIZ.length && saved.every((v, i) => Number.isInteger(v) && v >= -1 && v < QUIZ[i].opts.length)) answers = saved;
+      } catch (e) {}
+    })();
+    function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); } catch (e) {} }
     function score() { return answers.reduce((s, a, i) => s + (a === QUIZ[i].a ? 1 : 0), 0); }
+    function wrongList() { return QUIZ.map((q, i) => i).filter(i => answers[i] !== -1 && answers[i] !== QUIZ[i].a); }
     function renderAll() {
       list.innerHTML = QUIZ.map((q, i) => {
         const chosen = answers[i], done = chosen !== -1;
@@ -972,21 +981,29 @@
           return '<button type="button" class="qopt ' + cls + '" data-q="' + i + '" data-o="' + j + '"' + (done ? ' disabled' : '') + '><span class="ol">' + 'ABCD'[j] + '</span><span>' + o + '</span></button>';
         }).join('');
         const expl = done ? '<div class="qexpl"><b>' + (chosen === q.a ? '✅ Correct.' : '❌ The correct answer is ' + 'ABCD'[q.a] + '.') + '</b> ' + q.expl + '</div>' : '';
-        return '<div class="qcard ' + (done ? (chosen === q.a ? 'ok' : 'no') : '') + ' answered" data-q="' + i + '"><div class="qhead"><span class="qnum">' + (i + 1) + '</span><div class="qtext">' + q.q + '</div></div><div class="qopts">' + opts + '</div>' + expl + '</div>';
+        return '<div class="qcard ' + (done ? (chosen === q.a ? 'ok' : 'no') + ' answered' : '') + '" data-q="' + i + '"><div class="qhead"><span class="qnum">' + (i + 1) + '</span><div class="qtext">' + q.q + '</div></div><div class="qopts">' + opts + '</div>' + expl + '</div>';
       }).join('');
       id('quiz-score').textContent = score();
       const done = answers.filter(a => a !== -1).length;
       id('quiz-hint').textContent = done === QUIZ.length ? 'All questions answered. Here is your score.' : ('Answered ' + done + ' / ' + QUIZ.length + ' questions');
       const fin = id('quiz-final');
       if (done === QUIZ.length) {
-        const s = score();
+        const s = score(), wrong = wrongList();
         let title, msg;
         if (s >= 18) { title = 'Ad Tech Rising Star ✨'; msg = 'Almost perfect. You can already explain auctions, attribution pipelines, and troubleshooting clearly — now apply them to real accounts and real data.'; }
-        else if (s >= 14) { title = 'Solid Foundations 👍'; msg = 'You have most concepts down. Revisit the modules for any missed questions, paying close attention to formulas, attribution, and tracking.'; }
+        else if (s >= 14) { title = 'Solid Foundations 👍'; msg = 'You have most concepts down. Revisit the modules or appendices for any missed questions, paying close attention to formulas, attribution, tracking, experiments, and protocols.'; }
         else if (s >= 10) { title = 'Passing — Keep Going 💪'; msg = 'The framework is in place. We suggest revisiting Modules 05 (auctions), 06 (metrics), 08 (attribution), and 09 (tracking) to redo the interactive experiments.'; }
         else { title = 'Another Round Will Help 🌱'; msg = 'No rush — ad tech is a new field for most people. Walk through from Module 01 again and try each experiment hands-on before moving on.'; }
+        let review;
+        if (wrong.length) {
+          review = '<div class="quiz-review"><div class="qr-head"><b>Review missed questions · ' + wrong.length + '</b><span>Click a question to jump to it, or retry only the ones you missed</span></div><div class="qr-list">' +
+            wrong.map(i => '<button type="button" class="qr-item" data-jump="' + i + '"><span>Q' + (i + 1) + '</span>' + QUIZ[i].q + '</button>').join('') +
+            '</div><button type="button" class="btn small qr-retry" id="quiz-retry-wrong">🎯 Retry missed questions (' + wrong.length + ')</button></div>';
+        } else {
+          review = '<div class="quiz-review perfect"><b>🏅 All 20 questions correct on the first pass — no missed questions</b><span>Want more practice? Use “Retake quiz” above to start over.</span></div>';
+        }
         fin.style.display = '';
-        fin.innerHTML = '<div class="badge">' + s + '<small>/ 20</small></div><h4 style="font-size:18px;margin:4px 0 6px">' + title + '</h4><p>' + msg + '</p>';
+        fin.innerHTML = '<div class="badge">' + s + '<small>/ 20</small></div><h4 style="font-size:18px;margin:4px 0 6px">' + title + '</h4><p>' + msg + '</p>' + review;
       } else {
         fin.style.display = 'none'; fin.innerHTML = '';
       }
@@ -996,12 +1013,36 @@
       const qi = +b.dataset.q, oi = +b.dataset.o;
       if (answers[qi] !== -1) return;
       answers[qi] = oi;
+      save();
       renderAll();
       // scroll newly rendered card slightly into view so the explanation is visible
       const card = list.querySelector('.qcard[data-q="' + qi + '"]');
       if (card) requestAnimationFrame(() => { const r = card.getBoundingClientRect(); if (r.bottom > window.innerHeight - 20) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
     });
-    id('quiz-reset').addEventListener('click', () => { answers = new Array(QUIZ.length).fill(-1); renderAll(); id('m13').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    // wrong-question review: jump to a question, or reset only wrong answers while keeping correct ones
+    id('quiz-final').addEventListener('click', (ev) => {
+      const jump = ev.target.closest('.qr-item');
+      if (jump) {
+        const card = list.querySelector('.qcard[data-q="' + jump.dataset.jump + '"]');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      const retry = ev.target.closest('#quiz-retry-wrong');
+      if (!retry) return;
+      const wrong = wrongList();
+      if (!wrong.length) return;
+      wrong.forEach(i => { answers[i] = -1; });
+      save(); renderAll();
+      id('quiz-hint').textContent = 'Missed questions reset: ' + wrong.length + ' left to redo. Your correct answers are kept.';
+      const first = list.querySelector('.qcard[data-q="' + wrong[0] + '"]');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    id('quiz-reset').addEventListener('click', () => {
+      answers = new Array(QUIZ.length).fill(-1);
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+      renderAll();
+      id('m13').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     renderAll();
   })();
 

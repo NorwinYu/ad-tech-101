@@ -961,8 +961,17 @@
   ];
   (function initQuiz() {
     const list = id('quiz-list'); if (!list) return;
+    const STORE_KEY = 'ad-tech-101-quiz-v1';
     let answers = new Array(QUIZ.length).fill(-1);
+    (function restore() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+        if (Array.isArray(saved) && saved.length === QUIZ.length && saved.every((v, i) => Number.isInteger(v) && v >= -1 && v < QUIZ[i].opts.length)) answers = saved;
+      } catch (e) {}
+    })();
+    function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(answers)); } catch (e) {} }
     function score() { return answers.reduce((s, a, i) => s + (a === QUIZ[i].a ? 1 : 0), 0); }
+    function wrongList() { return QUIZ.map((q, i) => i).filter(i => answers[i] !== -1 && answers[i] !== QUIZ[i].a); }
     function renderAll() {
       list.innerHTML = QUIZ.map((q, i) => {
         const chosen = answers[i], done = chosen !== -1;
@@ -972,21 +981,29 @@
           return '<button type="button" class="qopt ' + cls + '" data-q="' + i + '" data-o="' + j + '"' + (done ? ' disabled' : '') + '><span class="ol">' + 'ABCD'[j] + '</span><span>' + o + '</span></button>';
         }).join('');
         const expl = done ? '<div class="qexpl"><b>' + (chosen === q.a ? '✅ 答对了。' : '❌ 正确答案是 ' + 'ABCD'[q.a] + '。') + '</b> ' + q.expl + '</div>' : '';
-        return '<div class="qcard ' + (done ? (chosen === q.a ? 'ok' : 'no') : '') + ' answered" data-q="' + i + '"><div class="qhead"><span class="qnum">' + (i + 1) + '</span><div class="qtext">' + q.q + '</div></div><div class="qopts">' + opts + '</div>' + expl + '</div>';
+        return '<div class="qcard ' + (done ? (chosen === q.a ? 'ok' : 'no') + ' answered' : '') + '" data-q="' + i + '"><div class="qhead"><span class="qnum">' + (i + 1) + '</span><div class="qtext">' + q.q + '</div></div><div class="qopts">' + opts + '</div>' + expl + '</div>';
       }).join('');
       id('quiz-score').textContent = score();
       const done = answers.filter(a => a !== -1).length;
       id('quiz-hint').textContent = done === QUIZ.length ? '已答完，下面是你的成绩。' : ('已答 ' + done + ' / ' + QUIZ.length + ' 题');
       const fin = id('quiz-final');
       if (done === QUIZ.length) {
-        const s = score();
+        const s = score(), wrong = wrongList();
         let title, msg;
         if (s >= 18) { title = '广告技术新星 ✨'; msg = '几乎全对。你已能把竞价、归因链路和排障思路讲清楚——接下来把它们用到真实账户与真实数据上。'; }
         else if (s >= 14) { title = '基础扎实 👍'; msg = '大部分概念都掌握了。答错的题回到对应模块或附录再看一遍，重点关注公式、归因、埋点、实验与协议。'; }
         else if (s >= 10) { title = '及格，继续加油 💪'; msg = '框架已经有了。建议回到模块 05（竞价）、06（指标）、08（归因）和 09（埋点）重做互动实验。'; }
         else { title = '再学一轮会更好 🌱'; msg = '别急，广告技术本来就是新领域。从模块 01 重走一遍，每个实验都亲手点一点再继续。'; }
+        let review;
+        if (wrong.length) {
+          review = '<div class="quiz-review"><div class="qr-head"><b>错题回顾 · ' + wrong.length + ' 道</b><span>点击题目可跳转；也可以只重做错题</span></div><div class="qr-list">' +
+            wrong.map(i => '<button type="button" class="qr-item" data-jump="' + i + '"><span>第 ' + (i + 1) + ' 题</span>' + QUIZ[i].q + '</button>').join('') +
+            '</div><button type="button" class="btn small qr-retry" id="quiz-retry-wrong">🎯 只重做错题（' + wrong.length + '）</button></div>';
+        } else {
+          review = '<div class="quiz-review perfect"><b>🏅 全部 20 题一次通过，错题清零</b><span>想再巩固？点击上方的「重新测试」即可全部重做。</span></div>';
+        }
         fin.style.display = '';
-        fin.innerHTML = '<div class="badge">' + s + '<small>/ 20</small></div><h4 style="font-size:18px;margin:4px 0 6px">' + title + '</h4><p>' + msg + '</p>';
+        fin.innerHTML = '<div class="badge">' + s + '<small>/ 20</small></div><h4 style="font-size:18px;margin:4px 0 6px">' + title + '</h4><p>' + msg + '</p>' + review;
       } else {
         fin.style.display = 'none'; fin.innerHTML = '';
       }
@@ -996,12 +1013,36 @@
       const qi = +b.dataset.q, oi = +b.dataset.o;
       if (answers[qi] !== -1) return;
       answers[qi] = oi;
+      save();
       renderAll();
       // scroll newly rendered card slightly into view so the explanation is visible
       const card = list.querySelector('.qcard[data-q="' + qi + '"]');
       if (card) requestAnimationFrame(() => { const r = card.getBoundingClientRect(); if (r.bottom > window.innerHeight - 20) card.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
     });
-    id('quiz-reset').addEventListener('click', () => { answers = new Array(QUIZ.length).fill(-1); renderAll(); id('m13').scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    // wrong-question review: jump to a question, or reset only wrong answers while keeping correct ones
+    id('quiz-final').addEventListener('click', (ev) => {
+      const jump = ev.target.closest('.qr-item');
+      if (jump) {
+        const card = list.querySelector('.qcard[data-q="' + jump.dataset.jump + '"]');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+      const retry = ev.target.closest('#quiz-retry-wrong');
+      if (!retry) return;
+      const wrong = wrongList();
+      if (!wrong.length) return;
+      wrong.forEach(i => { answers[i] = -1; });
+      save(); renderAll();
+      id('quiz-hint').textContent = '错题已重置：还有 ' + wrong.length + ' 道需要重做，答对的题保留。';
+      const first = list.querySelector('.qcard[data-q="' + wrong[0] + '"]');
+      if (first) first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+    id('quiz-reset').addEventListener('click', () => {
+      answers = new Array(QUIZ.length).fill(-1);
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+      renderAll();
+      id('m13').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
     renderAll();
   })();
 
