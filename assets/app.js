@@ -14,7 +14,7 @@
   /* ============================================================
      1. 全局：滚动进度 / 侧栏高亮 / reveal / 回顶
      ============================================================ */
-  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15'];
+  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15', 'm16'];
   const readSet = new Set();
   const PROGRESS_KEY = 'ad-tech-101-progress-v1';
   let lastActive = 'm1';
@@ -1159,6 +1159,26 @@
         if (goals) goals.insertAdjacentElement('afterend', det);
       }
     });
+
+    // Full-text index: paragraphs, list items, table cells and callout boxes
+    sections.forEach(sec => {
+      const mod = sec.id;
+      const mnum = sec.querySelector('.mnum') ? sec.querySelector('.mnum').textContent.trim() : mod.toUpperCase();
+      const h2 = sec.querySelector('.module-head h2');
+      const modTitle = h2 ? h2.textContent.trim() : mod;
+      let n = 0;
+      const blocks = sec.querySelectorAll(':scope > .card p, :scope > .card li, :scope > .card td, :scope > .card th, :scope > .card > .callout, :scope > .widget > .widget-body > .pipe-note');
+      blocks.forEach(el => {
+        if (el.tagName !== 'P' && el.querySelector('p, li, td, th')) return;
+        let raw = el.textContent;
+        if (el.querySelector('br')) { const c = el.cloneNode(true); c.querySelectorAll('br').forEach(br => br.replaceWith(' ')); raw = c.textContent; }
+        const text = raw.replace(/\s+/g, ' ').trim();
+        if (text.length < 6) return;
+        if (!el.id) el.id = 'sr-' + mod + '-' + (++n);
+        index.push({ id: el.id, label: text, mnum: mnum, modTitle: modTitle, mod: mod, body: true });
+      });
+    });
+
     const input = id('search-input'), box = id('search-results');
     if (!input || !box) return;
     function close() { box.hidden = true; }
@@ -1168,19 +1188,29 @@
       const terms = query.split(/\s+/).filter(Boolean);
       const scored = [];
       index.forEach((it, gi) => {
-        const hay = (it.label + ' ' + it.modTitle).toLowerCase();
+        const labelLower = it.label.toLowerCase();
+        const hay = labelLower + ' ' + it.modTitle.toLowerCase();
         if (!terms.every(t => hay.indexOf(t) !== -1)) return;
-        let score = 0;
-        if (it.label.toLowerCase().indexOf(query) === 0) score += 3;
-        if (it.label.toLowerCase().indexOf(query) !== -1) score += 2;
+        let score = it.body ? -1 : 0;
+        if (labelLower.indexOf(query) === 0) score += it.body ? 1 : 3;
+        if (labelLower.indexOf(query) !== -1) score += it.body ? 1 : 2;
+        if (it.body) score -= Math.min(1, it.label.length / 600);
         scored.push({ it: it, score: score, gi: gi });
       });
       scored.sort((a, b) => b.score - a.score || a.gi - b.gi);
       if (!scored.length) {
-        box.innerHTML = '<div class="sr-empty">没有找到“' + esc(q) + '”相关的章节。<br>试试 eCPM、ttclid、归因、ROAS、consent、事件 等关键词。</div>';
+        box.innerHTML = '<div class="sr-empty">没有找到“' + esc(q) + '”相关的内容。<br>试试 eCPM、ttclid、CTIT、GIVT、ROAS、consent、事件 等关键词。</div>';
         box.hidden = false; return;
       }
-      box.innerHTML = '<div class="sr-head">找到 ' + scored.length + ' 个章节 · 点击跳转</div>' + scored.slice(0, 9).map(s => '<button type="button" class="sr-item" data-target="' + s.it.id + '"><small>' + esc(s.it.mnum) + ' · ' + esc(s.it.modTitle) + '</small>' + esc(s.it.label) + '</button>').join('');
+      box.innerHTML = '<div class="sr-head">找到 ' + scored.length + ' 个结果 · 点击跳转</div>' + scored.slice(0, 9).map(s => {
+        let text = s.it.label;
+        if (s.it.body && text.length > 112) {
+          const at = Math.max(0, text.toLowerCase().indexOf(terms[0]));
+          const start = Math.max(0, at - 34);
+          text = (start > 0 ? '…' : '') + text.slice(start, start + 106) + (start + 106 < s.it.label.length ? '…' : '');
+        }
+        return '<button type="button" class="sr-item" data-target="' + s.it.id + '"><small>' + esc(s.it.mnum) + ' · ' + esc(s.it.modTitle) + (s.it.body ? ' · 正文' : '') + '</small>' + esc(text) + '</button>';
+      }).join('');
       box.hidden = false;
     }
     input.addEventListener('input', () => render(input.value));
@@ -1193,6 +1223,8 @@
       close(); input.value = '';
       const t = document.getElementById(target);
       if (t) {
+        const det = t.closest('details');
+        if (det && !det.open) det.open = true;
         if (history.replaceState) history.replaceState(null, '', '#' + target);
         t.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -1526,6 +1558,128 @@
       renderIdle();
     });
     renderIdle();
+  })();
+
+  /* ============================================================
+     附录 C · 流量鉴真台（IVT Triage Lab）
+     ============================================================ */
+  (function initIvtLab() {
+    const root = id('ivt-lab'); if (!root) return;
+    const DATA = {
+      normal: {
+        desc: '住宅宽带用户，看起来像一次正常的移动端点击与安装。',
+        metrics: [['来源', '住宅宽带'], ['CTR', '2.0%'], ['可见性', '68%'], ['CTIT 中位数', '18 分钟']],
+        risk: 8, level: 'low',
+        verdict: '低风险 · 正常流量',
+        advice: '按正常结算；常规抽检即可。低风险不是零风险，异常批次仍需持续监控。',
+        signals: [
+          ['ok', '来源与 IP / ASN', '住宅宽带 ASN；IP 风险库无命中，地理与时区一致。'],
+          ['ok', '设备与 UA 指纹', 'UA、机型与历史行为一致；没有大量设备共用相同指纹。'],
+          ['ok', '曝光与可见性', '可见性 68%；曝光随时间平滑分布，符合该版位基线。'],
+          ['ok', '点击行为', 'CTR 2.0%；点击后平均停留 42 秒，有滚动与加购等微行为。'],
+          ['ok', '安装与 CTIT', 'CTIT 中位数约 18 分钟；D7 留存 32%，分布正常。'],
+          ['ok', '归因链与授权', '来自授权的 ads.txt 路径；postback 签名有效，无重复事件。']
+        ]
+      },
+      bot: {
+        desc: '云端主机批量请求：曝光与点击数量很高，但几乎没有真实用户行为。',
+        metrics: [['来源', '云 IDC / 代理'], ['CTR', '15.0%'], ['可见性', '2%'], ['CTIT 中位数', '—（零安装）']],
+        risk: 94, level: 'high',
+        verdict: '高风险 · 一般无效流量（GIVT）',
+        advice: 'Pre-bid 拦截该 ASN / 代理段并启用通用 IVT 过滤；无效曝光不结算。',
+        signals: [
+          ['bad', '来源与 IP / ASN', '数据中心 / 云服务 ASN；IP 不在住宅或移动网络中。'],
+          ['bad', '设备与 UA 指纹', 'UA 与设备指纹异常：headless 特征、版本过旧、分辨率固定。'],
+          ['bad', '曝光与可见性', '可见性 2%；曝光在数秒内成批出现，不符合正常阅读节奏。'],
+          ['bad', '点击行为', 'CTR 15.0%；点击后停留 0.2 秒，无滚动或输入事件。'],
+          ['bad', '安装与 CTIT', '零安装，没有真实的下游行为或留存。'],
+          ['warn', '归因链与授权', '即使 postback 签名合法也只能说明来源，不能证明是人——两件事要分开看。']
+        ]
+      },
+      farm: {
+        desc: '住宅代理 + 群控设备：点击与安装都“真实发生”，但点击者不是真实用户。',
+        metrics: [['来源', '住宅代理 / 设备场'], ['CTR', '8.0%'], ['可见性', '31%'], ['CTIT 中位数', '38 秒']],
+        risk: 88, level: 'high',
+        verdict: '高风险 · 复杂无效流量（SIVT）',
+        advice: '暂停该渠道并冻结原始日志；用设备指纹、CTIT 与留存证据按合同扣量，并升级人工审查。',
+        signals: [
+          ['warn', '来源与 IP / ASN', '住宅代理与多设备 ID 复用；IP 分散，但设备指纹大量重复。'],
+          ['bad', '设备与 UA 指纹', '大量设备指纹异常相似；命中模拟器 / 自动化框架特征。'],
+          ['warn', '曝光与可见性', '可见性 31%，低于同类版位约 60% 的基线。'],
+          ['bad', '点击行为', 'CTR 8.0%；平均停留 1.1 秒，点击节奏高度规律。'],
+          ['bad', '安装与 CTIT', '安装集中在点击后 30–45 秒；CTIT 中位数 38 秒，D7 留存仅 1%。'],
+          ['warn', '归因链与授权', '签名与授权链正常——假量也能走合法的 SDK 回传，签名不等于真人。']
+        ]
+      },
+      stack: {
+        desc: '曝光量看起来不少、CTR 也“正常”，但绝大多数广告没被真实看到。',
+        metrics: [['来源', '未授权转售路径'], ['CTR', '0.5%'], ['可见性', '4%'], ['CTIT 中位数', '—（点击极少）']],
+        risk: 82, level: 'high',
+        verdict: '高风险 · 曝光欺诈（SIVT）',
+        advice: '下线可疑版位与转售路径；要求可见性验证与 ads.txt / schain 审计，按无效曝光申请抵扣。',
+        signals: [
+          ['warn', '来源与 IP / ASN', '供应路径不在 ads.txt 授权列表；多跳转售，链路不透明。'],
+          ['warn', '设备与 UA 指纹', 'UA 看似正常，但同一设备在短时间内并发上报多个版位曝光。'],
+          ['bad', '曝光与可见性', '曝光 9,000、可见性 4%；大量曝光并未真正进入用户视口。'],
+          ['ok', '点击行为', 'CTR 0.5% 看似正常——低点击率不是“干净”的保证。'],
+          ['bad', '安装与 CTIT', '点击→安装 2%；点击者画像与曝光人群明显不一致。'],
+          ['bad', '归因链与授权', '转售商 schain 不完整，无法验证版位与域名的授权关系。']
+        ]
+      }
+    };
+    const STATE_LABEL = { ok: '正常', warn: '可疑', bad: '异常', pending: '待扫描' };
+    let cur = 'normal', timers = [], raf = 0;
+    function clearTimers() { timers.forEach(t => clearTimeout(t)); timers = []; if (raf) cancelAnimationFrame(raf); raf = 0; }
+    function renderProfile() {
+      clearTimers();
+      const p = DATA[cur];
+      $$('#ivt-scenarios button').forEach(b => b.classList.toggle('active', b.dataset.ivt === cur));
+      id('ivt-metrics').innerHTML = p.metrics.map(m => '<div class="ivt-m"><span>' + m[0] + '</span><b>' + m[1] + '</b></div>').join('');
+      id('ivt-desc').textContent = p.desc;
+      id('ivt-signals').innerHTML = p.signals.map((s, i) =>
+        '<div class="ivt-sig pending" data-i="' + i + '"><span class="ivt-num">' + (i + 1) + '</span><div class="ivt-sig-body"><b>' + s[1] + '</b><p>' + s[2] + '</p></div><span class="ivt-badge pending">待扫描</span></div>'
+      ).join('');
+      id('ivt-out').className = 'ivt-out';
+      const score = id('ivt-score'); score.textContent = '—'; score.className = '';
+      const fill = id('ivt-fill'); fill.style.width = '0%'; fill.className = 'ivt-fill';
+      const vd = id('ivt-verdict'); vd.className = 'ivt-verdict'; vd.textContent = '选择样本并点击「开始扫描」，逐项查看六层信号。';
+    }
+    function revealVerdict(p) {
+      const fill = id('ivt-fill'), score = id('ivt-score');
+      fill.className = 'ivt-fill ' + p.level;
+      id('ivt-out').className = 'ivt-out ' + p.level;
+      requestAnimationFrame(() => { fill.style.width = p.risk + '%'; });
+      const vd = id('ivt-verdict'); vd.className = 'ivt-verdict ' + p.level;
+      vd.innerHTML = '<div class="ivt-vhead"><span class="ivt-vbadge ' + p.level + '">' + p.verdict + '</span><b>' + p.advice + '</b></div>';
+      score.className = p.level;
+      const to = p.risk, t0 = performance.now(), dur = 650;
+      (function tick(now) {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        score.textContent = String(Math.round(to * e));
+        if (k < 1) raf = requestAnimationFrame(tick); else { raf = 0; score.textContent = String(to); }
+      })(performance.now());
+    }
+    function scan() {
+      const p = DATA[cur];
+      clearTimers();
+      const rows = Array.from(root.querySelectorAll('.ivt-sig'));
+      rows.forEach(r => { r.className = 'ivt-sig pending'; const b = r.querySelector('.ivt-badge'); b.className = 'ivt-badge pending'; b.textContent = '待扫描'; });
+      const fill = id('ivt-fill'); fill.style.width = '0%'; fill.className = 'ivt-fill';
+      const score = id('ivt-score'); score.textContent = '—'; score.className = '';
+      const vd = id('ivt-verdict'); vd.className = 'ivt-verdict'; vd.textContent = '扫描中…逐层校验网络、设备、曝光、点击、安装与归因信号。';
+      rows.forEach((r, i) => {
+        timers.push(setTimeout(() => {
+          const s = p.signals[i];
+          r.className = 'ivt-sig on ' + s[0];
+          const b = r.querySelector('.ivt-badge'); b.className = 'ivt-badge ' + s[0]; b.textContent = STATE_LABEL[s[0]];
+        }, 240 + i * 360));
+      });
+      timers.push(setTimeout(() => revealVerdict(p), 240 + rows.length * 360 + 180));
+    }
+    $$('#ivt-scenarios button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.ivt; renderProfile(); }));
+    id('ivt-run').addEventListener('click', scan);
+    id('ivt-reset').addEventListener('click', () => { cur = 'normal'; renderProfile(); });
+    renderProfile();
   })();
 
   // initial UI state

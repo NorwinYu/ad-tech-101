@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ad Tech 101 · Interactive Course | From Ad Serving and Auctions to Attribution and Tracking</title>
-<meta name="description" content="An interactive advertising-systems course for beginners and engineers: 13 modules plus two in-depth appendices (experiment design &amp; statistics, programmatic &amp; OpenRTB), hands-on labs on auctions, metrics, attribution and tracking, plus a complete animated walkthrough of how an ad is served, attributed and billed.">
+<meta name="description" content="An interactive advertising-systems course for beginners and engineers: 13 modules plus three in-depth appendices (experiment design &amp; statistics, programmatic &amp; OpenRTB, ad fraud &amp; invalid traffic), hands-on labs on auctions, metrics, attribution and tracking, plus a complete animated walkthrough of how an ad is served, attributed and billed.">
 <meta name="theme-color" content="#141a3a">
 <link rel="alternate" hreflang="zh-CN" href="../index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' font-weight='800' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
   <div class="top-progress">
     <span class="tptext">Learning progress</span>
     <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="readbar"></div></div>
-    <span id="progtext">0 / 15</span>
+    <span id="progtext">0 / 16</span>
   </div>
   <a class="lang-switch" href="../index.html" hreflang="zh-CN" lang="zh-CN" title="切换到中文">中文</a>
   <a class="top-cta" href="#m13">Final quiz</a>
@@ -25,7 +25,7 @@
 
 <div class="shell">
   <aside class="sidebar" aria-label="Module navigation">
-    <p class="side-title">13 modules + 2 appendices</p>
+    <p class="side-title">13 modules + 3 appendices</p>
     <div class="side-search"><input id="search-input" type="search" placeholder="Search: eCPM, ttclid, attribution…" autocomplete="off" aria-label="Search topics"><div id="search-results" class="search-results" hidden></div></div>
     <nav class="side-nav" id="sidenav">
       <a class="side-link" href="#m1" data-mod="m1"><span class="n">01</span>The Ad Ecosystem<span class="dot"></span></a>
@@ -43,6 +43,7 @@
       <a class="side-link" href="#m13" data-mod="m13"><span class="n">13</span>Final Quiz<span class="dot"></span></a>
       <a class="side-link" href="#m14" data-mod="m14"><span class="n">A1</span>Appendix · Experiment Design<span class="dot"></span></a>
       <a class="side-link" href="#m15" data-mod="m15"><span class="n">A2</span>Appendix · Programmatic &amp; OpenRTB<span class="dot"></span></a>
+      <a class="side-link" href="#m16" data-mod="m16"><span class="n">A3</span>Appendix · Fraud &amp; Invalid Traffic<span class="dot"></span></a>
     </nav>
     <p class="side-foot">Where business × data × engineering meet.<br>This course has no external dependencies; every interaction runs locally.<br><a href="#" id="resume-link" style="display:none;font-weight:700;color:var(--indigo)"></a></p>
   </aside>
@@ -56,7 +57,7 @@
           <h1>From “run an ad” to<br><em>knowing what it really earned</em></h1>
           <p class="lead">An ad-systems course for beginners and backend engineers: no jargon mystique, just 13 modules, hands-on labs and a complete ad-serving animation that walk through the full lifecycle of a campaign — creation, review, auction, delivery, attribution, billing and troubleshooting — until every step makes sense.</p>
           <div class="hero-meta">
-            <span>🧩 13 modules + 2 appendices</span><span>⏱️ ~3 hours</span><span>🎬 Full ad-serving animation</span><span>🎛️ 10+ interactive labs</span><span>📝 10-question final quiz</span><span>📦 Zero dependencies · works offline</span>
+            <span>🧩 13 modules + 3 appendices</span><span>⏱️ ~3.5 hours</span><span>🎬 Full ad-serving animation</span><span>🎛️ 10+ interactive labs</span><span>📝 10-question final quiz</span><span>📦 Zero dependencies · works offline</span>
           </div>
           <div class="hero-cta">
             <a class="btn-primary-hero" href="#m1">Start learning ↓</a>
@@ -2122,6 +2123,139 @@
         <details class="qa"><summary>Self-check 3: A publisher finds that advertiser-reported impressions for the same placement are 12% lower than the Exchange's. Before blaming either side, what should you check, in order?</summary><div class="qa-body"><p>First confirm the definitions: are both sides comparing the same period, time zone, placement, and device scope? Then walk the funnel at each stage—the Exchange's won-bid count, creatives returned, and Win notices; the publisher's render calls and viewable impressions (viewability); the billing basis (<code>burl</code> triggers) and delayed callbacks. Also check invalid-traffic filtering and deduplication (whether the same <code>event_id</code> has been counted twice). Attribute each gap with the reconciliation bridge from Module 11 instead of jumping to the conclusion that one side is “losing volume.”</p></div></details>
       </div>
     </section>
+    <!-- ============================== M16 · Appendix C: Ad Fraud & Invalid Traffic ============================== -->
+    <section class="module" id="m16" data-mod="m16">
+      <div class="module-head">
+        <span class="mnum">A3</span>
+        <div>
+          <h2>Appendix C · Ad Fraud &amp; Invalid Traffic: Fake Numbers in the Traffic</h2>
+          <p class="sub">From GIVT to SIVT: identify, measure, and curb fake impressions, clicks, and installs so your budget goes to real people.</p>
+        </div>
+      </div>
+      <div class="goals"><span>Tell GIVT / SIVT apart and recognize common fraud tactics</span><span>Spot anomalous traffic with layered signals</span><span>Design a pre-bid, in-flight, and post-bid control loop</span><span>Build replay-resistant callbacks and a dispute-ready deduction process</span></div>
+
+      <div class="card reveal">
+        <p class="lead-p">Ads are billed on impressions, clicks, or conversions—and wherever a number on a report can be turned into money, someone will manufacture that number. As an ad-tech practitioner, you need to tell three things apart: <strong>accidental clicks and low quality</strong> (the user really did see the ad, but the experience was poor or the ad was irrelevant), <strong>invalid traffic (IVT)</strong> (bots, accidental clicks, abnormal click patterns, and other traffic that should not be counted or should be discounted), and <strong>deliberate fraud</strong> (organized fabrication of traffic or attribution to extract ad budget). The goal of anti-fraud is not to stamp out every anomaly, but to keep fake traffic out of billing and decision-making at a manageable cost.</p>
+        <h3>1. First, Tell the Different Kinds of “Fake” Apart</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Concept</th><th>What it means</th><th>Typical examples</th></tr></thead>
+            <tbody>
+              <tr><td><strong>GIVT</strong><br>General Invalid Traffic</td><td>Invalid traffic that can usually be identified through lists, rules, and protocol characteristics</td><td>Known crawlers and bots, data-center / cloud traffic, some proxy and preload requests, and so on</td></tr>
+              <tr><td><strong>SIVT</strong><br>Sophisticated Invalid Traffic</td><td>Invalid traffic disguised as real users that requires multiple signals and behavioral analysis to detect</td><td>Click farms, device farms, emulators, click injection, click flooding, ad stacking, domain spoofing</td></tr>
+              <tr><td><strong>Ad fraud</strong></td><td>Malicious activity intended to extract ad spend, installs, or attribution credit (a subset of IVT)</td><td>Faking impressions / clicks / installs; stealing credit for organic installs; passing off lower-tier inventory as premium</td></tr>
+              <tr><td><strong>Brand safety / contextual safety</strong></td><td>An ad appearing beside unsuitable content is a matter of being “in the wrong place,” not traffic fraud</td><td>A brand ad running next to controversial content; can be addressed through category blocks and contextual classification</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">Terminology note: the GIVT / SIVT split is common in the work of verification organizations such as the MRC, though vendors may use slightly different categories and names. Treat it as an analytical framework, not a universal hard standard.</p>
+        <h4>Common Fraud Tactics and Their Signals</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Tactic</th><th>Category</th><th>How it happens</th><th>Common signals</th></tr></thead>
+            <tbody>
+              <tr><td>Data-center bots</td><td>GIVT</td><td>Using cloud hosts / scripts to bulk-generate fake impressions or clicks</td><td>IDC ASN; abnormally high CTR; dwell time ≈ 0; zero installs</td></tr>
+              <tr><td>Ad stacking / pixel stuffing</td><td>SIVT</td><td>Multiple ads are layered over one another, or ads are squeezed into a 1×1 pixel or an invisible iframe, yet impressions are still reported</td><td>High impression volume with very low viewability; one device reporting several placements at the same time</td></tr>
+              <tr><td>Domain spoofing / inventory fraud</td><td>SIVT</td><td>Faking a premium publisher domain, or selling inventory through an unauthorized resale path</td><td>Domain and URL do not match; <code>ads.txt</code> shows no authorization; <code>schain</code> is incomplete</td></tr>
+              <tr><td>Click farms / click fraud</td><td>SIVT</td><td>Paying real people or using centrally controlled device farms to click ads in bulk</td><td>Elevated CTR; dwell time of only 1 second; regular click rhythm; near-zero retention</td></tr>
+              <tr><td>Click injection / click hijacking</td><td>SIVT</td><td>On Android, listening for install broadcasts and firing a fake “last click” just before installation to steal attribution credit</td><td>Installs within seconds of the click; the user is suddenly pulled into a page right before installing; organic installs get hijacked</td></tr>
+              <tr><td>Click flooding</td><td>SIVT</td><td>Sending a burst of clicks immediately before conversion to crowd out the last-click credit earned by other channels</td><td>Abnormal click counts per device; multiple clicks in a short window before conversion; a distorted CTIT distribution</td></tr>
+              <tr><td>Device farms / emulators / SDK spoofing</td><td>SIVT</td><td>Using centrally controlled real phones, device-spoofing tools, emulators, or forged SDK callbacks to fabricate installs</td><td>Nearly identical device fingerprints; anomalous device models / sensors; CTIT tightly clustered in a very short range; D1 / D7 retention ≈ 0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn"><b class="t">Clear Up a Myth First</b>“High CTR” can signal a great creative or fake traffic; “high viewability” can mean real people are watching or simply that the placement is well designed. No single metric is ever enough—anti-fraud depends on <strong>inconsistencies among multiple layers of signals</strong>.</div>
+      </div>
+
+      <div class="card reveal">
+        <h3>2. Layered Signals: From “Where It Came From” to “Did It Really Happen?”</h3>
+        <p class="lead-p">Break an ad event into layers and hunt for contradictions at each one: network origin, device and fingerprint, impression and viewability, click and behavior, install and downstream retention, attribution chain and authorization. The strongest evidence is rarely a single row glowing red; it is several rows that make no sense together.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Layer</th><th>What to look at</th><th>What anomalies look like</th><th>Where false positives come from</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Network</strong></td><td>IP, ASN, proxy / VPN, data-center ranges, geography and time zone</td><td>Traffic originates from IDCs; IP geolocation conflicts with the device time zone; a burst of distinct IPs in a short period</td><td>Corporate gateways, campus networks, and legitimate VPNs can also concentrate in a single ASN</td></tr>
+              <tr><td><strong>Device</strong></td><td>UA, device model, resolution, sensors, device fingerprint, ID reuse and clustering</td><td>Identical fingerprints at scale; emulators; outdated OS versions; many devices sharing a small set of fingerprints</td><td>Privacy limits leave few usable device signals, and persistent identifiers cannot be used for cross-site tracking</td></tr>
+              <tr><td><strong>Impression</strong></td><td>Viewability, concurrent placements on one device, whether the page is actually in the viewport, context</td><td>Very low viewability; impressions appearing in batches within seconds; dozens of placements firing concurrently on one device</td><td>A poorly designed placement can also have low viewability; low viewability does not mean fraud</td></tr>
+              <tr><td><strong>Click</strong></td><td>CTR, click timing and position, post-click dwell time, micro-behaviors such as scrolling / input</td><td>CTR far above comparable channels; average dwell time &lt; 1 second; overly regular click intervals</td><td>Novelty-driven creatives or accidental taps can also produce high CTR and short dwell time—check downstream</td></tr>
+              <tr><td><strong>Install / conversion</strong></td><td>CTIT (click-to-install time) distribution, post-install behavior, D1 / D7 retention, LTV</td><td>Median CTIT of only tens of seconds and unusually concentrated; D7 retention ≈ 0; high conversion volume with very low LTV</td><td>Utility apps and hyper-casual games naturally have short paths—compare against the baseline for the same channel</td></tr>
+              <tr><td><strong>Attribution chain</strong></td><td>Click ID, timestamps, postback signature, <code>event_id</code>, <code>ads.txt</code> / <code>sellers.json</code> / <code>schain</code></td><td>A valid signature but a timestamp earlier than the impression; unauthorized resale; the same event posted back repeatedly</td><td>Parallel touchpoints are normal—distinguish ordinary overlap from fabricated timing</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2">
+          <div class="callout warn" style="margin:0"><b class="t">A Valid Signature ≠ a Real, Valid User</b>An HMAC signature only proves that the callback came from a party holding the key and that the message was not tampered with; it <strong>does not prove</strong> that the clicker was human or that the install was real. Clicks from a device farm can travel the same legitimate SDK / callback path. Signatures prevent forgery and replay; anti-fraud prevents “real-looking fake users.” You need both.</div>
+          <div class="callout info" style="margin:0"><b class="t">CTIT Is One of the Most Useful Signals, but Not the Only One</b>Click injection often shows up as an install completed within seconds of the click; click farms may cluster installs at 30–60 seconds. Read the CTIT distribution (percentiles and concentration) rather than a single average, and compare it with the historical baseline for that channel and vertical.</div>
+        </div>
+      </div>
+
+      <div class="widget reveal" id="ivt-lab">
+        <div class="widget-head"><span class="wi">🛡️</span><h3>Interactive animation: Traffic integrity desk — is this impression real?</h3><span class="hint">Pick a sample → scan layer by layer → risk score and response</span></div>
+        <div class="widget-body">
+          <div class="ivt-grid">
+            <div class="ivt-controls">
+              <div class="ivt-scenarios" id="ivt-scenarios" role="group" aria-label="Traffic samples">
+                <button type="button" data-ivt="normal" class="active">Normal user</button>
+                <button type="button" data-ivt="bot">Data-center bot</button>
+                <button type="button" data-ivt="farm">Click farm</button>
+                <button type="button" data-ivt="stack">Ad stacking</button>
+              </div>
+              <div class="ivt-metrics" id="ivt-metrics"></div>
+              <p class="ivt-desc" id="ivt-desc"></p>
+              <div class="ss-btns"><button class="btn primary small" id="ivt-run" type="button">▶ Start scan</button><button class="btn small" id="ivt-reset" type="button">↺ Reset sample</button></div>
+              <p class="hint" style="margin:8px 0 0;font-size:11px">All values are <strong>fictional teaching data</strong>, used to demonstrate detection logic; they do not represent any real channel or platform. Real-world IVT decisions are usually probabilistic and require corroboration from verification vendors, raw logs, and human review.</p>
+            </div>
+            <div class="ivt-stage">
+              <div class="ivt-signals" id="ivt-signals"></div>
+            </div>
+          </div>
+          <div class="ivt-out" id="ivt-out" aria-live="polite">
+            <div class="ivt-risk">
+              <div class="ivt-risk-head"><span>Risk score <em>0–100</em></span><b id="ivt-score">—</b></div>
+              <div class="ivt-bar"><div class="ivt-fill" id="ivt-fill"></div></div>
+            </div>
+            <div class="ivt-verdict" id="ivt-verdict">Choose a sample and click “Start scan.”</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>3. The Control Loop: Pre-bid, In-flight, Post-bid</h3>
+        <p class="lead-p">Anti-fraud is not an end-of-month “volume cut”; it is a closed loop running across pre-bid, in-flight, and post-bid. Push as much blocking as possible forward to where machines can act in milliseconds; leave what needs evidence and human judgment for post-bid—but make sure every step leaves an audit trail and can be appealed.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Stage</th><th>What you do</th><th>Strengths / limitations</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Pre-bid</strong> before the bid</td><td>ASN / data-center and proxy blocklists, publisher and app allowlists, <code>ads.txt</code> / <code>sellers.json</code> / <code>schain</code> validation, verification vendors’ pre-bid filtering, blocking of suspicious resale paths</td><td>Lowest cost and directly reduces invalid bidding; lists lag, and overly strict rules block real users</td></tr>
+              <tr><td><strong>In-flight</strong> in real time</td><td>Frequency capping and rate limiting, device / fingerprint clustering, CTIT and click-cadence rules, price discounts or outright no-bid on risk scores, budget circuit breakers</td><td>Catches behavioral anomalies; but latency and privacy constraints limit the features available, and rules need continuous calibration</td></tr>
+              <tr><td><strong>Post-bid</strong> after the bid</td><td>Third-party viewability and IVT measurement, raw-log audits, manual spot checks, event-level deductions / refunds (make-goods) backed by evidence, channel removal, feedback of features into retraining</td><td>The strongest evidence, suitable for reconciliation and appeals; but the money is already spent, and recovering it is expensive</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>Engineering Implementation: Callbacks, Idempotency, and Observability</h4>
+        <div class="grid-2">
+          <div class="mini"><span class="tag">Callback security</span><h4>Signature + Time Window + Nonce</h4><p>Sign callback parameters with HMAC-SHA256; check that the timestamp falls within an acceptable window (for example, ±5 minutes); deduplicate with a nonce or event ID to prevent replay; rotate keys regularly and isolate them by channel. A signature only guarantees that “the message was not altered and came from a party holding the key”—not that “the traffic is valid.”</p></div>
+          <div class="mini"><span class="tag">Idempotency and ordering</span><h4>Count Each Event Only Once</h4><p>Use <code>event_id</code> as a unique index; distinguish <code>occurred_at</code> (when the event happened) from <code>received_at</code> (when it arrived); handle out-of-order delivery, retries, and duplicate callbacks; a click must precede its install, or the pair is flagged as a logical contradiction.</p></div>
+          <div class="mini"><span class="tag">Rate limiting and circuit breaking</span><h4>Stop the Bleeding First, Then Diagnose</h4><p>Apply rate limits by source, device, click ID, and IP; configure alerts and automatic downranking / pausing for abnormal spikes in CTR, install volume, or CTIT; retain a snapshot of the logs at the moment of the trigger to support after-action reviews and appeals.</p></div>
+          <div class="mini"><span class="tag">Metrics and false positives</span><h4>Beyond the IVT Rate, Watch FPR</h4><p>Track continuously: the share of invalid traffic, catch rate / recall, false-positive rate (validated by manual spot checks), appeal success rate, and deduction reconciliation variance. Rules that are too aggressive will flag real users as bots, and the resulting loss can be larger than the fake traffic itself.</p></div>
+        </div>
+        <div class="callout case"><b class="t">Case · When the Numbers Suddenly Improve, the Problem Is Often at Its Worst</b>An app’s Channel B saw CTR climb from 2.0% to 7.2% and installs grow 40%—it looked like “a big creative win.” Yet <strong>D7 retention fell from 28% to 3%</strong>, the <strong>median click-to-install time was only 38 seconds</strong>, installs clustered 30–45 seconds after the click, and clicks concentrated between 2 and 4 a.m. local time.<br><strong>Assessment:</strong> This is a classic combination of signals that calls for a SIVT investigation; do not keep adding budget just because “installs are cheap.”<br><strong>Actions:</strong> ① Pause or downrank Channel B and freeze raw click, install, device-fingerprint, and callback logs; ② verify postback signatures, time windows, and duplicate events; ③ require IVT / CTIT evidence from the verification vendor and reconcile deductions with the channel under the contract; ④ if the channel remediates, test it with a small budget and monitor CTIT and D7 retention; ⑤ use the incrementality test / holdout from Module 08 to judge true incremental lift instead of looking only at platform-attributed installs.</div>
+        <h4>Response and Appeals: Secure the Evidence First, Then Act</h4>
+        <ol class="clean">
+          <li><strong>Scope the problem:</strong> Bucket by channel / placement / device / ASN / CTIT to determine whether the issue is an isolated path or systemic, avoiding blanket actions that harm legitimate traffic.</li>
+          <li><strong>Preserve evidence:</strong> Freeze raw-log snapshots for the relevant period (with event IDs, timestamps, signatures, and device and network characteristics), and retain validation records.</li>
+          <li><strong>Stop the bleeding:</strong> For high-risk paths with clear evidence, pause or downrank budgets and enable pre-bid blocking; where evidence is not yet sufficient, cap scaling first and escalate to manual review.</li>
+          <li><strong>Verify independently:</strong> Cross-check third-party verification reports, raw MMP install timestamps, CTIT distributions, retention, and LTV rather than relying only on platform reports.</li>
+          <li><strong>Reconcile and remediate:</strong> Apply deductions / refunds / make-goods per the contract; feed confirmed invalid-traffic features back into blocklists and models; require the channel to explain the root cause and remediation steps, then retest at small volume.</li>
+        </ol>
+        <div class="callout warn"><b class="t">Privacy and Data Minimization</b>The device fingerprints, IP addresses, and behavioral features that anti-fraud relies on must be used within the scope of your privacy policy and user consent. Prefer aggregate statistics and anonymous identifiers; do not treat anti-fraud as a license to “collect everything”; in contexts such as GDPR / CCPA, think through legitimate interest or consent grounds, retention periods, and cross-border transfers in advance.</div>
+        <div class="callout tip"><b class="t">Key takeaways</b>Three ground rules for anti-fraud: <strong>never rely on a single metric</strong> (especially not high CTR as the only evidence), <strong>a valid signature does not mean a real, valid user</strong>, and <strong>deductions must be backed by evidence and open to appeal</strong>. A truly effective system = pre-bid lists and authorization checks + in-flight behavioral analysis and rate limiting + post-bid independent verification and reconciliation, plus a continuous feedback loop that feeds “fake-traffic features” into the next round of filtering.</div>
+        <details class="qa"><summary>Self-check 1: CTR rises from 2% to 7%. Can you immediately conclude it is a click farm?</summary><div class="qa-body"><p>No. A higher CTR may come from a much better creative / copy, a change in placements, or a change in attribution definitions; it may also come from a click farm or click injection. You must combine multiple layers of signals—dwell time, viewability, click cadence, CTIT, retention, and LTV—and compare them with the historical baseline for the same channel. Blocking traffic on CTR alone will both miss low-CTR impression fraud (ad stacking, for example) and penalize creatives that are genuinely working.</p></div></details>
+        <details class="qa"><summary>Self-check 2: The server validates a legitimate HMAC callback. Is it safe to bill?</summary><div class="qa-body"><p>No. A valid signature only shows that the message came from a party holding the key and has not been tampered with; it cannot prove that the clicker was human, nor that the install was real. You still need to check whether the click preceded the install, whether CTIT is plausible, whether the event is a duplicate, whether it came through an authorized path, and whether device / behavioral signals are abnormal; and you must retain raw logs for later audits and deductions.</p></div></details>
+        <details class="qa"><summary>Self-check 3: A channel has a high IVT rate. What is the correct order of response?</summary><div class="qa-body"><p>① Scope the problem and bucket the traffic; ② freeze raw logs and evidence; ③ for high-risk paths with clear evidence, pause / downrank first and enable pre-bid filtering (where evidence is insufficient, cap spend and route to manual review); ④ cross-check with independent verification and MMP / retention data; ⑤ reconcile under the contract, deduct or refund, and feed invalid-traffic features back into lists and models; ⑥ after the channel remediates, retest at small volume and assess the impact on true incremental lift. Do not tamper with historical reports, and do not conclude from a single anomalous metric.</p></div></details>
+      </div>
+    </section>
+
     <footer class="page-foot">
       <span>Ad Tech 101 · Interactive Course · Built for learners and engineers</span>
       <span>Note: this is a simplified teaching edition. Platform policies and product definitions change over time; always check the official documentation.</span>

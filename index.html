@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>广告技术 101 · 互动教程 | 从投放、竞价到归因与埋点</title>
-<meta name="description" content="写给初学者和工程师的广告业务互动教程：13 个模块 + 2 个附录（实验设计统计、程序化 OpenRTB）、可动手的竞价/指标/归因/埋点实验，以及完整的广告系统投放动画，从 0 看懂一次广告投放。">
+<meta name="description" content="写给初学者和工程师的广告业务互动教程：13 个模块 + 3 个附录（实验设计统计、程序化 OpenRTB、反作弊与无效流量）、可动手的竞价/指标/归因/埋点实验，以及完整的广告系统投放动画，从 0 看懂一次广告投放。">
 <meta name="theme-color" content="#141a3a">
 <link rel="alternate" hreflang="en" href="en/index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' font-weight='800' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
   <div class="top-progress">
     <span class="tptext">学习进度</span>
     <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="readbar"></div></div>
-    <span id="progtext">0 / 15</span>
+    <span id="progtext">0 / 16</span>
   </div>
   <a class="lang-switch" href="en/index.html" hreflang="en" lang="en" title="Switch to English">EN</a>
   <a class="top-cta" href="#m13">结业测验</a>
@@ -25,7 +25,7 @@
 
 <div class="shell">
   <aside class="sidebar" aria-label="模块导航">
-    <p class="side-title">13 个模块 + 2 附录</p>
+    <p class="side-title">13 个模块 + 3 附录</p>
     <div class="side-search"><input id="search-input" type="search" placeholder="搜索：eCPM、ttclid、归因…" autocomplete="off" aria-label="搜索知识点"><div id="search-results" class="search-results" hidden></div></div>
     <nav class="side-nav" id="sidenav">
       <a class="side-link" href="#m1" data-mod="m1"><span class="n">01</span>广告生态地图<span class="dot"></span></a>
@@ -43,6 +43,7 @@
       <a class="side-link" href="#m13" data-mod="m13"><span class="n">13</span>结业测验<span class="dot"></span></a>
       <a class="side-link" href="#m14" data-mod="m14"><span class="n">A1</span>附录 · 实验设计与统计<span class="dot"></span></a>
       <a class="side-link" href="#m15" data-mod="m15"><span class="n">A2</span>附录 · 程序化与 OpenRTB<span class="dot"></span></a>
+      <a class="side-link" href="#m16" data-mod="m16"><span class="n">A3</span>附录 · 反作弊与无效流量<span class="dot"></span></a>
     </nav>
     <p class="side-foot">广告技术是“业务 × 数据 × 工程”的交汇处。<br>这页教程不依赖任何外部库，所有交互都可以本地运行。<br><a href="#" id="resume-link" style="display:none;font-weight:700;color:var(--indigo)"></a></p>
   </aside>
@@ -56,7 +57,7 @@
           <h1>从“投一条广告”到<br><em>算清每一笔账</em></h1>
           <p class="lead">写给初学者和后端工程师的广告业务系统课：不讲玄学，用 13 个模块、可动手的小实验和一段完整的广告系统动画，把一次广告投放从创建、审核、竞价、展示到归因、计费与排障——每个流程都走通讲透。</p>
           <div class="hero-meta">
-            <span>🧩 13 个模块 + 2 附录</span><span>⏱️ 约 3 小时</span><span>🎬 广告系统全流程动画</span><span>🎛️ 10+ 互动实验</span><span>📝 10 题结业测验</span><span>📦 零依赖 · 可离线</span>
+            <span>🧩 13 个模块 + 3 附录</span><span>⏱️ 约 3.5 小时</span><span>🎬 广告系统全流程动画</span><span>🎛️ 10+ 互动实验</span><span>📝 10 题结业测验</span><span>📦 零依赖 · 可离线</span>
           </div>
           <div class="hero-cta">
             <a class="btn-primary-hero" href="#m1">开始学习 ↓</a>
@@ -2134,6 +2135,139 @@
         <details class="qa"><summary>自测 1：DSP C 出价最高（¥30 CPM，130ms），tmax 是 120ms。第二价格拍卖下，赢家与成交价分别是什么？</summary><div class="qa-body"><p>C 晚于 tmax 到达，视为<strong>无出价</strong>，不参与竞争。有效出价为 DSP A ¥18、DSP B ¥22，因此 <strong>DSP B 获胜</strong>，按第二价格支付 max(第二高有效出价 ¥18, 底价 ¥15) = <strong>¥18 CPM</strong>。如果 C 的时延缩短到 100ms，C 才会以 ¥30 赢下第一价格（第二价格下为 ¥22）。</p></div></details>
         <details class="qa"><summary>自测 2：为什么说 OpenRTB 不是 TikTok Ads API 那一类接口？</summary><div class="qa-body"><p>TikTok Ads API（以及 Google Ads、Meta Marketing API 等）主要解决<strong>管理侧</strong>问题：创建 Campaign / Ad Group / Ad、上传素材、设预算与定向、拉报表。OpenRTB 解决<strong>实时交付侧</strong>问题：一次曝光机会的广告位被编码成 BidRequest，DSP 在毫秒内回 BidResponse 完成竞价。二者可能出现在同一家公司或同一业务链路的不同环节，但协议对象、调用频率与失败处理完全不同。</p></div></details>
         <details class="qa"><summary>自测 3：媒体发现同一个广告位的广告主报表曝光量比 Exchange 少 12%，先别急着归咎于某一方——应该依次查什么？</summary><div class="qa-body"><p>先确认口径：双方比较的是不是同一时段、同一时区、同一版位与设备范围；再查各环节漏斗——Exchange 的 Bid 成交数、返回素材数与 Win 通知数、媒体的渲染调用与可见曝光（viewability）、计费口径（<code>burl</code> 触发）与延迟回传；还要检查无效流量过滤与去重（同一 <code>event_id</code> 是否被重复计数）。用模块 11 的对账桥逐项归因，而不是直接认定某一方“漏量”。</p></div></details>
+      </div>
+    </section>
+
+    <!-- ============================== M16 · 附录 C 广告反作弊与无效流量 ============================== -->
+    <section class="module" id="m16" data-mod="m16">
+      <div class="module-head">
+        <span class="mnum">A3</span>
+        <div>
+          <h2>附录 C · 广告反作弊与无效流量：流量里的假账</h2>
+          <p class="sub">从 GIVT 到 SIVT：识别、度量与治理假曝光、假点击与假安装，让预算花在真人身上。</p>
+        </div>
+      </div>
+      <div class="goals"><span>区分 GIVT / SIVT 与常见作弊手法</span><span>用分层信号识别异常流量</span><span>设计买前、实时、买后的治理闭环</span><span>写出防重放的回调与可申诉的扣量流程</span></div>
+
+      <div class="card reveal">
+        <p class="lead-p">广告按曝光、点击或转化计费——只要报表上的数字能换钱，就有人制造假数字。作为广告技术从业者，你要能区分三件事：<strong>误触与低质量</strong>（用户真的看到了，但体验差或不感兴趣）、<strong>无效流量（IVT）</strong>（机器人、误触、异常点击等不应计入或应被折价的流量）、以及<strong>恶意作弊</strong>（有组织地伪造流量或归因，骗取广告预算）。反作弊的目标不是把所有异常都封死，而是用可控的成本把假量挡在计费与决策之外。</p>
+        <h3>1. 先把几种“假”分清楚</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>概念</th><th>含义</th><th>典型例子</th></tr></thead>
+            <tbody>
+              <tr><td><strong>GIVT</strong><br>一般无效流量</td><td>通常可通过名单、规则与协议特征识别的无效流量</td><td>已知爬虫与机器人、数据中心 / 云服务流量、部分代理与预加载请求等</td></tr>
+              <tr><td><strong>SIVT</strong><br>复杂无效流量</td><td>伪装成真实用户、需要多信号与行为分析才能识别的无效流量</td><td>点击农场、设备农场、模拟器、点击注入、点击洪水、广告堆叠、域名欺骗</td></tr>
+              <tr><td><strong>广告欺诈</strong></td><td>以骗取广告费、安装或归因功劳为目的的恶意行为（属于 IVT 的一部分）</td><td>伪造曝光 / 点击 / 安装；窃取自然量归因；伪造优质库存</td></tr>
+              <tr><td><strong>品牌安全 / 语境安全</strong></td><td>广告出现在不合适的内容旁，属于“放错地方”，不等于流量造假</td><td>品牌广告出现在争议内容旁；可通过类目屏蔽与语境分类治理</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">术语说明：GIVT / SIVT 的划分常见于 MRC 等验证机构的讨论，不同厂商的分类与名称可能略有差异；你可把它当作分析框架，而不是放之四海而皆准的硬标准。</p>
+        <h4>常见作弊手法与信号</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>手法</th><th>属于</th><th>怎么发生</th><th>常见信号</th></tr></thead>
+            <tbody>
+              <tr><td>数据中心机器人</td><td>GIVT</td><td>用云主机 / 脚本批量伪造曝光或点击</td><td>ASN 为 IDC；CTR 异常高；停留≈0；零安装</td></tr>
+              <tr><td>广告堆叠 / 像素填充</td><td>SIVT</td><td>多个广告重叠，或把广告塞进 1×1 像素、不可见 iframe，仍上报曝光</td><td>曝光量大但可见性极低；同一设备同时上报多个版位</td></tr>
+              <tr><td>域名欺骗 / 库存伪造</td><td>SIVT</td><td>伪造优质媒体域名或经未授权转售路径卖出库存</td><td>域名与 URL 不一致；<code>ads.txt</code> 未授权；<code>schain</code> 不完整</td></tr>
+              <tr><td>点击农场 / 点击刷量</td><td>SIVT</td><td>雇佣真人或群控设备批量点击广告</td><td>CTR 偏高；停留仅 1 秒；点击节奏规律；留存近零</td></tr>
+              <tr><td>点击注入 / 点击劫持</td><td>SIVT</td><td>Android 上监听安装广播，抢在安装前伪造一次“最后点击”，窃取归因功劳</td><td>点击后数秒内安装；用户在安装前突然被拉起页面；自然量被抢</td></tr>
+              <tr><td>点击洪水（click flooding）</td><td>SIVT</td><td>在转化前密集发送大量点击，挤掉其他渠道的末次点击功劳</td><td>单设备点击次数异常；转化前短时间窗口内多个点击；CTIT 分布畸变</td></tr>
+              <tr><td>设备农场 / 模拟器 / SDK 伪造</td><td>SIVT</td><td>群控真机、改机工具、模拟器或伪造 SDK 回传，制造假安装</td><td>设备指纹高度相似；机型 / 传感器异常；CTIT 集中在极短区间；D1 / D7 留存≈0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn"><b class="t">先破一个误解</b>“点击率高”既可能是好创意，也可能是假量；“可见性高”可能是真人在看，也可能只是版位设计得好。单个指标永远不够——反作弊靠的是<strong>多层信号之间的不一致</strong>。</div>
+      </div>
+
+      <div class="card reveal">
+        <h3>2. 分层信号：从“哪里来”到“有没有真的发生”</h3>
+        <p class="lead-p">把一次广告事件拆成几层，逐层找矛盾：网络来源、设备与指纹、曝光与可见性、点击与行为、安装与后续留存、归因链与授权。真正强壮的证据往往不是某一行特别红，而是多行同时说不通。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>层</th><th>看什么</th><th>异常长什么样</th><th>容易误判的地方</th></tr></thead>
+            <tbody>
+              <tr><td><strong>网络</strong></td><td>IP、ASN、代理 / VPN、数据中心段、地理与时区</td><td>流量来自 IDC；IP 地理与设备时区不符；短时间大量不同 IP</td><td>企业出口、校园网、合规 VPN 也会集中在同一 ASN</td></tr>
+              <tr><td><strong>设备</strong></td><td>UA、机型、分辨率、传感器、设备指纹、ID 复用与聚类</td><td>批量相同指纹；模拟器；过旧版本；大量设备共用少量指纹</td><td>隐私限制下可用的设备信号有限，不能用强标识做跨站追踪</td></tr>
+              <tr><td><strong>曝光</strong></td><td>可见性、单设备并发版位、页面是否真的在视口内、上下文</td><td>可见性极低；曝光在秒级内成批出现；单设备并发几十个版位</td><td>版位本身设计不佳也会低可见性；低可见性不等于造假</td></tr>
+              <tr><td><strong>点击</strong></td><td>CTR、点击节奏与位置、点击后停留、滚动 / 输入等微行为</td><td>CTR 远高于同类渠道；平均停留 &lt; 1 秒；点击间隔过于规律</td><td>强好奇心素材或误触也会带来高 CTR 与短停留——要看下游</td></tr>
+              <tr><td><strong>安装 / 转化</strong></td><td>CTIT（点击→安装时间）分布、安装后行为、D1 / D7 留存、LTV</td><td>CTIT 中位数只有几十秒且异常集中；D7 留存≈0；转化高但 LTV 极低</td><td>工具类、超休闲游戏天然路径短——要和同渠道基线比</td></tr>
+              <tr><td><strong>归因链</strong></td><td>点击 ID、时间戳、postback 签名、<code>event_id</code>、<code>ads.txt</code> / <code>sellers.json</code> / <code>schain</code></td><td>签名通过但时间早于曝光；未授权转售；同一事件重复回传</td><td>多触点并行本来就常见——要区分正常重叠与伪造时序</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2">
+          <div class="callout warn" style="margin:0"><b class="t">签名合法 ≠ 真人有效</b>HMAC 签名只证明回调来自持有密钥、消息未被篡改；它<strong>不证明</strong>点击者是人、也不证明安装是真的。设备农场的点击同样可以走合法的 SDK / 回调链路。签名防伪造与防重放，反作弊防“真实的假用户”，两者要一起做。</div>
+          <div class="callout info" style="margin:0"><b class="t">CTIT 是最有用的信号之一，但不是唯一</b>点击注入常表现为点击后几秒内完成安装；点击农场可能把安装集中在 30–60 秒。用 CTIT 分布（分位数与集中度）而不是单一平均值来判断，并和该渠道、该行业的历史基线比较。</div>
+        </div>
+      </div>
+
+      <div class="widget reveal" id="ivt-lab">
+        <div class="widget-head"><span class="wi">🛡️</span><h3>互动动画：流量鉴真台——这些“曝光”是真的吗？</h3><span class="hint">选样本 → 逐层扫描 → 风险评分与处置</span></div>
+        <div class="widget-body">
+          <div class="ivt-grid">
+            <div class="ivt-controls">
+              <div class="ivt-scenarios" id="ivt-scenarios" role="group" aria-label="流量样本">
+                <button type="button" data-ivt="normal" class="active">正常用户</button>
+                <button type="button" data-ivt="bot">数据中心爬虫</button>
+                <button type="button" data-ivt="farm">点击农场</button>
+                <button type="button" data-ivt="stack">广告堆叠</button>
+              </div>
+              <div class="ivt-metrics" id="ivt-metrics"></div>
+              <p class="ivt-desc" id="ivt-desc"></p>
+              <div class="ss-btns"><button class="btn primary small" id="ivt-run" type="button">▶ 开始扫描</button><button class="btn small" id="ivt-reset" type="button">↺ 重置样本</button></div>
+              <p class="hint" style="margin:8px 0 0;font-size:11px">所有数值均为<strong>教学虚构数据</strong>，用于演示检测思路，不代表任何真实渠道或平台。真实 IVT 判定通常是概率性的，需结合验证机构、原始日志与人工复核。</p>
+            </div>
+            <div class="ivt-stage">
+              <div class="ivt-signals" id="ivt-signals"></div>
+            </div>
+          </div>
+          <div class="ivt-out" id="ivt-out" aria-live="polite">
+            <div class="ivt-risk">
+              <div class="ivt-risk-head"><span>风险评分 <em>0–100</em></span><b id="ivt-score">—</b></div>
+              <div class="ivt-bar"><div class="ivt-fill" id="ivt-fill"></div></div>
+            </div>
+            <div class="ivt-verdict" id="ivt-verdict">选择样本并点击「开始扫描」。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>3. 治理闭环：买前、实时、买后</h3>
+        <p class="lead-p">反作弊不是月底“砍量”，而是贯穿买前、买中、买后的闭环。能让机器在毫秒里完成的拦截尽量前置；需要证据和人工判断的，留在买后处理，但要保证每一步都留痕、可申诉。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>阶段</th><th>做什么</th><th>优点 / 局限</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Pre-bid</strong> 买前</td><td>ASN / 数据中心与代理黑名单、媒体与应用白名单、<code>ads.txt</code> / <code>sellers.json</code> / <code>schain</code> 校验、验证厂商的预竞价过滤、屏蔽可疑转售路径</td><td>成本最低、直接减少无效竞价；名单有滞后，过严会误杀真实用户</td></tr>
+              <tr><td><strong>In-flight</strong> 实时</td><td>频控与速率限制、设备 / 指纹聚类、CTIT 与点击节奏规则、风险评分折价或直接 no-bid、预算熔断</td><td>能抓住行为异常；但受延迟与隐私约束，特征有限，规则要持续校准</td></tr>
+              <tr><td><strong>Post-bid</strong> 买后</td><td>第三方可见性与 IVT 测量、原始日志审计、人工抽检、按事件级证据扣量 / 退款（make-good）、渠道下线、特征回流与再训练</td><td>证据最充分，能对账与申诉；但钱已经花出去，追回成本高</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>工程实现：回调、幂等与可观测性</h4>
+        <div class="grid-2">
+          <div class="mini"><span class="tag">回调安全</span><h4>签名 + 时间窗 + Nonce</h4><p>对回调参数做 HMAC-SHA256 签名；校验时间戳是否在可接受窗口内（例如 ±5 分钟）；用 nonce 或事件 ID 去重防重放；密钥定期轮换并按渠道隔离。签名只保证“消息未被改、来自持有密钥的一方”，不保证“流量有效”。</p></div>
+          <div class="mini"><span class="tag">幂等与顺序</span><h4>同一事件只算一次</h4><p>以 <code>event_id</code> 做唯一索引；区分 <code>occurred_at</code>（事件发生）与 <code>received_at</code>（到达）；乱序、重试、重复回调都要可处理；点击必须早于安装，否则标记为逻辑矛盾。</p></div>
+          <div class="mini"><span class="tag">限流与熔断</span><h4>先止血，再定位</h4><p>按来源、设备、点击 ID、IP 做速率限制；对 CTR、安装量、CTIT 异常突增配置告警与自动降权 / 暂停；保留触发时刻的日志快照，便于复盘与申诉。</p></div>
+          <div class="mini"><span class="tag">指标与误杀</span><h4>IVT 率之外，还要看 FPR</h4><p>持续跟踪：无效流量占比、捕获率 / 召回率、误判率（人工抽检复核）、申诉成功率、扣量对账差异。规则太激进会把真实用户判成机器人，损失可能比假量更大。</p></div>
+        </div>
+        <div class="callout case"><b class="t">案例 · 数据变好的那一天，往往是问题最大的一天</b>某 App 的渠道 B：CTR 从 2.0% 涨到 7.2%，安装量增长 40%，看似“素材大成功”；但 <strong>D7 留存从 28% 掉到 3%</strong>，<strong>点击→安装中位数只有 38 秒</strong>，且安装集中在点击后 30–45 秒，点击时间集中在当地凌晨 2–4 点。<br><strong>判断：</strong>这是典型的需要按 SIVT 调查的信号组合，不能直接用“安装成本低”追加预算。<br><strong>行动：</strong>① 暂停或降权渠道 B，冻结原始点击、安装、设备指纹与回调日志；② 核对 postback 签名、时间窗与重复事件；③ 要求验证方给出 IVT / CTIT 证据，并与渠道按合同对账扣量；④ 若渠道整改，设小预算观察 CTIT 与 D7 留存；⑤ 用模块 08 的增量实验 / holdout 判断真实增量，而不是只看平台归因安装数。</div>
+        <h4>处置与申诉：先取证，再动作</h4>
+        <ol class="clean">
+          <li><strong>定位范围：</strong>按渠道 / 版位 / 设备 / ASN / CTIT 分桶，先确定是个别路径还是系统性问题，避免“一刀切”误伤。</li>
+          <li><strong>保证据：</strong>冻结相关时段的原始日志快照（带事件 ID、时间戳、签名、设备与网络特征），保留校验记录。</li>
+          <li><strong>止血：</strong>对于高风险且证据明确的，暂停或降权预算、启用 pre-bid 屏蔽；证据尚不充分的，先限制放量并升级人工审查。</li>
+          <li><strong>独立验证：</strong>用第三方验证报告、MMP 原始安装时间、CTIT 分布、留存与 LTV 交叉验证，而不是只看平台报表。</li>
+          <li><strong>对账与整改：</strong>按合同做扣量 / 退款 / make-good；把确认的无效特征回流到名单与模型；要求渠道说明根因与改进措施后小流量复测。</li>
+        </ol>
+        <div class="callout warn"><b class="t">隐私与数据最小化</b>反作弊常用的设备指纹、IP、行为特征必须在隐私政策与用户同意范围内使用。优先使用聚合统计与匿名标识；不要把反作弊当作“什么都收集”的理由；在 GDPR / CCPA 等语境下，正当利益或同意依据、保留期限与跨境传输都要事先想清楚。</div>
+        <div class="callout tip"><b class="t">本节小结</b>反作弊的三条底线：<strong>别只看单个指标</strong>（尤其别把 CTR 高当成唯一证据）、<strong>签名合法不等于真人有效</strong>、<strong>扣量要留证据且能申诉</strong>。真正有效的体系 = 买前的名单与授权校验 + 实时的行为与限流 + 买后的独立验证与对账，再加上把“假量特征”持续回灌到下一轮筛选。</div>
+        <details class="qa"><summary>自测 1：CTR 从 2% 涨到 7%，能直接断定是点击农场吗？</summary><div class="qa-body"><p>不能。CTR 升高可能来自素材 / 文案的显著改进、版位变化或归因口径变化；也可能是点击农场或点击注入。必须结合停留时长、可见性、点击节奏、CTIT、留存与 LTV 等多层信号，并和同一渠道的历史基线比较。单独用 CTR 做封杀，既会漏掉低 CTR 的曝光造假（例如广告堆叠），也会误伤真正有效的创意。</p></div></details>
+        <details class="qa"><summary>自测 2：服务器校验收到了合法的 HMAC 回调，是不是就可以放心计费？</summary><div class="qa-body"><p>不是。合法签名只说明消息来自持有密钥的一方且未被篡改；它不能证明点击者是人，也不能证明安装是真实的。还要校验：点击是否早于安装、CTIT 是否合理、事件是否重复、是否来自已授权路径、设备 / 行为信号是否异常；并保留原始日志供事后审计与扣量。</p></div></details>
+        <details class="qa"><summary>自测 3：某渠道 IVT 率高，正确的处置顺序是什么？</summary><div class="qa-body"><p>① 定位范围与分桶；② 冻结原始日志与证据；③ 对证据明确的高风险路径先暂停 / 降权并启用 pre-bid 过滤（证据不足的先限额并人工审查）；④ 用独立验证与 MMP / 留存数据交叉确认；⑤ 按合同对账、扣量或退款，把无效特征回流到名单与模型；⑥ 对渠道整改后的小流量复测，并评估对真实增量的影响。不要直接篡改历史报表，也不要在只有单一指标异常时就下结论。</p></div></details>
       </div>
     </section>
 

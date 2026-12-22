@@ -14,7 +14,7 @@
   /* ============================================================
      1. Global: scroll progress / sidebar highlighting / reveal / back to top
      ============================================================ */
-  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15'];
+  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15', 'm16'];
   const readSet = new Set();
   const PROGRESS_KEY = 'ad-tech-101-progress-v1';
   let lastActive = 'm1';
@@ -1159,6 +1159,26 @@
         if (goals) goals.insertAdjacentElement('afterend', det);
       }
     });
+
+    // Full-text index: paragraphs, list items, table cells and callout boxes
+    sections.forEach(sec => {
+      const mod = sec.id;
+      const mnum = sec.querySelector('.mnum') ? sec.querySelector('.mnum').textContent.trim() : mod.toUpperCase();
+      const h2 = sec.querySelector('.module-head h2');
+      const modTitle = h2 ? h2.textContent.trim() : mod;
+      let n = 0;
+      const blocks = sec.querySelectorAll(':scope > .card p, :scope > .card li, :scope > .card td, :scope > .card th, :scope > .card > .callout, :scope > .widget > .widget-body > .pipe-note');
+      blocks.forEach(el => {
+        if (el.tagName !== 'P' && el.querySelector('p, li, td, th')) return;
+        let raw = el.textContent;
+        if (el.querySelector('br')) { const c = el.cloneNode(true); c.querySelectorAll('br').forEach(br => br.replaceWith(' ')); raw = c.textContent; }
+        const text = raw.replace(/\s+/g, ' ').trim();
+        if (text.length < 6) return;
+        if (!el.id) el.id = 'sr-' + mod + '-' + (++n);
+        index.push({ id: el.id, label: text, mnum: mnum, modTitle: modTitle, mod: mod, body: true });
+      });
+    });
+
     const input = id('search-input'), box = id('search-results');
     if (!input || !box) return;
     function close() { box.hidden = true; }
@@ -1168,19 +1188,29 @@
       const terms = query.split(/\s+/).filter(Boolean);
       const scored = [];
       index.forEach((it, gi) => {
-        const hay = (it.label + ' ' + it.modTitle).toLowerCase();
+        const labelLower = it.label.toLowerCase();
+        const hay = labelLower + ' ' + it.modTitle.toLowerCase();
         if (!terms.every(t => hay.indexOf(t) !== -1)) return;
-        let score = 0;
-        if (it.label.toLowerCase().indexOf(query) === 0) score += 3;
-        if (it.label.toLowerCase().indexOf(query) !== -1) score += 2;
+        let score = it.body ? -1 : 0;
+        if (labelLower.indexOf(query) === 0) score += it.body ? 1 : 3;
+        if (labelLower.indexOf(query) !== -1) score += it.body ? 1 : 2;
+        if (it.body) score -= Math.min(1, it.label.length / 600);
         scored.push({ it: it, score: score, gi: gi });
       });
       scored.sort((a, b) => b.score - a.score || a.gi - b.gi);
       if (!scored.length) {
-        box.innerHTML = '<div class="sr-empty">No sections found for "' + esc(q) + '".<br>Try keywords like eCPM, ttclid, attribution, ROAS, consent, or event.</div>';
+        box.innerHTML = '<div class="sr-empty">Nothing found for “' + esc(q) + '”.<br>Try keywords such as eCPM, ttclid, CTIT, GIVT, ROAS, consent, or event.</div>';
         box.hidden = false; return;
       }
-      box.innerHTML = '<div class="sr-head">' + scored.length + ' sections found · Click to jump</div>' + scored.slice(0, 9).map(s => '<button type="button" class="sr-item" data-target="' + s.it.id + '"><small>' + esc(s.it.mnum) + ' · ' + esc(s.it.modTitle) + '</small>' + esc(s.it.label) + '</button>').join('');
+      box.innerHTML = '<div class="sr-head">' + scored.length + ' results · click to jump</div>' + scored.slice(0, 9).map(s => {
+        let text = s.it.label;
+        if (s.it.body && text.length > 112) {
+          const at = Math.max(0, text.toLowerCase().indexOf(terms[0]));
+          const start = Math.max(0, at - 34);
+          text = (start > 0 ? '…' : '') + text.slice(start, start + 106) + (start + 106 < s.it.label.length ? '…' : '');
+        }
+        return '<button type="button" class="sr-item" data-target="' + s.it.id + '"><small>' + esc(s.it.mnum) + ' · ' + esc(s.it.modTitle) + (s.it.body ? ' · text' : '') + '</small>' + esc(text) + '</button>';
+      }).join('');
       box.hidden = false;
     }
     input.addEventListener('input', () => render(input.value));
@@ -1193,6 +1223,8 @@
       close(); input.value = '';
       const t = document.getElementById(target);
       if (t) {
+        const det = t.closest('details');
+        if (det && !det.open) det.open = true;
         if (history.replaceState) history.replaceState(null, '', '#' + target);
         t.scrollIntoView({ behavior: 'smooth', block: 'start' });
       }
@@ -1527,6 +1559,128 @@
     });
     renderIdle();
   })();
+  /* ============================================================
+     Appendix C · Traffic Integrity Desk (IVT Triage Lab)
+     ============================================================ */
+  (function initIvtLab() {
+    const root = id('ivt-lab'); if (!root) return;
+    const DATA = {
+      normal: {
+        desc: 'A residential broadband user who looks like an ordinary mobile click and install.',
+        metrics: [['Source', 'Residential broadband'], ['CTR', '2.0%'], ['Viewability', '68%'], ['Median CTIT', '18 min']],
+        risk: 8, level: 'low',
+        verdict: 'Low risk · Normal traffic',
+        advice: 'Bill normally; routine spot checks are enough. Low risk is not zero risk, so keep monitoring for anomalous batches.',
+        signals: [
+          ['ok', 'Source & IP / ASN', 'Residential broadband ASN; no hits in IP risk databases; geography and time zone match.'],
+          ['ok', 'Device & UA fingerprint', 'UA, device model, and historical behavior are consistent; no large group of devices shares the same fingerprint.'],
+          ['ok', 'Impressions & viewability', 'Viewability 68%; impressions are smoothly distributed over time, in line with the placement baseline.'],
+          ['ok', 'Click behavior', 'CTR 2.0%; average post-click dwell time 42 seconds, with micro-behaviors such as scrolling and add-to-cart.'],
+          ['ok', 'Install & CTIT', 'Median CTIT about 18 minutes; D7 retention 32%; distribution is normal.'],
+          ['ok', 'Attribution chain & authorization', 'Comes through an authorized ads.txt path; postback signature is valid, with no duplicate events.']
+        ]
+      },
+      bot: {
+        desc: 'Bulk requests from cloud hosts: impression and click volumes are high, but there is almost no real user behavior.',
+        metrics: [['Source', 'Cloud IDC / proxy'], ['CTR', '15.0%'], ['Viewability', '2%'], ['Median CTIT', '— (zero installs)']],
+        risk: 94, level: 'high',
+        verdict: 'High risk · General invalid traffic (GIVT)',
+        advice: 'Block the ASN / proxy range at pre-bid and enable general IVT filtering; invalid impressions are not billed.',
+        signals: [
+          ['bad', 'Source & IP / ASN', 'Data-center / cloud-service ASN; the IP is not in a residential or mobile network.'],
+          ['bad', 'Device & UA fingerprint', 'Anomalous UA and device fingerprint: headless traits, outdated OS version, fixed resolution.'],
+          ['bad', 'Impressions & viewability', 'Viewability 2%; impressions arrive in batches within seconds, inconsistent with normal reading patterns.'],
+          ['bad', 'Click behavior', 'CTR 15.0%; post-click dwell time 0.2 seconds, with no scroll or input events.'],
+          ['bad', 'Install & CTIT', 'Zero installs, with no genuine downstream behavior or retention.'],
+          ['warn', 'Attribution chain & authorization', 'Even a valid postback signature only establishes the source; it cannot prove a human was behind the click—keep the two questions separate.']
+        ]
+      },
+      farm: {
+        desc: 'Residential proxies plus a device farm: the clicks and installs “really happen,” but the people clicking are not real users.',
+        metrics: [['Source', 'Residential proxy / device farm'], ['CTR', '8.0%'], ['Viewability', '31%'], ['Median CTIT', '38 s']],
+        risk: 88, level: 'high',
+        verdict: 'High risk · Sophisticated invalid traffic (SIVT)',
+        advice: 'Pause the channel and freeze raw logs; use device-fingerprint, CTIT, and retention evidence to deduct per contract, and escalate to manual review.',
+        signals: [
+          ['warn', 'Source & IP / ASN', 'Residential proxies and heavy reuse of device IDs; IPs are dispersed, but device fingerprints repeat at scale.'],
+          ['bad', 'Device & UA fingerprint', 'Many device fingerprints are unusually similar; matches emulator / automation-framework signatures.'],
+          ['warn', 'Impressions & viewability', 'Viewability 31%, below the roughly 60% baseline for comparable placements.'],
+          ['bad', 'Click behavior', 'CTR 8.0%; average dwell time 1.1 seconds; click cadence is highly regular.'],
+          ['bad', 'Install & CTIT', 'Installs cluster 30–45 seconds after the click; median CTIT is 38 seconds and D7 retention is only 1%.'],
+          ['warn', 'Attribution chain & authorization', 'Signature and authorization chain are valid—fake traffic can also use legitimate SDK callbacks; a signature does not prove a human.']
+        ]
+      },
+      stack: {
+        desc: 'Impression volume looks healthy and CTR looks “normal,” but the vast majority of ads were never actually seen.',
+        metrics: [['Source', 'Unauthorized resale path'], ['CTR', '0.5%'], ['Viewability', '4%'], ['Median CTIT', '— (very few clicks)']],
+        risk: 82, level: 'high',
+        verdict: 'High risk · Impression fraud (SIVT)',
+        advice: 'Take down the suspicious placements and resale paths; require viewability verification and an ads.txt / schain audit, and claim credits for invalid impressions.',
+        signals: [
+          ['warn', 'Source & IP / ASN', 'The supply path is not on the authorized ads.txt list; multiple resale hops make the chain opaque.'],
+          ['warn', 'Device & UA fingerprint', 'The UA looks normal, but the same device reports impressions on multiple placements concurrently within a short period.'],
+          ['bad', 'Impressions & viewability', "9,000 impressions with 4% viewability; most never actually made it into the user's viewport."],
+          ['ok', 'Click behavior', 'CTR 0.5% looks normal—but a low click rate is no guarantee that traffic is “clean.”'],
+          ['bad', 'Install & CTIT', 'Click-to-install 2%; the clicker profile differs sharply from the audience that saw the impressions.'],
+          ['bad', 'Attribution chain & authorization', 'The reseller schain is incomplete, so the authorization link between placement and domain cannot be verified.']
+        ]
+      }
+    };
+    const STATE_LABEL = { ok: 'Normal', warn: 'Suspicious', bad: 'Anomalous', pending: 'Pending' };
+    let cur = 'normal', timers = [], raf = 0;
+    function clearTimers() { timers.forEach(t => clearTimeout(t)); timers = []; if (raf) cancelAnimationFrame(raf); raf = 0; }
+    function renderProfile() {
+      clearTimers();
+      const p = DATA[cur];
+      $$('#ivt-scenarios button').forEach(b => b.classList.toggle('active', b.dataset.ivt === cur));
+      id('ivt-metrics').innerHTML = p.metrics.map(m => '<div class="ivt-m"><span>' + m[0] + '</span><b>' + m[1] + '</b></div>').join('');
+      id('ivt-desc').textContent = p.desc;
+      id('ivt-signals').innerHTML = p.signals.map((s, i) =>
+        '<div class="ivt-sig pending" data-i="' + i + '"><span class="ivt-num">' + (i + 1) + '</span><div class="ivt-sig-body"><b>' + s[1] + '</b><p>' + s[2] + '</p></div><span class="ivt-badge pending">Pending</span></div>'
+      ).join('');
+      id('ivt-out').className = 'ivt-out';
+      const score = id('ivt-score'); score.textContent = '—'; score.className = '';
+      const fill = id('ivt-fill'); fill.style.width = '0%'; fill.className = 'ivt-fill';
+      const vd = id('ivt-verdict'); vd.className = 'ivt-verdict'; vd.textContent = 'Choose a sample and click “Start scan” to inspect the six signal layers one by one.';
+    }
+    function revealVerdict(p) {
+      const fill = id('ivt-fill'), score = id('ivt-score');
+      fill.className = 'ivt-fill ' + p.level;
+      id('ivt-out').className = 'ivt-out ' + p.level;
+      requestAnimationFrame(() => { fill.style.width = p.risk + '%'; });
+      const vd = id('ivt-verdict'); vd.className = 'ivt-verdict ' + p.level;
+      vd.innerHTML = '<div class="ivt-vhead"><span class="ivt-vbadge ' + p.level + '">' + p.verdict + '</span><b>' + p.advice + '</b></div>';
+      score.className = p.level;
+      const to = p.risk, t0 = performance.now(), dur = 650;
+      (function tick(now) {
+        const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+        score.textContent = String(Math.round(to * e));
+        if (k < 1) raf = requestAnimationFrame(tick); else { raf = 0; score.textContent = String(to); }
+      })(performance.now());
+    }
+    function scan() {
+      const p = DATA[cur];
+      clearTimers();
+      const rows = Array.from(root.querySelectorAll('.ivt-sig'));
+      rows.forEach(r => { r.className = 'ivt-sig pending'; const b = r.querySelector('.ivt-badge'); b.className = 'ivt-badge pending'; b.textContent = 'Pending'; });
+      const fill = id('ivt-fill'); fill.style.width = '0%'; fill.className = 'ivt-fill';
+      const score = id('ivt-score'); score.textContent = '—'; score.className = '';
+      const vd = id('ivt-verdict'); vd.className = 'ivt-verdict'; vd.textContent = 'Scanning… checking network, device, impression, click, install, and attribution signals layer by layer.';
+      rows.forEach((r, i) => {
+        timers.push(setTimeout(() => {
+          const s = p.signals[i];
+          r.className = 'ivt-sig on ' + s[0];
+          const b = r.querySelector('.ivt-badge'); b.className = 'ivt-badge ' + s[0]; b.textContent = STATE_LABEL[s[0]];
+        }, 240 + i * 360));
+      });
+      timers.push(setTimeout(() => revealVerdict(p), 240 + rows.length * 360 + 180));
+    }
+    $$('#ivt-scenarios button').forEach(b => b.addEventListener('click', () => { cur = b.dataset.ivt; renderProfile(); }));
+    id('ivt-run').addEventListener('click', scan);
+    id('ivt-reset').addEventListener('click', () => { cur = 'normal'; renderProfile(); });
+    renderProfile();
+  })();
+
   // initial UI state
   updateProgressUI();
 })();
