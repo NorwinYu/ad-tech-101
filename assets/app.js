@@ -16,6 +16,33 @@
      ============================================================ */
   const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13'];
   const readSet = new Set();
+  const PROGRESS_KEY = 'ad-tech-101-progress-v1';
+  let lastActive = 'm1';
+  let resumeTarget = null;
+  let lastSavedSig = '';
+
+  function loadProgress() {
+    try { return JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}') || {}; } catch (e) { return {}; }
+  }
+  (function restoreProgress() {
+    const d = loadProgress();
+    (Array.isArray(d.read) ? d.read : []).forEach(m => { if (moduleIds.indexOf(m) !== -1) readSet.add(m); });
+    if (typeof d.last === 'string' && moduleIds.indexOf(d.last) !== -1) {
+      lastActive = d.last; resumeTarget = d.last;
+    }
+  })();
+  function saveProgress() {
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify({ read: Array.from(readSet), last: lastActive })); } catch (e) {}
+  }
+  function renderResumeLink() {
+    const link = id('resume-link'); if (!link) return;
+    if (!resumeTarget) { link.style.display = 'none'; return; }
+    const a = $('#sidenav .side-link[data-mod="' + resumeTarget + '"]');
+    const label = a ? a.textContent.replace(/^\s*\d+\s*/, '').trim() : '';
+    link.href = '#' + resumeTarget;
+    link.textContent = '→ 继续上次：' + label;
+    link.style.display = 'inline';
+  }
 
   function updateProgressUI() {
     const n = readSet.size;
@@ -25,6 +52,7 @@
       const m = a.dataset.mod;
       a.classList.toggle('read', readSet.has(m));
     });
+    renderResumeLink();
   }
 
   function onScroll() {
@@ -37,9 +65,12 @@
       if (r.top <= 150) active = m;
       if (r.top < vh * 0.55 && r.bottom > 0) readSet.add(m);
     }
+    if (window.scrollY > 150) lastActive = active;
     $$('.side-link').forEach(a => a.classList.toggle('active', a.dataset.mod === active));
     updateProgressUI();
     id('toTop').classList.toggle('show', window.scrollY > 800);
+    const sig = readSet.size + '|' + lastActive;
+    if (sig !== lastSavedSig) { lastSavedSig = sig; saveProgress(); }
   }
   let ticking = false;
   window.addEventListener('scroll', () => {
@@ -986,6 +1017,179 @@
       });
     });
     update();
+  })();
+
+  /* ============================================================
+     M08 增量实验室（Incrementality Lab）
+     ============================================================ */
+  (function initLiftLab() {
+    const root = id('lift-lab'); if (!root) return;
+    const el = (x) => id(x);
+    let raf = 0;
+    function read() {
+      const pc = +el('lift-cvr-c').value, pt = +el('lift-cvr-t').value;
+      const n = Math.round(+el('lift-n').value * 1000);
+      const aov = +el('lift-aov').value, spend = +el('lift-spend').value;
+      return { pc, pt, n, aov, spend };
+    }
+    function calc() {
+      const { pc, pt, n, aov, spend } = read();
+      const convC = Math.round(n * pc / 100), convT = Math.round(n * pt / 100);
+      const inc = convT - convC;
+      const naiveRev = convT * aov, incrRev = inc * aov;
+      const roas = naiveRev / spend, iroas = incrRev / spend;
+      const p1 = convT / n, p2 = convC / n;
+      const se = Math.sqrt(p1 * (1 - p1) / n + p2 * (1 - p2) / n);
+      const z = se > 0 ? (p1 - p2) / se : 0;
+      return { pc, pt, n, aov, spend, convC, convT, inc, naiveRev, incrRev, roas, iroas, z };
+    }
+    const money = (x) => '¥' + Math.round(x).toLocaleString('en-US');
+    function renderValues(v, override) {
+      const o = override || v;
+      el('lift-conv-c').textContent = Math.round(o.convC).toLocaleString('en-US');
+      el('lift-conv-t').textContent = Math.round(o.convT).toLocaleString('en-US');
+      el('lr-naive-conv').textContent = Math.round(o.convT).toLocaleString('en-US') + ' 单';
+      const incShown = Math.abs(Math.round(o.inc !== undefined ? o.inc : v.inc));
+      el('lr-incr-conv').textContent = (v.inc >= 0 ? '' : '−') + incShown.toLocaleString('en-US') + ' 单';
+      el('lr-naive-rev').textContent = money(o.naiveRev);
+      el('lr-incr-rev').textContent = (v.incrRev < 0 ? '−' : '') + money(Math.abs(o.incrRev));
+      el('lr-roas').textContent = o.roas.toFixed(2);
+      el('lr-iroas').textContent = (v.iroas < 0 ? '−' : '') + Math.abs(o.iroas).toFixed(2);
+    }
+    function render(animate) {
+      const v = calc();
+      el('lift-cvr-c-out').textContent = v.pc.toFixed(1) + '%';
+      el('lift-cvr-t-out').textContent = v.pt.toFixed(1) + '%';
+      el('lift-n-out').textContent = v.n.toLocaleString('en-US') + ' 人';
+      el('lift-aov-out').textContent = '¥' + v.aov;
+      el('lift-spend-out').textContent = '¥' + v.spend.toLocaleString('en-US');
+      el('lg-people-c').textContent = v.n.toLocaleString('en-US');
+      el('lg-people-t').textContent = v.n.toLocaleString('en-US');
+      el('lg-rate-c').textContent = '转化率 ' + v.pc.toFixed(1) + '%';
+      el('lg-rate-t').textContent = '转化率 ' + v.pt.toFixed(1) + '%';
+      const scale = (p) => Math.max(0, Math.min(100, p / 10 * 100));
+      const neg = v.pt < v.pc;
+      const basePart = neg ? v.pt : v.pc;
+      const incPart = neg ? 0 : (v.pt - v.pc);
+      const tg = el('lift-g-treat');
+      tg.classList.toggle('negative', neg);
+      el('lift-bar-c').style.width = scale(v.pc) + '%';
+      el('lift-bar-tbase').style.width = scale(basePart) + '%';
+      el('lift-bar-inc').style.width = scale(incPart) + '%';
+      el('lg-note-t').textContent = neg ? '实验组转化率反而更低：广告增量是负的' : (incPart === 0 ? '两组一样：没有增量（只是对照组的自然转化）' : '转化 = 对照组基线（蓝）+ 广告增量（绿）');
+      const pill = el('lift-inc-pill');
+      pill.className = v.inc > 0 ? '' : (v.inc < 0 ? 'negative' : 'zero');
+      pill.textContent = v.inc > 0 ? '广告增量 +' + v.inc.toLocaleString('en-US') + ' 单' : (v.inc < 0 ? '负增量 ' + v.inc.toLocaleString('en-US') + ' 单' : '增量 0 单');
+      const vd = el('lift-verdict');
+      const sig = Math.abs(v.z) >= 1.96;
+      const zb = sig ? '<span class="zbadge ok">差异显著 · z≈' + Math.abs(v.z).toFixed(2) + '</span>' : '<span class="zbadge bad">样本不足 · z≈' + Math.abs(v.z).toFixed(2) + '</span>';
+      vd.className = 'lift-verdict' + (v.inc < 0 ? ' neg' : '');
+      if (!sig) {
+        vd.innerHTML = zb + '两组转化差异在统计上<b>不显著</b>（|z| &lt; 1.96，约 95% 置信）：现在的差别可能只是随机波动。样本量不够时，别急着下“广告有效 / 无效”的结论——增加每组人数再看。';
+      } else if (v.inc > 0) {
+        vd.innerHTML = zb + '平台口径会把实验组全部 <b>' + v.convT.toLocaleString('en-US') + ' 单</b>算作广告功劳（ROAS <b>' + v.roas.toFixed(2) + '</b>）；但对照组说明，不打广告也有 <b>' + v.convC.toLocaleString('en-US') + ' 单</b>。广告真正多带来 <b class="hl">' + v.inc.toLocaleString('en-US') + ' 单</b>，真实增量回报 iROAS 只有 <b class="hl">' + v.iroas.toFixed(2) + '</b>。归因 ROAS 把自然转化也算进来了。';
+      } else if (v.inc < 0) {
+        vd.innerHTML = zb + '实验组转化反而比对照组少 <b>' + Math.abs(v.inc).toLocaleString('en-US') + ' 单</b>：广告没有带来增量，增量为负（iROAS ' + v.iroas.toFixed(2) + '）。只凭平台的归因 ROAS 完全看不出这一点。';
+      } else {
+        vd.innerHTML = zb + '两组转化完全一样：广告没有带来增量，iROAS = 0。即便平台的归因 ROAS 看起来不错，那也只是把本来就会发生的转化算给了广告。';
+      }
+      if (raf) { cancelAnimationFrame(raf); raf = 0; }
+      if (!animate) { renderValues(v); return; }
+      renderValues(v, { convC: 0, convT: 0, naiveRev: 0, incrRev: 0, roas: 0, iroas: 0, inc: 0 });
+      el('lift-bar-c').style.width = '0%';
+      el('lift-bar-tbase').style.width = '0%'; el('lift-bar-inc').style.width = '0%';
+      void root.offsetWidth;
+      requestAnimationFrame(() => {
+        el('lift-bar-c').style.width = scale(v.pc) + '%';
+        el('lift-bar-tbase').style.width = scale(basePart) + '%';
+        el('lift-bar-inc').style.width = scale(incPart) + '%';
+        const t0 = performance.now(), dur = 800;
+        (function tick(now) {
+          const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+          renderValues(v, { convC: v.convC * e, convT: v.convT * e, naiveRev: v.naiveRev * e, incrRev: v.incrRev * e, roas: v.roas * e, iroas: v.iroas * e, inc: v.inc * e });
+          if (k < 1) raf = requestAnimationFrame(tick); else { raf = 0; renderValues(v); }
+        })(performance.now());
+      });
+      const res = el('lift-results'); res.classList.remove('flash'); void res.offsetWidth; res.classList.add('flash');
+    }
+    ['lift-cvr-c', 'lift-cvr-t', 'lift-n', 'lift-aov', 'lift-spend'].forEach(x => el(x).addEventListener('input', () => render(false)));
+    el('lift-run').addEventListener('click', () => render(true));
+    el('lift-reset').addEventListener('click', () => {
+      const defaults = { 'lift-cvr-c': '4', 'lift-cvr-t': '5', 'lift-n': '10', 'lift-aov': '80', 'lift-spend': '10000' };
+      Object.keys(defaults).forEach(k => { el(k).value = defaults[k]; });
+      render(true);
+    });
+    render(false);
+  })();
+
+  /* ============================================================
+     1b. 自动章节目录 + 侧栏知识点搜索
+     ============================================================ */
+  (function initTocAndSearch() {
+    const esc = (x) => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const sections = $$('section.module');
+    const index = [];
+    sections.forEach(sec => {
+      const mod = sec.id;
+      const mnum = sec.querySelector('.mnum') ? sec.querySelector('.mnum').textContent.trim() : mod.toUpperCase();
+      const h2 = sec.querySelector('.module-head h2');
+      const modTitle = h2 ? h2.textContent.trim() : mod;
+      const nodes = Array.from(new Set(Array.from(sec.querySelectorAll(':scope > .card > h3, :scope > .card.deep > h4, :scope > .widget > .widget-head > h3'))));
+      const items = [];
+      nodes.forEach((h, i) => {
+        if (!h.id) h.id = 'toc-' + mod + '-' + (i + 1);
+        const label = h.textContent.replace(/^📖\s*/, '').replace(/\s+/g, ' ').trim();
+        if (!label) return;
+        items.push({ id: h.id, label, tag: h.tagName });
+        index.push({ id: h.id, label, mnum, modTitle, mod });
+      });
+      if (items.length >= 2) {
+        const det = document.createElement('details');
+        det.className = 'chapter-toc';
+        det.innerHTML = '<summary>本章目录 <span>' + items.length + ' 节 · 点开快速跳转</span></summary><ol>' + items.map(it => '<li class="' + (it.tag === 'H4' ? 'sub' : '') + '"><a href="#' + it.id + '">' + esc(it.label) + '</a></li>').join('') + '</ol>';
+        const goals = sec.querySelector('.goals');
+        if (goals) goals.insertAdjacentElement('afterend', det);
+      }
+    });
+    const input = id('search-input'), box = id('search-results');
+    if (!input || !box) return;
+    function close() { box.hidden = true; }
+    function render(q) {
+      const query = q.trim().toLowerCase();
+      if (query.length < 2) { close(); return; }
+      const terms = query.split(/\s+/).filter(Boolean);
+      const scored = [];
+      index.forEach((it, gi) => {
+        const hay = (it.label + ' ' + it.modTitle).toLowerCase();
+        if (!terms.every(t => hay.indexOf(t) !== -1)) return;
+        let score = 0;
+        if (it.label.toLowerCase().indexOf(query) === 0) score += 3;
+        if (it.label.toLowerCase().indexOf(query) !== -1) score += 2;
+        scored.push({ it: it, score: score, gi: gi });
+      });
+      scored.sort((a, b) => b.score - a.score || a.gi - b.gi);
+      if (!scored.length) {
+        box.innerHTML = '<div class="sr-empty">没有找到“' + esc(q) + '”相关的章节。<br>试试 eCPM、ttclid、归因、ROAS、consent、事件 等关键词。</div>';
+        box.hidden = false; return;
+      }
+      box.innerHTML = '<div class="sr-head">找到 ' + scored.length + ' 个章节 · 点击跳转</div>' + scored.slice(0, 9).map(s => '<button type="button" class="sr-item" data-target="' + s.it.id + '"><small>' + esc(s.it.mnum) + ' · ' + esc(s.it.modTitle) + '</small>' + esc(s.it.label) + '</button>').join('');
+      box.hidden = false;
+    }
+    input.addEventListener('input', () => render(input.value));
+    input.addEventListener('focus', () => { if (input.value.trim().length >= 2) render(input.value); });
+    input.addEventListener('keydown', (e) => { if (e.key === 'Escape') { input.value = ''; close(); input.blur(); } });
+    box.addEventListener('mousedown', (e) => {
+      const b = e.target.closest('.sr-item'); if (!b) return;
+      e.preventDefault();
+      const target = b.dataset.target;
+      close(); input.value = '';
+      const t = document.getElementById(target);
+      if (t) {
+        if (history.replaceState) history.replaceState(null, '', '#' + target);
+        t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+    document.addEventListener('click', (e) => { if (!e.target.closest('.side-search')) close(); });
   })();
 
   // initial UI state

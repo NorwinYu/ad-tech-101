@@ -24,6 +24,7 @@
 <div class="shell">
   <aside class="sidebar" aria-label="模块导航">
     <p class="side-title">13 个模块</p>
+    <div class="side-search"><input id="search-input" type="search" placeholder="搜索：eCPM、ttclid、归因…" autocomplete="off" aria-label="搜索知识点"><div id="search-results" class="search-results" hidden></div></div>
     <nav class="side-nav" id="sidenav">
       <a class="side-link" href="#m1" data-mod="m1"><span class="n">01</span>广告生态地图<span class="dot"></span></a>
       <a class="side-link" href="#m2" data-mod="m2"><span class="n">02</span>一次投放的全流程<span class="dot"></span></a>
@@ -39,7 +40,7 @@
       <a class="side-link" href="#m12" data-mod="m12"><span class="n">12</span>TikTok 产品与术语<span class="dot"></span></a>
       <a class="side-link" href="#m13" data-mod="m13"><span class="n">13</span>结业测验<span class="dot"></span></a>
     </nav>
-    <p class="side-foot">广告技术是“业务 × 数据 × 工程”的交汇处。<br>这页教程不依赖任何外部库，所有交互都可以本地运行。</p>
+    <p class="side-foot">广告技术是“业务 × 数据 × 工程”的交汇处。<br>这页教程不依赖任何外部库，所有交互都可以本地运行。<br><a href="#" id="resume-link" style="display:none;font-weight:700;color:var(--indigo)"></a></p>
   </aside>
 
   <main>
@@ -935,6 +936,63 @@
         <div class="mini"><span class="tag">MMM · 营销组合模型</span><h4>看不到个人时的算总账</h4><p>用统计模型把各渠道花费与总销量拟合，不看单个用户。隐私限制下越来越重要；结论是“概率性”的，不是精确归因。</p></div>
         <div class="mini"><span class="tag">平台归因 ≠ 你的归因</span><h4>为什么总和后台对不上</h4><p>每个平台都倾向把转化算给自己（over-attribution）；你的 GA/后台/MMP 又有各自口径。对账前先对齐归因窗口、时区、去重、退款规则。</p></div>
       </div>
+      <div class="widget lift reveal" id="lift-lab">
+        <div class="widget-head"><span class="wi">🧪</span><h3>互动动画：增量实验室——平台说 ROAS 4.0，真的吗？</h3><span class="hint">随机对照实验 · 调节参数后点“运行实验”</span></div>
+        <div class="widget-body">
+          <p class="hint" style="margin:0 0 12px">把同一批用户<strong>随机</strong>分成两组：<strong>实验组</strong>看到广告，<strong>对照组</strong>看不到广告。除了广告之外，两组条件完全一样。两组转化率之差，才是广告带来的<strong>增量</strong>。</p>
+          <div class="lift-grid">
+            <div class="lift-controls">
+              <div class="slider-row"><span>对照组转化率</span><input type="range" id="lift-cvr-c" min="0.5" max="8" step="0.1" value="4.0" aria-label="对照组转化率"><output id="lift-cvr-c-out">4.0%</output></div>
+              <div class="slider-row"><span>实验组转化率</span><input type="range" id="lift-cvr-t" min="0.5" max="10" step="0.1" value="5.0" aria-label="实验组转化率"><output id="lift-cvr-t-out">5.0%</output></div>
+              <div class="slider-row"><span>每组人数</span><input type="range" id="lift-n" min="1" max="10" step="0.5" value="10" aria-label="每组人数（千人）"><output id="lift-n-out">10,000 人</output></div>
+              <div class="slider-row"><span>客单价 AOV</span><input type="range" id="lift-aov" min="20" max="200" step="5" value="80" aria-label="客单价"><output id="lift-aov-out">¥80</output></div>
+              <div class="slider-row"><span>广告花费</span><input type="range" id="lift-spend" min="2000" max="40000" step="500" value="10000" aria-label="广告花费"><output id="lift-spend-out">¥10,000</output></div>
+              <div class="lift-btns">
+                <button class="btn primary small" id="lift-run" type="button">▶ 运行实验</button>
+                <button class="btn small" id="lift-reset" type="button">↺ 重置</button>
+              </div>
+              <p class="hint" style="margin:8px 0 0;font-size:11px">每组人数 1,000–10,000；转化率与花费可以随意调。试试：把实验组转化率调到和对照组一样，看看平台归因的 ROAS 是否还能“赚钱”。</p>
+            </div>
+            <div class="lift-stage">
+              <div class="lift-groups">
+                <div class="lift-group control" id="lift-g-control">
+                  <div class="lg-tag">对照组 · 没有看到广告</div>
+                  <div class="lg-people">👥 <b id="lg-people-c">10,000</b> 人 · 随机分配</div>
+                  <div class="lg-big"><b id="lift-conv-c">0</b><small>单转化</small></div>
+                  <div class="lg-rate" id="lg-rate-c">转化率 4.0%</div>
+                  <div class="lg-bar"><i class="base" id="lift-bar-c"></i></div>
+                  <div class="lg-note">基准线：即使不打广告也会发生的转化</div>
+                </div>
+                <div class="lift-group treatment" id="lift-g-treat">
+                  <div class="lg-tag">实验组 · 看到了广告</div>
+                  <div class="lg-people">👥 <b id="lg-people-t">10,000</b> 人 · 随机分配</div>
+                  <div class="lg-big"><b id="lift-conv-t">0</b><small>单转化</small></div>
+                  <div class="lg-rate" id="lg-rate-t">转化率 5.0%</div>
+                  <div class="lg-bar"><i class="base" id="lift-bar-tbase"></i><i class="inc" id="lift-bar-inc"></i></div>
+                  <div class="lg-note" id="lg-note-t">转化 = 对照组基线（蓝）+ 广告增量（绿）</div>
+                </div>
+              </div>
+              <div class="lift-arrowline"><span id="lift-inc-pill">增量 +0 单</span></div>
+            </div>
+          </div>
+          <div class="lift-results" id="lift-results">
+            <div class="lr-card naive">
+              <div class="lr-k">平台归因口径（naive）</div>
+              <div class="lr-row"><span>把实验组全部转化都算作广告功劳</span><b id="lr-naive-conv">—</b></div>
+              <div class="lr-row"><span>归因收入</span><b id="lr-naive-rev">—</b></div>
+              <div class="lr-big">ROAS <b id="lr-roas">—</b></div>
+            </div>
+            <div class="lr-card incr">
+              <div class="lr-k">增量口径（随机对照实验）</div>
+              <div class="lr-row"><span>只看“投广告才多出来”的转化</span><b id="lr-incr-conv">—</b></div>
+              <div class="lr-row"><span>增量收入</span><b id="lr-incr-rev">—</b></div>
+              <div class="lr-big">iROAS <b id="lr-iroas">—</b></div>
+            </div>
+            <div class="lift-verdict" id="lift-verdict">点“运行实验”，看同一份结果被两种口径算出的差别。</div>
+          </div>
+        </div>
+      </div>
+
       <div class="card deep reveal">
         <h3>📖 精讲 08 · 归因的本质：在看不到“平行世界”时做近似</h3>
         <p class="lead-p">广告有没有效，严格的答案是<strong>对照实验</strong>：类似的一组人看广告、一组不看广告，比较差异。但现实中我们很少能对每个人做实验，于是有了归因模型这条“退路”。理解这一点，你就不会把平台的归因收入当成绝对真理。</p>
