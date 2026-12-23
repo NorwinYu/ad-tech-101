@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>广告技术 101 · 互动教程 | 从投放、竞价到归因与埋点</title>
-<meta name="description" content="写给初学者和工程师的广告业务互动教程：13 个模块 + 5 个附录（实验设计统计、程序化 OpenRTB、反作弊与无效流量、术语表与公式速查、广告形态图鉴）、可动手的竞价/指标/归因/埋点实验，以及完整的广告系统投放动画，从 0 看懂一次广告投放。">
+<meta name="description" content="写给初学者和工程师的广告业务互动教程：13 个模块（内置实验设计与统计、程序化 OpenRTB、反作弊与无效流量、广告形态图鉴专题）+ 1 个术语与公式速查附录、可动手的竞价/指标/归因/埋点实验，以及完整的广告系统投放动画，从 0 看懂一次广告投放。">
 <meta name="theme-color" content="#141a3a">
 <link rel="alternate" hreflang="en" href="en/index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' font-weight='800' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
   <div class="top-progress">
     <span class="tptext">学习进度</span>
     <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="readbar"></div></div>
-    <span id="progtext">0 / 18</span>
+    <span id="progtext">0 / 14</span>
   </div>
   <a class="lang-switch" href="en/index.html" hreflang="en" lang="en" title="Switch to English">EN</a>
   <a class="top-cta" href="#m13">结业测验</a>
@@ -25,7 +25,7 @@
 
 <div class="shell">
   <aside class="sidebar" aria-label="模块导航">
-    <p class="side-title">13 个模块 + 5 附录</p>
+    <p class="side-title">13 个模块 + 1 附录</p>
     <div class="side-search"><input id="search-input" type="search" placeholder="搜索：eCPM、ttclid、归因…" autocomplete="off" aria-label="搜索知识点"><div id="search-results" class="search-results" hidden></div></div>
     <button type="button" class="print-trigger" title="打印或导出 PDF（会自动展开所有折叠内容）"><span aria-hidden="true">🖨️</span>打印 / 导出 PDF</button>
     <nav class="side-nav" id="sidenav">
@@ -40,13 +40,9 @@
       <a class="side-link" href="#m9" data-mod="m9"><span class="n">09</span>埋点与数据链路<span class="dot"></span></a>
       <a class="side-link" href="#m10" data-mod="m10"><span class="n">10</span>隐私与同意<span class="dot"></span></a>
       <a class="side-link" href="#m11" data-mod="m11"><span class="n">11</span>排障实验室<span class="dot"></span></a>
-      <a class="side-link" href="#m12" data-mod="m12"><span class="n">12</span>TikTok 产品与术语<span class="dot"></span></a>
+      <a class="side-link" href="#m12" data-mod="m12"><span class="n">12</span>TikTok 产品与形态图鉴<span class="dot"></span></a>
       <a class="side-link" href="#m13" data-mod="m13"><span class="n">13</span>结业测验<span class="dot"></span></a>
-      <a class="side-link" href="#m14" data-mod="m14"><span class="n">A1</span>附录 · 实验设计与统计<span class="dot"></span></a>
-      <a class="side-link" href="#m15" data-mod="m15"><span class="n">A2</span>附录 · 程序化与 OpenRTB<span class="dot"></span></a>
-      <a class="side-link" href="#m16" data-mod="m16"><span class="n">A3</span>附录 · 反作弊与无效流量<span class="dot"></span></a>
-      <a class="side-link" href="#m17" data-mod="m17"><span class="n">A4</span>附录 · 术语表与公式速查<span class="dot"></span></a>
-      <a class="side-link" href="#m18" data-mod="m18"><span class="n">A5</span>附录 · 广告形态图鉴<span class="dot"></span></a>
+      <a class="side-link" href="#m14" data-mod="m14"><span class="n">A</span>附录 · 术语表与公式速查<span class="dot"></span></a>
     </nav>
     <p class="side-foot">广告技术是“业务 × 数据 × 工程”的交汇处。<br>这页教程不依赖任何外部库，所有交互都可以本地运行。<br><a href="#" id="resume-link" style="display:none;font-weight:700;color:var(--indigo)"></a></p>
   </aside>
@@ -58,9 +54,9 @@
         <div>
           <span class="eyebrow"><i></i>Ad Tech 101 · 互动教程</span>
           <h1>从“投一条广告”到<br><em>算清每一笔账</em></h1>
-          <p class="lead">写给初学者和后端工程师的广告业务系统课：不讲玄学，用 13 个模块、5 个深度附录、可动手的小实验和一段完整的广告系统动画，把一次广告投放从创建、审核、竞价、展示到归因、计费与排障——每个流程都走通讲透。</p>
+          <p class="lead">写给初学者和后端工程师的广告业务系统课：不讲玄学，用 13 个模块（内嵌实验设计、OpenRTB、反作弊与广告形态图鉴专题）、可动手的小实验和一段完整的广告系统动画，把一次广告投放从创建、审核、竞价、展示到归因、计费与排障——每个流程都走通讲透。</p>
           <div class="hero-meta">
-            <span>🧩 13 个模块 + 5 附录</span><span>⏱️ 约 4–5 小时</span><span>🎬 广告系统全流程动画</span><span>🎛️ 12+ 互动实验室</span><span>🎞️ 20 种广告位动态图鉴</span><span>📝 20 题结业测验</span><span>📦 零依赖 · 可离线</span>
+            <span>🧩 13 个模块 + 1 附录（术语速查）</span><span>⏱️ 约 4–5 小时</span><span>🎬 广告系统全流程动画</span><span>🎛️ 12+ 互动实验室</span><span>🎞️ 20 种广告位动态图鉴</span><span>📝 20 题结业测验</span><span>📦 零依赖 · 可离线</span>
           </div>
           <div class="hero-cta">
             <a class="btn-primary-hero" href="#m1">开始学习 ↓</a>
@@ -621,10 +617,10 @@
         <span class="mnum">M05</span>
         <div>
           <h2>计费与竞价：广告系统怎么决定“这次曝光给谁”</h2>
-          <p class="sub">记住一个数：eCPM。它把所有出价方式拉到同一张桌子上比较。</p>
+          <p class="sub">从 eCPM、计费与预算节奏，到开放互联网的 OpenRTB 与供给链验证：把一次竞价从站内算到站外。</p>
         </div>
       </div>
-      <div class="goals"><span>分清 CPM / CPC / CPA / oCPM</span><span>会用 eCPM 公式</span><span>动手调参数看谁赢</span></div>
+      <div class="goals"><span>分清 CPM / CPC / CPA / oCPM 并用会 eCPM 公式</span><span>理解预算节奏、扣费流程与一价 / 二价拍卖</span><span>读懂 OpenRTB 请求 / 响应、延迟预算与交易方式</span><span>动手调出价、pCTR / pCVR 与 pacing，观察 eCPM、赢家与成交价</span></div>
 
       <div class="card reveal">
         <div class="grid-2">
@@ -702,7 +698,7 @@
         <div class="callout tip"><b class="t">推论：为什么好素材能让你更便宜地买量？</b>素材 / 受众提升了 pCTR，eCPM 上升 → 同样的点击出价下你更容易赢；或者赢同样的曝光，你可以把出价调低。在第二价格 / GSP 类拍卖中，实际点击成本约为 <code>下一名 eCPM ÷ (1000 × pCTR)</code>——竞争门槛不变时，pCTR 越高，实际点击成本越低。</div>
 
         <h4>5.2 拍卖机制：一价、二价与“广义”拍卖</h4>
-        <p>最简单的拍卖：谁出价高谁赢，付自己的出价（<strong>第一价格</strong>）。另一种是<strong>第二价格</strong>：赢家只付第二高出价再加一个最小增量。开放程序化市场在 2017–2019 年间大规模转向第一价格（Google AdX 于 2019 年切换），DSP 因此普遍使用 bid shading（见附录 B）。站内平台则多用<strong>按质量加权的拍卖</strong>：搜索广告长期使用广义第二价格（GSP）的变体；Meta 的“总价值”拍卖把出价 × 预估行动率与广告质量合在一起排序。共同点是：平台比较的不是裸出价，计费仍按曝光、点击或转化。对广告主来说，不需要背每家的机制，实战要点是：</p>
+        <p>最简单的拍卖：谁出价高谁赢，付自己的出价（<strong>第一价格</strong>）。另一种是<strong>第二价格</strong>：赢家只付第二高出价再加一个最小增量。开放程序化市场在 2017–2019 年间大规模转向第一价格（Google AdX 于 2019 年切换），DSP 因此普遍使用 bid shading（详见本模块后面的 OpenRTB 专题）。站内平台则多用<strong>按质量加权的拍卖</strong>：搜索广告长期使用广义第二价格（GSP）的变体；Meta 的“总价值”拍卖把出价 × 预估行动率与广告质量合在一起排序。共同点是：平台比较的不是裸出价，计费仍按曝光、点击或转化。对广告主来说，不需要背每家的机制，实战要点是：</p>
         <ul class="clean">
           <li>出价是<strong>可调的旋钮</strong>，但不是越低越好：太低拿不到量、学习慢；</li>
           <li>素材 / 落地页影响 pCTR / pCVR，和出价同样重要；</li>
@@ -768,6 +764,232 @@
           </div>
           <div class="pac-verdict" id="pac-verdict" aria-live="polite">—</div>
         </div>
+      </div>
+
+      <div class="card reveal" id="part-rtb">
+        <span class="tag">专题延伸</span>
+        <h3>程序化广告与 OpenRTB：毫秒之间的买卖</h3>
+        <p class="lead-p">从一次 BidRequest 到成交与计费：协议对象、竞价机制、延迟预算、交易方式与供给链验证。</p>
+        <div class="goals" style="margin:10px 0 0"><span>画出 RTB 的 6 步时序</span><span>读懂 BidRequest / BidResponse 的关键字段</span><span>区分第一 / 第二价格、底价与交易方式</span><span>理解延迟、同意信号与 ads.txt / schain 的作用</span></div>
+      </div>
+
+<div class="card reveal">
+        <p class="lead-p">模块 03 的“150 毫秒”发生在像 TikTok 这样的<strong>封闭平台内部</strong>：需求方、库存与数据在同一套系统里。开放互联网则不同——同一篇新闻网页的广告位，可能同时由多家广告网络、DSP 和交易平台竞争。让这些互不相识的系统用同一种语言在毫秒内完成买卖的，就是 <strong>OpenRTB</strong>（IAB Tech Lab 维护的开放实时竞价规范，目前广泛使用的是 2.x 系列，具体字段以官方最新版本为准）。</p>
+        <div class="callout info"><b class="t">先记住一个边界</b>OpenRTB 管的是<strong>每一次广告曝光机会的实时买卖</strong>（delivery-side），不是广告主平时用来建计划、改预算、拉报表的 <strong>Management API</strong>（如各平台的 Ads API）。前者像交易所的撮合协议，后者像券商的下单后台；两者常被统称为“广告 API”，但解决的问题完全不同。</div>
+        <h3>1. 先看全景：程序化生态里的角色</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>角色</th><th>代表买方还是卖方</th><th>在 RTB 里做什么</th></tr></thead>
+            <tbody>
+              <tr><td><strong>媒体 / 开发者</strong>（Publisher / App）</td><td>卖方</td><td>在网页或 App 中留出广告位；通过 Ad Server / SSP 接入程序化需求；希望库存变现效率高、体验不被破坏</td></tr>
+              <tr><td><strong>SSP / Ad Exchange</strong></td><td>卖方技术平台</td><td>把广告位变成 BidRequest 广播出去，收集 BidResponse，做校验、选胜与结算；有的 SSP 自身就是交易所</td></tr>
+              <tr><td><strong>DSP</strong></td><td>买方技术平台</td><td>代表广告主在毫秒内决定“是否出价、出多少、投什么素材”；连接 DMP / 数据、预算、频控与预估模型</td></tr>
+              <tr><td><strong>广告主 / 代理 / 交易台</strong></td><td>买方</td><td>设定目标、预算、受众、品牌安全与 KPI；在 DSP 上配置策略并复盘</td></tr>
+              <tr><td><strong>数据与身份</strong>（DMP、CDP、身份图谱、Clean Room）</td><td>两侧均可能</td><td>为定向与频控提供人群与信号；在同意与隐私约束下决定哪些数据可以进入竞价</td></tr>
+              <tr><td><strong>验证 / 品牌安全 / 测量方</strong></td><td>第三方</td><td>测量可见性（viewability）与无效流量（IVT）；提供品牌安全与语境分类；做独立归因与验证</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>一次 RTB 的 6 步时序</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>步</th><th>发生什么</th><th>关键点</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td>用户打开页面 / App，广告位请求填充；页面或 Ad Server 把请求交给 SSP / Exchange</td><td>页面 URL、版位、尺寸、用户与设备信息被整理成库存信号</td></tr>
+              <tr><td>2</td><td>Exchange 组装 <strong>BidRequest</strong>，在 t = 0 时刻<strong>同时</strong>发给多家 DSP</td><td>携带 <code>imp</code>、<code>site</code>/<code>app</code>、<code>device</code>、<code>user</code>、<code>tmax</code>、<code>cur</code>、<code>regs</code> 等</td></tr>
+              <tr><td>3</td><td>各 DSP 在 <strong>tmax</strong> 内<strong>并行</strong>决策：是否出价、出多少、给什么素材</td><td>超时 = 没有出价（no-bid）；不投本身也是一种决策</td></tr>
+              <tr><td>4</td><td>Exchange 收齐响应后校验并选胜：底价、格式 / 尺寸、类目屏蔽、<code>dealid</code> 等，按拍卖规则确定成交价</td><td>晚于 tmax 到达的响应不参与本次竞价</td></tr>
+              <tr><td>5</td><td>返回素材并渲染；对赢家发 Win 通知（<code>nurl</code>），对未中标者可发 Loss 通知（<code>lurl</code>）</td><td>Win / Loss 通知是 DSP 校准出价与赢率的重要反馈</td></tr>
+              <tr><td>6</td><td>广告曝光、点击、转化；计费信标（如 <code>burl</code>）与第三方测量触发；预算扣减，数据回流入模型</td><td>曝光是否计费、何时计费，取决于交易规则与合同</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn"><b class="t">单位陷阱</b>OpenRTB 里的 <code>price</code> 与 <code>bidfloor</code> 都是 <strong>CPM（千次曝光价格）</strong>，币种由 <code>cur</code> 指示（缺省通常为 USD）。<code>price = 2.20</code> 表示每千次曝光 2.20，单次曝光约 0.0022，而不是每次曝光付 2.20。对账前先统一币种与 CPM / 总价口径。</div>
+      </div>
+
+      <div class="card reveal">
+        <h3>2. 读懂一次请求与响应：OpenRTB 关键对象</h3>
+        <p class="lead-p">不需要背下所有字段。作为后端工程师，先抓住三件事：<strong>这次要卖的是什么广告位</strong>、<strong>在什么约束内买</strong>、<strong>成交后怎么回传素材与信标</strong>。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>对象 / 字段</th><th>出现在</th><th>作用与注意事项</th></tr></thead>
+            <tbody>
+              <tr><td><code>id</code></td><td>请求、响应</td><td>请求唯一标识；BidResponse 的 <code>id</code> 必须与请求一致，用于匹配与排查</td></tr>
+              <tr><td><code>imp[]</code></td><td>BidRequest</td><td>本次请求包含的广告位。</td></tr>
+              <tr><td><code>imp.id</code>、<code>bid.impid</code></td><td>请求、响应</td><td>广告位编号；每个 Bid 的 <code>impid</code> 必须指向请求中的某个 <code>imp.id</code></td></tr>
+              <tr><td><code>imp.banner</code> / <code>video</code> / <code>native</code> / <code>audio</code></td><td>BidRequest</td><td>广告位类型与尺寸等约束（例如 300×250 banner）</td></tr>
+              <tr><td><code>imp.bidfloor</code>、<code>imp.pmp</code></td><td>BidRequest</td><td>底价（CPM）与私有交易设置；<code>pmp.deals[]</code> 里可带 <code>dealid</code>、<code>bidfloor</code>、<code>at</code></td></tr>
+              <tr><td><code>site</code> / <code>app</code>、<code>device</code>、<code>user</code></td><td>BidRequest</td><td>页面或 App、设备、用户标识等定向信号；<code>user.buyeruid</code> 是交易所视角下 DSP 的用户 ID；<code>user.consent</code> 携带 TCF 同意字符串（2.5 及更早放在 <code>user.ext</code>）</td></tr>
+              <tr><td><code>tmax</code>、<code>at</code>、<code>cur</code></td><td>BidRequest</td><td>毫秒级竞拍时限；拍卖类型（1 = 第一价格，2 = 第二价格+；Deal 对象里的 <code>at</code> 还可取 3，表示以 bidfloor 作为约定成交价；大于 500 的值由交易所自定义）；可接受币种</td></tr>
+              <tr><td><code>regs</code>（<code>coppa</code>、<code>gdpr</code>、<code>gpp</code>）</td><td>BidRequest</td><td>监管与隐私信号：是否适用 COPPA / GDPR，美国各州隐私信号用 GPP 字符串。OpenRTB 2.6 起 <code>regs.gdpr</code> 与 <code>user.consent</code>（TCF 同意字符串）是正式字段；2.5 及更早版本放在 <code>regs.ext.gdpr</code>、<code>user.ext.consent</code></td></tr>
+              <tr><td><code>bcat</code>、<code>badv</code></td><td>BidRequest</td><td>媒体不希望出现的类目 / 广告主域名黑名单；DSP 应据此过滤</td></tr>
+              <tr><td><code>seatbid[].seat</code>、<code>bid[]</code></td><td>BidResponse</td><td>买家席位与出价列表；同一响应可包含多个席位、多个出价</td></tr>
+              <tr><td><code>bid.price</code>、<code>bid.adm</code>、<code>bid.adomain</code>、<code>bid.crid</code></td><td>BidResponse</td><td>CPM 出价；素材标记或素材 URL；广告主域名；创意 ID（便于审核、去重与对账）</td></tr>
+              <tr><td><code>bid.dealid</code>、<code>bid.cat</code>、<code>bid.attr</code></td><td>BidResponse</td><td>私有交易 Deal 标识；创意类目；创意属性（如自动播放音频、可展开、含弹窗等，取值见 AdCOM 列表）</td></tr>
+              <tr><td><code>bid.nurl</code>、<code>bid.burl</code>、<code>bid.lurl</code></td><td>BidResponse</td><td>Win 通知 URL、Billable 计费信标 URL、Loss 通知 URL；常带宏（如成交价）供 DSP 回填；<code>nurl</code> 也可用于按需返回素材</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <pre class="code-block">// BidRequest（节选）— 金额单位：CPM / USD；id 用于关联响应
+{
+  "id": "req-9f3a1c",
+  "imp": [{
+    "id": "1",
+    "banner": { "w": 300, "h": 250 },
+    "bidfloor": 1.50, "bidfloorcur": "USD"
+  }],
+  "site": { "id": "shop-42", "domain": "example-shop.com" },
+  "device": { "ua": "Mozilla/5.0 ...", "ip": "203.0.113.10" },
+  "user": { "id": "u-xyz", "buyeruid": "dsp-b-user-778", "consent": "CQ..." },
+  "tmax": 120, "at": 1, "cur": ["USD"],
+  "regs": { "coppa": 0, "gdpr": 1 }
+}</pre>
+        <pre class="code-block">// BidResponse（节选）— 某 DSP 对上面请求的出价
+{
+  "id": "req-9f3a1c",
+  "cur": "USD",
+  "seatbid": [{
+    "seat": "dsp-b",
+    "bid": [{
+      "id": "bid-77",
+      "impid": "1",
+      "price": 2.20,
+      "adm": "&lt;script src='https://cdn.example/ad.js'&gt;&lt;/script&gt;",
+      "adomain": ["brand.example"],
+      "crid": "cr-42",
+      "w": 300, "h": 250,
+      "nurl": "https://dsp-b.example/win?price=${AUCTION_PRICE}",
+      "burl": "https://dsp-b.example/bill",
+      "lurl": "https://dsp-b.example/loss"
+    }]
+  }]
+}</pre>
+        <ul class="clean">
+          <li><strong>规格与版本：</strong>上面是教学节选，省略了大量可选字段。线上实现必须按所用的 OpenRTB 版本、IAB 扩展（如 Consent / SupplyChain / AdCOM）与交易平台文档校验。</li>
+          <li><strong>无出价：</strong>常见做法是返回 HTTP <code>204 No Content</code>，或返回空的 <code>seatbid</code> / 携带 no-bid reason 的响应；具体约定以交易平台为准。不要用“HTTP 200 + 空 body”假定对方一定能解析。</li>
+          <li><strong>价格宏：</strong><code>${AUCTION_PRICE}</code> 这类宏由交易平台在触发通知时替换；使用前确认交易平台支持的宏列表，并防注入与重放。</li>
+        </ul>
+      </div>
+
+      <div class="card reveal">
+        <h3>3. 拍卖机制：第一价格、第二价格、底价与 bid shading</h3>
+        <p class="lead-p">同样三个出价，换一种成交规则，赢家与收入都会变。下面用互动实验室来体会。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>概念</th><th>定义</th><th>对 DSP 的启示</th></tr></thead>
+            <tbody>
+              <tr><td><strong>第一价格</strong>（<code>at = 1</code>）</td><td>赢家支付<strong>自己的出价</strong></td><td>报出真实估值可能“多付”；需要 bid shading（预估竞争价、适度压低出价）并跟踪赢率与成交价</td></tr>
+              <tr><td><strong>第二价格+</strong>（<code>at = 2</code>）</td><td>赢家支付第二高有效出价与底价中的较大值；具体清算方式因交易所而异</td><td>理论上真实出价是弱占优策略；但仍需遵守底价、了解交易所规则，不能把第二价格当成永远便宜</td></tr>
+              <tr><td><strong>底价</strong> <code>bidfloor</code></td><td>卖方愿意接受的最低 CPM；低于底价的出价无效</td><td>底价过高会造成流拍，过低会让库存卖便宜；DSP 不应忽视底价</td></tr>
+              <tr><td><strong>流拍 / No-bid</strong></td><td>没有有效出价，则本次不成交；媒体可能用直投、其他网络或自家广告兜底</td><td>“流拍”不一定是事故；也可能是底价、定向或超时导致</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout case"><b class="t">算一遍 · 默认实验参数</b>DSP A 出价 ¥18（45ms），DSP B ¥22（60ms），DSP C ¥30（130ms）；tmax = 120ms，底价 ¥15。<br>→ C 超时，视为无出价；有效出价为 A ¥18、B ¥22。<br>→ <strong>第一价格</strong>：B 赢，成交价 ¥22；<strong>第二价格</strong>：B 仍赢，成交价 = max(18, 15) = ¥18。若只剩 B 一个有效出价，第二价格按底价 ¥15 成交。</div>
+        <p>真实世界里，交易所还在不断演化：不少交易平台转向第一价格后，DSP 普遍采用 bid shading；与此同时，赢率（win rate）、赢价与流量质量需要持续用 Win / Loss 通知和曝光数据校准。<strong>不要把课本上的“第二价格 = 真实报价”当作所有交易所都成立的定律。</strong></p>
+      </div>
+
+      <div class="widget reveal" id="rtb-lab">
+        <div class="widget-head"><span class="wi">⚡</span><h3>互动动画：一次 OpenRTB 竞价——120ms 内发生了什么？</h3><span class="hint">并行出价 · 超时 · 底价 · 第一 / 第二价格</span></div>
+        <div class="widget-body">
+          <div class="rtb-grid">
+            <div class="rtb-controls">
+              <div class="rtb-ctrl-head"><b>DSP 出价（CPM）与响应时延</b><span class="hint">拖动滑块 → 点击「发起竞价」</span></div>
+              <div class="rtb-dsp-row" data-dsp="a">
+                <span class="rtb-dsp-name"><i class="dA"></i>DSP A</span>
+                <label><span>出价</span><input type="range" id="rtb-a-bid" min="2" max="40" step="1" value="18" aria-label="DSP A 出价"><output id="rtb-a-bid-out">¥18</output></label>
+                <label><span>时延</span><input type="range" id="rtb-a-lat" min="10" max="200" step="5" value="45" aria-label="DSP A 时延"><output id="rtb-a-lat-out">45ms</output></label>
+              </div>
+              <div class="rtb-dsp-row" data-dsp="b">
+                <span class="rtb-dsp-name"><i class="dB"></i>DSP B</span>
+                <label><span>出价</span><input type="range" id="rtb-b-bid" min="2" max="40" step="1" value="22" aria-label="DSP B 出价"><output id="rtb-b-bid-out">¥22</output></label>
+                <label><span>时延</span><input type="range" id="rtb-b-lat" min="10" max="200" step="5" value="60" aria-label="DSP B 时延"><output id="rtb-b-lat-out">60ms</output></label>
+              </div>
+              <div class="rtb-dsp-row" data-dsp="c">
+                <span class="rtb-dsp-name"><i class="dC"></i>DSP C</span>
+                <label><span>出价</span><input type="range" id="rtb-c-bid" min="2" max="40" step="1" value="30" aria-label="DSP C 出价"><output id="rtb-c-bid-out">¥30</output></label>
+                <label><span>时延</span><input type="range" id="rtb-c-lat" min="10" max="200" step="5" value="130" aria-label="DSP C 时延"><output id="rtb-c-lat-out">130ms</output></label>
+              </div>
+              <div class="rtb-globals">
+                <div class="slider-row"><span>tmax 竞价上限</span><input type="range" id="rtb-tmax" min="60" max="200" step="10" value="120" aria-label="tmax 竞价上限"><output id="rtb-tmax-out">120ms</output></div>
+                <div class="slider-row"><span>底价 bidfloor</span><input type="range" id="rtb-floor" min="0" max="30" step="1" value="15" aria-label="底价 bidfloor"><output id="rtb-floor-out">¥15</output></div>
+                <div class="ss-segrow"><span class="hint">拍卖机制 at</span><div class="seg" id="rtb-at" role="group" aria-label="拍卖机制"><button type="button" data-at="1" class="active">第一价格 (1)</button><button type="button" data-at="2">第二价格 (2)</button></div></div>
+              </div>
+              <div class="ss-btns"><button class="btn primary small" id="rtb-run" type="button">▶ 发起竞价</button><button class="btn small" id="rtb-reset" type="button">↺ 重置</button></div>
+            </div>
+            <div class="rtb-stage">
+              <div class="rtb-tl-head"><b>竞价时间线</b><span class="rtb-tl-meta">虚线 = tmax <b id="rtb-tmax-tag">120ms</b> · <span id="rtb-clock">t = 0 ms</span></span></div>
+              <div class="rtb-timeline" id="rtb-timeline">
+                <div class="rtb-lanes">
+                  <div class="rtb-lane" data-dsp="a"><span class="rtb-lane-name"><i class="dA"></i>DSP A</span><div class="rtb-track"><span class="rtb-dot dA" id="rtb-dot-a"></span></div><span class="rtb-lane-state" id="rtb-label-a">待出价</span></div>
+                  <div class="rtb-lane" data-dsp="b"><span class="rtb-lane-name"><i class="dB"></i>DSP B</span><div class="rtb-track"><span class="rtb-dot dB" id="rtb-dot-b"></span></div><span class="rtb-lane-state" id="rtb-label-b">待出价</span></div>
+                  <div class="rtb-lane" data-dsp="c"><span class="rtb-lane-name"><i class="dC"></i>DSP C</span><div class="rtb-track"><span class="rtb-dot dC" id="rtb-dot-c"></span></div><span class="rtb-lane-state" id="rtb-label-c">待出价</span></div>
+                </div>
+                <div class="rtb-ticks" aria-hidden="true"><span style="left:0">0</span><span style="left:21.74%">50</span><span style="left:43.48%">100</span><span style="left:65.22%">150</span><span style="left:86.96%">200 ms</span></div>
+              </div>
+              <div class="rtb-result idle" id="rtb-result" aria-live="polite">调整参数后点击「发起竞价」，看哪家 DSP 赢下这次曝光。</div>
+              <div class="rtb-flow" id="rtb-flow">
+                <div class="rtb-fnode" data-step="0"><b>入价 &amp; 校验</b><span>底价 / 时延 / 格式</span></div>
+                <div class="rtb-fnode" data-step="1"><b>选胜 &amp; 成交价</b><span>拍卖机制决定</span></div>
+                <div class="rtb-fnode" data-step="2"><b>Win / Loss 通知</b><span>nurl / lurl</span></div>
+                <div class="rtb-fnode" data-step="3"><b>曝光 / 点击 / 计费</b><span>burl · 事后反馈</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="rtb-note" id="rtb-note">先猜谁会赢：DSP C 的出价 ¥30 最高，但它需要 130ms；tmax 只有 120ms。默认第一价格、底价 ¥15——把 DSP C 的时延降到 100ms，或把拍卖机制切到第二价格，再发起一次竞价，观察赢家与成交价怎样变化。</div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>4. 交易方式与供给链：不止“公开竞价”</h3>
+        <p class="lead-p">公开拍卖并不适合所有买卖：大客户想要保量，媒体想要保价，品牌想要安全的语境。程序化交易于是演化出多种交易方式（Deal 类型），并在供给链上加入了透明度机制。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>交易方式</th><th>怎么运作</th><th>谁适合</th><th>与 OpenRTB 的关系</th></tr></thead>
+            <tbody>
+              <tr><td><strong>公开竞价</strong> Open Auction</td><td>符合条件的买方都能对每次曝光机会竞价</td><td>效果类、长尾预算、测试新渠道</td><td>最常见的 RTB 请求，通常不带 <code>pmp</code>；若带 <code>pmp</code> 且 <code>private_auction = 0</code>，表示 Deal 与公开出价都可参与</td></tr>
+              <tr><td><strong>私有竞价</strong> Private Auction（PA）</td><td>只邀请部分买方，在受邀者之间竞价</td><td>希望保留竞争的媒体，有优先合作关系的买方</td><td><code>pmp.private_auction = 1</code>，<code>deals[]</code> 指定 <code>dealid</code> 与底价</td></tr>
+              <tr><td><strong>优先交易</strong> Preferred Deal（PD）</td><td>约定固定价格，买方获得优先购买权，但不保证量</td><td>希望以固定价优先拿量、但不要求保量的双方</td><td>Bid 携带 <code>dealid</code>；成交仍按协议</td></tr>
+              <tr><td><strong>程序化保量</strong> Programmatic Guaranteed（PG）</td><td>双方约定库存量、价格、周期与定向，媒体保证交付</td><td>品牌预算、重点档期、需要确定曝光量</td><td>可用 Deal 表达；实际执行可能跨多个系统与人工约定，以合同为准</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>Header Bidding、S2S 与 Supply Path Optimization</h4>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">Header Bidding</span><h4>多个需求源同时竞价</h4><p>媒体把多个 SSP / 广告网络接入页面头部竞价，而不是只走一个 Ad Server 的瀑布流。可以是浏览器端（如 Prebid.js 集成）或服务器端（S2S），让需求方站在更公平的起跑线上。</p></div>
+          <div class="mini"><span class="tag">Supply Path</span><h4>一次曝光经过几道转手？</h4><p>媒体 → SSP → 转售方（reseller）→ 交易所 → DSP 的每一跳都可能产生费用与延迟。路径越长，同一份库存被重复叫价、品牌安全被稀释的风险越高——于是出现路径优化（SPO）。</p></div>
+          <div class="mini"><span class="tag">透明与验证</span><h4>ads.txt / sellers.json / schain</h4><p><code>ads.txt</code>（App 对应 <code>app-ads.txt</code>）声明哪些卖方被媒体授权销售；<code>sellers.json</code> 帮助识别卖方身份；OpenRTB 的 <code>schain</code>（SupplyChain 对象）描述请求经过的供应链节点。</p></div>
+        </div>
+        <div class="callout tip"><b class="t">为什么同一版位的 CPM 对不上？</b>除了模块 05 的出价方式与模块 11 的口径差异，程序化交易还会叠加：技术费 / 数据费 / 转售分成、不同拍卖机制、底价与 Deal 价、无效流量扣量、不同币种与税费。<strong>先确认你比较的是成交价（clearing price）、账单价（billed CPM）还是媒体实收（net revenue）。</strong></div>
+      </div>
+
+      <div class="card reveal">
+        <h3>5. 延迟预算、隐私信号、品牌安全与工程清单</h3>
+        <h4>延迟不是平均值，而是尾延迟</h4>
+        <p>一次 RTB 的总预算通常只有<strong>几十到两百毫秒</strong>（<code>tmax</code> 随交易平台与场景不同；本实验室用 120ms 只是教学示例）。DSP 收到 BidRequest 后，要在同一份预算里完成数据查询、受众匹配、效果预估、预算 / 频控检查、出价计算和素材选择。工程上要关注 <strong>p99</strong> 而不只是平均值：哪怕只有 1% 的请求超时，也等于白白放弃了这部分竞价机会，而且超时往往集中在数据多、价值高的请求上。常见手段：为每个子步骤设独立超时与降级、预计算特征、内存缓存、超时即返回 no-bid、熔断与限流、把慢依赖从主链路移走。</p>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">超时与降级</span><h4>宁可不出价，也别迟到</h4><p>超过 tmax 的响应没有价值。为预算、模型、素材服务设独立超时；必要时返回 no-bid，并在日志记录原因，避免超时率悄悄升高。</p></div>
+          <div class="mini"><span class="tag">No-bid 原因</span><h4>不出价也是决策</h4><p>频控已触达、预算耗尽、受众不匹配、创意尺寸没有、出价低于底价、用户未同意广告个性化……这些都应被分类记录，而不是只看“竞价成功率”。</p></div>
+          <div class="mini"><span class="tag">出价校准</span><h4>赢率、赢价、预估偏差</h4><p>预估 pCTR / pCVR 偏高 → 出价过高 → 亏钱；偏低 → 赢不到量。用 Win / Loss 通知与曝光后的转化持续校准，而不是只看报表。</p></div>
+        </div>
+        <h4>隐私信号：从“能买”到“可以买吗”</h4>
+        <p>请求里的同意信号（例如 GDPR 适用标记、TCF 同意字符串、美国各州隐私信号 / GPP 等，具体字段随规范版本与平台而异）决定 DSP 能否使用某些标识做个性化或测量。工程原则：<strong>最小化请求中的个人数据</strong>、不传原始 PII、尊重信号（未同意时降级为上下文定向或不出价）、按用途验证同意范围。媒体侧则要确认放在页面上的标签是否在用户同意前加载（回看模块 10）。</p>
+        <h4>品牌安全与无效流量（IVT）</h4>
+        <p>媒体会在请求中给出不允许的类目 / 广告主（<code>bcat</code> / <code>badv</code>），买方也要用 <code>adomain</code> 声明推广的域名，用 <code>cat</code> 标注创意类目；第三方验证厂商测量可见性（例如 MRC 的常见标准：展示广告 50% 像素可见持续 ≥1 秒，视频 50% 像素持续 ≥2 秒；以 MRC 最新口径为准）与无效流量。常见的无效流量包括<b>一般无效流量（GIVT）</b>（爬虫、数据中心流量、已知机器人）与<b>复杂无效流量（SIVT）</b>（伪造曝光、域名欺骗、广告堆叠、点击农场等）。<code>ads.txt</code> / <code>sellers.json</code> / <code>schain</code> 是降低域名欺骗与路径不透明风险的基础设施，但不是万能药。</p>
+        <h4>给后端工程师的 7 条检查清单</h4>
+        <ol class="clean">
+          <li><strong>响应关联与幂等：</strong>BidResponse 的 <code>id</code> 与请求一致；重试不会重复计费；信标接收端按事件 ID 幂等。</li>
+          <li><strong>时间预算：</strong>为每个依赖设超时，p99 留出网络余量；保证超过 <code>tmax</code> 的请求走降级而非拖垮线程池。</li>
+          <li><strong>价格与币种：</strong>统一 CPM 口径，检查 <code>cur</code>、底价、Deal 价与汇率；别把 CPM 当成总价。</li>
+          <li><strong>过滤与一致：</strong>底价、类目、广告主域名、已屏蔽类目、地区限制在出价前校验，而不是渲染后才发现。</li>
+          <li><strong>通知与计费：</strong><code>nurl</code> / <code>burl</code> / <code>lurl</code> 触发条件与去重策略写清楚，和 SSP 账单按小时对账。</li>
+          <li><strong>隐私与合规：</strong>只传允许的数据；未同意时按策略降级；审计日志不留不必要的 PII。</li>
+          <li><strong>可观测性：</strong>记录每个子步骤耗时、no-bid 原因、赢率、赢价与预估偏差；按供应路径分别看，避免“全局平均”掩盖问题。</li>
+        </ol>
+        <div class="callout tip"><b class="t">本节小结</b>OpenRTB 是一套<strong>实时买卖语言</strong>：请求里装的是库存、约束和隐私信号，响应里装的是价格、素材与信标。工程上要同时打赢三场仗——<strong>速度</strong>（在 tmax 内完成并正确降级）、<strong>价格</strong>（懂得拍卖机制、底价与 bid shading）、<strong>信任</strong>（同意信号、供给链透明、无效流量治理）。</div>
+        <details class="qa"><summary>自测 1：DSP C 出价最高（¥30 CPM，130ms），tmax 是 120ms。第二价格拍卖下，赢家与成交价分别是什么？</summary><div class="qa-body"><p>C 晚于 tmax 到达，视为<strong>无出价</strong>，不参与竞争。有效出价为 DSP A ¥18、DSP B ¥22，因此 <strong>DSP B 获胜</strong>，按第二价格支付 max(第二高有效出价 ¥18, 底价 ¥15) = <strong>¥18 CPM</strong>。如果 C 的时延缩短到 100ms，C 才会以 ¥30 赢下第一价格（第二价格下为 ¥22）。</p></div></details>
+        <details class="qa"><summary>自测 2：为什么说 OpenRTB 不是 TikTok Ads API 那一类接口？</summary><div class="qa-body"><p>TikTok Ads API（以及 Google Ads、Meta Marketing API 等）主要解决<strong>管理侧</strong>问题：创建 Campaign / Ad Group / Ad、上传素材、设预算与定向、拉报表。OpenRTB 解决<strong>实时交付侧</strong>问题：一次曝光机会的广告位被编码成 BidRequest，DSP 在毫秒内回 BidResponse 完成竞价。二者可能出现在同一家公司或同一业务链路的不同环节，但协议对象、调用频率与失败处理完全不同。</p></div></details>
+        <details class="qa"><summary>自测 3：媒体发现同一个广告位的广告主报表曝光量比 Exchange 少 12%，先别急着归咎于某一方——应该依次查什么？</summary><div class="qa-body"><p>先确认口径：双方比较的是不是同一时段、同一时区、同一版位与设备范围；再查各环节漏斗——Exchange 的 Bid 成交数、返回素材数与 Win 通知数、媒体的渲染调用与可见曝光（viewability）、计费口径（<code>burl</code> 触发）与延迟回传；还要检查无效流量过滤与去重（同一 <code>event_id</code> 是否被重复计数）。用模块 11 的对账桥逐项归因，而不是直接认定某一方“漏量”。</p></div></details>
       </div>
 
     </section>
@@ -1014,10 +1236,10 @@
         <span class="mnum">M08</span>
         <div>
           <h2>归因与度量：这笔订单到底算谁的？</h2>
-          <p class="sub">广告里最容易吵架的话题。同一条用户旅程，换个模型，功劳就换了人。</p>
+          <p class="sub">从归因模型、归因窗口到增量实验与统计设计：判断这笔订单算谁的，更要判断它是不是广告带来的。</p>
         </div>
       </div>
-      <div class="goals"><span>解释 4 种归因模型</span><span>理解点击/曝光归因窗口</span><span>知道归因收入 ≠ 增量</span></div>
+      <div class="goals"><span>解释归因触点、窗口与常见模型</span><span>理解归因收入 ≠ 增量收入，并用实验测 iROAS</span><span>说清 H₀ / H₁、α / β、功效与 p 值</span><span>规划样本量，识别 SRM / 偷看 / 多重比较等陷阱</span></div>
 
       <div class="card reveal">
         <p>一个用户可能：先在 TikTok 看到广告点了（D0）→ 又在 Google 搜品牌点了（D2）→ 又在别处看到 Meta 的曝光（D4）→ 最后直接打开网站买了（D5）。<strong>这笔订单算谁带来的？</strong>归因模型就是分配功劳的规则。</p>
@@ -1164,6 +1386,125 @@
         <details class="qa"><summary>自测：把点击归因窗口缩到 1 天，一笔“点击后第 5 天”的购买会怎样？</summary><div class="qa-body"><p>这笔购买仍在用户旅程里，但那次点击已经超出 1 天窗口，<strong>不会再归给这次点击</strong>。若期间有 1 天内的其他有效触点或曝光，按对应模型规则分配；否则记为自然 / 未归因。注意：<strong>缩短窗口只会让平台“少算”转化，不会改变用户实际买没买</strong>。</p></div></details>
       </div>
 
+      <div class="card reveal" id="part-exp">
+        <span class="tag">专题延伸</span>
+        <h3>实验设计与统计：让你的结论站得住脚</h3>
+        <p class="lead-p">从“看起来有效”到“可证明的增量”：假设、显著性、功效、样本量与实验设计。</p>
+        <div class="goals" style="margin:10px 0 0"><span>说清 H₀ / H₁、α、β 与统计功效</span><span>用样本量公式规划实验规模与时长</span><span>识别偷看、SRM、多重比较等陷阱</span></div>
+      </div>
+
+<div class="card reveal">
+        <p class="lead-p">广告主看到“换了素材后转化率从 4.0% 涨到 4.3%”，就能断定新素材更好吗？不一定——这可能只是随机波动。统计学的任务，是帮我们区分<strong>真实效应</strong>与<strong>噪声</strong>，并明确“犯错的概率有多大”。这部分内容是归因与度量的延伸：增量实验（incrementality test）本质上就是一个设计良好的对照实验。</p>
+        <h3>1. 原假设、备择假设与两类错误</h3>
+        <ul class="clean">
+          <li><strong>H₀（原假设）</strong>：实验组与对照组没有差异，真实提升 = 0。</li>
+          <li><strong>H₁（备择假设）</strong>：存在差异。双侧检验不预设方向；单侧只关心一个方向，需要事先声明。</li>
+        </ul>
+        <p>我们用样本数据判断“是否有足够证据拒绝 H₀”。但无论怎么判，都可能犯错：</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>你的决策</th><th>真实情况：H₀ 成立（没有差异）</th><th>真实情况：H₁ 成立（确实有差异）</th></tr></thead>
+            <tbody>
+              <tr><td>不拒绝 H₀</td><td>✅ 正确（概率 1 − α）</td><td>❌ <strong>第二类错误</strong>（概率 β）</td></tr>
+              <tr><td>拒绝 H₀，宣称有差异</td><td>❌ <strong>第一类错误</strong>（概率 α，假阳性）</td><td>✅ 正确（概率 1 − β，即<strong>统计功效</strong>）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">α · 显著性水平</span><h4>假阳性的容忍度</h4><p>常用 0.05（5%）或 0.01（1%）。α 越小，越不容易把噪声当效果，但需要更大的样本量。</p></div>
+          <div class="mini"><span class="tag">1 − β · 统计功效</span><h4>真有效时能抓到的概率</h4><p>常用 80% 或 90%。功效不足时会得到“不显著”，但真实的提升只是被漏掉了。</p></div>
+          <div class="mini"><span class="tag">p 值</span><h4>不是 H₀ 为真的概率</h4><p>p = 0.03 的意思是：若 H₀ 为真，观察到至少这么大差异的概率是 3%。p &lt; α 时才称“统计显著”。</p></div>
+        </div>
+        <p>除了 p 值，还应报告<strong>效应量</strong>与<strong>置信区间</strong>。例如相对提升 +7.5%，差值 0.3 个百分点，95% CI 为 [−0.1, +0.7] 个百分点：区间包含 0，因此在 α = 0.05 下不显著；同时它也提醒你，即使真有提升，幅度可能也很小。</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>2. 把实验做够大：样本量、MDE 与实验时长</h3>
+        <p class="lead-p">样本量不足的实验，得到“不显著”几乎必然；样本量过大，则浪费流量与时间。设计时要先回答三个问题：<strong>基线是多少？希望检测到的最小效应（MDE）多大？愿意承担多大的 α 与 β？</strong></p>
+        <p>对于等分两组、比较两个转化率的双侧检验，每组所需样本量可用下面的近似公式：</p>
+        <div class="callout info" style="overflow-x:auto"><code>n ≈ [ z<sub>1−α/2</sub>·√(2p̄(1−p̄)) + z<sub>1−β</sub>·√(p₁(1−p₁) + p₂(1−p₂)) ]² ÷ (p₂ − p₁)²</code></div>
+        <p>其中 p₁ 是基线转化率，p₂ = p₁ × (1 + 相对提升)，p̄ = (p₁ + p₂) ÷ 2；z 是标准正态分位数（α = 0.05 时 z<sub>1−α/2</sub> ≈ 1.96，功效 80% 时 z<sub>1−β</sub> ≈ 0.84）。不需要背公式，记住三条直觉即可：</p>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">MDE 与样本量</span><h4>MDE 减半，样本量约 ×4</h4><p>样本量与效应大小的平方成反比。想检测 5% 的相对提升，需要的样本约是检测 10% 时的 4 倍。</p></div>
+          <div class="mini"><span class="tag">α / 功效与样本量</span><h4>越严格，样本越多</h4><p>α 从 0.05 收紧到 0.01、功效从 80% 提到 90%，都需要更多样本，但能降低假阳性与漏检。</p></div>
+          <div class="mini"><span class="tag">实验时长</span><h4>天数 = 每组样本 ÷ 每日流量</h4><p>向上取整，并尽量覆盖<strong>完整的周周期</strong>（工作日与周末行为不同）；同时考虑转化有延迟，预留回看期。</p></div>
+        </div>
+        <div class="callout case"><b class="t">例 · 算一遍</b>基线转化率 4%，希望检测 10% 的相对提升 → p₂ = 4.4%；α = 0.05（双侧）、功效 80%。代入公式：每组约 <strong>39,475 人</strong>，总样本约 <strong>78,950 人</strong>；若每组每天有 5,000 人，约需 <strong>8 天</strong>。若目标缩小到 5% 相对提升（p₂ = 4.2%），每组约需 <strong>154,304 人</strong>——31 天。</div>
+      </div>
+
+      <div class="widget reveal" id="sslab">
+        <div class="widget-head"><span class="wi">🧮</span><h3>互动：样本量与功效实验室——需要多少样本才敢下结论？</h3><span class="hint">双样本比例检验 · 双侧 α</span></div>
+        <div class="widget-body">
+          <div class="ss-grid">
+            <div class="ss-controls">
+              <div class="slider-row"><span>基线转化率 p₁</span><input type="range" id="ss-p1" min="0.5" max="10" step="0.1" value="4" aria-label="基线转化率"><output id="ss-p1-out">4.0%</output></div>
+              <div class="slider-row"><span>相对提升 MDE</span><input type="range" id="ss-mde" min="2" max="30" step="1" value="10" aria-label="相对提升 MDE"><output id="ss-mde-out">10%</output></div>
+              <div class="ss-segrow"><span class="hint">显著性水平 α</span><div class="seg" id="ss-alpha" role="group" aria-label="显著性水平"><button type="button" data-alpha="0.10">0.10</button><button type="button" data-alpha="0.05" class="active">0.05</button><button type="button" data-alpha="0.01">0.01</button></div></div>
+              <div class="ss-segrow"><span class="hint">统计功效 1−β</span><div class="seg" id="ss-power" role="group" aria-label="统计功效"><button type="button" data-power="0.80" class="active">80%</button><button type="button" data-power="0.90">90%</button></div></div>
+              <div class="slider-row"><span>每组每日流量</span><input type="range" id="ss-daily" min="500" max="20000" step="500" value="5000" aria-label="每组每日流量"><output id="ss-daily-out">5,000</output></div>
+              <div class="ss-btns"><button class="btn primary small" id="ss-run" type="button">▶ 计算并演示</button><button class="btn small" id="ss-reset" type="button">↺ 重置</button></div>
+            </div>
+            <div class="ss-stage">
+              <div class="ss-metrics">
+                <div class="ssm"><span>每组所需样本</span><b id="ss-n">—</b><em>人</em></div>
+                <div class="ssm"><span>总样本（两组）</span><b id="ss-total">—</b><em>人</em></div>
+                <div class="ssm"><span>预计时长</span><b id="ss-days">—</b><em>天</em></div>
+              </div>
+              <div class="ss-svgwrap"><svg id="ss-svg" viewBox="0 0 660 236" role="img" aria-label="原假设与备择假设下检验统计量的分布曲线"></svg></div>
+              <div class="ss-legend"><span><i class="l0"></i>H₀ 分布（中心 0）</span><span><i class="l1"></i>H₁ 分布（真实提升）</span><span><i class="la"></i>α 误报区域</span><span><i class="lp"></i>功效 1−β</span></div>
+            </div>
+          </div>
+          <div class="ss-note" id="ss-note">—</div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>3. 选对实验设计：不是所有问题都能做用户级 A/B</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>设计</th><th>怎么做</th><th>适合的问题</th><th>注意事项</th></tr></thead>
+            <tbody>
+              <tr><td><strong>A/B 测试</strong></td><td>把用户随机分成两组，分别看到不同版本</td><td>素材 / 文案 / 落地页 / 出价策略 / 产品功能</td><td>随机单元要一致；需要足够样本；只改一个主要变量</td></tr>
+              <tr><td><strong>A/B/n</strong></td><td>多个实验组同台比较</td><td>一次筛选多个方案</td><td>比较次数增多 → 需要多重比较校正；样本量按组计算</td></tr>
+              <tr><td><strong>Holdout / 留出组</strong></td><td>保留一小部分用户长期不给看新策略或广告</td><td>衡量整体增量、长期效果</td><td>要牺牲一小部分收入 / 体验；样本少但时间长；别把大促混进来</td></tr>
+              <tr><td><strong>Geo 实验</strong></td><td>按地区分组，在不同地区开启或关闭投放</td><td>无法做用户级随机的广告（品牌、电视、户外、平台级策略）</td><td>地区之间要有可比性；可用合成控制 / 匹配对照区；注意溢出效应</td></tr>
+              <tr><td><strong>Switchback</strong></td><td>同一地区在不同时间段交替开启 / 关闭</td><td>供给两侧互相影响的市场（如网约车、外卖）</td><td>时间周期要足够长；注意 carryover 与周内效应</td></tr>
+              <tr><td><strong>Cluster 随机</strong></td><td>按社群 / 团队 / 地区整群随机</td><td>社交影响、群组功能、线下场景</td><td>同一群内样本不独立，方差需按群调整；群数比群大小更重要</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>4. 六个让结论失效的陷阱</h3>
+        <div class="grid-2">
+          <div class="mini"><span class="tag">陷阱 01</span><h4>偷看（peeking）与 p-hacking</h4><p>每天看结果，一显著就停止，会让假阳性率远高于 5%。应事先确定样本量与时长；若确实需要中期查看，使用序贯检验 / alpha spending 并校正。</p></div>
+          <div class="mini"><span class="tag">陷阱 02</span><h4>样本比例失衡（SRM）</h4><p>本应 50 / 50，实际却是 53 / 47 且统计上偏离 → 分流或埋点有 bug。先查系统，不要解读一个被污染实验的结果；上线前可做 A/A 测试。</p></div>
+          <div class="mini"><span class="tag">陷阱 03</span><h4>多重比较</h4><p>同时盯 10 个指标、切 10 个分群，总会有一个“显著”。事前指定一个主指标（OEC）与少量护栏指标；探索性发现要标注并复验（Bonferroni / BH 校正）。</p></div>
+          <div class="mini"><span class="tag">陷阱 04</span><h4>新奇效应与季节</h4><p>新素材、新功能上线初期表现亮眼，之后衰减；大促与节假日改变基线。跑满完整周期、看持续效果，必要时延长或复测。</p></div>
+          <div class="mini"><span class="tag">陷阱 05</span><h4>只看“实际看到广告的人”</h4><p>随机分组后，只分析曝光者 / 点击者会破坏随机性（选择偏差）。应按随机分组做 ITT（意向治疗）分析；广告曝光与否只作为中间变量。</p></div>
+          <div class="mini"><span class="tag">陷阱 06</span><h4>把“不显著”当成“没效果”</h4><p>功效不足的小样本实验，很可能漏掉真实存在的提升。看置信区间：如果区间很宽（例如 [−20%, +60%]），说明数据还不足以支持任何结论。</p></div>
+        </div>
+        <div class="callout tip"><b class="t">本节小结</b>实验的质量在开始之前就决定了：清晰的假设与主指标、足够的样本与功效、正确的随机化、固定的时长、按 ITT 分析并如实报告效应量与不确定性。平台归因告诉你“看到广告的人转化了多少”；设计良好的对照实验才告诉你“因为广告多转化了多少”。</div>
+        <details class="qa"><summary>自测 1：当 α = 0.05 时，p = 0.03 意味着什么？</summary><div class="qa-body"><p>它意味着：在“H₀ 为真（两组没有差异）”的假设下，观察到当前这么大或更大差异的概率约为 3%。因为 0.03 &lt; 0.05，我们在 α = 0.05 的显著性水平下拒绝 H₀。它<strong>不是</strong>“H₀ 为真的概率为 3%”，也<strong>不是</strong>“实验组更好的概率为 97%”。</p></div></details>
+        <details class="qa"><summary>自测 2：为什么样本量不够时，“不显著”不能说明“没效果”？</summary><div class="qa-body"><p>因为功效 1−β 可能很低：真实存在的小幅提升，在小样本下很难被检测出来，于是实验常常给出“不显著”。看 95% 置信区间更诚实：它若很宽且跨过 0，说明数据与“有效应”和“没有效应”都相容——需要更多样本，或换一个更大的 MDE 目标。</p></div></details>
+        <details class="qa"><summary>自测 3：把每组人数从 5,000 加到 20,000，MDE 会怎么变？</summary><div class="qa-body"><p>样本量约变成原来的 4 倍，能检测到的最小效应约缩小到原来的 <strong>1/2</strong>（因为 n ∝ 1 / MDE²，MDE ∝ 1 / √n）。所以“加样本”能让你看见更小的提升，但代价是流量与时间：先想清楚业务上多小的提升才值得关心。</p></div></details>
+      </div>
+
+      <div class="card reveal">
+        <h3>5. 一份可执行的实验清单（7 步）</h3>
+        <ol class="clean">
+          <li><strong>定义问题与假设：</strong>我们想改变什么？H₀ 与 H₁ 是什么？预期方向是什么？</li>
+          <li><strong>选定主指标（OEC）与护栏指标：</strong>主指标用来判定成败；护栏指标（如退款率、延迟、投诉、毛利）用来防止“赢了指标输了生意”。</li>
+          <li><strong>决定随机单元、分流比例与样本量：</strong>用户 / 设备 / 地区 / 群组；用上面的实验室估算 n 与时长；实验前登记，不要事后改。</li>
+          <li><strong>埋点与分组参数：</strong>在事件里带上实验 ID、分组（variant）、曝光标记；做 SRM 检查与 A/A 测试，确认分流和指标口径无误。</li>
+          <li><strong>上线并跑满周期：</strong>避免中途反复改配置；不做“看到显著就停”；若需中期查看，提前选择校正方法。</li>
+          <li><strong>分析：</strong>按随机分组做 ITT，报告效应量（相对与绝对）、置信区间、p 值、样本量；看主指标、护栏与异质性（事先计划的分群）。</li>
+          <li><strong>决策与记录：</strong>上线 / 推广 / 回滚；记录假设、设计、结果与局限，作为下一次实验的基线。</li>
+        </ol>
+        <div class="callout info" style="margin-bottom:0"><b class="t">回到广告</b>这个框架正是本模块增量实验室的理论基础：它也是为什么一个只报 ROAS 的平台，可能把自然转化的功劳算给了广告。要判断“是不是广告带来的”，先做对实验，再谈数字。</div>
+      </div>
+
     </section>
 
     <!-- ============================== M9 (old M8) ============================== -->
@@ -1172,10 +1513,10 @@
         <span class="mnum">M09</span>
         <div>
           <h2>埋点与数据链路：广告系统怎么“看见”一次转化</h2>
-          <p class="sub">这是广告技术人最常动手的地方：Pixel、Events API、MMP、click ID、event_id。</p>
+          <p class="sub">埋点、归因链路与流量质量：让每次曝光、点击与转化可验证，也能识别和治理假流量。</p>
         </div>
       </div>
-      <div class="goals"><span>说清 Pixel / Events API / MMP 的区别</span><span>理解 click ID 与 event_id 的作用</span><span>排查“转化没记上/记重了”</span></div>
+      <div class="goals"><span>说清 Pixel / Events API / MMP 的区别</span><span>理解 click ID、event_id 与同意对数据链路的影响</span><span>排查“转化没记上 / 记重了”并完成对账</span><span>识别 GIVT / SIVT 信号，设计买前 / 实时 / 买后治理闭环</span></div>
 
       <div class="widget reveal">
         <div class="widget-head"><span class="wi">🔌</span><h3>三条数据链路：网页 Pixel、服务端 API、App MMP</h3><span class="hint">点标签切换链路</span></div>
@@ -1345,6 +1686,134 @@
 
         <div class="callout tip"><b class="t">本节小结</b>埋点 = 事件定义（做什么）+ 标识（谁、哪次点击）+ 价值（多少钱）+ 去重（唯一键）+ 送达（浏览器 / 服务端 / 双路径）。任何一环缺失，都会在报表上表现为“数据不准”。</div>
         <details class="qa"><summary>自测：服务端已经报了 Purchase，为什么还要 Pixel？反过来呢？</summary><div class="qa-body"><p>两者不是二选一：Pixel 能带页面上下文、接入快，但易受浏览器 / 广告拦截 / 同意影响；服务端更稳、可补报，但需要自己处理用户标识、点击标识与事件触发。工程上常用<strong>双路径 + 同一个 event_id 去重</strong>，或者以服务端为主、Pixel 补页面级事件。关键是同时监控覆盖率与去重是否正确。</p></div></details>
+      </div>
+
+      <div class="card reveal" id="part-ivt">
+        <span class="tag">专题延伸</span>
+        <h3>广告反作弊与无效流量：流量里的假账</h3>
+        <p class="lead-p">从 GIVT 到 SIVT：识别、度量与治理假曝光、假点击与假安装，让预算花在真人身上。</p>
+        <div class="goals" style="margin:10px 0 0"><span>区分 GIVT / SIVT 与常见作弊手法</span><span>用分层信号识别异常流量</span><span>设计买前、实时、买后的治理闭环</span><span>写出防重放的回调与可申诉的扣量流程</span></div>
+      </div>
+
+<div class="card reveal">
+        <p class="lead-p">广告按曝光、点击或转化计费——只要报表上的数字能换钱，就有人制造假数字。作为广告技术从业者，你要能区分三件事：<strong>低质量流量</strong>（用户是真人，也真的看到了，但不感兴趣或体验差）、<strong>无效流量（IVT）</strong>（机器人、爬虫、重复或意外点击等不应计费的流量，不一定出于恶意）、以及<strong>恶意作弊</strong>（有组织地伪造流量或归因，骗取广告预算）。反作弊的目标不是把所有异常都封死，而是用可控的成本把假量挡在计费与决策之外。</p>
+        <h3>1. 先把几种“假”分清楚</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>概念</th><th>含义</th><th>典型例子</th></tr></thead>
+            <tbody>
+              <tr><td><strong>GIVT</strong><br>一般无效流量</td><td>通常可通过名单、规则与协议特征识别的无效流量</td><td>已知爬虫与机器人、数据中心 / 云服务流量、部分代理与预加载请求等</td></tr>
+              <tr><td><strong>SIVT</strong><br>复杂无效流量</td><td>伪装成真实用户、需要多信号与行为分析才能识别的无效流量</td><td>点击农场、设备农场、模拟器、点击注入、点击洪水、广告堆叠、域名欺骗</td></tr>
+              <tr><td><strong>广告欺诈</strong></td><td>以骗取广告费、安装或归因功劳为目的的恶意行为（属于 IVT 的一部分）</td><td>伪造曝光 / 点击 / 安装；窃取自然量归因；伪造优质库存</td></tr>
+              <tr><td><strong>品牌安全 / 语境安全</strong></td><td>广告出现在不合适的内容旁，属于“放错地方”，不等于流量造假</td><td>品牌广告出现在争议内容旁；可通过类目屏蔽与语境分类治理</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">术语说明：GIVT / SIVT 的划分常见于 MRC 等验证机构的讨论，不同厂商的分类与名称可能略有差异；你可把它当作分析框架，而不是放之四海而皆准的硬标准。</p>
+        <h4>常见作弊手法与信号</h4>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>手法</th><th>属于</th><th>怎么发生</th><th>常见信号</th></tr></thead>
+            <tbody>
+              <tr><td>数据中心机器人</td><td>GIVT</td><td>用云主机 / 脚本批量伪造曝光或点击</td><td>ASN 为 IDC；CTR 异常高；停留≈0；零安装</td></tr>
+              <tr><td>广告堆叠 / 像素填充</td><td>SIVT</td><td>多个广告重叠，或把广告塞进 1×1 像素、不可见 iframe，仍上报曝光</td><td>曝光量大但可见性极低；同一设备同时上报多个版位</td></tr>
+              <tr><td>域名欺骗 / 库存伪造</td><td>SIVT</td><td>伪造优质媒体域名或经未授权转售路径卖出库存</td><td>域名与 URL 不一致；<code>ads.txt</code> 未授权；<code>schain</code> 不完整</td></tr>
+              <tr><td>点击农场 / 点击刷量</td><td>SIVT</td><td>雇佣真人或群控设备批量点击广告</td><td>CTR 偏高；停留仅 1 秒；点击节奏规律；留存近零</td></tr>
+              <tr><td>点击注入 / 点击劫持</td><td>SIVT</td><td>Android 上恶意 App 监听“新应用安装”广播，在应用装好、首次打开之前伪造一次点击，抢走末次点击归因</td><td>CTIT 极短（常在 10 秒内）；点击时间晚于 Google Play 记录的下载开始时间；自然量被抢</td></tr>
+              <tr><td>点击洪水（click flooding）</td><td>SIVT</td><td>在用户不知情时批量上报假点击，赌其中一部分人之后会自然安装，从而抢走末次点击功劳</td><td>点击量巨大但点击→安装转化率极低；CTIT 分布又长又平（很多安装发生在点击数小时之后）</td></tr>
+              <tr><td>设备农场 / 模拟器 / SDK 伪造</td><td>SIVT</td><td>群控真机、改机工具、模拟器或伪造 SDK 回传，制造假安装</td><td>设备指纹高度相似；机型 / 传感器异常；CTIT 集中在极短区间；D1 / D7 留存≈0</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout warn"><b class="t">先破一个误解</b>“点击率高”既可能是好创意，也可能是假量；“可见性高”可能是真人在看，也可能只是版位设计得好。单个指标永远不够——反作弊靠的是<strong>多层信号之间的不一致</strong>。</div>
+      </div>
+
+      <div class="card reveal">
+        <h3>2. 分层信号：从“哪里来”到“有没有真的发生”</h3>
+        <p class="lead-p">把一次广告事件拆成几层，逐层找矛盾：网络来源、设备与指纹、曝光与可见性、点击与行为、安装与后续留存、归因链与授权。真正强壮的证据往往不是某一行特别红，而是多行同时说不通。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>层</th><th>看什么</th><th>异常长什么样</th><th>容易误判的地方</th></tr></thead>
+            <tbody>
+              <tr><td><strong>网络</strong></td><td>IP、ASN、代理 / VPN、数据中心段、地理与时区</td><td>流量来自 IDC；IP 地理与设备时区不符；短时间大量不同 IP</td><td>企业出口、校园网、合规 VPN 也会集中在同一 ASN</td></tr>
+              <tr><td><strong>设备</strong></td><td>UA、机型、分辨率、传感器、设备指纹、ID 复用与聚类</td><td>批量相同指纹；模拟器；过旧版本；大量设备共用少量指纹</td><td>隐私限制下可用的设备信号有限，不能用强标识做跨站追踪</td></tr>
+              <tr><td><strong>曝光</strong></td><td>可见性、单设备并发版位、页面是否真的在视口内、上下文</td><td>可见性极低；曝光在秒级内成批出现；单设备并发几十个版位</td><td>版位本身设计不佳也会低可见性；低可见性不等于造假</td></tr>
+              <tr><td><strong>点击</strong></td><td>CTR、点击节奏与位置、点击后停留、滚动 / 输入等微行为</td><td>CTR 远高于同类渠道；平均停留 &lt; 1 秒；点击间隔过于规律</td><td>强好奇心素材或误触也会带来高 CTR 与短停留——要看下游</td></tr>
+              <tr><td><strong>安装 / 转化</strong></td><td>CTIT（点击→安装时间）分布、安装后行为、D1 / D7 留存、LTV</td><td>CTIT 中位数只有几十秒且异常集中；D7 留存≈0；转化高但 LTV 极低</td><td>工具类、超休闲游戏天然路径短——要和同渠道基线比</td></tr>
+              <tr><td><strong>归因链</strong></td><td>点击 ID、时间戳、postback 签名、<code>event_id</code>、<code>ads.txt</code> / <code>sellers.json</code> / <code>schain</code></td><td>签名通过但时间早于曝光；未授权转售；同一事件重复回传</td><td>多触点并行本来就常见——要区分正常重叠与伪造时序</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="grid-2">
+          <div class="callout warn" style="margin:0"><b class="t">签名合法 ≠ 真人有效</b>HMAC 签名只证明回调来自持有密钥、消息未被篡改；它<strong>不证明</strong>点击者是人、也不证明安装是真的。设备农场的点击同样可以走合法的 SDK / 回调链路。签名防伪造与防重放，反作弊防“真实的假用户”，两者要一起做。</div>
+          <div class="callout info" style="margin:0"><b class="t">CTIT 是最有用的信号之一，但不是唯一</b>点击注入常表现为点击后几秒内完成安装；点击农场可能把安装集中在 30–60 秒。用 CTIT 分布（分位数与集中度）而不是单一平均值来判断，并和该渠道、该行业的历史基线比较。</div>
+        </div>
+      </div>
+
+      <div class="widget reveal" id="ivt-lab">
+        <div class="widget-head"><span class="wi">🛡️</span><h3>互动动画：流量鉴真台——这些“曝光”是真的吗？</h3><span class="hint">选样本 → 逐层扫描 → 风险评分与处置</span></div>
+        <div class="widget-body">
+          <div class="ivt-grid">
+            <div class="ivt-controls">
+              <div class="ivt-scenarios" id="ivt-scenarios" role="group" aria-label="流量样本">
+                <button type="button" data-ivt="normal" class="active">正常用户</button>
+                <button type="button" data-ivt="bot">数据中心爬虫</button>
+                <button type="button" data-ivt="farm">点击农场</button>
+                <button type="button" data-ivt="stack">广告堆叠</button>
+              </div>
+              <div class="ivt-metrics" id="ivt-metrics"></div>
+              <p class="ivt-desc" id="ivt-desc"></p>
+              <div class="ss-btns"><button class="btn primary small" id="ivt-run" type="button">▶ 开始扫描</button><button class="btn small" id="ivt-reset" type="button">↺ 重置样本</button></div>
+              <p class="hint" style="margin:8px 0 0;font-size:11px">所有数值均为<strong>教学虚构数据</strong>，用于演示检测思路，不代表任何真实渠道或平台。真实 IVT 判定通常是概率性的，需结合验证机构、原始日志与人工复核。</p>
+            </div>
+            <div class="ivt-stage">
+              <div class="ivt-signals" id="ivt-signals"></div>
+            </div>
+          </div>
+          <div class="ivt-out" id="ivt-out" aria-live="polite">
+            <div class="ivt-risk">
+              <div class="ivt-risk-head"><span>风险评分 <em>0–100</em></span><b id="ivt-score">—</b></div>
+              <div class="ivt-bar"><div class="ivt-fill" id="ivt-fill"></div></div>
+            </div>
+            <div class="ivt-verdict" id="ivt-verdict">选择样本并点击「开始扫描」。</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card reveal">
+        <h3>3. 治理闭环：买前、实时、买后</h3>
+        <p class="lead-p">反作弊不是月底“砍量”，而是贯穿买前、买中、买后的闭环。能让机器在毫秒里完成的拦截尽量前置；需要证据和人工判断的，留在买后处理，但要保证每一步都留痕、可申诉。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>阶段</th><th>做什么</th><th>优点 / 局限</th></tr></thead>
+            <tbody>
+              <tr><td><strong>Pre-bid</strong> 买前</td><td>ASN / 数据中心与代理黑名单、媒体与应用白名单、<code>ads.txt</code> / <code>sellers.json</code> / <code>schain</code> 校验、验证厂商的预竞价过滤、屏蔽可疑转售路径</td><td>成本最低、直接减少无效竞价；名单有滞后，过严会误杀真实用户</td></tr>
+              <tr><td><strong>In-flight</strong> 实时</td><td>频控与速率限制、设备 / 指纹聚类、CTIT 与点击节奏规则、风险评分折价或直接 no-bid、预算熔断</td><td>能抓住行为异常；但受延迟与隐私约束，特征有限，规则要持续校准</td></tr>
+              <tr><td><strong>Post-bid</strong> 买后</td><td>第三方可见性与 IVT 测量、原始日志审计、人工抽检、按事件级证据扣量 / 退款（make-good）、渠道下线、特征回流与再训练</td><td>证据最充分，能对账与申诉；但钱已经花出去，追回成本高</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h4>工程实现：回调、幂等与可观测性</h4>
+        <div class="grid-2">
+          <div class="mini"><span class="tag">回调安全</span><h4>签名 + 时间窗 + Nonce</h4><p>对回调参数做 HMAC-SHA256 签名；校验时间戳是否在可接受窗口内（例如 ±5 分钟）；用 nonce 或事件 ID 去重防重放；密钥定期轮换并按渠道隔离。签名只保证“消息未被改、来自持有密钥的一方”，不保证“流量有效”。</p></div>
+          <div class="mini"><span class="tag">幂等与顺序</span><h4>同一事件只算一次</h4><p>以 <code>event_id</code> 做唯一索引；区分 <code>occurred_at</code>（事件发生）与 <code>received_at</code>（到达）；乱序、重试、重复回调都要可处理；点击必须早于安装，否则标记为逻辑矛盾。</p></div>
+          <div class="mini"><span class="tag">限流与熔断</span><h4>先止血，再定位</h4><p>按来源、设备、点击 ID、IP 做速率限制；对 CTR、安装量、CTIT 异常突增配置告警与自动降权 / 暂停；保留触发时刻的日志快照，便于复盘与申诉。</p></div>
+          <div class="mini"><span class="tag">指标与误杀</span><h4>IVT 率之外，还要看 FPR</h4><p>持续跟踪：无效流量占比、捕获率 / 召回率、误判率（人工抽检复核）、申诉成功率、扣量对账差异。规则太激进会把真实用户判成机器人，损失可能比假量更大。</p></div>
+        </div>
+        <div class="callout case"><b class="t">案例 · 数据变好的那一天，往往是问题最大的一天</b>某 App 的渠道 B：CTR 从 2.0% 涨到 7.2%，安装量增长 40%，看似“素材大成功”；但 <strong>D7 留存从 28% 掉到 3%</strong>，<strong>点击→安装中位数只有 38 秒</strong>，且安装集中在点击后 30–45 秒，点击时间集中在当地凌晨 2–4 点。<br><strong>判断：</strong>这是典型的需要按 SIVT 调查的信号组合，不能直接用“安装成本低”追加预算。<br><strong>行动：</strong>① 暂停或降权渠道 B，冻结原始点击、安装、设备指纹与回调日志；② 核对 postback 签名、时间窗与重复事件；③ 要求验证方给出 IVT / CTIT 证据，并与渠道按合同对账扣量；④ 若渠道整改，设小预算观察 CTIT 与 D7 留存；⑤ 用模块 08 的增量实验 / holdout 判断真实增量，而不是只看平台归因安装数。</div>
+        <h4>处置与申诉：先取证，再动作</h4>
+        <ol class="clean">
+          <li><strong>定位范围：</strong>按渠道 / 版位 / 设备 / ASN / CTIT 分桶，先确定是个别路径还是系统性问题，避免“一刀切”误伤。</li>
+          <li><strong>保证据：</strong>冻结相关时段的原始日志快照（带事件 ID、时间戳、签名、设备与网络特征），保留校验记录。</li>
+          <li><strong>止血：</strong>对于高风险且证据明确的，暂停或降权预算、启用 pre-bid 屏蔽；证据尚不充分的，先限制放量并升级人工审查。</li>
+          <li><strong>独立验证：</strong>用第三方验证报告、MMP 原始安装时间、CTIT 分布、留存与 LTV 交叉验证，而不是只看平台报表。</li>
+          <li><strong>对账与整改：</strong>按合同做扣量 / 退款 / make-good；把确认的无效特征回流到名单与模型；要求渠道说明根因与改进措施后小流量复测。</li>
+        </ol>
+        <div class="callout warn"><b class="t">隐私与数据最小化</b>反作弊常用的设备指纹、IP、行为特征必须在隐私政策与用户同意范围内使用。优先使用聚合统计与匿名标识；不要把反作弊当作“什么都收集”的理由；在 GDPR / CCPA 等语境下，正当利益或同意依据、保留期限与跨境传输都要事先想清楚。</div>
+        <div class="callout tip"><b class="t">本节小结</b>反作弊的三条底线：<strong>别只看单个指标</strong>（尤其别把 CTR 高当成唯一证据）、<strong>签名合法不等于真人有效</strong>、<strong>扣量要留证据且能申诉</strong>。真正有效的体系 = 买前的名单与授权校验 + 实时的行为与限流 + 买后的独立验证与对账，再加上把“假量特征”持续回灌到下一轮筛选。</div>
+        <details class="qa"><summary>自测 1：CTR 从 2% 涨到 7%，能直接断定是点击农场吗？</summary><div class="qa-body"><p>不能。CTR 升高可能来自素材 / 文案的显著改进、版位变化或归因口径变化；也可能是点击农场或点击注入。必须结合停留时长、可见性、点击节奏、CTIT、留存与 LTV 等多层信号，并和同一渠道的历史基线比较。单独用 CTR 做封杀，既会漏掉低 CTR 的曝光造假（例如广告堆叠），也会误伤真正有效的创意。</p></div></details>
+        <details class="qa"><summary>自测 2：服务器校验收到了合法的 HMAC 回调，是不是就可以放心计费？</summary><div class="qa-body"><p>不是。合法签名只说明消息来自持有密钥的一方且未被篡改；它不能证明点击者是人，也不能证明安装是真实的。还要校验：点击是否早于安装、CTIT 是否合理、事件是否重复、是否来自已授权路径、设备 / 行为信号是否异常；并保留原始日志供事后审计与扣量。</p></div></details>
+        <details class="qa"><summary>自测 3：某渠道 IVT 率高，正确的处置顺序是什么？</summary><div class="qa-body"><p>① 定位范围与分桶；② 冻结原始日志与证据；③ 对证据明确的高风险路径先暂停 / 降权并启用 pre-bid 过滤（证据不足的先限额并人工审查）；④ 用独立验证与 MMP / 留存数据交叉确认；⑤ 按合同对账、扣量或退款，把无效特征回流到名单与模型；⑥ 对渠道整改后的小流量复测，并评估对真实增量的影响。不要直接篡改历史报表，也不要在只有单一指标异常时就下结论。</p></div></details>
       </div>
 
     </section>
@@ -1548,11 +2017,11 @@
       <div class="module-head">
         <span class="mnum">M12</span>
         <div>
-          <h2>TikTok 广告产品地图 &amp; 术语手册</h2>
-          <p class="sub">把通用原理落到 TikTok 的具体产品上：有哪些广告形态、四条转化路径怎么埋点、报表里的词什么意思。</p>
+          <h2>TikTok 广告产品地图 &amp; 广告形态图鉴</h2>
+          <p class="sub">先看 TikTok 的产品、转化路径与报表术语，再用 20 种主流广告位的动态图鉴看懂各平台“广告能长成什么样”。</p>
         </div>
       </div>
-      <div class="goals"><span>认识 TikTok 常见广告产品</span><span>分清四条转化路径与对应埋点</span><span>读懂 TikTok 报表与专业术语</span></div>
+      <div class="goals"><span>认识 TikTok 常见广告产品与 2025 命名更新</span><span>分清四条转化路径与对应埋点</span><span>读懂 TikTok 报表与专业术语</span><span>对比 4 平台 20 种广告位的素材、CTA 与度量</span></div>
 
       <div class="card reveal">
         <h3>产品速览：TikTok 广告能长成什么样</h3>
@@ -1702,7 +2171,94 @@
         <div class="callout warn"><b class="t">示例里的数字只是示例</b>目标成本 $25、$100 日预算、出价方式等，因行业、地区、客单价、毛利与竞争而异；真实投放要用自己的数据与试验来找。示例的价值在于<strong>配置的逻辑与顺序</strong>：目标 → 事件 → 数据 → 受众 / 素材 → 学习 → 诊断 → 迭代。</div>
         <div class="callout tip"><b class="t">本节小结</b>TikTok 投放不是“选个目标就完事”：要把业务目标翻译成优化事件，把事件埋准（Pixel + API + ttclid + event_id），再让系统学习，最后用正确的口径读报表、用增量判断真假。</div>
         <details class="qa"><summary>自测：报表里“结果”是 120、点击是 3,000、花费是 $1,500。能直接算出 CPA 吗？</summary><div class="qa-body"><p>要看“结果”是不是“转化”。如果目标选的是“购买”，那 CPA = $1,500 ÷ 120 = $12.50；如果目标选的是“点击”，此时“结果”其实是点击（120 和 3,000 对不上，也说明要确认口径），CPA 不能直接算。结论：<strong>先确认目标、结果与转化、点击的定义，再做除法。</strong></p></div></details>
-        <div class="callout info"><b class="t">想看这些广告形态真正长什么样？</b>去 <a href="#m18"><strong>附录 E · 广告形态图鉴</strong></a>：20 种主流广告位（TikTok 10 种、Google 含 YouTube 4 种、Meta 4 种、Amazon 2 种）的动态示意，可点、可重播，还能直接对比不同版位的素材与埋点差异。</div>
+        <div class="callout info"><b class="t">接下来：广告形态图鉴</b>下面把 20 种主流广告位（TikTok 10 种、Google 含 YouTube 4 种、Meta 4 种、Amazon 2 种）做成了动态示意，可切换、可点击、可重播，方便直接对比不同版位的素材与埋点差异。可直接跳到 <a href="#fmt-gallery">互动图鉴</a>，也可以按顺序阅读版位对照与选型指南。</div>
+      </div>
+
+      <div class="card reveal" id="part-fmt">
+        <span class="tag">专题延伸</span>
+        <h3>广告形态图鉴：TikTok 与主流平台的广告位长什么样</h3>
+        <p class="lead-p">20 种主流广告位的动态示意：TikTok 10 种 · Google（含 YouTube）4 种 · Meta（Facebook / Instagram）4 种 · Amazon 2 种。</p>
+        <div class="goals" style="margin:10px 0 0"><span>说出 TikTok 信息流、开屏、Spark、轮播、直播、搜索等形态的差别</span><span>认出 Google、Meta、Amazon 的主流广告位</span><span>从版位反推素材规格、CTA 与可追踪事件</span><span>知道每种形态适合什么目标、看什么指标</span></div>
+      </div>
+
+<div class="card reveal">
+        <p class="lead-p">同一个 GlowSkin 修护精华，在 TikTok 信息流里是一条全屏竖视频，在 Google 搜索里是一段蓝色文字链接，在 Instagram Stories 里是一张占满屏幕的竖版卡片，在 Amazon 搜索结果里则是带价格和星级的“Sponsored”商品行。广告不是只有“素材”这一个变量——<strong>广告位（placement / format）</strong>决定了它在哪出现、给用户什么动作、以及你能拿到什么数据。</p>
+        <p>这一部分把 20 个主流广告位做成了<strong>可切换、可重播的动态示意图</strong>：每个演示都会自动播放进入、轮播、滚动、进度条等动画，部分还能点击体验（点赞、跳过广告、提交表单、加热原生帖、安装 App 等）。它们是教学示意，不是平台官方截图；真实界面、可用形态与度量口径会因地区、版本、行业变化，请以平台最新文档为准。</p>
+        <h4>先记住：一个广告位由 3 件事决定</h4>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">注意力场景</span><h4>用户此刻在做什么？</h4><p>刷视频（被动浏览）、搜索（主动找答案）、逛电商（比价）、看 Stories（沉浸翻页）…… 场景决定素材的节奏与开场 3 秒的钩子。</p></div>
+          <div class="mini"><span class="tag">容器与尺寸</span><h4>广告能占多大、多久？</h4><p>全屏竖版、信息流卡片、搜索文字链、侧栏 banner、可跳过视频…… 容器决定比例、时长与是否需要静音可懂。</p></div>
+          <div class="mini"><span class="tag">动作与追踪</span><h4>用户下一步能做什么？</h4><p>点击 CTA、进 App、提交表单、加入购物车、看直播下单…… 每个动作要映射到明确的 event 与归因方式（模块 09 / 10）。</p></div>
+        </div>
+      </div>
+
+      <div class="widget reveal" id="fmt-gallery">
+        <div class="widget-head"><span class="wi">🎞️</span><h3>互动图鉴：20 种广告位长什么样——选平台和形态，看动态演示</h3><span class="hint">实时渲染示意 · 部分可点击 · 非官方截图</span></div>
+        <div class="widget-body">
+          <div class="fg-platforms" id="fg-platforms" role="tablist" aria-label="选择平台"></div>
+          <div class="fg-formats" id="fg-formats" role="tablist" aria-label="选择广告形态"></div>
+          <div class="fg-main">
+            <div class="fg-visual">
+              <div class="fg-viewport" id="fg-stage" aria-live="polite"></div>
+              <div class="fg-caption" id="fg-caption">—</div>
+            </div>
+            <aside class="fg-info" id="fg-info"></aside>
+          </div>
+          <div class="fg-foot">
+            <div class="fg-dots" id="fg-dots" aria-hidden="true"></div>
+            <div class="fg-actions"><button type="button" class="btn small" id="fg-replay">↺ 重播演示</button><button type="button" class="btn small" id="fg-next">下一个形态 →</button></div>
+          </div>
+          <p class="fg-disclaimer">示意动画：版式、按钮位置与交互均为教学简化，非任何平台官方截图或真实广告；各平台 UI 与广告位会因地区、版本与实验而异，实际以官方 Ads Manager / 帮助中心为准。GlowSkin、FitPulse、LumaLeaf 等品牌为虚构。</p>
+        </div>
+      </div>
+
+
+      <div class="card reveal">
+        <h3>1. 四大平台的主流广告位对照</h3>
+        <p class="lead-p">同样的营销目标（让人知道、让人点击、让人留下、让人购买），不同平台把广告位放在了不同的决策时刻。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>平台</th><th>主流版位 / 形态</th><th>用户心智</th><th>主要转化动作</th><th>典型度量</th></tr></thead>
+            <tbody>
+              <tr><td><strong>TikTok</strong></td><td>In-Feed、TopView、Spark Ads、Carousel、Video Shopping Ads、Lead Gen、LIVE（GMV Max）、Search Ads、App Promotion、Catalog Ads</td><td>发现与娱乐：刷到“不期而遇”，对真实感内容接受度高</td><td>点击 CTA / 站内表单 / 商品页 / 下载 App / 进直播</td><td>播放与观看、CTR、CVR、CPA、CPS、ROAS、直播 GMV（视目标）</td></tr>
+              <tr><td><strong>Google</strong></td><td>Search Ads、Display Ads（GDN 自适应展示）、YouTube 可跳过插播、Shopping Ads</td><td>搜索 = 意图明确；展示 = 浏览内容；视频 = 观看 / 娱乐</td><td>点击访问、拨打电话、加购 / 购买、YouTube 观看或跳转</td><td>Search：点击 / 转化价值；Display：展示、点击、转化；视频：观看时长 / 有效观看；Shopping：点击与销售</td></tr>
+              <tr><td><strong>Meta</strong></td><td>Facebook Feed、Instagram Feed、Instagram Stories、Instagram Reels</td><td>社交与兴趣：关注的人、社群与身份表达；Stories / Reels 更沉浸</td><td>点击外链、Shop Now、发消息、加购 / 购买</td><td>触达、点击、CPA / ROAS；社交互动（赞 / 评 / 分享）</td></tr>
+              <tr><td><strong>Amazon</strong></td><td>Sponsored Products、Sponsored Brands（以及商品详情页 / DSP 展示位）</td><td>购物意图最强：已经在搜索商品、比较价格与评价</td><td>点击商品、加购、购买</td><td>点击、广告销售额、ACOS / ROAS、商品详情页浏览</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">各平台的广告产品名称、可用范围与度量定义会调整（例如 Google Display 也有其他程序化外延，Meta 的版位名随界面更新，Amazon 不同站点可用性不同）；上表只做结构对照。</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>2. 同一件商品，为什么每个版位都要重做素材？</h3>
+        <div class="grid-2">
+          <div class="mini"><span class="tag">搜索</span><h4>用户已经有意图：把答案写清楚</h4><p>Google Search / TikTok Search / Amazon 的素材本质是“标题 + 价格 + 可信理由 + 明确 CTA”。关键词、商品标题、评分、落地页与库存必须对得上，否则点击即跳出。</p></div>
+          <div class="mini"><span class="tag">信息流与故事</span><h4>用户没在找你：要在 1–3 秒内给不划走的理由</h4><p>TikTok In-Feed、Meta Feed / Stories / Reels：开场展示结果或冲突、原生画风、清晰品牌或商品、单一 CTA；竖版 9:16 与安全区（避开右侧按钮和底部文案）是基础。</p></div>
+          <div class="mini"><span class="tag">可跳过视频</span><h4>跳过按钮出现前，必须兑现一个承诺</h4><p>YouTube 可跳过插播：观众通常几秒后就可以跳过，所以品牌 / 问题 / 看点要前置，并准备长一点的版本完成说服；观看时长与有效观看（而非仅曝光）更重要。</p></div>
+          <div class="mini"><span class="tag">直播 / 互动</span><h4>把“当场发生的信任”放大</h4><p>TikTok 直播购物（LIVE GMV Max）：直播内容本身是素材，商品卡 / 评论 / 限时优惠促成当场转化；广告的任务是把对的人带进直播间。Lead Gen 则要尽量减少表单摩擦并重视线索质量与同意。</p></div>
+        </div>
+        <div class="callout info"><b class="t">从格式反推埋点</b>不管形态怎么变，追踪都回答三个问题：<strong>① 谁看到了？</strong>（曝光 / 播放事件，视频完成 / 观看时长）<strong>② 做了什么？</strong>（点击、滑动、进直播间、提交表单、加购）<strong>③ 最终发生了什么？</strong>（购买 / 安装 / 注册 / 线索）。不同版位支持的事件和参数不同；上线前逐条对照官方文档与模块 09 的验收清单。</div>
+      </div>
+
+      <div class="card reveal">
+        <h3>3. 选一个版位：从目标出发，而不是从“哪种最火”出发</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>你的目标</th><th>优先测试的形态</th><th>为什么</th><th>先盯住的指标</th></tr></thead>
+            <tbody>
+              <tr><td>让更多人认识品牌</td><td>TikTok TopView / In-Feed、IG Stories / Reels、YouTube 可跳过插播</td><td>强视觉、全屏或高注意力场景，适合打造记忆点</td><td>触达、播放完成度 / 有效观看、互动率、品牌搜索量</td></tr>
+              <tr><td>拿到高意图点击与直接成交</td><td>Google Search、Shopping、TikTok Search / Video Shopping Ads / In-Feed CTA</td><td>用户正在搜索或比对商品，离购买更近</td><td>点击率、转化率、CPA / ROAS（结合保本 ROAS 与毛利）</td></tr>
+              <tr><td>收集销售线索</td><td>TikTok Lead Generation Ads、Meta Lead Ads（如可用）</td><td>站内表单自动填充，减少跳转损耗</td><td>表单开启率、提交率、单条有效线索成本、线索后续质量</td></tr>
+              <tr><td>推 App 下载 / 激活</td><td>TikTok App Promotion Ads、YouTube / Display 的 App 安装目标</td><td>直达 App Store / 应用内事件，适合安装后行为优化</td><td>安装成本、激活 / 留存、应用内事件（MMP / Events API）</td></tr>
+              <tr><td>老客复购 / 多商品展示</td><td>TikTok Catalog Ads、Carousel、Meta Carousel、Amazon Sponsored Brands</td><td>一次展示多个 SKU，或按行为个性化组合商品</td><td>商品点击率、加购率、ROAS、商品维度转化（需商品目录准确）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip"><b class="t">本节小结</b>版位不是装饰，它改写素材的“语法”：搜索位卖的是<strong>明确答案</strong>，信息流 / Stories 卖的是<strong>前几秒的停留</strong>，可跳过视频卖的是<strong>留下来的理由</strong>，电商搜索卖的是<strong>价格、评分与相关性的组合</strong>。先定目标与事件，再选版位、做素材、埋点与测量。</div>
+        <details class="qa"><summary>自测 1：为什么同一条横版 16:9 视频，通常不能直接投 TikTok 信息流和 IG Stories？</summary><div class="qa-body"><p>这两个版位都是全屏竖屏消费场景：横版素材会缩小、留黑边或被裁切，主体和字幕可能在安全区之外，完播与点击都会被拖累。应准备 9:16 竖版、把卖点与品牌放在前 1–3 秒，并避让右侧互动栏与底部文案区。</p></div></details>
+        <details class="qa"><summary>自测 2：YouTube 可跳过插播广告和 TikTok In-Feed 广告，考核的“观看”有什么不同？</summary><div class="qa-body"><p>YouTube 可跳过插播的用户可以在通常 5 秒后跳过（以 Google 官方为准），因此更看重是否值得留下来继续看：有效观看（如 30 秒或互动，依具体格式）、观看时长、转化和品牌提升。TikTok In-Feed 是原生信息流里的全屏视频，考核播放 / 观看指标之外，更看“刷到即消费”的完播、点击、互动与最终转化；两者都要避免只看曝光。</p></div></details>
+        <details class="qa"><summary>自测 3：为什么 Amazon 和 Google 搜索广告的文案都离不开“搜索词、标题、落地页一致”？</summary><div class="qa-body"><p>搜索用户意图明确，广告位以文字 / 图文列表呈现，点击成本通常按 CPC 计费。如果关键词、标题、页面与库存不一致，用户会立即返回，你为无效点击付费。搜索广告的基础是“关键词—广告—落地页”的相关性；量上去后，用否词、站内搜索词报告与转化价值优化结构。</p></div></details>
       </div>
 
     </section>
@@ -1713,7 +2269,7 @@
         <span class="mnum">M13</span>
         <div>
           <h2>结业测验：20 题检查一下学会了没</h2>
-          <p class="sub">选择一个答案立即看到解析；答完 20 题自动出分。题目覆盖 13 个模块与 3 个附录；答题进度自动保存在本机浏览器，可以随时重做或只重练错题。</p>
+          <p class="sub">选择一个答案立即看到解析；答完 20 题自动出分。题目覆盖 13 个模块（含实验设计、OpenRTB 与反作弊专题）；答题进度自动保存在本机浏览器，可以随时重做或只重练错题。</p>
         </div>
       </div>
       <div class="goals"><span>检验公式与概念</span><span>检验归因/埋点/隐私理解</span><span>错的地方回到对应模块复习</span></div>
@@ -1812,500 +2368,12 @@
 
     </section>
 
-    <!-- ============================== M14 · 附录 A 实验设计与统计 ============================== -->
+    <!-- ============================== M14 · 附录 · 术语表与公式速查 ============================== -->
     <section class="module" id="m14" data-mod="m14">
       <div class="module-head">
-        <span class="mnum">A1</span>
+        <span class="mnum">A</span>
         <div>
-          <h2>附录 A · 实验设计与统计：让你的结论站得住脚</h2>
-          <p class="sub">从“看起来有效”到“可证明的增量”：假设、显著性、功效、样本量与实验设计。</p>
-        </div>
-      </div>
-      <div class="goals"><span>说清 H₀ / H₁、α、β 与统计功效</span><span>用样本量公式规划实验规模与时长</span><span>识别偷看、SRM、多重比较等陷阱</span></div>
-
-      <div class="card reveal">
-        <p class="lead-p">广告主看到“换了素材后转化率从 4.0% 涨到 4.3%”，就能断定新素材更好吗？不一定——这可能只是随机波动。统计学的任务，是帮我们区分<strong>真实效应</strong>与<strong>噪声</strong>，并明确“犯错的概率有多大”。本附录是模块 08 归因与度量的延伸：增量实验（incrementality test）本质上就是一个设计良好的对照实验。</p>
-        <h3>1. 原假设、备择假设与两类错误</h3>
-        <ul class="clean">
-          <li><strong>H₀（原假设）</strong>：实验组与对照组没有差异，真实提升 = 0。</li>
-          <li><strong>H₁（备择假设）</strong>：存在差异。双侧检验不预设方向；单侧只关心一个方向，需要事先声明。</li>
-        </ul>
-        <p>我们用样本数据判断“是否有足够证据拒绝 H₀”。但无论怎么判，都可能犯错：</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>你的决策</th><th>真实情况：H₀ 成立（没有差异）</th><th>真实情况：H₁ 成立（确实有差异）</th></tr></thead>
-            <tbody>
-              <tr><td>不拒绝 H₀</td><td>✅ 正确（概率 1 − α）</td><td>❌ <strong>第二类错误</strong>（概率 β）</td></tr>
-              <tr><td>拒绝 H₀，宣称有差异</td><td>❌ <strong>第一类错误</strong>（概率 α，假阳性）</td><td>✅ 正确（概率 1 − β，即<strong>统计功效</strong>）</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="grid-3">
-          <div class="mini"><span class="tag">α · 显著性水平</span><h4>假阳性的容忍度</h4><p>常用 0.05（5%）或 0.01（1%）。α 越小，越不容易把噪声当效果，但需要更大的样本量。</p></div>
-          <div class="mini"><span class="tag">1 − β · 统计功效</span><h4>真有效时能抓到的概率</h4><p>常用 80% 或 90%。功效不足时会得到“不显著”，但真实的提升只是被漏掉了。</p></div>
-          <div class="mini"><span class="tag">p 值</span><h4>不是 H₀ 为真的概率</h4><p>p = 0.03 的意思是：若 H₀ 为真，观察到至少这么大差异的概率是 3%。p &lt; α 时才称“统计显著”。</p></div>
-        </div>
-        <p>除了 p 值，还应报告<strong>效应量</strong>与<strong>置信区间</strong>。例如相对提升 +7.5%，差值 0.3 个百分点，95% CI 为 [−0.1, +0.7] 个百分点：区间包含 0，因此在 α = 0.05 下不显著；同时它也提醒你，即使真有提升，幅度可能也很小。</p>
-      </div>
-
-      <div class="card reveal">
-        <h3>2. 把实验做够大：样本量、MDE 与实验时长</h3>
-        <p class="lead-p">样本量不足的实验，得到“不显著”几乎必然；样本量过大，则浪费流量与时间。设计时要先回答三个问题：<strong>基线是多少？希望检测到的最小效应（MDE）多大？愿意承担多大的 α 与 β？</strong></p>
-        <p>对于等分两组、比较两个转化率的双侧检验，每组所需样本量可用下面的近似公式：</p>
-        <div class="callout info" style="overflow-x:auto"><code>n ≈ [ z<sub>1−α/2</sub>·√(2p̄(1−p̄)) + z<sub>1−β</sub>·√(p₁(1−p₁) + p₂(1−p₂)) ]² ÷ (p₂ − p₁)²</code></div>
-        <p>其中 p₁ 是基线转化率，p₂ = p₁ × (1 + 相对提升)，p̄ = (p₁ + p₂) ÷ 2；z 是标准正态分位数（α = 0.05 时 z<sub>1−α/2</sub> ≈ 1.96，功效 80% 时 z<sub>1−β</sub> ≈ 0.84）。不需要背公式，记住三条直觉即可：</p>
-        <div class="grid-3">
-          <div class="mini"><span class="tag">MDE 与样本量</span><h4>MDE 减半，样本量约 ×4</h4><p>样本量与效应大小的平方成反比。想检测 5% 的相对提升，需要的样本约是检测 10% 时的 4 倍。</p></div>
-          <div class="mini"><span class="tag">α / 功效与样本量</span><h4>越严格，样本越多</h4><p>α 从 0.05 收紧到 0.01、功效从 80% 提到 90%，都需要更多样本，但能降低假阳性与漏检。</p></div>
-          <div class="mini"><span class="tag">实验时长</span><h4>天数 = 每组样本 ÷ 每日流量</h4><p>向上取整，并尽量覆盖<strong>完整的周周期</strong>（工作日与周末行为不同）；同时考虑转化有延迟，预留回看期。</p></div>
-        </div>
-        <div class="callout case"><b class="t">例 · 算一遍</b>基线转化率 4%，希望检测 10% 的相对提升 → p₂ = 4.4%；α = 0.05（双侧）、功效 80%。代入公式：每组约 <strong>39,475 人</strong>，总样本约 <strong>78,950 人</strong>；若每组每天有 5,000 人，约需 <strong>8 天</strong>。若目标缩小到 5% 相对提升（p₂ = 4.2%），每组约需 <strong>154,304 人</strong>——31 天。</div>
-      </div>
-
-      <div class="widget reveal" id="sslab">
-        <div class="widget-head"><span class="wi">🧮</span><h3>互动：样本量与功效实验室——需要多少样本才敢下结论？</h3><span class="hint">双样本比例检验 · 双侧 α</span></div>
-        <div class="widget-body">
-          <div class="ss-grid">
-            <div class="ss-controls">
-              <div class="slider-row"><span>基线转化率 p₁</span><input type="range" id="ss-p1" min="0.5" max="10" step="0.1" value="4" aria-label="基线转化率"><output id="ss-p1-out">4.0%</output></div>
-              <div class="slider-row"><span>相对提升 MDE</span><input type="range" id="ss-mde" min="2" max="30" step="1" value="10" aria-label="相对提升 MDE"><output id="ss-mde-out">10%</output></div>
-              <div class="ss-segrow"><span class="hint">显著性水平 α</span><div class="seg" id="ss-alpha" role="group" aria-label="显著性水平"><button type="button" data-alpha="0.10">0.10</button><button type="button" data-alpha="0.05" class="active">0.05</button><button type="button" data-alpha="0.01">0.01</button></div></div>
-              <div class="ss-segrow"><span class="hint">统计功效 1−β</span><div class="seg" id="ss-power" role="group" aria-label="统计功效"><button type="button" data-power="0.80" class="active">80%</button><button type="button" data-power="0.90">90%</button></div></div>
-              <div class="slider-row"><span>每组每日流量</span><input type="range" id="ss-daily" min="500" max="20000" step="500" value="5000" aria-label="每组每日流量"><output id="ss-daily-out">5,000</output></div>
-              <div class="ss-btns"><button class="btn primary small" id="ss-run" type="button">▶ 计算并演示</button><button class="btn small" id="ss-reset" type="button">↺ 重置</button></div>
-            </div>
-            <div class="ss-stage">
-              <div class="ss-metrics">
-                <div class="ssm"><span>每组所需样本</span><b id="ss-n">—</b><em>人</em></div>
-                <div class="ssm"><span>总样本（两组）</span><b id="ss-total">—</b><em>人</em></div>
-                <div class="ssm"><span>预计时长</span><b id="ss-days">—</b><em>天</em></div>
-              </div>
-              <div class="ss-svgwrap"><svg id="ss-svg" viewBox="0 0 660 236" role="img" aria-label="原假设与备择假设下检验统计量的分布曲线"></svg></div>
-              <div class="ss-legend"><span><i class="l0"></i>H₀ 分布（中心 0）</span><span><i class="l1"></i>H₁ 分布（真实提升）</span><span><i class="la"></i>α 误报区域</span><span><i class="lp"></i>功效 1−β</span></div>
-            </div>
-          </div>
-          <div class="ss-note" id="ss-note">—</div>
-        </div>
-      </div>
-
-      <div class="card reveal">
-        <h3>3. 选对实验设计：不是所有问题都能做用户级 A/B</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>设计</th><th>怎么做</th><th>适合的问题</th><th>注意事项</th></tr></thead>
-            <tbody>
-              <tr><td><strong>A/B 测试</strong></td><td>把用户随机分成两组，分别看到不同版本</td><td>素材 / 文案 / 落地页 / 出价策略 / 产品功能</td><td>随机单元要一致；需要足够样本；只改一个主要变量</td></tr>
-              <tr><td><strong>A/B/n</strong></td><td>多个实验组同台比较</td><td>一次筛选多个方案</td><td>比较次数增多 → 需要多重比较校正；样本量按组计算</td></tr>
-              <tr><td><strong>Holdout / 留出组</strong></td><td>保留一小部分用户长期不给看新策略或广告</td><td>衡量整体增量、长期效果</td><td>要牺牲一小部分收入 / 体验；样本少但时间长；别把大促混进来</td></tr>
-              <tr><td><strong>Geo 实验</strong></td><td>按地区分组，在不同地区开启或关闭投放</td><td>无法做用户级随机的广告（品牌、电视、户外、平台级策略）</td><td>地区之间要有可比性；可用合成控制 / 匹配对照区；注意溢出效应</td></tr>
-              <tr><td><strong>Switchback</strong></td><td>同一地区在不同时间段交替开启 / 关闭</td><td>供给两侧互相影响的市场（如网约车、外卖）</td><td>时间周期要足够长；注意 carryover 与周内效应</td></tr>
-              <tr><td><strong>Cluster 随机</strong></td><td>按社群 / 团队 / 地区整群随机</td><td>社交影响、群组功能、线下场景</td><td>同一群内样本不独立，方差需按群调整；群数比群大小更重要</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      <div class="card reveal">
-        <h3>4. 六个让结论失效的陷阱</h3>
-        <div class="grid-2">
-          <div class="mini"><span class="tag">陷阱 01</span><h4>偷看（peeking）与 p-hacking</h4><p>每天看结果，一显著就停止，会让假阳性率远高于 5%。应事先确定样本量与时长；若确实需要中期查看，使用序贯检验 / alpha spending 并校正。</p></div>
-          <div class="mini"><span class="tag">陷阱 02</span><h4>样本比例失衡（SRM）</h4><p>本应 50 / 50，实际却是 53 / 47 且统计上偏离 → 分流或埋点有 bug。先查系统，不要解读一个被污染实验的结果；上线前可做 A/A 测试。</p></div>
-          <div class="mini"><span class="tag">陷阱 03</span><h4>多重比较</h4><p>同时盯 10 个指标、切 10 个分群，总会有一个“显著”。事前指定一个主指标（OEC）与少量护栏指标；探索性发现要标注并复验（Bonferroni / BH 校正）。</p></div>
-          <div class="mini"><span class="tag">陷阱 04</span><h4>新奇效应与季节</h4><p>新素材、新功能上线初期表现亮眼，之后衰减；大促与节假日改变基线。跑满完整周期、看持续效果，必要时延长或复测。</p></div>
-          <div class="mini"><span class="tag">陷阱 05</span><h4>只看“实际看到广告的人”</h4><p>随机分组后，只分析曝光者 / 点击者会破坏随机性（选择偏差）。应按随机分组做 ITT（意向治疗）分析；广告曝光与否只作为中间变量。</p></div>
-          <div class="mini"><span class="tag">陷阱 06</span><h4>把“不显著”当成“没效果”</h4><p>功效不足的小样本实验，很可能漏掉真实存在的提升。看置信区间：如果区间很宽（例如 [−20%, +60%]），说明数据还不足以支持任何结论。</p></div>
-        </div>
-        <div class="callout tip"><b class="t">本节小结</b>实验的质量在开始之前就决定了：清晰的假设与主指标、足够的样本与功效、正确的随机化、固定的时长、按 ITT 分析并如实报告效应量与不确定性。平台归因告诉你“看到广告的人转化了多少”；设计良好的对照实验才告诉你“因为广告多转化了多少”。</div>
-        <details class="qa"><summary>自测 1：当 α = 0.05 时，p = 0.03 意味着什么？</summary><div class="qa-body"><p>它意味着：在“H₀ 为真（两组没有差异）”的假设下，观察到当前这么大或更大差异的概率约为 3%。因为 0.03 &lt; 0.05，我们在 α = 0.05 的显著性水平下拒绝 H₀。它<strong>不是</strong>“H₀ 为真的概率为 3%”，也<strong>不是</strong>“实验组更好的概率为 97%”。</p></div></details>
-        <details class="qa"><summary>自测 2：为什么样本量不够时，“不显著”不能说明“没效果”？</summary><div class="qa-body"><p>因为功效 1−β 可能很低：真实存在的小幅提升，在小样本下很难被检测出来，于是实验常常给出“不显著”。看 95% 置信区间更诚实：它若很宽且跨过 0，说明数据与“有效应”和“没有效应”都相容——需要更多样本，或换一个更大的 MDE 目标。</p></div></details>
-        <details class="qa"><summary>自测 3：把每组人数从 5,000 加到 20,000，MDE 会怎么变？</summary><div class="qa-body"><p>样本量约变成原来的 4 倍，能检测到的最小效应约缩小到原来的 <strong>1/2</strong>（因为 n ∝ 1 / MDE²，MDE ∝ 1 / √n）。所以“加样本”能让你看见更小的提升，但代价是流量与时间：先想清楚业务上多小的提升才值得关心。</p></div></details>
-      </div>
-
-      <div class="card reveal">
-        <h3>5. 一份可执行的实验清单（7 步）</h3>
-        <ol class="clean">
-          <li><strong>定义问题与假设：</strong>我们想改变什么？H₀ 与 H₁ 是什么？预期方向是什么？</li>
-          <li><strong>选定主指标（OEC）与护栏指标：</strong>主指标用来判定成败；护栏指标（如退款率、延迟、投诉、毛利）用来防止“赢了指标输了生意”。</li>
-          <li><strong>决定随机单元、分流比例与样本量：</strong>用户 / 设备 / 地区 / 群组；用上面的实验室估算 n 与时长；实验前登记，不要事后改。</li>
-          <li><strong>埋点与分组参数：</strong>在事件里带上实验 ID、分组（variant）、曝光标记；做 SRM 检查与 A/A 测试，确认分流和指标口径无误。</li>
-          <li><strong>上线并跑满周期：</strong>避免中途反复改配置；不做“看到显著就停”；若需中期查看，提前选择校正方法。</li>
-          <li><strong>分析：</strong>按随机分组做 ITT，报告效应量（相对与绝对）、置信区间、p 值、样本量；看主指标、护栏与异质性（事先计划的分群）。</li>
-          <li><strong>决策与记录：</strong>上线 / 推广 / 回滚；记录假设、设计、结果与局限，作为下一次实验的基线。</li>
-        </ol>
-        <div class="callout info" style="margin-bottom:0"><b class="t">回到广告</b>这个框架正是模块 08 增量实验室的理论基础：它也是为什么一个只报 ROAS 的平台，可能把自然转化的功劳算给了广告。要判断“是不是广告带来的”，先做对实验，再谈数字。</div>
-      </div>
-    </section>
-
-    <!-- ============================== M15 · 附录 B 程序化广告与 OpenRTB ============================== -->
-    <section class="module" id="m15" data-mod="m15">
-      <div class="module-head">
-        <span class="mnum">A2</span>
-        <div>
-          <h2>附录 B · 程序化广告与 OpenRTB：毫秒之间的买卖</h2>
-          <p class="sub">从一次 BidRequest 到成交与计费：协议对象、竞价机制、延迟预算、交易方式与供给链验证。</p>
-        </div>
-      </div>
-      <div class="goals"><span>画出 RTB 的 6 步时序</span><span>读懂 BidRequest / BidResponse 的关键字段</span><span>区分第一 / 第二价格、底价与交易方式</span><span>理解延迟、同意信号与 ads.txt / schain 的作用</span></div>
-
-      <div class="card reveal">
-        <p class="lead-p">模块 03 的“150 毫秒”发生在像 TikTok 这样的<strong>封闭平台内部</strong>：需求方、库存与数据在同一套系统里。开放互联网则不同——同一篇新闻网页的广告位，可能同时由多家广告网络、DSP 和交易平台竞争。让这些互不相识的系统用同一种语言在毫秒内完成买卖的，就是 <strong>OpenRTB</strong>（IAB Tech Lab 维护的开放实时竞价规范，目前广泛使用的是 2.x 系列，具体字段以官方最新版本为准）。</p>
-        <div class="callout info"><b class="t">先记住一个边界</b>OpenRTB 管的是<strong>每一次广告曝光机会的实时买卖</strong>（delivery-side），不是广告主平时用来建计划、改预算、拉报表的 <strong>Management API</strong>（如各平台的 Ads API）。前者像交易所的撮合协议，后者像券商的下单后台；两者常被统称为“广告 API”，但解决的问题完全不同。</div>
-        <h3>1. 先看全景：程序化生态里的角色</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>角色</th><th>代表买方还是卖方</th><th>在 RTB 里做什么</th></tr></thead>
-            <tbody>
-              <tr><td><strong>媒体 / 开发者</strong>（Publisher / App）</td><td>卖方</td><td>在网页或 App 中留出广告位；通过 Ad Server / SSP 接入程序化需求；希望库存变现效率高、体验不被破坏</td></tr>
-              <tr><td><strong>SSP / Ad Exchange</strong></td><td>卖方技术平台</td><td>把广告位变成 BidRequest 广播出去，收集 BidResponse，做校验、选胜与结算；有的 SSP 自身就是交易所</td></tr>
-              <tr><td><strong>DSP</strong></td><td>买方技术平台</td><td>代表广告主在毫秒内决定“是否出价、出多少、投什么素材”；连接 DMP / 数据、预算、频控与预估模型</td></tr>
-              <tr><td><strong>广告主 / 代理 / 交易台</strong></td><td>买方</td><td>设定目标、预算、受众、品牌安全与 KPI；在 DSP 上配置策略并复盘</td></tr>
-              <tr><td><strong>数据与身份</strong>（DMP、CDP、身份图谱、Clean Room）</td><td>两侧均可能</td><td>为定向与频控提供人群与信号；在同意与隐私约束下决定哪些数据可以进入竞价</td></tr>
-              <tr><td><strong>验证 / 品牌安全 / 测量方</strong></td><td>第三方</td><td>测量可见性（viewability）与无效流量（IVT）；提供品牌安全与语境分类；做独立归因与验证</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <h4>一次 RTB 的 6 步时序</h4>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>步</th><th>发生什么</th><th>关键点</th></tr></thead>
-            <tbody>
-              <tr><td>1</td><td>用户打开页面 / App，广告位请求填充；页面或 Ad Server 把请求交给 SSP / Exchange</td><td>页面 URL、版位、尺寸、用户与设备信息被整理成库存信号</td></tr>
-              <tr><td>2</td><td>Exchange 组装 <strong>BidRequest</strong>，在 t = 0 时刻<strong>同时</strong>发给多家 DSP</td><td>携带 <code>imp</code>、<code>site</code>/<code>app</code>、<code>device</code>、<code>user</code>、<code>tmax</code>、<code>cur</code>、<code>regs</code> 等</td></tr>
-              <tr><td>3</td><td>各 DSP 在 <strong>tmax</strong> 内<strong>并行</strong>决策：是否出价、出多少、给什么素材</td><td>超时 = 没有出价（no-bid）；不投本身也是一种决策</td></tr>
-              <tr><td>4</td><td>Exchange 收齐响应后校验并选胜：底价、格式 / 尺寸、类目屏蔽、<code>dealid</code> 等，按拍卖规则确定成交价</td><td>晚于 tmax 到达的响应不参与本次竞价</td></tr>
-              <tr><td>5</td><td>返回素材并渲染；对赢家发 Win 通知（<code>nurl</code>），对未中标者可发 Loss 通知（<code>lurl</code>）</td><td>Win / Loss 通知是 DSP 校准出价与赢率的重要反馈</td></tr>
-              <tr><td>6</td><td>广告曝光、点击、转化；计费信标（如 <code>burl</code>）与第三方测量触发；预算扣减，数据回流入模型</td><td>曝光是否计费、何时计费，取决于交易规则与合同</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout warn"><b class="t">单位陷阱</b>OpenRTB 里的 <code>price</code> 与 <code>bidfloor</code> 都是 <strong>CPM（千次曝光价格）</strong>，币种由 <code>cur</code> 指示（缺省通常为 USD）。<code>price = 2.20</code> 表示每千次曝光 2.20，单次曝光约 0.0022，而不是每次曝光付 2.20。对账前先统一币种与 CPM / 总价口径。</div>
-      </div>
-
-      <div class="card reveal">
-        <h3>2. 读懂一次请求与响应：OpenRTB 关键对象</h3>
-        <p class="lead-p">不需要背下所有字段。作为后端工程师，先抓住三件事：<strong>这次要卖的是什么广告位</strong>、<strong>在什么约束内买</strong>、<strong>成交后怎么回传素材与信标</strong>。</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>对象 / 字段</th><th>出现在</th><th>作用与注意事项</th></tr></thead>
-            <tbody>
-              <tr><td><code>id</code></td><td>请求、响应</td><td>请求唯一标识；BidResponse 的 <code>id</code> 必须与请求一致，用于匹配与排查</td></tr>
-              <tr><td><code>imp[]</code></td><td>BidRequest</td><td>本次请求包含的广告位。</td></tr>
-              <tr><td><code>imp.id</code>、<code>bid.impid</code></td><td>请求、响应</td><td>广告位编号；每个 Bid 的 <code>impid</code> 必须指向请求中的某个 <code>imp.id</code></td></tr>
-              <tr><td><code>imp.banner</code> / <code>video</code> / <code>native</code> / <code>audio</code></td><td>BidRequest</td><td>广告位类型与尺寸等约束（例如 300×250 banner）</td></tr>
-              <tr><td><code>imp.bidfloor</code>、<code>imp.pmp</code></td><td>BidRequest</td><td>底价（CPM）与私有交易设置；<code>pmp.deals[]</code> 里可带 <code>dealid</code>、<code>bidfloor</code>、<code>at</code></td></tr>
-              <tr><td><code>site</code> / <code>app</code>、<code>device</code>、<code>user</code></td><td>BidRequest</td><td>页面或 App、设备、用户标识等定向信号；<code>user.buyeruid</code> 是交易所视角下 DSP 的用户 ID；<code>user.consent</code> 携带 TCF 同意字符串（2.5 及更早放在 <code>user.ext</code>）</td></tr>
-              <tr><td><code>tmax</code>、<code>at</code>、<code>cur</code></td><td>BidRequest</td><td>毫秒级竞拍时限；拍卖类型（1 = 第一价格，2 = 第二价格+；Deal 对象里的 <code>at</code> 还可取 3，表示以 bidfloor 作为约定成交价；大于 500 的值由交易所自定义）；可接受币种</td></tr>
-              <tr><td><code>regs</code>（<code>coppa</code>、<code>gdpr</code>、<code>gpp</code>）</td><td>BidRequest</td><td>监管与隐私信号：是否适用 COPPA / GDPR，美国各州隐私信号用 GPP 字符串。OpenRTB 2.6 起 <code>regs.gdpr</code> 与 <code>user.consent</code>（TCF 同意字符串）是正式字段；2.5 及更早版本放在 <code>regs.ext.gdpr</code>、<code>user.ext.consent</code></td></tr>
-              <tr><td><code>bcat</code>、<code>badv</code></td><td>BidRequest</td><td>媒体不希望出现的类目 / 广告主域名黑名单；DSP 应据此过滤</td></tr>
-              <tr><td><code>seatbid[].seat</code>、<code>bid[]</code></td><td>BidResponse</td><td>买家席位与出价列表；同一响应可包含多个席位、多个出价</td></tr>
-              <tr><td><code>bid.price</code>、<code>bid.adm</code>、<code>bid.adomain</code>、<code>bid.crid</code></td><td>BidResponse</td><td>CPM 出价；素材标记或素材 URL；广告主域名；创意 ID（便于审核、去重与对账）</td></tr>
-              <tr><td><code>bid.dealid</code>、<code>bid.cat</code>、<code>bid.attr</code></td><td>BidResponse</td><td>私有交易 Deal 标识；创意类目；创意属性（如自动播放音频、可展开、含弹窗等，取值见 AdCOM 列表）</td></tr>
-              <tr><td><code>bid.nurl</code>、<code>bid.burl</code>、<code>bid.lurl</code></td><td>BidResponse</td><td>Win 通知 URL、Billable 计费信标 URL、Loss 通知 URL；常带宏（如成交价）供 DSP 回填；<code>nurl</code> 也可用于按需返回素材</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <pre class="code-block">// BidRequest（节选）— 金额单位：CPM / USD；id 用于关联响应
-{
-  "id": "req-9f3a1c",
-  "imp": [{
-    "id": "1",
-    "banner": { "w": 300, "h": 250 },
-    "bidfloor": 1.50, "bidfloorcur": "USD"
-  }],
-  "site": { "id": "shop-42", "domain": "example-shop.com" },
-  "device": { "ua": "Mozilla/5.0 ...", "ip": "203.0.113.10" },
-  "user": { "id": "u-xyz", "buyeruid": "dsp-b-user-778", "consent": "CQ..." },
-  "tmax": 120, "at": 1, "cur": ["USD"],
-  "regs": { "coppa": 0, "gdpr": 1 }
-}</pre>
-        <pre class="code-block">// BidResponse（节选）— 某 DSP 对上面请求的出价
-{
-  "id": "req-9f3a1c",
-  "cur": "USD",
-  "seatbid": [{
-    "seat": "dsp-b",
-    "bid": [{
-      "id": "bid-77",
-      "impid": "1",
-      "price": 2.20,
-      "adm": "&lt;script src='https://cdn.example/ad.js'&gt;&lt;/script&gt;",
-      "adomain": ["brand.example"],
-      "crid": "cr-42",
-      "w": 300, "h": 250,
-      "nurl": "https://dsp-b.example/win?price=${AUCTION_PRICE}",
-      "burl": "https://dsp-b.example/bill",
-      "lurl": "https://dsp-b.example/loss"
-    }]
-  }]
-}</pre>
-        <ul class="clean">
-          <li><strong>规格与版本：</strong>上面是教学节选，省略了大量可选字段。线上实现必须按所用的 OpenRTB 版本、IAB 扩展（如 Consent / SupplyChain / AdCOM）与交易平台文档校验。</li>
-          <li><strong>无出价：</strong>常见做法是返回 HTTP <code>204 No Content</code>，或返回空的 <code>seatbid</code> / 携带 no-bid reason 的响应；具体约定以交易平台为准。不要用“HTTP 200 + 空 body”假定对方一定能解析。</li>
-          <li><strong>价格宏：</strong><code>${AUCTION_PRICE}</code> 这类宏由交易平台在触发通知时替换；使用前确认交易平台支持的宏列表，并防注入与重放。</li>
-        </ul>
-      </div>
-
-      <div class="card reveal">
-        <h3>3. 拍卖机制：第一价格、第二价格、底价与 bid shading</h3>
-        <p class="lead-p">同样三个出价，换一种成交规则，赢家与收入都会变。下面用本附录的互动实验室来体会。</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>概念</th><th>定义</th><th>对 DSP 的启示</th></tr></thead>
-            <tbody>
-              <tr><td><strong>第一价格</strong>（<code>at = 1</code>）</td><td>赢家支付<strong>自己的出价</strong></td><td>报出真实估值可能“多付”；需要 bid shading（预估竞争价、适度压低出价）并跟踪赢率与成交价</td></tr>
-              <tr><td><strong>第二价格+</strong>（<code>at = 2</code>）</td><td>赢家支付第二高有效出价与底价中的较大值；具体清算方式因交易所而异</td><td>理论上真实出价是弱占优策略；但仍需遵守底价、了解交易所规则，不能把第二价格当成永远便宜</td></tr>
-              <tr><td><strong>底价</strong> <code>bidfloor</code></td><td>卖方愿意接受的最低 CPM；低于底价的出价无效</td><td>底价过高会造成流拍，过低会让库存卖便宜；DSP 不应忽视底价</td></tr>
-              <tr><td><strong>流拍 / No-bid</strong></td><td>没有有效出价，则本次不成交；媒体可能用直投、其他网络或自家广告兜底</td><td>“流拍”不一定是事故；也可能是底价、定向或超时导致</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout case"><b class="t">算一遍 · 默认实验参数</b>DSP A 出价 ¥18（45ms），DSP B ¥22（60ms），DSP C ¥30（130ms）；tmax = 120ms，底价 ¥15。<br>→ C 超时，视为无出价；有效出价为 A ¥18、B ¥22。<br>→ <strong>第一价格</strong>：B 赢，成交价 ¥22；<strong>第二价格</strong>：B 仍赢，成交价 = max(18, 15) = ¥18。若只剩 B 一个有效出价，第二价格按底价 ¥15 成交。</div>
-        <p>真实世界里，交易所还在不断演化：不少交易平台转向第一价格后，DSP 普遍采用 bid shading；与此同时，赢率（win rate）、赢价与流量质量需要持续用 Win / Loss 通知和曝光数据校准。<strong>不要把课本上的“第二价格 = 真实报价”当作所有交易所都成立的定律。</strong></p>
-      </div>
-
-      <div class="widget reveal" id="rtb-lab">
-        <div class="widget-head"><span class="wi">⚡</span><h3>互动动画：一次 OpenRTB 竞价——120ms 内发生了什么？</h3><span class="hint">并行出价 · 超时 · 底价 · 第一 / 第二价格</span></div>
-        <div class="widget-body">
-          <div class="rtb-grid">
-            <div class="rtb-controls">
-              <div class="rtb-ctrl-head"><b>DSP 出价（CPM）与响应时延</b><span class="hint">拖动滑块 → 点击「发起竞价」</span></div>
-              <div class="rtb-dsp-row" data-dsp="a">
-                <span class="rtb-dsp-name"><i class="dA"></i>DSP A</span>
-                <label><span>出价</span><input type="range" id="rtb-a-bid" min="2" max="40" step="1" value="18" aria-label="DSP A 出价"><output id="rtb-a-bid-out">¥18</output></label>
-                <label><span>时延</span><input type="range" id="rtb-a-lat" min="10" max="200" step="5" value="45" aria-label="DSP A 时延"><output id="rtb-a-lat-out">45ms</output></label>
-              </div>
-              <div class="rtb-dsp-row" data-dsp="b">
-                <span class="rtb-dsp-name"><i class="dB"></i>DSP B</span>
-                <label><span>出价</span><input type="range" id="rtb-b-bid" min="2" max="40" step="1" value="22" aria-label="DSP B 出价"><output id="rtb-b-bid-out">¥22</output></label>
-                <label><span>时延</span><input type="range" id="rtb-b-lat" min="10" max="200" step="5" value="60" aria-label="DSP B 时延"><output id="rtb-b-lat-out">60ms</output></label>
-              </div>
-              <div class="rtb-dsp-row" data-dsp="c">
-                <span class="rtb-dsp-name"><i class="dC"></i>DSP C</span>
-                <label><span>出价</span><input type="range" id="rtb-c-bid" min="2" max="40" step="1" value="30" aria-label="DSP C 出价"><output id="rtb-c-bid-out">¥30</output></label>
-                <label><span>时延</span><input type="range" id="rtb-c-lat" min="10" max="200" step="5" value="130" aria-label="DSP C 时延"><output id="rtb-c-lat-out">130ms</output></label>
-              </div>
-              <div class="rtb-globals">
-                <div class="slider-row"><span>tmax 竞价上限</span><input type="range" id="rtb-tmax" min="60" max="200" step="10" value="120" aria-label="tmax 竞价上限"><output id="rtb-tmax-out">120ms</output></div>
-                <div class="slider-row"><span>底价 bidfloor</span><input type="range" id="rtb-floor" min="0" max="30" step="1" value="15" aria-label="底价 bidfloor"><output id="rtb-floor-out">¥15</output></div>
-                <div class="ss-segrow"><span class="hint">拍卖机制 at</span><div class="seg" id="rtb-at" role="group" aria-label="拍卖机制"><button type="button" data-at="1" class="active">第一价格 (1)</button><button type="button" data-at="2">第二价格 (2)</button></div></div>
-              </div>
-              <div class="ss-btns"><button class="btn primary small" id="rtb-run" type="button">▶ 发起竞价</button><button class="btn small" id="rtb-reset" type="button">↺ 重置</button></div>
-            </div>
-            <div class="rtb-stage">
-              <div class="rtb-tl-head"><b>竞价时间线</b><span class="rtb-tl-meta">虚线 = tmax <b id="rtb-tmax-tag">120ms</b> · <span id="rtb-clock">t = 0 ms</span></span></div>
-              <div class="rtb-timeline" id="rtb-timeline">
-                <div class="rtb-lanes">
-                  <div class="rtb-lane" data-dsp="a"><span class="rtb-lane-name"><i class="dA"></i>DSP A</span><div class="rtb-track"><span class="rtb-dot dA" id="rtb-dot-a"></span></div><span class="rtb-lane-state" id="rtb-label-a">待出价</span></div>
-                  <div class="rtb-lane" data-dsp="b"><span class="rtb-lane-name"><i class="dB"></i>DSP B</span><div class="rtb-track"><span class="rtb-dot dB" id="rtb-dot-b"></span></div><span class="rtb-lane-state" id="rtb-label-b">待出价</span></div>
-                  <div class="rtb-lane" data-dsp="c"><span class="rtb-lane-name"><i class="dC"></i>DSP C</span><div class="rtb-track"><span class="rtb-dot dC" id="rtb-dot-c"></span></div><span class="rtb-lane-state" id="rtb-label-c">待出价</span></div>
-                </div>
-                <div class="rtb-ticks" aria-hidden="true"><span style="left:0">0</span><span style="left:21.74%">50</span><span style="left:43.48%">100</span><span style="left:65.22%">150</span><span style="left:86.96%">200 ms</span></div>
-              </div>
-              <div class="rtb-result idle" id="rtb-result" aria-live="polite">调整参数后点击「发起竞价」，看哪家 DSP 赢下这次曝光。</div>
-              <div class="rtb-flow" id="rtb-flow">
-                <div class="rtb-fnode" data-step="0"><b>入价 &amp; 校验</b><span>底价 / 时延 / 格式</span></div>
-                <div class="rtb-fnode" data-step="1"><b>选胜 &amp; 成交价</b><span>拍卖机制决定</span></div>
-                <div class="rtb-fnode" data-step="2"><b>Win / Loss 通知</b><span>nurl / lurl</span></div>
-                <div class="rtb-fnode" data-step="3"><b>曝光 / 点击 / 计费</b><span>burl · 事后反馈</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="rtb-note" id="rtb-note">先猜谁会赢：DSP C 的出价 ¥30 最高，但它需要 130ms；tmax 只有 120ms。默认第一价格、底价 ¥15——把 DSP C 的时延降到 100ms，或把拍卖机制切到第二价格，再发起一次竞价，观察赢家与成交价怎样变化。</div>
-        </div>
-      </div>
-
-      <div class="card reveal">
-        <h3>4. 交易方式与供给链：不止“公开竞价”</h3>
-        <p class="lead-p">公开拍卖并不适合所有买卖：大客户想要保量，媒体想要保价，品牌想要安全的语境。程序化交易于是演化出多种交易方式（Deal 类型），并在供给链上加入了透明度机制。</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>交易方式</th><th>怎么运作</th><th>谁适合</th><th>与 OpenRTB 的关系</th></tr></thead>
-            <tbody>
-              <tr><td><strong>公开竞价</strong> Open Auction</td><td>符合条件的买方都能对每次曝光机会竞价</td><td>效果类、长尾预算、测试新渠道</td><td>最常见的 RTB 请求，通常不带 <code>pmp</code>；若带 <code>pmp</code> 且 <code>private_auction = 0</code>，表示 Deal 与公开出价都可参与</td></tr>
-              <tr><td><strong>私有竞价</strong> Private Auction（PA）</td><td>只邀请部分买方，在受邀者之间竞价</td><td>希望保留竞争的媒体，有优先合作关系的买方</td><td><code>pmp.private_auction = 1</code>，<code>deals[]</code> 指定 <code>dealid</code> 与底价</td></tr>
-              <tr><td><strong>优先交易</strong> Preferred Deal（PD）</td><td>约定固定价格，买方获得优先购买权，但不保证量</td><td>希望以固定价优先拿量、但不要求保量的双方</td><td>Bid 携带 <code>dealid</code>；成交仍按协议</td></tr>
-              <tr><td><strong>程序化保量</strong> Programmatic Guaranteed（PG）</td><td>双方约定库存量、价格、周期与定向，媒体保证交付</td><td>品牌预算、重点档期、需要确定曝光量</td><td>可用 Deal 表达；实际执行可能跨多个系统与人工约定，以合同为准</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <h4>Header Bidding、S2S 与 Supply Path Optimization</h4>
-        <div class="grid-3">
-          <div class="mini"><span class="tag">Header Bidding</span><h4>多个需求源同时竞价</h4><p>媒体把多个 SSP / 广告网络接入页面头部竞价，而不是只走一个 Ad Server 的瀑布流。可以是浏览器端（如 Prebid.js 集成）或服务器端（S2S），让需求方站在更公平的起跑线上。</p></div>
-          <div class="mini"><span class="tag">Supply Path</span><h4>一次曝光经过几道转手？</h4><p>媒体 → SSP → 转售方（reseller）→ 交易所 → DSP 的每一跳都可能产生费用与延迟。路径越长，同一份库存被重复叫价、品牌安全被稀释的风险越高——于是出现路径优化（SPO）。</p></div>
-          <div class="mini"><span class="tag">透明与验证</span><h4>ads.txt / sellers.json / schain</h4><p><code>ads.txt</code>（App 对应 <code>app-ads.txt</code>）声明哪些卖方被媒体授权销售；<code>sellers.json</code> 帮助识别卖方身份；OpenRTB 的 <code>schain</code>（SupplyChain 对象）描述请求经过的供应链节点。</p></div>
-        </div>
-        <div class="callout tip"><b class="t">为什么同一版位的 CPM 对不上？</b>除了模块 05 的出价方式与模块 11 的口径差异，程序化交易还会叠加：技术费 / 数据费 / 转售分成、不同拍卖机制、底价与 Deal 价、无效流量扣量、不同币种与税费。<strong>先确认你比较的是成交价（clearing price）、账单价（billed CPM）还是媒体实收（net revenue）。</strong></div>
-      </div>
-
-      <div class="card reveal">
-        <h3>5. 延迟预算、隐私信号、品牌安全与工程清单</h3>
-        <h4>延迟不是平均值，而是尾延迟</h4>
-        <p>一次 RTB 的总预算通常只有<strong>几十到两百毫秒</strong>（<code>tmax</code> 随交易平台与场景不同；本实验室用 120ms 只是教学示例）。DSP 收到 BidRequest 后，要在同一份预算里完成数据查询、受众匹配、效果预估、预算 / 频控检查、出价计算和素材选择。工程上要关注 <strong>p99</strong> 而不只是平均值：哪怕只有 1% 的请求超时，也等于白白放弃了这部分竞价机会，而且超时往往集中在数据多、价值高的请求上。常见手段：为每个子步骤设独立超时与降级、预计算特征、内存缓存、超时即返回 no-bid、熔断与限流、把慢依赖从主链路移走。</p>
-        <div class="grid-3">
-          <div class="mini"><span class="tag">超时与降级</span><h4>宁可不出价，也别迟到</h4><p>超过 tmax 的响应没有价值。为预算、模型、素材服务设独立超时；必要时返回 no-bid，并在日志记录原因，避免超时率悄悄升高。</p></div>
-          <div class="mini"><span class="tag">No-bid 原因</span><h4>不出价也是决策</h4><p>频控已触达、预算耗尽、受众不匹配、创意尺寸没有、出价低于底价、用户未同意广告个性化……这些都应被分类记录，而不是只看“竞价成功率”。</p></div>
-          <div class="mini"><span class="tag">出价校准</span><h4>赢率、赢价、预估偏差</h4><p>预估 pCTR / pCVR 偏高 → 出价过高 → 亏钱；偏低 → 赢不到量。用 Win / Loss 通知与曝光后的转化持续校准，而不是只看报表。</p></div>
-        </div>
-        <h4>隐私信号：从“能买”到“可以买吗”</h4>
-        <p>请求里的同意信号（例如 GDPR 适用标记、TCF 同意字符串、美国各州隐私信号 / GPP 等，具体字段随规范版本与平台而异）决定 DSP 能否使用某些标识做个性化或测量。工程原则：<strong>最小化请求中的个人数据</strong>、不传原始 PII、尊重信号（未同意时降级为上下文定向或不出价）、按用途验证同意范围。媒体侧则要确认放在页面上的标签是否在用户同意前加载（回看模块 10）。</p>
-        <h4>品牌安全与无效流量（IVT）</h4>
-        <p>媒体会在请求中给出不允许的类目 / 广告主（<code>bcat</code> / <code>badv</code>），买方也要用 <code>adomain</code> 声明推广的域名，用 <code>cat</code> 标注创意类目；第三方验证厂商测量可见性（例如 MRC 的常见标准：展示广告 50% 像素可见持续 ≥1 秒，视频 50% 像素持续 ≥2 秒；以 MRC 最新口径为准）与无效流量。常见的无效流量包括<b>一般无效流量（GIVT）</b>（爬虫、数据中心流量、已知机器人）与<b>复杂无效流量（SIVT）</b>（伪造曝光、域名欺骗、广告堆叠、点击农场等）。<code>ads.txt</code> / <code>sellers.json</code> / <code>schain</code> 是降低域名欺骗与路径不透明风险的基础设施，但不是万能药。</p>
-        <h4>给后端工程师的 7 条检查清单</h4>
-        <ol class="clean">
-          <li><strong>响应关联与幂等：</strong>BidResponse 的 <code>id</code> 与请求一致；重试不会重复计费；信标接收端按事件 ID 幂等。</li>
-          <li><strong>时间预算：</strong>为每个依赖设超时，p99 留出网络余量；保证超过 <code>tmax</code> 的请求走降级而非拖垮线程池。</li>
-          <li><strong>价格与币种：</strong>统一 CPM 口径，检查 <code>cur</code>、底价、Deal 价与汇率；别把 CPM 当成总价。</li>
-          <li><strong>过滤与一致：</strong>底价、类目、广告主域名、已屏蔽类目、地区限制在出价前校验，而不是渲染后才发现。</li>
-          <li><strong>通知与计费：</strong><code>nurl</code> / <code>burl</code> / <code>lurl</code> 触发条件与去重策略写清楚，和 SSP 账单按小时对账。</li>
-          <li><strong>隐私与合规：</strong>只传允许的数据；未同意时按策略降级；审计日志不留不必要的 PII。</li>
-          <li><strong>可观测性：</strong>记录每个子步骤耗时、no-bid 原因、赢率、赢价与预估偏差；按供应路径分别看，避免“全局平均”掩盖问题。</li>
-        </ol>
-        <div class="callout tip"><b class="t">本节小结</b>OpenRTB 是一套<strong>实时买卖语言</strong>：请求里装的是库存、约束和隐私信号，响应里装的是价格、素材与信标。工程上要同时打赢三场仗——<strong>速度</strong>（在 tmax 内完成并正确降级）、<strong>价格</strong>（懂得拍卖机制、底价与 bid shading）、<strong>信任</strong>（同意信号、供给链透明、无效流量治理）。</div>
-        <details class="qa"><summary>自测 1：DSP C 出价最高（¥30 CPM，130ms），tmax 是 120ms。第二价格拍卖下，赢家与成交价分别是什么？</summary><div class="qa-body"><p>C 晚于 tmax 到达，视为<strong>无出价</strong>，不参与竞争。有效出价为 DSP A ¥18、DSP B ¥22，因此 <strong>DSP B 获胜</strong>，按第二价格支付 max(第二高有效出价 ¥18, 底价 ¥15) = <strong>¥18 CPM</strong>。如果 C 的时延缩短到 100ms，C 才会以 ¥30 赢下第一价格（第二价格下为 ¥22）。</p></div></details>
-        <details class="qa"><summary>自测 2：为什么说 OpenRTB 不是 TikTok Ads API 那一类接口？</summary><div class="qa-body"><p>TikTok Ads API（以及 Google Ads、Meta Marketing API 等）主要解决<strong>管理侧</strong>问题：创建 Campaign / Ad Group / Ad、上传素材、设预算与定向、拉报表。OpenRTB 解决<strong>实时交付侧</strong>问题：一次曝光机会的广告位被编码成 BidRequest，DSP 在毫秒内回 BidResponse 完成竞价。二者可能出现在同一家公司或同一业务链路的不同环节，但协议对象、调用频率与失败处理完全不同。</p></div></details>
-        <details class="qa"><summary>自测 3：媒体发现同一个广告位的广告主报表曝光量比 Exchange 少 12%，先别急着归咎于某一方——应该依次查什么？</summary><div class="qa-body"><p>先确认口径：双方比较的是不是同一时段、同一时区、同一版位与设备范围；再查各环节漏斗——Exchange 的 Bid 成交数、返回素材数与 Win 通知数、媒体的渲染调用与可见曝光（viewability）、计费口径（<code>burl</code> 触发）与延迟回传；还要检查无效流量过滤与去重（同一 <code>event_id</code> 是否被重复计数）。用模块 11 的对账桥逐项归因，而不是直接认定某一方“漏量”。</p></div></details>
-      </div>
-    </section>
-
-    <!-- ============================== M16 · 附录 C 广告反作弊与无效流量 ============================== -->
-    <section class="module" id="m16" data-mod="m16">
-      <div class="module-head">
-        <span class="mnum">A3</span>
-        <div>
-          <h2>附录 C · 广告反作弊与无效流量：流量里的假账</h2>
-          <p class="sub">从 GIVT 到 SIVT：识别、度量与治理假曝光、假点击与假安装，让预算花在真人身上。</p>
-        </div>
-      </div>
-      <div class="goals"><span>区分 GIVT / SIVT 与常见作弊手法</span><span>用分层信号识别异常流量</span><span>设计买前、实时、买后的治理闭环</span><span>写出防重放的回调与可申诉的扣量流程</span></div>
-
-      <div class="card reveal">
-        <p class="lead-p">广告按曝光、点击或转化计费——只要报表上的数字能换钱，就有人制造假数字。作为广告技术从业者，你要能区分三件事：<strong>低质量流量</strong>（用户是真人，也真的看到了，但不感兴趣或体验差）、<strong>无效流量（IVT）</strong>（机器人、爬虫、重复或意外点击等不应计费的流量，不一定出于恶意）、以及<strong>恶意作弊</strong>（有组织地伪造流量或归因，骗取广告预算）。反作弊的目标不是把所有异常都封死，而是用可控的成本把假量挡在计费与决策之外。</p>
-        <h3>1. 先把几种“假”分清楚</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>概念</th><th>含义</th><th>典型例子</th></tr></thead>
-            <tbody>
-              <tr><td><strong>GIVT</strong><br>一般无效流量</td><td>通常可通过名单、规则与协议特征识别的无效流量</td><td>已知爬虫与机器人、数据中心 / 云服务流量、部分代理与预加载请求等</td></tr>
-              <tr><td><strong>SIVT</strong><br>复杂无效流量</td><td>伪装成真实用户、需要多信号与行为分析才能识别的无效流量</td><td>点击农场、设备农场、模拟器、点击注入、点击洪水、广告堆叠、域名欺骗</td></tr>
-              <tr><td><strong>广告欺诈</strong></td><td>以骗取广告费、安装或归因功劳为目的的恶意行为（属于 IVT 的一部分）</td><td>伪造曝光 / 点击 / 安装；窃取自然量归因；伪造优质库存</td></tr>
-              <tr><td><strong>品牌安全 / 语境安全</strong></td><td>广告出现在不合适的内容旁，属于“放错地方”，不等于流量造假</td><td>品牌广告出现在争议内容旁；可通过类目屏蔽与语境分类治理</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="hint">术语说明：GIVT / SIVT 的划分常见于 MRC 等验证机构的讨论，不同厂商的分类与名称可能略有差异；你可把它当作分析框架，而不是放之四海而皆准的硬标准。</p>
-        <h4>常见作弊手法与信号</h4>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>手法</th><th>属于</th><th>怎么发生</th><th>常见信号</th></tr></thead>
-            <tbody>
-              <tr><td>数据中心机器人</td><td>GIVT</td><td>用云主机 / 脚本批量伪造曝光或点击</td><td>ASN 为 IDC；CTR 异常高；停留≈0；零安装</td></tr>
-              <tr><td>广告堆叠 / 像素填充</td><td>SIVT</td><td>多个广告重叠，或把广告塞进 1×1 像素、不可见 iframe，仍上报曝光</td><td>曝光量大但可见性极低；同一设备同时上报多个版位</td></tr>
-              <tr><td>域名欺骗 / 库存伪造</td><td>SIVT</td><td>伪造优质媒体域名或经未授权转售路径卖出库存</td><td>域名与 URL 不一致；<code>ads.txt</code> 未授权；<code>schain</code> 不完整</td></tr>
-              <tr><td>点击农场 / 点击刷量</td><td>SIVT</td><td>雇佣真人或群控设备批量点击广告</td><td>CTR 偏高；停留仅 1 秒；点击节奏规律；留存近零</td></tr>
-              <tr><td>点击注入 / 点击劫持</td><td>SIVT</td><td>Android 上恶意 App 监听“新应用安装”广播，在应用装好、首次打开之前伪造一次点击，抢走末次点击归因</td><td>CTIT 极短（常在 10 秒内）；点击时间晚于 Google Play 记录的下载开始时间；自然量被抢</td></tr>
-              <tr><td>点击洪水（click flooding）</td><td>SIVT</td><td>在用户不知情时批量上报假点击，赌其中一部分人之后会自然安装，从而抢走末次点击功劳</td><td>点击量巨大但点击→安装转化率极低；CTIT 分布又长又平（很多安装发生在点击数小时之后）</td></tr>
-              <tr><td>设备农场 / 模拟器 / SDK 伪造</td><td>SIVT</td><td>群控真机、改机工具、模拟器或伪造 SDK 回传，制造假安装</td><td>设备指纹高度相似；机型 / 传感器异常；CTIT 集中在极短区间；D1 / D7 留存≈0</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout warn"><b class="t">先破一个误解</b>“点击率高”既可能是好创意，也可能是假量；“可见性高”可能是真人在看，也可能只是版位设计得好。单个指标永远不够——反作弊靠的是<strong>多层信号之间的不一致</strong>。</div>
-      </div>
-
-      <div class="card reveal">
-        <h3>2. 分层信号：从“哪里来”到“有没有真的发生”</h3>
-        <p class="lead-p">把一次广告事件拆成几层，逐层找矛盾：网络来源、设备与指纹、曝光与可见性、点击与行为、安装与后续留存、归因链与授权。真正强壮的证据往往不是某一行特别红，而是多行同时说不通。</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>层</th><th>看什么</th><th>异常长什么样</th><th>容易误判的地方</th></tr></thead>
-            <tbody>
-              <tr><td><strong>网络</strong></td><td>IP、ASN、代理 / VPN、数据中心段、地理与时区</td><td>流量来自 IDC；IP 地理与设备时区不符；短时间大量不同 IP</td><td>企业出口、校园网、合规 VPN 也会集中在同一 ASN</td></tr>
-              <tr><td><strong>设备</strong></td><td>UA、机型、分辨率、传感器、设备指纹、ID 复用与聚类</td><td>批量相同指纹；模拟器；过旧版本；大量设备共用少量指纹</td><td>隐私限制下可用的设备信号有限，不能用强标识做跨站追踪</td></tr>
-              <tr><td><strong>曝光</strong></td><td>可见性、单设备并发版位、页面是否真的在视口内、上下文</td><td>可见性极低；曝光在秒级内成批出现；单设备并发几十个版位</td><td>版位本身设计不佳也会低可见性；低可见性不等于造假</td></tr>
-              <tr><td><strong>点击</strong></td><td>CTR、点击节奏与位置、点击后停留、滚动 / 输入等微行为</td><td>CTR 远高于同类渠道；平均停留 &lt; 1 秒；点击间隔过于规律</td><td>强好奇心素材或误触也会带来高 CTR 与短停留——要看下游</td></tr>
-              <tr><td><strong>安装 / 转化</strong></td><td>CTIT（点击→安装时间）分布、安装后行为、D1 / D7 留存、LTV</td><td>CTIT 中位数只有几十秒且异常集中；D7 留存≈0；转化高但 LTV 极低</td><td>工具类、超休闲游戏天然路径短——要和同渠道基线比</td></tr>
-              <tr><td><strong>归因链</strong></td><td>点击 ID、时间戳、postback 签名、<code>event_id</code>、<code>ads.txt</code> / <code>sellers.json</code> / <code>schain</code></td><td>签名通过但时间早于曝光；未授权转售；同一事件重复回传</td><td>多触点并行本来就常见——要区分正常重叠与伪造时序</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="grid-2">
-          <div class="callout warn" style="margin:0"><b class="t">签名合法 ≠ 真人有效</b>HMAC 签名只证明回调来自持有密钥、消息未被篡改；它<strong>不证明</strong>点击者是人、也不证明安装是真的。设备农场的点击同样可以走合法的 SDK / 回调链路。签名防伪造与防重放，反作弊防“真实的假用户”，两者要一起做。</div>
-          <div class="callout info" style="margin:0"><b class="t">CTIT 是最有用的信号之一，但不是唯一</b>点击注入常表现为点击后几秒内完成安装；点击农场可能把安装集中在 30–60 秒。用 CTIT 分布（分位数与集中度）而不是单一平均值来判断，并和该渠道、该行业的历史基线比较。</div>
-        </div>
-      </div>
-
-      <div class="widget reveal" id="ivt-lab">
-        <div class="widget-head"><span class="wi">🛡️</span><h3>互动动画：流量鉴真台——这些“曝光”是真的吗？</h3><span class="hint">选样本 → 逐层扫描 → 风险评分与处置</span></div>
-        <div class="widget-body">
-          <div class="ivt-grid">
-            <div class="ivt-controls">
-              <div class="ivt-scenarios" id="ivt-scenarios" role="group" aria-label="流量样本">
-                <button type="button" data-ivt="normal" class="active">正常用户</button>
-                <button type="button" data-ivt="bot">数据中心爬虫</button>
-                <button type="button" data-ivt="farm">点击农场</button>
-                <button type="button" data-ivt="stack">广告堆叠</button>
-              </div>
-              <div class="ivt-metrics" id="ivt-metrics"></div>
-              <p class="ivt-desc" id="ivt-desc"></p>
-              <div class="ss-btns"><button class="btn primary small" id="ivt-run" type="button">▶ 开始扫描</button><button class="btn small" id="ivt-reset" type="button">↺ 重置样本</button></div>
-              <p class="hint" style="margin:8px 0 0;font-size:11px">所有数值均为<strong>教学虚构数据</strong>，用于演示检测思路，不代表任何真实渠道或平台。真实 IVT 判定通常是概率性的，需结合验证机构、原始日志与人工复核。</p>
-            </div>
-            <div class="ivt-stage">
-              <div class="ivt-signals" id="ivt-signals"></div>
-            </div>
-          </div>
-          <div class="ivt-out" id="ivt-out" aria-live="polite">
-            <div class="ivt-risk">
-              <div class="ivt-risk-head"><span>风险评分 <em>0–100</em></span><b id="ivt-score">—</b></div>
-              <div class="ivt-bar"><div class="ivt-fill" id="ivt-fill"></div></div>
-            </div>
-            <div class="ivt-verdict" id="ivt-verdict">选择样本并点击「开始扫描」。</div>
-          </div>
-        </div>
-      </div>
-
-      <div class="card reveal">
-        <h3>3. 治理闭环：买前、实时、买后</h3>
-        <p class="lead-p">反作弊不是月底“砍量”，而是贯穿买前、买中、买后的闭环。能让机器在毫秒里完成的拦截尽量前置；需要证据和人工判断的，留在买后处理，但要保证每一步都留痕、可申诉。</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>阶段</th><th>做什么</th><th>优点 / 局限</th></tr></thead>
-            <tbody>
-              <tr><td><strong>Pre-bid</strong> 买前</td><td>ASN / 数据中心与代理黑名单、媒体与应用白名单、<code>ads.txt</code> / <code>sellers.json</code> / <code>schain</code> 校验、验证厂商的预竞价过滤、屏蔽可疑转售路径</td><td>成本最低、直接减少无效竞价；名单有滞后，过严会误杀真实用户</td></tr>
-              <tr><td><strong>In-flight</strong> 实时</td><td>频控与速率限制、设备 / 指纹聚类、CTIT 与点击节奏规则、风险评分折价或直接 no-bid、预算熔断</td><td>能抓住行为异常；但受延迟与隐私约束，特征有限，规则要持续校准</td></tr>
-              <tr><td><strong>Post-bid</strong> 买后</td><td>第三方可见性与 IVT 测量、原始日志审计、人工抽检、按事件级证据扣量 / 退款（make-good）、渠道下线、特征回流与再训练</td><td>证据最充分，能对账与申诉；但钱已经花出去，追回成本高</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <h4>工程实现：回调、幂等与可观测性</h4>
-        <div class="grid-2">
-          <div class="mini"><span class="tag">回调安全</span><h4>签名 + 时间窗 + Nonce</h4><p>对回调参数做 HMAC-SHA256 签名；校验时间戳是否在可接受窗口内（例如 ±5 分钟）；用 nonce 或事件 ID 去重防重放；密钥定期轮换并按渠道隔离。签名只保证“消息未被改、来自持有密钥的一方”，不保证“流量有效”。</p></div>
-          <div class="mini"><span class="tag">幂等与顺序</span><h4>同一事件只算一次</h4><p>以 <code>event_id</code> 做唯一索引；区分 <code>occurred_at</code>（事件发生）与 <code>received_at</code>（到达）；乱序、重试、重复回调都要可处理；点击必须早于安装，否则标记为逻辑矛盾。</p></div>
-          <div class="mini"><span class="tag">限流与熔断</span><h4>先止血，再定位</h4><p>按来源、设备、点击 ID、IP 做速率限制；对 CTR、安装量、CTIT 异常突增配置告警与自动降权 / 暂停；保留触发时刻的日志快照，便于复盘与申诉。</p></div>
-          <div class="mini"><span class="tag">指标与误杀</span><h4>IVT 率之外，还要看 FPR</h4><p>持续跟踪：无效流量占比、捕获率 / 召回率、误判率（人工抽检复核）、申诉成功率、扣量对账差异。规则太激进会把真实用户判成机器人，损失可能比假量更大。</p></div>
-        </div>
-        <div class="callout case"><b class="t">案例 · 数据变好的那一天，往往是问题最大的一天</b>某 App 的渠道 B：CTR 从 2.0% 涨到 7.2%，安装量增长 40%，看似“素材大成功”；但 <strong>D7 留存从 28% 掉到 3%</strong>，<strong>点击→安装中位数只有 38 秒</strong>，且安装集中在点击后 30–45 秒，点击时间集中在当地凌晨 2–4 点。<br><strong>判断：</strong>这是典型的需要按 SIVT 调查的信号组合，不能直接用“安装成本低”追加预算。<br><strong>行动：</strong>① 暂停或降权渠道 B，冻结原始点击、安装、设备指纹与回调日志；② 核对 postback 签名、时间窗与重复事件；③ 要求验证方给出 IVT / CTIT 证据，并与渠道按合同对账扣量；④ 若渠道整改，设小预算观察 CTIT 与 D7 留存；⑤ 用模块 08 的增量实验 / holdout 判断真实增量，而不是只看平台归因安装数。</div>
-        <h4>处置与申诉：先取证，再动作</h4>
-        <ol class="clean">
-          <li><strong>定位范围：</strong>按渠道 / 版位 / 设备 / ASN / CTIT 分桶，先确定是个别路径还是系统性问题，避免“一刀切”误伤。</li>
-          <li><strong>保证据：</strong>冻结相关时段的原始日志快照（带事件 ID、时间戳、签名、设备与网络特征），保留校验记录。</li>
-          <li><strong>止血：</strong>对于高风险且证据明确的，暂停或降权预算、启用 pre-bid 屏蔽；证据尚不充分的，先限制放量并升级人工审查。</li>
-          <li><strong>独立验证：</strong>用第三方验证报告、MMP 原始安装时间、CTIT 分布、留存与 LTV 交叉验证，而不是只看平台报表。</li>
-          <li><strong>对账与整改：</strong>按合同做扣量 / 退款 / make-good；把确认的无效特征回流到名单与模型；要求渠道说明根因与改进措施后小流量复测。</li>
-        </ol>
-        <div class="callout warn"><b class="t">隐私与数据最小化</b>反作弊常用的设备指纹、IP、行为特征必须在隐私政策与用户同意范围内使用。优先使用聚合统计与匿名标识；不要把反作弊当作“什么都收集”的理由；在 GDPR / CCPA 等语境下，正当利益或同意依据、保留期限与跨境传输都要事先想清楚。</div>
-        <div class="callout tip"><b class="t">本节小结</b>反作弊的三条底线：<strong>别只看单个指标</strong>（尤其别把 CTR 高当成唯一证据）、<strong>签名合法不等于真人有效</strong>、<strong>扣量要留证据且能申诉</strong>。真正有效的体系 = 买前的名单与授权校验 + 实时的行为与限流 + 买后的独立验证与对账，再加上把“假量特征”持续回灌到下一轮筛选。</div>
-        <details class="qa"><summary>自测 1：CTR 从 2% 涨到 7%，能直接断定是点击农场吗？</summary><div class="qa-body"><p>不能。CTR 升高可能来自素材 / 文案的显著改进、版位变化或归因口径变化；也可能是点击农场或点击注入。必须结合停留时长、可见性、点击节奏、CTIT、留存与 LTV 等多层信号，并和同一渠道的历史基线比较。单独用 CTR 做封杀，既会漏掉低 CTR 的曝光造假（例如广告堆叠），也会误伤真正有效的创意。</p></div></details>
-        <details class="qa"><summary>自测 2：服务器校验收到了合法的 HMAC 回调，是不是就可以放心计费？</summary><div class="qa-body"><p>不是。合法签名只说明消息来自持有密钥的一方且未被篡改；它不能证明点击者是人，也不能证明安装是真实的。还要校验：点击是否早于安装、CTIT 是否合理、事件是否重复、是否来自已授权路径、设备 / 行为信号是否异常；并保留原始日志供事后审计与扣量。</p></div></details>
-        <details class="qa"><summary>自测 3：某渠道 IVT 率高，正确的处置顺序是什么？</summary><div class="qa-body"><p>① 定位范围与分桶；② 冻结原始日志与证据；③ 对证据明确的高风险路径先暂停 / 降权并启用 pre-bid 过滤（证据不足的先限额并人工审查）；④ 用独立验证与 MMP / 留存数据交叉确认；⑤ 按合同对账、扣量或退款，把无效特征回流到名单与模型；⑥ 对渠道整改后的小流量复测，并评估对真实增量的影响。不要直接篡改历史报表，也不要在只有单一指标异常时就下结论。</p></div></details>
-      </div>
-    </section>
-
-    <!-- ============================== M17 · 附录 D 术语表与公式速查 ============================== -->
-    <section class="module" id="m17" data-mod="m17">
-      <div class="module-head">
-        <span class="mnum">A4</span>
-        <div>
-          <h2>附录 D · 术语表与公式速查：随手翻的一页</h2>
+          <h2>附录 · 术语表与公式速查：随手翻的一页</h2>
           <p class="sub">55 个核心术语（可搜索、按类别筛选）、16 条公式与 10 组易混概念——每个条目都链回对应章节。</p>
         </div>
       </div>
@@ -2331,9 +2399,9 @@
               <tr><td><strong>eCPM（CPM 出价）</strong></td><td><code>eCPM = Bid<sub>CPM</sub></code></td><td>按千次曝光出价时，出价本身就是 eCPM</td><td><a href="#m5">M05</a></td></tr>
               <tr><td><strong>eCPM（CPC 出价）</strong></td><td><code>eCPM = Bid<sub>CPC</sub> × pCTR × 1000</code></td><td>点击出价乘以预估点击率；预估越高，竞争力越强</td><td><a href="#m5">M05</a></td></tr>
               <tr><td><strong>eCPM（oCPM / 转化出价）</strong></td><td><code>eCPM = Bid<sub>CPA</sub> × pCTR × pCVR × 1000</code></td><td>广告排序的核心公式；pCTR / pCVR 校准不准就会赢错或输错</td><td><a href="#m3">M03</a> / <a href="#m5">M05</a></td></tr>
-              <tr><td><strong>样本量与 MDE</strong></td><td><code>n ∝ 1 ÷ MDE²</code></td><td>MDE 减半 → 样本量约 ×4；MDE 降到 1/3 → 约 ×9</td><td><a href="#m14">A1</a></td></tr>
-              <tr><td><strong>双比例检验样本量（每组）</strong></td><td><code>n ≈ [ z<sub>1−α/2</sub>·√(2p̄(1−p̄)) + z<sub>1−β</sub>·√(p₁(1−p₁) + p₂(1−p₂)) ]² ÷ (p₂ − p₁)²</code></td><td>双侧、等分两组；p₂ = p₁ × (1 + 相对提升)，p̄ = (p₁ + p₂) ÷ 2</td><td><a href="#m14">A1</a></td></tr>
-              <tr><td><strong>Win 率与支付</strong></td><td><code>Win Rate = Wins ÷ Valid Bids</code></td><td>赢率要和成交价一起看：第一价格下成交价 = 出价，第二价格下成交价通常低于出价；评估成本用成交价（clearing price），不要用出价</td><td><a href="#m15">A2</a></td></tr>
+              <tr><td><strong>样本量与 MDE</strong></td><td><code>n ∝ 1 ÷ MDE²</code></td><td>MDE 减半 → 样本量约 ×4；MDE 降到 1/3 → 约 ×9</td><td><a href="#m8">M08</a></td></tr>
+              <tr><td><strong>双比例检验样本量（每组）</strong></td><td><code>n ≈ [ z<sub>1−α/2</sub>·√(2p̄(1−p̄)) + z<sub>1−β</sub>·√(p₁(1−p₁) + p₂(1−p₂)) ]² ÷ (p₂ − p₁)²</code></td><td>双侧、等分两组；p₂ = p₁ × (1 + 相对提升)，p̄ = (p₁ + p₂) ÷ 2</td><td><a href="#m8">M08</a></td></tr>
+              <tr><td><strong>Win 率与支付</strong></td><td><code>Win Rate = Wins ÷ Valid Bids</code></td><td>赢率要和成交价一起看：第一价格下成交价 = 出价，第二价格下成交价通常低于出价；评估成本用成交价（clearing price），不要用出价</td><td><a href="#m5">M05</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -2349,13 +2417,13 @@
               <tr><td><strong>ROAS vs iROAS</strong></td><td>ROAS 是平台归因口径的收入 ÷ 花费；iROAS 是对照实验测出的真实增量收入 ÷ 花费。ROAS 好看可能只是把本来会转化的用户也算给了广告。</td><td><a href="#m6">M06</a> / <a href="#m8">M08</a></td></tr>
               <tr><td><strong>CPM vs eCPM</strong></td><td>CPM 是实际计费的千次曝光成本；eCPM 是排序用的“预期千次曝光价值”，由出价 × 预估点击 / 转化率换算而来，不一定是实际扣费。另外，媒体侧报表里的 eCPM 指“收入 ÷ 曝光 × 1000”，是事后统计值，别和排序用的预估值混淆。</td><td><a href="#m5">M05</a></td></tr>
               <tr><td><strong>CTR vs CVR</strong></td><td>CTR 是“有多少人愿意点”，CVR 是“点进来之后有多少人愿意买”。CTR 高 + CVR 低，先查素材与落地页是否一致。</td><td><a href="#m6">M06</a></td></tr>
-              <tr><td><strong>第一价格 vs 第二价格</strong></td><td>第一价格付自己的出价；第二价格付 max(第二高有效出价, 底价)（以交易所规则为准）。第一价格下更需要 bid shading。</td><td><a href="#m15">A2</a></td></tr>
+              <tr><td><strong>第一价格 vs 第二价格</strong></td><td>第一价格付自己的出价；第二价格付 max(第二高有效出价, 底价)（以交易所规则为准）。第一价格下更需要 bid shading。</td><td><a href="#m5">M05</a></td></tr>
               <tr><td><strong>Pixel vs Events API</strong></td><td>Pixel 在用户浏览器里上报，受拦截与同意影响；Events API 从服务器上报，更稳但需要自己管好去重与参数。两端常共用 <code>event_id</code>。</td><td><a href="#m9">M09</a></td></tr>
               <tr><td><strong>ttclid vs event_id</strong></td><td><code>ttclid</code> 把一次广告点击与后续转化关联起来（点击标识）；<code>event_id</code> 标识同一次事件本身，用于跨端去重。前者管“归因链路”，后者管“事件唯一性”。</td><td><a href="#m9">M09</a></td></tr>
               <tr><td><strong>Consent vs ATT</strong></td><td>Consent（如 TCF）管理网页 / App 中数据使用与标签加载的同意；ATT 是 iOS 的 App 跟踪授权弹窗。两者都与追踪有关，但不是同一个机制。</td><td><a href="#m10">M10</a></td></tr>
-              <tr><td><strong>GIVT vs SIVT</strong></td><td>GIVT 通常能用名单与规则识别（爬虫、数据中心流量）；SIVT 伪装成真人，需要多信号与行为分析（点击农场、点击注入、广告堆叠）。</td><td><a href="#m16">A3</a></td></tr>
-              <tr><td><strong>HMAC 签名 vs 流量有效</strong></td><td>签名只证明消息未被篡改且来自持有密钥的一方；它不能证明点击者是真人与转化是真实的。假量同样可以有合法签名。</td><td><a href="#m16">A3</a></td></tr>
-              <tr><td><strong>统计显著 vs 业务显著</strong></td><td>p &lt; α 只说明差异“不太像随机噪声”；效应可能小到不值得行动。要看效应量与置信区间，以及它对应的真实利润变化。</td><td><a href="#m14">A1</a></td></tr>
+              <tr><td><strong>GIVT vs SIVT</strong></td><td>GIVT 通常能用名单与规则识别（爬虫、数据中心流量）；SIVT 伪装成真人，需要多信号与行为分析（点击农场、点击注入、广告堆叠）。</td><td><a href="#m9">M09</a></td></tr>
+              <tr><td><strong>HMAC 签名 vs 流量有效</strong></td><td>签名只证明消息未被篡改且来自持有密钥的一方；它不能证明点击者是真人与转化是真实的。假量同样可以有合法签名。</td><td><a href="#m9">M09</a></td></tr>
+              <tr><td><strong>统计显著 vs 业务显著</strong></td><td>p &lt; α 只说明差异“不太像随机噪声”；效应可能小到不值得行动。要看效应量与置信区间，以及它对应的真实利润变化。</td><td><a href="#m8">M08</a></td></tr>
             </tbody>
           </table>
         </div>
@@ -2400,97 +2468,7 @@
       <span>说明：本教程为教学简化版，平台政策与产品口径可能随时间变化，请以各平台官方文档为准。</span>
       <button type="button" class="print-trigger footer-print" title="打印或导出 PDF（会自动展开所有折叠内容）"><span aria-hidden="true">🖨️</span>打印 / 导出 PDF</button>
     </footer>
-      <!-- ============================== M18 · 附录 E 广告形态图鉴 ============================== -->
-    <section class="module" id="m18" data-mod="m18">
-      <div class="module-head">
-        <span class="mnum">A5</span>
-        <div>
-          <h2>附录 E · 广告形态图鉴：TikTok 与主流平台的广告位长什么样</h2>
-          <p class="sub">20 种主流广告位的动态示意：TikTok 10 种 · Google（含 YouTube）4 种 · Meta（Facebook / Instagram）4 种 · Amazon 2 种。</p>
-        </div>
-      </div>
-      <div class="goals"><span>说出 TikTok 信息流、开屏、Spark、轮播、直播、搜索等形态的差别</span><span>认出 Google、Meta、Amazon 的主流广告位</span><span>从版位反推素材规格、CTA 与可追踪事件</span><span>知道每种形态适合什么目标、看什么指标</span></div>
 
-      <div class="card reveal">
-        <p class="lead-p">同一个 GlowSkin 修护精华，在 TikTok 信息流里是一条全屏竖视频，在 Google 搜索里是一段蓝色文字链接，在 Instagram Stories 里是一张占满屏幕的竖版卡片，在 Amazon 搜索结果里则是带价格和星级的“Sponsored”商品行。广告不是只有“素材”这一个变量——<strong>广告位（placement / format）</strong>决定了它在哪出现、给用户什么动作、以及你能拿到什么数据。</p>
-        <p>这个附录把 20 个主流广告位做成了<strong>可切换、可重播的动态示意图</strong>：每个演示都会自动播放进入、轮播、滚动、进度条等动画，部分还能点击体验（点赞、跳过广告、提交表单、加热原生帖、安装 App 等）。它们是教学示意，不是平台官方截图；真实界面、可用形态与度量口径会因地区、版本、行业变化，请以平台最新文档为准。</p>
-        <h4>先记住：一个广告位由 3 件事决定</h4>
-        <div class="grid-3">
-          <div class="mini"><span class="tag">注意力场景</span><h4>用户此刻在做什么？</h4><p>刷视频（被动浏览）、搜索（主动找答案）、逛电商（比价）、看 Stories（沉浸翻页）…… 场景决定素材的节奏与开场 3 秒的钩子。</p></div>
-          <div class="mini"><span class="tag">容器与尺寸</span><h4>广告能占多大、多久？</h4><p>全屏竖版、信息流卡片、搜索文字链、侧栏 banner、可跳过视频…… 容器决定比例、时长与是否需要静音可懂。</p></div>
-          <div class="mini"><span class="tag">动作与追踪</span><h4>用户下一步能做什么？</h4><p>点击 CTA、进 App、提交表单、加入购物车、看直播下单…… 每个动作要映射到明确的 event 与归因方式（模块 09 / 10）。</p></div>
-        </div>
-      </div>
-
-      <div class="widget reveal" id="fmt-gallery">
-        <div class="widget-head"><span class="wi">🎞️</span><h3>互动图鉴：20 种广告位长什么样——选平台和形态，看动态演示</h3><span class="hint">实时渲染示意 · 部分可点击 · 非官方截图</span></div>
-        <div class="widget-body">
-          <div class="fg-platforms" id="fg-platforms" role="tablist" aria-label="选择平台"></div>
-          <div class="fg-formats" id="fg-formats" role="tablist" aria-label="选择广告形态"></div>
-          <div class="fg-main">
-            <div class="fg-visual">
-              <div class="fg-viewport" id="fg-stage" aria-live="polite"></div>
-              <div class="fg-caption" id="fg-caption">—</div>
-            </div>
-            <aside class="fg-info" id="fg-info"></aside>
-          </div>
-          <div class="fg-foot">
-            <div class="fg-dots" id="fg-dots" aria-hidden="true"></div>
-            <div class="fg-actions"><button type="button" class="btn small" id="fg-replay">↺ 重播演示</button><button type="button" class="btn small" id="fg-next">下一个形态 →</button></div>
-          </div>
-          <p class="fg-disclaimer">示意动画：版式、按钮位置与交互均为教学简化，非任何平台官方截图或真实广告；各平台 UI 与广告位会因地区、版本与实验而异，实际以官方 Ads Manager / 帮助中心为准。GlowSkin、FitPulse、LumaLeaf 等品牌为虚构。</p>
-        </div>
-      </div>
-
-
-      <div class="card reveal">
-        <h3>1. 四大平台的主流广告位对照</h3>
-        <p class="lead-p">同样的营销目标（让人知道、让人点击、让人留下、让人购买），不同平台把广告位放在了不同的决策时刻。</p>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>平台</th><th>主流版位 / 形态</th><th>用户心智</th><th>主要转化动作</th><th>典型度量</th></tr></thead>
-            <tbody>
-              <tr><td><strong>TikTok</strong></td><td>In-Feed、TopView、Spark Ads、Carousel、Video Shopping Ads、Lead Gen、LIVE（GMV Max）、Search Ads、App Promotion、Catalog Ads</td><td>发现与娱乐：刷到“不期而遇”，对真实感内容接受度高</td><td>点击 CTA / 站内表单 / 商品页 / 下载 App / 进直播</td><td>播放与观看、CTR、CVR、CPA、CPS、ROAS、直播 GMV（视目标）</td></tr>
-              <tr><td><strong>Google</strong></td><td>Search Ads、Display Ads（GDN 自适应展示）、YouTube 可跳过插播、Shopping Ads</td><td>搜索 = 意图明确；展示 = 浏览内容；视频 = 观看 / 娱乐</td><td>点击访问、拨打电话、加购 / 购买、YouTube 观看或跳转</td><td>Search：点击 / 转化价值；Display：展示、点击、转化；视频：观看时长 / 有效观看；Shopping：点击与销售</td></tr>
-              <tr><td><strong>Meta</strong></td><td>Facebook Feed、Instagram Feed、Instagram Stories、Instagram Reels</td><td>社交与兴趣：关注的人、社群与身份表达；Stories / Reels 更沉浸</td><td>点击外链、Shop Now、发消息、加购 / 购买</td><td>触达、点击、CPA / ROAS；社交互动（赞 / 评 / 分享）</td></tr>
-              <tr><td><strong>Amazon</strong></td><td>Sponsored Products、Sponsored Brands（以及商品详情页 / DSP 展示位）</td><td>购物意图最强：已经在搜索商品、比较价格与评价</td><td>点击商品、加购、购买</td><td>点击、广告销售额、ACOS / ROAS、商品详情页浏览</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="hint">各平台的广告产品名称、可用范围与度量定义会调整（例如 Google Display 也有其他程序化外延，Meta 的版位名随界面更新，Amazon 不同站点可用性不同）；上表只做结构对照。</p>
-      </div>
-
-      <div class="card reveal">
-        <h3>2. 同一件商品，为什么每个版位都要重做素材？</h3>
-        <div class="grid-2">
-          <div class="mini"><span class="tag">搜索</span><h4>用户已经有意图：把答案写清楚</h4><p>Google Search / TikTok Search / Amazon 的素材本质是“标题 + 价格 + 可信理由 + 明确 CTA”。关键词、商品标题、评分、落地页与库存必须对得上，否则点击即跳出。</p></div>
-          <div class="mini"><span class="tag">信息流与故事</span><h4>用户没在找你：要在 1–3 秒内给不划走的理由</h4><p>TikTok In-Feed、Meta Feed / Stories / Reels：开场展示结果或冲突、原生画风、清晰品牌或商品、单一 CTA；竖版 9:16 与安全区（避开右侧按钮和底部文案）是基础。</p></div>
-          <div class="mini"><span class="tag">可跳过视频</span><h4>跳过按钮出现前，必须兑现一个承诺</h4><p>YouTube 可跳过插播：观众通常几秒后就可以跳过，所以品牌 / 问题 / 看点要前置，并准备长一点的版本完成说服；观看时长与有效观看（而非仅曝光）更重要。</p></div>
-          <div class="mini"><span class="tag">直播 / 互动</span><h4>把“当场发生的信任”放大</h4><p>TikTok 直播购物（LIVE GMV Max）：直播内容本身是素材，商品卡 / 评论 / 限时优惠促成当场转化；广告的任务是把对的人带进直播间。Lead Gen 则要尽量减少表单摩擦并重视线索质量与同意。</p></div>
-        </div>
-        <div class="callout info"><b class="t">从格式反推埋点</b>不管形态怎么变，追踪都回答三个问题：<strong>① 谁看到了？</strong>（曝光 / 播放事件，视频完成 / 观看时长）<strong>② 做了什么？</strong>（点击、滑动、进直播间、提交表单、加购）<strong>③ 最终发生了什么？</strong>（购买 / 安装 / 注册 / 线索）。不同版位支持的事件和参数不同；上线前逐条对照官方文档与模块 09 的验收清单。</div>
-      </div>
-
-      <div class="card reveal">
-        <h3>3. 选一个版位：从目标出发，而不是从“哪种最火”出发</h3>
-        <div class="table-wrap">
-          <table>
-            <thead><tr><th>你的目标</th><th>优先测试的形态</th><th>为什么</th><th>先盯住的指标</th></tr></thead>
-            <tbody>
-              <tr><td>让更多人认识品牌</td><td>TikTok TopView / In-Feed、IG Stories / Reels、YouTube 可跳过插播</td><td>强视觉、全屏或高注意力场景，适合打造记忆点</td><td>触达、播放完成度 / 有效观看、互动率、品牌搜索量</td></tr>
-              <tr><td>拿到高意图点击与直接成交</td><td>Google Search、Shopping、TikTok Search / Video Shopping Ads / In-Feed CTA</td><td>用户正在搜索或比对商品，离购买更近</td><td>点击率、转化率、CPA / ROAS（结合保本 ROAS 与毛利）</td></tr>
-              <tr><td>收集销售线索</td><td>TikTok Lead Generation Ads、Meta Lead Ads（如可用）</td><td>站内表单自动填充，减少跳转损耗</td><td>表单开启率、提交率、单条有效线索成本、线索后续质量</td></tr>
-              <tr><td>推 App 下载 / 激活</td><td>TikTok App Promotion Ads、YouTube / Display 的 App 安装目标</td><td>直达 App Store / 应用内事件，适合安装后行为优化</td><td>安装成本、激活 / 留存、应用内事件（MMP / Events API）</td></tr>
-              <tr><td>老客复购 / 多商品展示</td><td>TikTok Catalog Ads、Carousel、Meta Carousel、Amazon Sponsored Brands</td><td>一次展示多个 SKU，或按行为个性化组合商品</td><td>商品点击率、加购率、ROAS、商品维度转化（需商品目录准确）</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="callout tip"><b class="t">本节小结</b>版位不是装饰，它改写素材的“语法”：搜索位卖的是<strong>明确答案</strong>，信息流 / Stories 卖的是<strong>前几秒的停留</strong>，可跳过视频卖的是<strong>留下来的理由</strong>，电商搜索卖的是<strong>价格、评分与相关性的组合</strong>。先定目标与事件，再选版位、做素材、埋点与测量。</div>
-        <details class="qa"><summary>自测 1：为什么同一条横版 16:9 视频，通常不能直接投 TikTok 信息流和 IG Stories？</summary><div class="qa-body"><p>这两个版位都是全屏竖屏消费场景：横版素材会缩小、留黑边或被裁切，主体和字幕可能在安全区之外，完播与点击都会被拖累。应准备 9:16 竖版、把卖点与品牌放在前 1–3 秒，并避让右侧互动栏与底部文案区。</p></div></details>
-        <details class="qa"><summary>自测 2：YouTube 可跳过插播广告和 TikTok In-Feed 广告，考核的“观看”有什么不同？</summary><div class="qa-body"><p>YouTube 可跳过插播的用户可以在通常 5 秒后跳过（以 Google 官方为准），因此更看重是否值得留下来继续看：有效观看（如 30 秒或互动，依具体格式）、观看时长、转化和品牌提升。TikTok In-Feed 是原生信息流里的全屏视频，考核播放 / 观看指标之外，更看“刷到即消费”的完播、点击、互动与最终转化；两者都要避免只看曝光。</p></div></details>
-        <details class="qa"><summary>自测 3：为什么 Amazon 和 Google 搜索广告的文案都离不开“搜索词、标题、落地页一致”？</summary><div class="qa-body"><p>搜索用户意图明确，广告位以文字 / 图文列表呈现，点击成本通常按 CPC 计费。如果关键词、标题、页面与库存不一致，用户会立即返回，你为无效点击付费。搜索广告的基础是“关键词—广告—落地页”的相关性；量上去后，用否词、站内搜索词报告与转化价值优化结构。</p></div></details>
-      </div>
-    </section>
 
 </main>
 </div>

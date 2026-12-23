@@ -14,7 +14,7 @@
   /* ============================================================
      1. 全局：滚动进度 / 侧栏高亮 / reveal / 回顶
      ============================================================ */
-  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15', 'm16', 'm17', 'm18'];
+  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14'];
   const readSet = new Set();
   const PROGRESS_KEY = 'ad-tech-101-progress-v1';
   let lastActive = 'm1';
@@ -236,7 +236,7 @@
     campaign: {
       tag: '第一层 · Campaign', title: '广告系列 Campaign',
       text: '一个系列 = 一个业务目标 + 一份总预算。这一层决定了“平台帮你优化什么”。',
-      list: ['目标：曝光 / 流量 / 成交 / 线索 / App 安装', '总预算与排期（天天花 vs 一次性）', '同一系列下所有广告组共享这个目标'], 
+      list: ['目标：曝光 / 流量 / 成交 / 线索 / App 安装', '总预算与排期（天天花 vs 一次性）', '同一系列下所有广告组共享这个目标'],
       eg: '例（TikTok）：「Campaign」目标选“网站转化”，日预算 ¥1,000。'
     },
     adgroup: {
@@ -948,7 +948,7 @@
     { q: '某广告 CTR 很高，但 CVR 很低。以下哪个原因最可能？', opts: ['出价设得太低', '曝光量太小', '素材很吸引点击，但落地页 / 价格 / 受众与承诺不匹配', '归因窗口太长'], a: 2, expl: 'CTR 高说明素材“钩子”强；CVR 低说明点进来之后的事没接住：落地页慢或不一致、价格/库存/受众不符、结账太麻烦。拆开看点击→加购→结账→支付哪段漏最多。' },
     { q: 'iOS 14.5 之后，App 广告归因主要受哪两项影响？', opts: ['HTTPS 与 CDN', 'ATT 授权 + SKAdNetwork（SKAN）', 'TCP 慢启动', 'LocalStorage 容量'], a: 1, expl: 'iOS 要求 App 通过 <b>ATT</b> 弹窗获得追踪许可；用户拒绝后个人级追踪受限，归因依赖 Apple 的 <b>SKAdNetwork / SKAN</b>（及其继任者 AdAttributionKit）：数据聚合、延迟、转化值有限。' },
     { q: 'ROAS = 3.5 最准确的说法是？', opts: ['广告带来的增量利润是 3.5 倍', '每单的毛利是 3.5 元', '点击率是 3.5%', '每 1 元广告花费被归因到 3.5 元收入'], a: 3, expl: 'ROAS = 归因收入 ÷ 花费，所以 3.5 表示每 1 元花费“被归因到” 3.5 元收入。它没扣商品成本/运费/退货，也不等于增量利润——要看毛利润、LTV 和 iROAS。' },
-    { q: '基线转化率 4%，希望检测 10% 的相对提升（α = 0.05，功效 80%）。如果把目标改为 5% 的相对提升（其他条件不变），每组所需样本量大约变为？', opts: ['约一半', '约 2 倍', '约 4 倍', '不变'], a: 2, expl: '样本量与效应大小的平方成反比：n ∝ 1 ÷ (p₂ − p₁)²。相对提升从 10% 减半到 5%，所需样本量约变为 4 倍（附录 A 实验室：39,475 → 154,304 人 / 组）。' },
+    { q: '基线转化率 4%，希望检测 10% 的相对提升（α = 0.05，功效 80%）。如果把目标改为 5% 的相对提升（其他条件不变），每组所需样本量大约变为？', opts: ['约一半', '约 2 倍', '约 4 倍', '不变'], a: 2, expl: '样本量与效应大小的平方成反比：n ∝ 1 ÷ (p₂ − p₁)²。相对提升从 10% 减半到 5%，所需样本量约变为 4 倍（模块 08 样本量实验室：39,475 → 154,304 人 / 组）。' },
     { q: '实验报告 p = 0.03，α = 0.05。以下哪种解释最准确？', opts: ['若 H₀ 为真，观察到当前或更极端差异的概率约为 3%', 'H₀ 为真的概率是 3%', 'H₁ 为真的概率是 97%', '效应量的大小是 3%'], a: 0, expl: 'p 值是在“H₀ 为真”的假设下，观察到当前或更极端差异的概率。p = 0.03 不是“H₀ 为真的概率”，也不等于效应量；因为 0.03 &lt; 0.05，在 α = 0.05 下拒绝 H₀。' },
     { q: 'A/B 实验原定按 50 / 50 分流，但大样本下实际看到 53% / 47%。你首先应该做什么？', opts: ['立即宣布实验组胜出', '直接把主指标换成收入', '把较少的一组补到 50 / 50 再算', '先检查分流与埋点是否存在样本比例失衡（SRM）'], a: 3, expl: '大幅偏离预期分流（53 / 47 而非 50 / 50）提示 SRM，通常意味着分流、埋点或机器人流量出了问题。先查系统与数据，不要解读一个被污染实验的结果。' },
     { q: 'BidRequest 中 tmax = 120ms，某 DSP 在 135ms 才返回 BidResponse。交易平台通常会怎么处理？', opts: ['仍参与本次竞价，但要支付更高价格', '视为本次无出价（no-bid）', '以出价的一半参与竞价', '缓存到下一次曝光再试'], a: 1, expl: 'OpenRTB 的 tmax 是竞价截止时间。超过 tmax 才到达的响应不参与本次竞价，交易平台视为该 DSP 此次没有出价（no-bid）。' },
@@ -991,7 +991,7 @@
         const s = score(), wrong = wrongList();
         let title, msg;
         if (s >= 18) { title = '广告技术新星 ✨'; msg = '几乎全对。你已能把竞价、归因链路和排障思路讲清楚——接下来把它们用到真实账户与真实数据上。'; }
-        else if (s >= 14) { title = '基础扎实 👍'; msg = '大部分概念都掌握了。答错的题回到对应模块或附录再看一遍，重点关注公式、归因、埋点、实验与协议。'; }
+        else if (s >= 14) { title = '基础扎实 👍'; msg = '大部分概念都掌握了。答错的题回到对应模块再看一遍，重点关注公式、归因、埋点、实验与协议。'; }
         else if (s >= 10) { title = '及格，继续加油 💪'; msg = '框架已经有了。建议回到模块 05（竞价）、06（指标）、08（归因）和 09（埋点）重做互动实验。'; }
         else { title = '再学一轮会更好 🌱'; msg = '别急，广告技术本来就是新领域。从模块 01 重走一遍，每个实验都亲手点一点再继续。'; }
         let review;
@@ -1372,7 +1372,7 @@
   })();
 
   /* ============================================================
-     附录 A · 样本量与功效实验室
+     模块 08 · 样本量与功效实验室
      ============================================================ */
   (function initSampleSizeLab() {
     const root = id('sslab'); if (!root) return;
@@ -1471,7 +1471,7 @@
   })();
 
   /* ============================================================
-     附录 B · OpenRTB 竞价实验室
+     模块 05 · OpenRTB 竞价实验室
      ============================================================ */
   (function initRtbLab() {
     const root = id('rtb-lab'); if (!root) return;
@@ -1624,7 +1624,7 @@
   })();
 
   /* ============================================================
-     附录 C · 流量鉴真台（IVT Triage Lab）
+     模块 09 · 流量鉴真台（IVT Triage Lab）
      ============================================================ */
   (function initIvtLab() {
     const root = id('ivt-lab'); if (!root) return;
@@ -1764,32 +1764,32 @@
   })();
 
   /* ============================================================
-     附录 D · 术语表速查（搜索 + 分类）
+     附录 · 术语速查（搜索 + 分类）
      ============================================================ */
   (function initGlossary() {
     const root = id('glossary'); if (!root) return;
     const G = [
       ['DSP · 需求方平台', 'Demand-Side Platform', 'eco', '代表广告主在毫秒内决定是否出价、出多少并选择素材的买方平台。', '#m1', 'M01'],
       ['SSP · 供给方平台', 'Supply-Side Platform', 'eco', '媒体侧的变现技术平台，把广告位接入多个需求源、组织竞价并管理库存。', '#m1', 'M01'],
-      ['Ad Exchange · 广告交易所', 'Ad Exchange', 'eco', '连接买方与卖方的实时交易场所，接收 BidRequest、收集 BidResponse 并选胜。', '#m15', 'A2'],
+      ['Ad Exchange · 广告交易所', 'Ad Exchange', 'eco', '连接买方与卖方的实时交易场所，接收 BidRequest、收集 BidResponse 并选胜。', '#m5', 'M05'],
       ['DMP · 数据管理平台', 'Data Management Platform', 'eco', '聚合与管理受众数据、为定向与竞价提供人群标签的平台（受隐私与同意约束）。', '#m1', 'M01'],
       ['MMP · 移动测量合作伙伴', 'Mobile Measurement Partner', 'eco', '归因移动 App 安装与后链路事件的第三方，如 AppsFlyer、Adjust、Singular 等。', '#m9', 'M09'],
       ['CMP · 同意管理平台', 'Consent Management Platform', 'eco', '收集并管理用户同意，向标签与第三方传递同意信号的系统。', '#m10', 'M10'],
-      ['OpenRTB', 'OpenRTB (IAB Tech Lab)', 'eco', 'IAB Tech Lab 维护的实时竞价开放规范，用 BidRequest / BidResponse 描述一次竞价。', '#m15', 'A2'],
-      ['Header Bidding · 头部竞价', 'Header Bidding', 'eco', '媒体在页面头部同时让多个需求源竞价（浏览器端或 S2S），而不是只走一个广告服务器。', '#m15', 'A2'],
-      ['ads.txt / app-ads.txt', 'Authorized Digital Sellers', 'eco', '媒体在域名上公开授权的卖方清单，帮助买方识别未授权转售与域名欺骗。', '#m15', 'A2'],
-      ['schain · 供应链对象', 'SupplyChain Object', 'eco', 'OpenRTB 中描述一次请求经过哪些中间商的字段，用于供给链透明与验证。', '#m15', 'A2'],
+      ['OpenRTB', 'OpenRTB (IAB Tech Lab)', 'eco', 'IAB Tech Lab 维护的实时竞价开放规范，用 BidRequest / BidResponse 描述一次竞价。', '#m5', 'M05'],
+      ['Header Bidding · 头部竞价', 'Header Bidding', 'eco', '媒体在页面头部同时让多个需求源竞价（浏览器端或 S2S），而不是只走一个广告服务器。', '#m5', 'M05'],
+      ['ads.txt / app-ads.txt', 'Authorized Digital Sellers', 'eco', '媒体在域名上公开授权的卖方清单，帮助买方识别未授权转售与域名欺骗。', '#m5', 'M05'],
+      ['schain · 供应链对象', 'SupplyChain Object', 'eco', 'OpenRTB 中描述一次请求经过哪些中间商的字段，用于供给链透明与验证。', '#m5', 'M05'],
 
       ['CPM · 千次曝光成本', 'Cost Per Mille', 'bid', '每 1,000 次曝光的广告成本，也是 OpenRTB 中 price / bidfloor 的计价单位。', '#m5', 'M05'],
       ['CPC · 单次点击成本', 'Cost Per Click', 'bid', '每次点击的成本；CPC = 花费 ÷ 点击 = CPM ÷（1000 × CTR）。', '#m6', 'M06'],
       ['CPA · 单次转化成本', 'Cost Per Acquisition / Action', 'bid', '每次目标转化的成本；CPA = 花费 ÷ 转化 = CPM ÷（1000 × CTR × CVR）。', '#m6', 'M06'],
       ['oCPM · 目标转化出价', 'Optimized CPM', 'bid', '以“优化后的千次曝光成本”出价：按转化目标竞价、按曝光计费；eCPM = 出价 × pCTR × pCVR × 1000。', '#m5', 'M05'],
       ['eCPM · 有效千次曝光价值', 'Effective CPM', 'bid', '本教程里指用于排序与竞价的“预期千次曝光价值”，由出价与预估点击 / 转化率换算而来，不等于实际计费金额；媒体侧报表里的 eCPM 则是事后统计的“收入 ÷ 曝光 × 1000”。', '#m5', 'M05'],
-      ['bidfloor · 底价', 'Bid Floor', 'bid', '卖方愿意接受的最低 CPM；低于底价的出价通常不会成交。', '#m15', 'A2'],
-      ['tmax · 竞价时限', 'Maximum Auction Time', 'bid', 'OpenRTB 请求中允许竞价的毫秒上限；晚于 tmax 到达的响应视为无出价。', '#m15', 'A2'],
-      ['第一价格拍卖', 'First-price Auction', 'bid', '赢家支付自己的出价；DSP 需要通过 bid shading 平衡赢率与支付成本。', '#m15', 'A2'],
-      ['第二价格拍卖', 'Second-price Auction', 'bid', '赢家支付第二高有效出价与底价中的较大值；具体清算方式因交易所而异。', '#m15', 'A2'],
-      ['Bid Shading · 出价阴影', 'Bid Shading', 'bid', 'DSP 预估竞争价格并适度压低出价，以减少第一价格拍卖中的“赢家诅咒”与过度支付。', '#m15', 'A2'],
+      ['bidfloor · 底价', 'Bid Floor', 'bid', '卖方愿意接受的最低 CPM；低于底价的出价通常不会成交。', '#m5', 'M05'],
+      ['tmax · 竞价时限', 'Maximum Auction Time', 'bid', 'OpenRTB 请求中允许竞价的毫秒上限；晚于 tmax 到达的响应视为无出价。', '#m5', 'M05'],
+      ['第一价格拍卖', 'First-price Auction', 'bid', '赢家支付自己的出价；DSP 需要通过 bid shading 平衡赢率与支付成本。', '#m5', 'M05'],
+      ['第二价格拍卖', 'Second-price Auction', 'bid', '赢家支付第二高有效出价与底价中的较大值；具体清算方式因交易所而异。', '#m5', 'M05'],
+      ['Bid Shading · 出价阴影', 'Bid Shading', 'bid', 'DSP 预估竞争价格并适度压低出价，以减少第一价格拍卖中的“赢家诅咒”与过度支付。', '#m5', 'M05'],
 
       ['CTR · 点击率', 'Click-Through Rate', 'met', '点击 ÷ 曝光；衡量素材与版位吸引点击的能力。', '#m6', 'M06'],
       ['CVR · 转化率', 'Conversion Rate', 'met', '转化 ÷ 点击；衡量点击之后的落地页、价格、受众匹配等承接能力。', '#m6', 'M06'],
@@ -1803,10 +1803,10 @@
       ['Last-click · 末次点击归因', 'Last-click Attribution', 'met', '把全部功劳给转化前最后一次点击的模型；简单但忽略前序触点。', '#m8', 'M08'],
       ['Incrementality · 增量', 'Incrementality', 'met', '广告真正带来的额外转化，而不是本来就会发生的转化；靠随机对照实验等方法估计。', '#m8', 'M08'],
       ['MMM · 营销组合模型', 'Marketing Mix Modeling', 'met', '用聚合时间序列数据（含季节、宏观因素）估计各渠道贡献的统计模型，不依赖用户级追踪。', '#m8', 'M08'],
-      ['p-value · p 值', 'p-value', 'met', '在 H₀ 为真的前提下，出现当前或更极端差异的概率；不是“H₀ 为真的概率”。', '#m14', 'A1'],
-      ['Statistical Power · 统计功效', '1 − β', 'met', '真实存在效应时，实验能正确检测到它的概率；常用 80% 或 90%。', '#m14', 'A1'],
-      ['MDE · 最小可检测效应', 'Minimum Detectable Effect', 'met', '在给定 α、功效与样本量下能够可靠检出的最小提升；样本量与 MDE 的平方成反比。', '#m14', 'A1'],
-      ['SRM · 样本比例失衡', 'Sample Ratio Mismatch', 'met', '实际分流比例显著偏离设计比例（如应为 50 / 50 却观察到 53 / 47），通常提示分流或埋点有 bug。', '#m14', 'A1'],
+      ['p-value · p 值', 'p-value', 'met', '在 H₀ 为真的前提下，出现当前或更极端差异的概率；不是“H₀ 为真的概率”。', '#m8', 'M08'],
+      ['Statistical Power · 统计功效', '1 − β', 'met', '真实存在效应时，实验能正确检测到它的概率；常用 80% 或 90%。', '#m8', 'M08'],
+      ['MDE · 最小可检测效应', 'Minimum Detectable Effect', 'met', '在给定 α、功效与样本量下能够可靠检出的最小提升；样本量与 MDE 的平方成反比。', '#m8', 'M08'],
+      ['SRM · 样本比例失衡', 'Sample Ratio Mismatch', 'met', '实际分流比例显著偏离设计比例（如应为 50 / 50 却观察到 53 / 47），通常提示分流或埋点有 bug。', '#m8', 'M08'],
 
       ['Pixel · 浏览器像素', 'Tracking Pixel', 'trk', '加载在网页中的跟踪代码，向平台上报页面事件；在浏览器端受 iOS / Safari / 同意设置等影响。', '#m9', 'M09'],
       ['Events API · 服务端事件 API', 'Events API / Conversions API', 'trk', '从服务器直接上报事件到平台的接口；与浏览器 Pixel 常共用 event_id 去重。', '#m9', 'M09'],
@@ -1818,16 +1818,16 @@
       ['SKAdNetwork / SKAN', 'StoreKit Ad Network', 'trk', 'Apple 的隐私保护归因框架：不直接暴露用户标识，用带隐私阈值的回传与聚合报告衡量安装与转化；继任框架是 AdAttributionKit（iOS 17.4+）。', '#m10', 'M10'],
       ['ITP · 智能防跟踪', 'Intelligent Tracking Prevention', 'trk', 'Safari 的防跟踪机制，会限制第三方 Cookie 与脚本可写入 Cookie 的生存期，影响网页归因。', '#m10', 'M10'],
 
-      ['IVT · 无效流量', 'Invalid Traffic', 'ivt', '不应计入计费或应被过滤 / 折价的流量，包括一般无效流量（GIVT）与复杂无效流量（SIVT）。', '#m16', 'A3'],
-      ['GIVT · 一般无效流量', 'General Invalid Traffic', 'ivt', '通常可用名单与规则识别的无效流量，如已知爬虫、数据中心批量请求、部分代理流量。', '#m16', 'A3'],
-      ['SIVT · 复杂无效流量', 'Sophisticated Invalid Traffic', 'ivt', '伪装成真实用户、需要多信号与行为 / 设备分析识别的无效流量，如点击农场、点击注入、广告堆叠。', '#m16', 'A3'],
-      ['CTIT · 点击到安装时间', 'Click-to-Install Time', 'ivt', '点击与安装之间的时间间隔；点击注入常表现为极短 CTIT，点击农场可能把 CTIT 集中在几十秒区间。', '#m16', 'A3'],
-      ['Viewability · 可见性', 'Viewability', 'ivt', '广告是否真的进入用户视口；常见 MRC 标准为展示广告 50% 像素可见 ≥1 秒、视频 ≥2 秒（以最新口径为准）。', '#m16', 'A3'],
-      ['HMAC 签名', 'Hash-based Message Authentication Code', 'ivt', '用共享密钥对回调参数生成的消息认证码，验证完整性与来源；不证明点击者是真人与转化有效。', '#m16', 'A3'],
-      ['Replay Attack · 重放攻击', 'Replay Attack', 'ivt', '截获并重复发送合法请求或回调以重复计费 / 计数；用 nonce、时间戳窗口与 event_id 幂等防御。', '#m16', 'A3'],
-      ['Click Injection · 点击注入', 'Click Injection', 'ivt', 'Android 上恶意 App 监听“新应用安装”广播，在应用首次打开前伪造一次点击，抢走自然量或其他渠道的末次点击归因；典型信号是 CTIT 极短。', '#m16', 'A3'],
-      ['Click Flooding · 点击洪水', 'Click Flooding', 'ivt', '在用户不知情时批量上报假点击，赌其中一部分人之后会自然安装，从而抢走末次点击归因；表现为点击量巨大但转化率极低、CTIT 分布又长又平。', '#m16', 'A3'],
-      ['Ad Stacking · 广告堆叠', 'Ad Stacking', 'ivt', '把多个广告重叠或藏进不可见像素，却上报多次曝光；信号包括极低可见性与单设备并发多版位曝光。', '#m16', 'A3']
+      ['IVT · 无效流量', 'Invalid Traffic', 'ivt', '不应计入计费或应被过滤 / 折价的流量，包括一般无效流量（GIVT）与复杂无效流量（SIVT）。', '#m9', 'M09'],
+      ['GIVT · 一般无效流量', 'General Invalid Traffic', 'ivt', '通常可用名单与规则识别的无效流量，如已知爬虫、数据中心批量请求、部分代理流量。', '#m9', 'M09'],
+      ['SIVT · 复杂无效流量', 'Sophisticated Invalid Traffic', 'ivt', '伪装成真实用户、需要多信号与行为 / 设备分析识别的无效流量，如点击农场、点击注入、广告堆叠。', '#m9', 'M09'],
+      ['CTIT · 点击到安装时间', 'Click-to-Install Time', 'ivt', '点击与安装之间的时间间隔；点击注入常表现为极短 CTIT，点击农场可能把 CTIT 集中在几十秒区间。', '#m9', 'M09'],
+      ['Viewability · 可见性', 'Viewability', 'ivt', '广告是否真的进入用户视口；常见 MRC 标准为展示广告 50% 像素可见 ≥1 秒、视频 ≥2 秒（以最新口径为准）。', '#m9', 'M09'],
+      ['HMAC 签名', 'Hash-based Message Authentication Code', 'ivt', '用共享密钥对回调参数生成的消息认证码，验证完整性与来源；不证明点击者是真人与转化有效。', '#m9', 'M09'],
+      ['Replay Attack · 重放攻击', 'Replay Attack', 'ivt', '截获并重复发送合法请求或回调以重复计费 / 计数；用 nonce、时间戳窗口与 event_id 幂等防御。', '#m9', 'M09'],
+      ['Click Injection · 点击注入', 'Click Injection', 'ivt', 'Android 上恶意 App 监听“新应用安装”广播，在应用首次打开前伪造一次点击，抢走自然量或其他渠道的末次点击归因；典型信号是 CTIT 极短。', '#m9', 'M09'],
+      ['Click Flooding · 点击洪水', 'Click Flooding', 'ivt', '在用户不知情时批量上报假点击，赌其中一部分人之后会自然安装，从而抢走末次点击归因；表现为点击量巨大但转化率极低、CTIT 分布又长又平。', '#m9', 'M09'],
+      ['Ad Stacking · 广告堆叠', 'Ad Stacking', 'ivt', '把多个广告重叠或藏进不可见像素，却上报多次曝光；信号包括极低可见性与单设备并发多版位曝光。', '#m9', 'M09']
     ];
     const input = id('glossary-q'), list = id('glossary-list'), cats = id('glossary-cats'), empty = id('glossary-empty'), count = id('glossary-count');
     let cat = 'all';
@@ -1955,7 +1955,7 @@
   })();
 
   /* ============================================================
-     附录 E · 广告形态图鉴（Ad Format Gallery）
+     模块 12 · 广告形态图鉴（Ad Format Gallery）
      ============================================================ */
   (function initFmtGallery() {
     const root = id('fmt-gallery'); if (!root) return;

@@ -14,7 +14,7 @@
   /* ============================================================
      1. Global: scroll progress / sidebar highlighting / reveal / back to top
      ============================================================ */
-  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15', 'm16', 'm17', 'm18'];
+  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14'];
   const readSet = new Set();
   const PROGRESS_KEY = 'ad-tech-101-progress-v1';
   let lastActive = 'm1';
@@ -948,7 +948,7 @@
     { q: 'An ad has a high CTR but a low CVR. Which cause is most likely?', opts: ['The bid is set too low', 'Impressions are too low', 'The creative is compelling enough to earn clicks, but the landing page / price / audience does not match the promise', 'The attribution window is too long'], a: 2, expl: 'A high CTR means the creative\'s "hook" is strong; a low CVR means what happens after the click is not landing: a slow or inconsistent landing page, price/stock/audience mismatch, or a cumbersome checkout. Break it down to see where the biggest drop-off is: click → add to cart → checkout → payment.' },
     { q: 'Since iOS 14.5, which two things mainly affect app ad attribution?', opts: ['HTTPS and CDN', 'ATT authorization + SKAdNetwork (SKAN)', 'TCP slow start', 'localStorage capacity'], a: 1, expl: 'iOS requires apps to request tracking permission through the <b>ATT</b> prompt; if the user declines, person-level tracking is limited and attribution relies on Apple\'s <b>SKAdNetwork / SKAN</b> (and its successor, AdAttributionKit): aggregated data, delays, and limited conversion values.' },
     { q: 'What is the most accurate statement about ROAS = 3.5?', opts: ['The ads generate 3.5x incremental profit', 'Gross profit per order is ¥3.5', 'The click-through rate is 3.5%', 'Every ¥1 of ad spend is attributed to ¥3.5 of revenue'], a: 3, expl: 'ROAS = attributed revenue ÷ spend, so 3.5 means every ¥1 of spend is attributed to ¥3.5 of revenue. It does not subtract product cost, shipping, or returns, and it is not incremental profit — look at gross profit, LTV, and iROAS.' },
-    { q: 'With a 4% baseline conversion rate, you want to detect a 10% relative lift at α = 0.05 and 80% power. If the target becomes a 5% relative lift (everything else unchanged), roughly how large does the required sample per group become?', opts: ['About half', 'About 2×', 'About 4×', 'Unchanged'], a: 2, expl: 'Sample size is inversely proportional to the square of the effect size: n ∝ 1 ÷ (p₂ − p₁)². Halving the relative lift from 10% to 5% makes the required sample about 4× larger (Appendix A lab: 39,475 → 154,304 per group).' },
+    { q: 'With a 4% baseline conversion rate, you want to detect a 10% relative lift at α = 0.05 and 80% power. If the target becomes a 5% relative lift (everything else unchanged), roughly how large does the required sample per group become?', opts: ['About half', 'About 2×', 'About 4×', 'Unchanged'], a: 2, expl: 'Sample size is inversely proportional to the square of the effect size: n ∝ 1 ÷ (p₂ − p₁)². Halving the relative lift from 10% to 5% makes the required sample about 4× larger (Module 08 sample-size lab: 39,475 → 154,304 per group).' },
     { q: 'An experiment reports p = 0.03 with α = 0.05. What is the most accurate interpretation?', opts: ['If H₀ is true, the probability of observing a difference at least this extreme is about 3%', 'The probability that H₀ is true is 3%', 'The probability that H₁ is true is 97%', 'The effect size is 3%'], a: 0, expl: 'The p-value is the probability of observing the current or a more extreme difference assuming H₀ is true. p = 0.03 does not mean “H₀ is true with probability 3%”, nor is it the effect size. Because 0.03 &lt; 0.05, we reject H₀ at α = 0.05.' },
     { q: 'An A/B test intended a 50 / 50 split, but with a large sample you observe 53% / 47%. What should you do first?', opts: ['Declare the treatment group the winner immediately', 'Switch to revenue as the primary metric', 'Top up the smaller group to 50 / 50 and compute', 'Check the split and tracking for sample ratio mismatch (SRM)'], a: 3, expl: 'A large deviation from the intended split (53 / 47 instead of 50 / 50) signals SRM and usually points to a bug in randomization, tracking, or bot traffic. Diagnose the system first; do not interpret results from a contaminated experiment.' },
     { q: 'A BidRequest sets tmax = 120 ms, but a DSP returns its BidResponse at 135 ms. What does the exchange typically do?', opts: ['Still accept it, but make the DSP pay a higher price', 'Treat it as a no-bid for this auction', 'Accept half of its bid', 'Cache it for the next impression'], a: 1, expl: 'OpenRTB tmax is the auction deadline. A BidResponse that arrives after tmax does not take part in this auction; the exchange treats that DSP as having submitted no bid (no-bid).' },
@@ -1372,7 +1372,7 @@
   })();
 
   /* ============================================================
-     Appendix A · Sample Size and Power Lab
+     Module 08 · Sample Size and Power Lab
      ============================================================ */
   (function initSampleSizeLab() {
     const root = id('sslab'); if (!root) return;
@@ -1471,7 +1471,7 @@
   })();
 
   /* ============================================================
-     Appendix B · OpenRTB auction lab
+     Module 05 · OpenRTB auction lab
      ============================================================ */
   (function initRtbLab() {
     const root = id('rtb-lab'); if (!root) return;
@@ -1623,7 +1623,7 @@
     renderIdle();
   })();
   /* ============================================================
-     Appendix C · Traffic Integrity Desk (IVT Triage Lab)
+     Module 09 · Traffic Integrity Desk (IVT Triage Lab)
      ============================================================ */
   (function initIvtLab() {
     const root = id('ivt-lab'); if (!root) return;
@@ -1763,32 +1763,32 @@
   })();
 
   /* ============================================================
-     Appendix D · Glossary quick reference (search + category filter)
+     Appendix · Glossary quick reference (search + category filter)
      ============================================================ */
   (function initGlossary() {
     const root = id('glossary'); if (!root) return;
     const G = [
       ['DSP · Demand-Side Platform', 'Demand-Side Platform', 'eco', 'The buy-side platform that decides, in milliseconds, whether to bid and how much, and selects the creative, on behalf of advertisers.', '#m1', 'M01'],
       ['SSP · Supply-Side Platform', 'Supply-Side Platform', 'eco', 'The publisher-side monetization platform that connects ad inventory to multiple demand sources, runs the auction, and manages inventory.', '#m1', 'M01'],
-      ['Ad Exchange', 'Ad Exchange', 'eco', 'The real-time trading venue connecting buyers and sellers, receiving BidRequests, collecting BidResponses, and picking a winner.', '#m15', 'A2'],
+      ['Ad Exchange', 'Ad Exchange', 'eco', 'The real-time trading venue connecting buyers and sellers, receiving BidRequests, collecting BidResponses, and picking a winner.', '#m5', 'M05'],
       ['DMP · Data Management Platform', 'Data Management Platform', 'eco', 'A platform that aggregates and manages audience data and supplies audience segments for targeting and bidding (subject to privacy and consent constraints).', '#m1', 'M01'],
       ['MMP · Mobile Measurement Partner', 'Mobile Measurement Partner', 'eco', 'A third party that attributes mobile app installs and downstream events, such as AppsFlyer, Adjust, and Singular.', '#m9', 'M09'],
       ['CMP · Consent Management Platform', 'Consent Management Platform', 'eco', 'A system that collects and manages user consent and passes consent signals to tags and third parties.', '#m10', 'M10'],
-      ['OpenRTB', 'OpenRTB (IAB Tech Lab)', 'eco', 'The open real-time bidding specification maintained by IAB Tech Lab, describing an auction with BidRequest / BidResponse.', '#m15', 'A2'],
-      ['Header Bidding', 'Header Bidding', 'eco', 'A publisher lets multiple demand sources bid simultaneously in the page header (client-side or S2S), rather than going through a single ad server.', '#m15', 'A2'],
-      ['ads.txt / app-ads.txt', 'Authorized Digital Sellers', 'eco', 'A publicly posted list of authorized sellers on a publisher\'s domain, helping buyers identify unauthorized resale and domain spoofing.', '#m15', 'A2'],
-      ['schain · SupplyChain Object', 'SupplyChain Object', 'eco', 'The OpenRTB field that describes which intermediaries a request passed through, used for supply-chain transparency and verification.', '#m15', 'A2'],
+      ['OpenRTB', 'OpenRTB (IAB Tech Lab)', 'eco', 'The open real-time bidding specification maintained by IAB Tech Lab, describing an auction with BidRequest / BidResponse.', '#m5', 'M05'],
+      ['Header Bidding', 'Header Bidding', 'eco', 'A publisher lets multiple demand sources bid simultaneously in the page header (client-side or S2S), rather than going through a single ad server.', '#m5', 'M05'],
+      ['ads.txt / app-ads.txt', 'Authorized Digital Sellers', 'eco', 'A publicly posted list of authorized sellers on a publisher\'s domain, helping buyers identify unauthorized resale and domain spoofing.', '#m5', 'M05'],
+      ['schain · SupplyChain Object', 'SupplyChain Object', 'eco', 'The OpenRTB field that describes which intermediaries a request passed through, used for supply-chain transparency and verification.', '#m5', 'M05'],
 
       ['CPM · Cost Per Mille', 'Cost Per Mille', 'bid', 'The ad cost per 1,000 impressions; also the pricing unit for price / bidfloor in OpenRTB.', '#m5', 'M05'],
       ['CPC · Cost Per Click', 'Cost Per Click', 'bid', 'The cost per click; CPC = spend ÷ clicks = CPM ÷ (1000 × CTR).', '#m6', 'M06'],
       ['CPA · Cost Per Acquisition / Action', 'Cost Per Acquisition / Action', 'bid', 'The cost per target conversion; CPA = spend ÷ conversions = CPM ÷ (1000 × CTR × CVR).', '#m6', 'M06'],
       ['oCPM · Optimized CPM', 'Optimized CPM', 'bid', 'Bidding on an “optimized CPM” basis: bid to the conversion goal and pay per impression; eCPM = bid × pCTR × pCVR × 1000.', '#m5', 'M05'],
       ['eCPM · Effective CPM', 'Effective CPM', 'bid', 'In this course, the “expected value per thousand impressions” used for ranking and bidding, derived from the bid and predicted click / conversion rates; it is not the amount actually billed. In publisher-side reports, eCPM instead means revenue ÷ impressions × 1000, calculated after the fact.', '#m5', 'M05'],
-      ['bidfloor · Bid Floor', 'Bid Floor', 'bid', 'The lowest CPM the seller will accept; bids below the floor usually do not clear.', '#m15', 'A2'],
-      ['tmax · Maximum Auction Time', 'Maximum Auction Time', 'bid', 'The millisecond limit for an auction in an OpenRTB request; responses arriving after tmax are treated as no-bid.', '#m15', 'A2'],
-      ['First-Price Auction', 'First-Price Auction', 'bid', 'The winner pays its own bid; DSPs use bid shading to balance win rate against the cost of winning.', '#m15', 'A2'],
-      ['Second-Price Auction', 'Second-Price Auction', 'bid', 'The winner pays the greater of the second-highest valid bid and the reserve price; the exact clearing method varies by exchange.', '#m15', 'A2'],
-      ['Bid Shading', 'Bid Shading', 'bid', 'A DSP estimates the competitive price and shades its bid down to reduce the winner\'s curse and overpayment in first-price auctions.', '#m15', 'A2'],
+      ['bidfloor · Bid Floor', 'Bid Floor', 'bid', 'The lowest CPM the seller will accept; bids below the floor usually do not clear.', '#m5', 'M05'],
+      ['tmax · Maximum Auction Time', 'Maximum Auction Time', 'bid', 'The millisecond limit for an auction in an OpenRTB request; responses arriving after tmax are treated as no-bid.', '#m5', 'M05'],
+      ['First-Price Auction', 'First-Price Auction', 'bid', 'The winner pays its own bid; DSPs use bid shading to balance win rate against the cost of winning.', '#m5', 'M05'],
+      ['Second-Price Auction', 'Second-Price Auction', 'bid', 'The winner pays the greater of the second-highest valid bid and the reserve price; the exact clearing method varies by exchange.', '#m5', 'M05'],
+      ['Bid Shading', 'Bid Shading', 'bid', 'A DSP estimates the competitive price and shades its bid down to reduce the winner\'s curse and overpayment in first-price auctions.', '#m5', 'M05'],
 
       ['CTR · Click-Through Rate', 'Click-Through Rate', 'met', 'Clicks ÷ impressions; measures how well the creative and placement attract clicks.', '#m6', 'M06'],
       ['CVR · Conversion Rate', 'Conversion Rate', 'met', 'Conversions ÷ clicks; measures how well the landing page, price, and audience match convert clicks.', '#m6', 'M06'],
@@ -1802,10 +1802,10 @@
       ['Last-click Attribution', 'Last-click Attribution', 'met', 'A model that gives all the credit to the last click before the conversion; simple, but it ignores earlier touchpoints.', '#m8', 'M08'],
       ['Incrementality', 'Incrementality', 'met', 'The additional conversions an ad genuinely causes, rather than conversions that would have happened anyway; estimated with randomized controlled experiments and similar methods.', '#m8', 'M08'],
       ['MMM · Marketing Mix Modeling', 'Marketing Mix Modeling', 'met', 'A statistical model that uses aggregated time-series data (including seasonality and macroeconomic factors) to estimate each channel\'s contribution, without user-level tracking.', '#m8', 'M08'],
-      ['p-value', 'p-value', 'met', 'The probability of seeing a difference at least this extreme if H₀ were true; it is not the probability that H₀ is true.', '#m14', 'A1'],
-      ['Statistical Power', '1 − β', 'met', 'The probability that an experiment correctly detects an effect that truly exists; commonly 80% or 90%.', '#m14', 'A1'],
-      ['MDE · Minimum Detectable Effect', 'Minimum Detectable Effect', 'met', 'The smallest lift reliably detectable given α, power, and sample size; sample size is inversely proportional to MDE squared.', '#m14', 'A1'],
-      ['SRM · Sample Ratio Mismatch', 'Sample Ratio Mismatch', 'met', 'The observed allocation ratio deviates significantly from the designed ratio (e.g., 50 / 50 designed but 53 / 47 observed), usually signaling a bug in assignment or tracking.', '#m14', 'A1'],
+      ['p-value', 'p-value', 'met', 'The probability of seeing a difference at least this extreme if H₀ were true; it is not the probability that H₀ is true.', '#m8', 'M08'],
+      ['Statistical Power', '1 − β', 'met', 'The probability that an experiment correctly detects an effect that truly exists; commonly 80% or 90%.', '#m8', 'M08'],
+      ['MDE · Minimum Detectable Effect', 'Minimum Detectable Effect', 'met', 'The smallest lift reliably detectable given α, power, and sample size; sample size is inversely proportional to MDE squared.', '#m8', 'M08'],
+      ['SRM · Sample Ratio Mismatch', 'Sample Ratio Mismatch', 'met', 'The observed allocation ratio deviates significantly from the designed ratio (e.g., 50 / 50 designed but 53 / 47 observed), usually signaling a bug in assignment or tracking.', '#m8', 'M08'],
 
       ['Pixel · Browser Pixel', 'Tracking Pixel', 'trk', 'Tracking code loaded on a web page that reports page events to the platform; on the browser side it is affected by iOS / Safari / consent settings.', '#m9', 'M09'],
       ['Events API · Server-Side Events API', 'Events API / Conversions API', 'trk', 'An interface that sends events directly from your server to the platform; it often shares event_id with the browser Pixel for deduplication.', '#m9', 'M09'],
@@ -1817,16 +1817,16 @@
       ['SKAdNetwork / SKAN', 'StoreKit Ad Network', 'trk', 'Apple\'s privacy-preserving attribution framework: it does not expose user identifiers directly, using privacy-thresholded postbacks and aggregated reports to measure installs and conversions. Its successor is AdAttributionKit (iOS 17.4+).', '#m10', 'M10'],
       ['ITP · Intelligent Tracking Prevention', 'Intelligent Tracking Prevention', 'trk', 'Safari\'s anti-tracking mechanism, which restricts third-party cookies and the lifetime of script-written cookies, affecting web attribution.', '#m10', 'M10'],
 
-      ['IVT · Invalid Traffic', 'Invalid Traffic', 'ivt', 'Traffic that should not be billed or should be filtered / discounted, including general invalid traffic (GIVT) and sophisticated invalid traffic (SIVT).', '#m16', 'A3'],
-      ['GIVT · General Invalid Traffic', 'General Invalid Traffic', 'ivt', 'Invalid traffic usually identifiable from lists and rules, such as known bots, data-center bulk requests, and some proxy traffic.', '#m16', 'A3'],
-      ['SIVT · Sophisticated Invalid Traffic', 'Sophisticated Invalid Traffic', 'ivt', 'Invalid traffic disguised as real users that requires multiple signals and behavioral / device analysis, such as click farms, click injection, and ad stacking.', '#m16', 'A3'],
-      ['CTIT · Click-to-Install Time', 'Click-to-Install Time', 'ivt', 'The interval between click and install; click injection often shows extremely short CTIT, while click farms may cluster CTIT around a few tens of seconds.', '#m16', 'A3'],
-      ['Viewability', 'Viewability', 'ivt', 'Whether an ad actually enters the user\'s viewport; common MRC standards are 50% of pixels visible for ≥1 second for display and ≥2 seconds for video (check the latest definition).', '#m16', 'A3'],
-      ['HMAC Signature', 'Hash-based Message Authentication Code', 'ivt', 'A message authentication code generated from callback parameters with a shared secret, verifying integrity and origin; it does not prove the clicker is real or the conversion valid.', '#m16', 'A3'],
-      ['Replay Attack', 'Replay Attack', 'ivt', 'Intercepting and resending a valid request or callback to double-bill / double-count; defend with nonces, timestamp windows, and event_id idempotency.', '#m16', 'A3'],
-      ['Click Injection', 'Click Injection', 'ivt', 'An Android fraud where a malicious app listens for the “new app installed” broadcast and fires a fake click before the app is first opened, stealing last-click credit from organic or other channels; the typical signal is an extremely short CTIT.', '#m16', 'A3'],
-      ['Click Flooding', 'Click Flooding', 'ivt', 'Reporting fake clicks in bulk without the user knowing, betting that some of those users will install organically later, and so stealing last-click credit; shows up as huge click volume with a very low conversion rate and a long, flat CTIT distribution.', '#m16', 'A3'],
-      ['Ad Stacking', 'Ad Stacking', 'ivt', 'Overlapping or hiding multiple ads in invisible pixels while reporting multiple impressions; signals include very low viewability and concurrent multi-placement impressions on one device.', '#m16', 'A3']
+      ['IVT · Invalid Traffic', 'Invalid Traffic', 'ivt', 'Traffic that should not be billed or should be filtered / discounted, including general invalid traffic (GIVT) and sophisticated invalid traffic (SIVT).', '#m9', 'M09'],
+      ['GIVT · General Invalid Traffic', 'General Invalid Traffic', 'ivt', 'Invalid traffic usually identifiable from lists and rules, such as known bots, data-center bulk requests, and some proxy traffic.', '#m9', 'M09'],
+      ['SIVT · Sophisticated Invalid Traffic', 'Sophisticated Invalid Traffic', 'ivt', 'Invalid traffic disguised as real users that requires multiple signals and behavioral / device analysis, such as click farms, click injection, and ad stacking.', '#m9', 'M09'],
+      ['CTIT · Click-to-Install Time', 'Click-to-Install Time', 'ivt', 'The interval between click and install; click injection often shows extremely short CTIT, while click farms may cluster CTIT around a few tens of seconds.', '#m9', 'M09'],
+      ['Viewability', 'Viewability', 'ivt', 'Whether an ad actually enters the user\'s viewport; common MRC standards are 50% of pixels visible for ≥1 second for display and ≥2 seconds for video (check the latest definition).', '#m9', 'M09'],
+      ['HMAC Signature', 'Hash-based Message Authentication Code', 'ivt', 'A message authentication code generated from callback parameters with a shared secret, verifying integrity and origin; it does not prove the clicker is real or the conversion valid.', '#m9', 'M09'],
+      ['Replay Attack', 'Replay Attack', 'ivt', 'Intercepting and resending a valid request or callback to double-bill / double-count; defend with nonces, timestamp windows, and event_id idempotency.', '#m9', 'M09'],
+      ['Click Injection', 'Click Injection', 'ivt', 'An Android fraud where a malicious app listens for the “new app installed” broadcast and fires a fake click before the app is first opened, stealing last-click credit from organic or other channels; the typical signal is an extremely short CTIT.', '#m9', 'M09'],
+      ['Click Flooding', 'Click Flooding', 'ivt', 'Reporting fake clicks in bulk without the user knowing, betting that some of those users will install organically later, and so stealing last-click credit; shows up as huge click volume with a very low conversion rate and a long, flat CTIT distribution.', '#m9', 'M09'],
+      ['Ad Stacking', 'Ad Stacking', 'ivt', 'Overlapping or hiding multiple ads in invisible pixels while reporting multiple impressions; signals include very low viewability and concurrent multi-placement impressions on one device.', '#m9', 'M09']
     ];
     const input = id('glossary-q'), list = id('glossary-list'), cats = id('glossary-cats'), empty = id('glossary-empty'), count = id('glossary-count');
     let cat = 'all';
@@ -1952,7 +1952,7 @@
     render(true);
   })();
   /* ============================================================
-     Appendix E · Ad Format Gallery
+     Module 12 · Ad Format Gallery
      ============================================================ */
   (function initFmtGallery() {
     const root = id('fmt-gallery'); if (!root) return;
