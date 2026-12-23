@@ -1853,3 +1853,10 @@ h3[id^="toc-"], h4[id^="toc-"] { scroll-margin-top: 84px; }
   .ig-table td:nth-child(3) { width:120px; }
   .teacher .hero { padding:16mm 10mm !important; }
 }
+
+@media (max-width: 900px) {
+  /* Instructor Guide on phones: keep the sticky chapter bar to one row; the footer print button remains available. */
+  .teacher .sidebar .print-trigger { display:none; }
+  .teacher .sidebar { padding-top:0; }
+  .teacher .side-nav { padding-top:10px; }
+}
