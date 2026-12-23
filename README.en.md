@@ -1,8 +1,8 @@
-# Ad Tech 101 · Interactive Course
+# Ad Tech 101 · Interactive Course on Advertising Systems
 
 **English** · [中文](README.md)
 
-> From “run an ad” to “know what it really earned”: an ad-systems course for beginners and engineers.
+> From a single ad to the whole ad system: serving, auctions, attribution, experiments, anti-fraud, and ad formats.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-English-0d9488?style=flat-square)](https://norwinyu.github.io/ad-tech-101/en/)
 [![中文版](https://img.shields.io/badge/Live%20Demo-中文-4f46e5?style=flat-square)](https://norwinyu.github.io/ad-tech-101/)
@@ -71,7 +71,7 @@ Both editions mirror each other section by section and can be switched from the 
 
 - **Fewer appendices, topics where they belong**: of the previous five appendices, Experiment Design & Statistics now lives in **M08 Attribution and Measurement**, Programmatic Advertising & OpenRTB in **M05 Billing and Auctions**, Ad Fraud & Invalid Traffic in **M09 Tracking and the Data Pipeline**, and the Ad Format Gallery in **M12 TikTok Products & Format Gallery**. Only **one appendix remains: Glossary & Formula Cheat Sheet**. The book goes from 18 sections to 14, with every lab, gallery interaction, and self-check preserved.
 - **Rewritten module framing**: M05 / M08 / M09 / M12 introductions, learning objectives, and cross-references were updated for the merged scope; every glossary link points to the new chapter location, with no dangling anchors.
-- **Verification baseline**: 14 generated chapter outlines; core regression 80 / 80 in each language; static DOM ids remain **278 / 278** with identical tag structure; print / PDF checks pass with 43 `details`; Chinese **62 pages / 110,381 text chars**, English **61 pages / 259,193 text chars**.
+- **Verification baseline**: 14 generated chapter outlines; core regression 80 / 80 in each language; static DOM ids remain **278 / 278** with identical tag structure; print / PDF checks pass with 43 `details`; Chinese **62 pages / 110,412 text chars**, English **61 pages / 259,348 text chars**.
 
 **v2.1 · December 2026**
 
@@ -235,10 +235,10 @@ The development edition is verified with Playwright at desktop (1440 × 950) and
 | Skills checklist persistence | Save ticks, restore on reload, uncheck, clear, clear-persists-after-reload | **28** checks passing (14 per language) |
 | Final quiz and missed-question retry | Answer persistence, reload restore, missed-question review, retry only missed, perfect score, reset, mobile | **54** checks passing |
 | Glossary & formula appendix | 55 terms, category counts, filtering, search, empty state, Escape, chapter links (including remapped anchors), mobile | **34** checks passing (25 Chinese + 9 English) |
-| Print / PDF | `beforeprint` / `afterprint`, print CSS, real Chrome A4 PDF and text extraction | **27** checks passing; 43 `details`; Chinese 62 pages / 110,381 chars; English 61 pages / 259,193 chars |
+| Print / PDF | `beforeprint` / `afterprint`, print CSS, real Chrome A4 PDF and text extraction | **27** checks passing; 43 `details`; Chinese 62 pages / 110,412 chars; English 61 pages / 259,348 chars |
 | Animations and navigation | Ad-serving animation 7 phases / stepping / speed / terminal state; three-network flow; incrementality 4 scenarios; ROAS levers; 25 OpenRTB checks; 27 IVT checks; 14 generated outlines; full-text search; no mobile horizontal overflow | All passing; no console errors |
 
-**PDF measurements** (Chrome A4, verified with `pdfinfo` / `pdftotext`): Chinese **62 pages** (6.75 MB, 110,381 text chars) and English **61 pages** (3.89 MB, 259,193 text chars); both contain all merged topics and the glossary appendix in full, with no blank pages.
+**PDF measurements** (Chrome A4, verified with `pdfinfo` / `pdftotext`): Chinese **62 pages** (6.74 MB, 110,412 text chars) and English **61 pages** (3.89 MB, 259,348 text chars); both contain all merged topics and the glossary appendix in full, with no blank pages.
 
 ## Scope and editorial boundaries
 

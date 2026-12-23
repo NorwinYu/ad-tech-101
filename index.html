@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>广告技术 101 · 互动教程 | 从投放、竞价到归因与埋点</title>
-<meta name="description" content="写给初学者和工程师的广告业务互动教程：13 个模块（内置实验设计与统计、程序化 OpenRTB、反作弊与无效流量、广告形态图鉴专题）+ 1 个术语与公式速查附录、可动手的竞价/指标/归因/埋点实验，以及完整的广告系统投放动画，从 0 看懂一次广告投放。">
+<title>广告技术 101 · 广告系统互动教程 | 从投放、竞价、归因到实验、反作弊与广告形态</title>
+<meta name="description" content="写给初学者和工程师的广告系统互动教程：13 个模块 + 1 个术语与公式速查附录。从广告投放、竞价、OpenRTB、指标与归因，到实验设计、反作弊、埋点链路、隐私、排障与 20 种主流广告位图鉴，配完整广告系统动画与可动手实验室，从 0 看懂整个广告系统。">
 <meta name="theme-color" content="#141a3a">
 <link rel="alternate" hreflang="en" href="en/index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' font-weight='800' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
@@ -33,14 +33,14 @@
       <a class="side-link" href="#m2" data-mod="m2"><span class="n">02</span>一次投放的全流程<span class="dot"></span></a>
       <a class="side-link" href="#m3" data-mod="m3"><span class="n">03</span>广告系统内部动画<span class="dot"></span></a>
       <a class="side-link" href="#m4" data-mod="m4"><span class="n">04</span>账户结构与投放目标<span class="dot"></span></a>
-      <a class="side-link" href="#m5" data-mod="m5"><span class="n">05</span>计费与竞价<span class="dot"></span></a>
+      <a class="side-link" href="#m5" data-mod="m5"><span class="n">05</span>计费、竞价与 OpenRTB<span class="dot"></span></a>
       <a class="side-link" href="#m6" data-mod="m6"><span class="n">06</span>核心指标实验室<span class="dot"></span></a>
       <a class="side-link" href="#m7" data-mod="m7"><span class="n">07</span>定向与受众<span class="dot"></span></a>
-      <a class="side-link" href="#m8" data-mod="m8"><span class="n">08</span>归因与度量<span class="dot"></span></a>
-      <a class="side-link" href="#m9" data-mod="m9"><span class="n">09</span>埋点与数据链路<span class="dot"></span></a>
+      <a class="side-link" href="#m8" data-mod="m8"><span class="n">08</span>归因、度量与实验设计<span class="dot"></span></a>
+      <a class="side-link" href="#m9" data-mod="m9"><span class="n">09</span>埋点、链路与反作弊<span class="dot"></span></a>
       <a class="side-link" href="#m10" data-mod="m10"><span class="n">10</span>隐私与同意<span class="dot"></span></a>
       <a class="side-link" href="#m11" data-mod="m11"><span class="n">11</span>排障实验室<span class="dot"></span></a>
-      <a class="side-link" href="#m12" data-mod="m12"><span class="n">12</span>TikTok 产品与形态图鉴<span class="dot"></span></a>
+      <a class="side-link" href="#m12" data-mod="m12"><span class="n">12</span>TikTok 产品与广告图鉴<span class="dot"></span></a>
       <a class="side-link" href="#m13" data-mod="m13"><span class="n">13</span>结业测验<span class="dot"></span></a>
       <a class="side-link" href="#m14" data-mod="m14"><span class="n">A</span>附录 · 术语表与公式速查<span class="dot"></span></a>
     </nav>
@@ -52,9 +52,9 @@
     <section class="hero" id="hero">
       <div class="hero-grid">
         <div>
-          <span class="eyebrow"><i></i>Ad Tech 101 · 互动教程</span>
-          <h1>从“投一条广告”到<br><em>算清每一笔账</em></h1>
-          <p class="lead">写给初学者和后端工程师的广告业务系统课：不讲玄学，用 13 个模块（内嵌实验设计、OpenRTB、反作弊与广告形态图鉴专题）、可动手的小实验和一段完整的广告系统动画，把一次广告投放从创建、审核、竞价、展示到归因、计费与排障——每个流程都走通讲透。</p>
+          <span class="eyebrow"><i></i>Ad Tech 101 · 广告系统互动教程</span>
+          <h1>从一条广告，<br><em>看懂整个广告系统</em></h1>
+          <p class="lead">写给初学者和工程师的广告系统互动课：用 13 个模块（内嵌实验设计与统计、程序化 OpenRTB、反作弊与流量质量、20 种广告位图鉴）、可动手的实验室和一段完整的广告系统动画，把一次广告投放从创建、审核、竞价、展示到归因、计费、实验与排障——整个系统走通讲透。</p>
           <div class="hero-meta">
             <span>🧩 13 个模块 + 1 附录（术语速查）</span><span>⏱️ 约 4–5 小时</span><span>🎬 广告系统全流程动画</span><span>🎛️ 12+ 互动实验室</span><span>🎞️ 20 种广告位动态图鉴</span><span>📝 20 题结业测验</span><span>📦 零依赖 · 可离线</span>
           </div>
@@ -616,7 +616,7 @@
       <div class="module-head">
         <span class="mnum">M05</span>
         <div>
-          <h2>计费与竞价：广告系统怎么决定“这次曝光给谁”</h2>
+          <h2>竞价、计费与程序化交易：一次曝光如何被定价</h2>
           <p class="sub">从 eCPM、计费与预算节奏，到开放互联网的 OpenRTB 与供给链验证：把一次竞价从站内算到站外。</p>
         </div>
       </div>
@@ -1235,7 +1235,7 @@
       <div class="module-head">
         <span class="mnum">M08</span>
         <div>
-          <h2>归因与度量：这笔订单到底算谁的？</h2>
+          <h2>归因、度量与实验设计：这笔订单算谁的，增量又从哪来？</h2>
           <p class="sub">从归因模型、归因窗口到增量实验与统计设计：判断这笔订单算谁的，更要判断它是不是广告带来的。</p>
         </div>
       </div>
@@ -1512,7 +1512,7 @@
       <div class="module-head">
         <span class="mnum">M09</span>
         <div>
-          <h2>埋点与数据链路：广告系统怎么“看见”一次转化</h2>
+          <h2>埋点、数据链路与反作弊：让每一次转化可验证</h2>
           <p class="sub">埋点、归因链路与流量质量：让每次曝光、点击与转化可验证，也能识别和治理假流量。</p>
         </div>
       </div>
@@ -2017,7 +2017,7 @@
       <div class="module-head">
         <span class="mnum">M12</span>
         <div>
-          <h2>TikTok 广告产品地图 &amp; 广告形态图鉴</h2>
+          <h2>TikTok 广告产品与广告形态图鉴：从产品到 20 种主流广告位</h2>
           <p class="sub">先看 TikTok 的产品、转化路径与报表术语，再用 20 种主流广告位的动态图鉴看懂各平台“广告能长成什么样”。</p>
         </div>
       </div>
