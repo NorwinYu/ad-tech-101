@@ -1,38 +1,44 @@
 # Ad Tech 101 · Interactive Course
 
-[中文](README.md) · **English**
+**English** · [中文](README.md)
 
-> From “run an ad” to “knowing what it really earned” — a systems course in advertising for beginners and engineers.
+> From “run an ad” to “know what it really earned”: an ad-systems course for beginners and engineers.
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-English-0d9488?style=flat-square)](https://norwinyu.github.io/ad-tech-101/en/)
 [![中文版](https://img.shields.io/badge/Live%20Demo-中文-4f46e5?style=flat-square)](https://norwinyu.github.io/ad-tech-101/)
-[![Static](https://img.shields.io/badge/site-pure%20HTML%20%C2%B7%20CSS%20%C2%B7%20JS-f59e0b?style=flat-square)](#architecture)
-[![No Build](https://img.shields.io/badge/build-none-64748b?style=flat-square)](#run-locally)
+[![Version](https://img.shields.io/badge/version-v2.1-0d9488?style=flat-square)](#whats-new)
+[![Updated](https://img.shields.io/badge/updated-2026--12-64748b?style=flat-square)](#whats-new)
+[![Static](https://img.shields.io/badge/site-pure%20HTML%20%C2%B7%20CSS%20%C2%B7%20JS-f59e0b?style=flat-square)](#architecture-and-local-setup)
+[![No Build](https://img.shields.io/badge/build-none-64748b?style=flat-square)](#architecture-and-local-setup)
 
-**Ad Tech 101** is an open, interactive course on digital advertising. Organized around the full lifecycle of a campaign, it weaves 13 modules plus five in-depth appendices (experiment design & statistics; programmatic advertising & OpenRTB; ad fraud & invalid traffic; glossary & formula cheat sheet; ad format gallery), 7 interactive animations, a gallery of 20 interactive ad placements, 1 visual lab, 1 term quick reference and 10+ hands-on interactions into one connected body of knowledge: the ad ecosystem, campaign workflow, auctions and billing, core metrics, targeting and audiences, attribution and measurement, experiment design and statistics, programmatic trading, ad integrity and traffic quality, event tracking, privacy and consent, troubleshooting, and TikTok’s product landscape.
+**Ad Tech 101** is an open, offline-capable interactive course on digital advertising. Organized around the full lifecycle of a campaign, it brings together the ad ecosystem, campaign workflow, auctions and billing, core metrics, targeting, attribution, experimentation, programmatic trading, anti-fraud, event tracking, privacy and consent, troubleshooting, and the TikTok product landscape into **13 modules and 5 in-depth appendices**.
 
-Unlike explainers that stop at definitions, this course is structured like a **textbook**. Every module contains learning objectives, an interactive lab, an in-depth section (definitions, principles, formula derivations, worked numerical examples and common pitfalls), a summary, and self-check questions with hidden answers. Appendix A adds a rigorous treatment of experiment design, statistical significance and sample-size planning; Appendix B unpacks real-time bidding protocols and the supply chain of the open internet, Appendix C covers GIVT / SIVT, layered detection signals and a closed-loop anti-fraud program; Appendix D gathers 55 searchable terms, 16 formulas and the most-confused concept pairs in a one-page cheat sheet; Appendix E turns 20 mainstream placements from TikTok, Google (incl. YouTube), Meta and Amazon into switchable, clickable animated illustrations. Readers don’t just “get the idea” — they leave with a framework they can apply to account diagnostics, attribution reconciliation and technical troubleshooting.
+Rather than stopping at definitions, the course is structured like a **textbook**. Each module consists of learning objectives, an interactive lab, an in-depth treatment (definitions, principles, formula derivations, worked examples, and common pitfalls), a summary, and collapsible self-checks. The appendices extend into experiment design and statistics, OpenRTB, ad fraud, a searchable glossary and formula reference, and an animated gallery of 20 mainstream ad placements. Readers build both a durable mental model and a practical toolkit for account diagnostics, attribution reconciliation, event-tracking QA, and technical troubleshooting.
 
-![Course home preview](assets/preview.png)
+![Course homepage preview](assets/preview.png)
 
-![Ad Format Gallery (Appendix E): 20 mainstream placements, switchable, clickable and replayable](assets/preview-gallery.png)
+![Appendix E Ad Format Gallery: animated illustrations of 20 mainstream ad placements](assets/preview-gallery.png)
 
 ---
 
 ## Contents
 
 - [Live editions](#live-editions)
-- [Highlights](#highlights)
+- [At a glance](#at-a-glance)
+- [What’s new](#whats-new)
+- [Who it is for and what you will learn](#who-it-is-for-and-what-you-will-learn)
+- [Course design](#course-design)
 - [Curriculum](#curriculum)
-- [Animations and interactive labs](#animations-and-interactive-labs)
-- [Learning experience](#learning-experience)
-- [Architecture](#architecture)
-- [Run locally](#run-locally)
+- [Interactive labs and animations](#interactive-labs-and-animations)
+- [Learning support](#learning-support)
+- [Fact-checking and references](#fact-checking-and-references)
+- [Architecture and local setup](#architecture-and-local-setup)
 - [Project structure](#project-structure)
 - [Extending the course](#extending-the-course)
 - [Quality assurance](#quality-assurance)
-- [Editorial notes and scope](#editorial-notes-and-scope)
-- [License and usage](#license-and-usage)
+- [Scope and editorial boundaries](#scope-and-editorial-boundaries)
+- [Feedback and contributions](#feedback-and-contributions)
+- [License](#license)
 
 ---
 
@@ -41,20 +47,62 @@ Unlike explainers that stop at definitions, this course is structured like a **t
 | Edition | URL |
 |---|---|
 | English | https://norwinyu.github.io/ad-tech-101/en/ |
-| Chinese (中文) | https://norwinyu.github.io/ad-tech-101/ |
-| Chinese README | [README.md](README.md) |
+| 中文版 | https://norwinyu.github.io/ad-tech-101/ |
+| 中文 README | [README.md](README.md) |
 
-Both editions cover the same syllabus one-to-one and can be switched from the top bar (`EN` / `中文`).
+Both editions mirror each other section by section and can be switched from the top bar (`中文` / `EN`). Every interaction runs locally in the browser; no backend is required.
 
-## Highlights
+## At a glance
 
-- **Structured progression** — ecosystem → campaign flow → auctions → metrics → targeting → attribution → tracking → privacy → troubleshooting → platform products, with modules cross-referencing each other.
-- **Textbook format** — 13 modules, each with an introduction, interactive lab, deep dive, summary and self-check, plus five in-depth appendices: experiment design & statistics, programmatic advertising & OpenRTB, ad fraud & invalid traffic, glossary & formulas, and an ad format gallery. Includes formula derivations, worked numeric examples, glossary tables, definition-alignment checklists, runbooks and an experiment-planning checklist.
-- **Animation-driven explanations** — an ad-serving simulation, a three-lane online / nearline / offline data-flow animation, a randomized incrementality lab, a ROAS decomposition lab, a budget pacing lab and an interactive gallery of 20 ad placements make abstract mechanics visible and manipulable.
-- **Engineering depth** — not only *what* a concept is, but where the data comes from, why definitions diverge, how the system implements it, and how to prove and fix discrepancies.
-- **Practice-oriented** — ROAS and break-even economics, reconciliation bridges, event-schema design, a 12-point tracking QA checklist, runbooks for five failure classes, and a professional troubleshooting report template.
-- **Zero dependencies** — plain HTML, CSS and JavaScript; no framework, no build step, no external fonts or CDNs. Clone and open, or read fully offline.
-- **Bilingual** — complete Chinese and English editions with dedicated pages and interaction scripts kept in parity.
+| | |
+|---|---|
+| Sections | **18**: 13 modules + 5 in-depth appendices (A1–A5) |
+| Interactivity | **7 interactive animations**, a **20-placement ad format gallery**, a sample-size visual lab, a glossary quick reference, and 10+ hands-on controls |
+| Assessment | 20-question final quiz with missed-question review and retry, a 24-item skills checklist, module self-checks, and 3 comprehensive exercises |
+| Languages | Chinese / English; identical static DOM ids and tag structure across editions |
+| Learning support | Auto-generated chapter outlines, full-text search, local progress, persisted skills checklist, print / PDF export |
+| Engineering | Vanilla HTML / CSS / JavaScript; no framework, no build, no third-party scripts, no external CDN; fully offline-capable |
+| Quality | Playwright regression suites, bilingual structural parity checks, and real Chrome A4 PDF generation verified with text extraction |
+
+## What’s new
+
+**v2.1 · December 2026**
+
+- **Fact-check pass**: updated TikTok standard event names (effective May 2025: `CompletePayment` → `Purchase`, `SubmitForm` → `Lead`; `ClickButton` / `PlaceAnOrder` soft-deprecated and supported through 2027), GMV Max (from July 2025, the default and only supported campaign type for TikTok Shop Ads), the consolidation of Video Shopping Ads / Catalog Ads, AdAttributionKit, OpenRTB 2.6 consent fields, and Chrome’s third-party cookie policy. Sources are listed under [Fact-checking and references](#fact-checking-and-references).
+- **Appendix E · Ad Format Gallery**: 20 mainstream placements — 10 on TikTok, 4 on Google (including YouTube), 4 on Meta, and 2 on Amazon — rendered live and animated. Supports switching, replay, countdown skip, carousels, form submission, LIVE interaction, install progress, Stories landing pages, and product-card clicks.
+- **M05 Budget Pacing Lab**: compares Standard and Accelerated delivery over 24 hours, showing the projected spend-out time, evening-peak coverage, and an explanation of the result.
+- **Persisted skills checklist**: the 24-item checklist is saved in `localStorage`, restored on reload, and can be cleared in one click.
+- **Verification baseline**: 80 / 80 core assertions pass in each language; gallery suite 116 (Chinese) + 76 (English) + 20 mobile checks; 27 print / PDF checks; static DOM ids match **278 / 278** and tag structure is identical.
+
+## Who it is for and what you will learn
+
+**Audience**
+
+- Beginners and students preparing for work on ad platforms, delivery systems, or data teams;
+- Backend, data, and client engineers who need to understand ad-serving flows, metric definitions, tracking protocols, and experiment design;
+- QA, technical support, product, and operations staff who need to read account configurations, attribution reports, and mainstream placements;
+- Practitioners who want a structured foundation in advertising technology.
+
+**Prerequisites**: no prior advertising experience is required. Basic HTTP / JSON and comfort with ratios and probability are sufficient. Statistical concepts (α, power, p-values) are introduced from first principles in Appendix A and supported by a hands-on sample-size lab.
+
+**Learning outcomes**. By the end of the course you will be able to:
+
+1. Explain the full lifecycle of a campaign — setup, review, retrieval, ranking, auction, delivery, attribution, billing, and review;
+2. Derive and calculate eCPM, CTR, CVR, CPM, CPC, CPA, ROAS, and iROAS, and recognize break-even ROAS, attribution windows, and incrementality definitions;
+3. Specify hypotheses, sample size, and MDE for an experiment, and reason about power, false positives, SRM, and multiple comparisons;
+4. Read core OpenRTB BidRequest / BidResponse fields, auction mechanics, and supply-chain governance;
+5. Design an auditable event model (Pixel, Events API, `ttclid`, `event_id`, `value`) and write reconciliation and debugging paths;
+6. Recognize typical GIVT / SIVT signals and reason about pre-bid, in-flight, and post-bid controls;
+7. Compare mainstream ad placements on TikTok, Google, Meta, and Amazon by creative requirements, user actions, and measurement focus, and choose placements deliberately.
+
+## Course design
+
+- **Systematic progression**: ecosystem → campaign workflow → auctions → metrics → targeting → attribution → event tracking → privacy → troubleshooting → platform products, with cross-references between chapters.
+- **Textbook structure**: every module includes objectives, an interactive lab, an in-depth section, a summary, and collapsible self-checks; appendices provide formula derivations, worked numeric examples, terminology cross-references, definition-alignment checklists, runbooks, and experiment-planning checklists.
+- **Interaction first**: abstract mechanics are introduced through animations or labs (ad-serving pipeline, randomized incrementality, budget pacing, OpenRTB auction, traffic integrity), then formalized with formulas and engineering detail.
+- **Engineering lens**: beyond “what it is”, the course covers where the data comes from, why definitions diverge, how systems implement the mechanics, and how to prove and fix discrepancies.
+- **Dual-audit perspective**: platform attribution, internal back-office data, MMPs, and incrementality experiments each tell a different story; the course repeatedly trains the sequence “definitions → samples → pipeline”.
+- **Verifiable**: interactive outputs, regression assertions, the print PDF, and bilingual structural parity can all be reproduced; test data and scope boundaries are stated explicitly at the end.
 
 ## Curriculum
 
@@ -71,78 +119,77 @@ Both editions cover the same syllabus one-to-one and can be switched from the to
 | 09 | Tracking & Data Pipeline | Event data model; Pixel / Events API / MMP; anonymous ID, hashed PII and `event_id` deduplication; lifecycle of a single event; a 12-point QA checklist; error → symptom → fix | Three reporting pipelines; dual-path deduplication; `ttclid` relay vs loss |
 | 10 | Privacy & Consent | GDPR / CCPA / ATT / SKAN / ITP; the consent state machine; technical responses to signal loss; Clean Rooms and modeling | Before- vs after-consent tag loading |
 | 11 | Troubleshooting Lab | Ten items to align definitions; a 150-vs-110 reconciliation bridge; runbooks for five failure classes; a professional report template | A three-step, retryable case exercise |
-| 12 | TikTok Products & Glossary | Twelve product surfaces; four conversion paths and their tracking requirements; standard web events; reporting vocabulary; glossary; official resources | Comparison tables and expandable glossary; closing pointer to the Appendix E Ad Format Gallery |
+| 12 | TikTok Products & Glossary | Twelve product surfaces; four conversion paths and their tracking requirements; standard web events (including the 2025 naming update: `Purchase` / `Lead`, GMV Max, Catalog Ads); reporting vocabulary; glossary; official resources | Comparison tables and expandable glossary; closing pointer to the Appendix E Ad Format Gallery |
 | 13 | Final Quiz & Self-Assessment | **Twenty multiple-choice questions with instant explanations** (covering all 13 modules and 3 appendices, including sample size, p-values, SRM, OpenRTB auction scenarios and anti-fraud cases); three comprehensive exercises (metrics, reconciliation, attribution); a 24-item skills checklist; a 12-stop journey of one order | Instant scoring out of 20, progress saved locally; each answer highlights correctness and explanation immediately; **missed-question review + retry only the missed questions**; tickable skills checklist saved locally (with one-click clear) |
 | A1 | Appendix A · Experiment Design & Statistics | H₀ / H₁, Type I / Type II errors, α and power, p-values and confidence intervals; sample-size formula for the two-proportion test and duration planning; six designs (A/B, A/B/n, holdout, geo, switchback, cluster); six pitfalls (peeking, SRM, multiple comparisons, novelty, ITT, underpowered tests); a 7-step experiment checklist | **Sample Size & Power Lab**: adjust baseline CVR, relative MDE, α (0.10 / 0.05 / 0.01), power (80% / 90%) and daily traffic per group to compute sample per group, total sample and days; an animated SVG of the H₀ / H₁ distributions shows the rejection region, α/2 area and power |
 | A2 | Appendix B · Programmatic Advertising & OpenRTB | Programmatic ecosystem roles; the 6-step RTB sequence; key BidRequest / BidResponse fields with excerpted JSON (`imp`, `tmax`, `at`, `bidfloor`, `impid`, `price`, `adm`, `nurl` / `burl` / `lurl`); first-price, second-price-plus, floors and bid shading; open auction / private auction / preferred deal / programmatic guaranteed; header bidding, S2S, ads.txt / sellers.json / schain and SPO; latency budgets, consent signals, brand safety and IVT; a 7-point backend checklist | **OpenRTB Auction Lab**: adjustable CPM bids and latency for three DSPs, `tmax`, bid floor and auction type; the timeline advances in milliseconds with bids, timeouts, below-floor filtering and the winner highlighted live; shows clearing price, Win/Loss notices and billing steps |
 | A3 | Appendix C · Ad Fraud & Invalid Traffic | Boundaries between GIVT / SIVT / ad fraud / brand safety; seven common schemes (data-center bots, ad stacking, domain spoofing, click farms, click injection, click flooding, device farms); six layers of signals (network, device, impressions, clicks, installs / CTIT, attribution chain); pre-bid / in-flight / post-bid closed loop; HMAC + timestamp window + nonce, idempotency and rate limiting, IVT rate and false-positive rate; evidence, disputes and deductions | **Traffic Integrity Desk**: four samples (normal user, data-center bot, click farm, ad stacking); reveals six signal layers with normal / suspicious / anomalous evidence, then animates the risk score and gauge (8 / 94 / 88 / 82) with a verdict and response advice; supports reset and mid-scan cancellation |
 | A4 | Appendix D · Glossary & Formula Cheat Sheet | 16 formulas (CTR / CVR / CPM / CPC / CPA / AOV / ROAS / break-even ROAS / iROAS / three eCPM variants / sample size & MDE / two-proportion sample-size formula / win rate); 10 most-confused concept pairs; 55 terms in five categories (Ecosystem & Trading 10, Auctions & Billing 10, Metrics, Attribution & Statistics 16, Tracking & Privacy 9, Anti-Fraud & Traffic Quality 10); 3 Feynman-style exercises and 2 self-checks | **Glossary quick reference**: keyword search + category filter (combinable) with live result count; 55 term cards (abbreviation / expansion / one-sentence definition / chapter link); empty state and Escape to clear |
-| A5 | Appendix E · Ad Format Gallery | 10 TikTok formats (In-Feed, TopView, Spark Ads, Carousel, Collection, Lead Gen, LIVE Shopping, Search Ads, App Promotion, Dynamic Showcase); 4 on Google (Search, Display / GDN, skippable YouTube in-stream, Shopping); 4 on Meta (Facebook Feed, Instagram Feed, Stories, Reels); 2 on Amazon (Sponsored Products, Sponsored Brands); working backward from placement to creative specs, CTAs and events | **Interactive gallery**: 4 platforms × 20 animated placements with switching, replay and next; countdown skip, carousel autoplay, likes, live comments and viewer count, lead form, app install progress, Stories landing page, YouTube skip to content and product-card clicks; each format includes “Where it appears / Demo highlights / When to use · What to measure” |
+| A5 | Appendix E · Ad Format Gallery | 10 TikTok formats (In-Feed, TopView, Spark Ads, Carousel, Video Shopping Ads, Lead Gen, LIVE (GMV Max), Search Ads, App Promotion, Catalog Ads); 4 on Google (Search, Display / GDN, skippable YouTube in-stream, Shopping); 4 on Meta (Facebook Feed, Instagram Feed, Stories, Reels); 2 on Amazon (Sponsored Products, Sponsored Brands); working backward from placement to creative specs, CTAs and events | **Interactive gallery**: 4 platforms × 20 animated placements with switching, replay and next; countdown skip, carousel autoplay, likes, live comments and viewer count, lead form, app install progress, Stories landing page, YouTube skip to content and product-card clicks; each format includes “Where it appears / Demo highlights / When to use · What to measure” |
 
-## Animations and interactive labs
+## Interactive labs and animations
 
-**Seven interactive animations**
+| # | Lab / animation | Chapter | What you can do |
+|---|---|---|---|
+| 1 | **End-to-end ad-serving animation** (~15 s) | M03 | Four pre-launch gates → request → retrieval → ranking → auction filtering → rendering → feedback learning; play / pause / single-step / speed / replay; five candidate ads re-sort by eCPM, with budget and frequency-cap exclusions |
+| 2 | **Three-network data flow** | M03 | Compare the responsibilities and speeds of online (millisecond), nearline (seconds–minutes), and offline (hours–days) compute lanes |
+| 3 | **ROAS Decomposition Lab** | M06 | Adjust CTR / CVR / AOV / CPM / gross margin and watch ROAS, the break-even line, ROAS levers, and a per-¥1,000 P&L ledger update |
+| 4 | **Budget Pacing Lab** | M05 | Set the daily budget and switch between Standard and Accelerated delivery; inspect 24 hourly spend bars, the spend-out time, coverage of the 18:00–22:00 evening peak, and a result verdict. With the default ¥6,000, Accelerated runs out at 10:42 |
+| 5 | **Incrementality Lab** | M08 | Randomized control vs treatment; adjust conversion rates, sample size, AOV, and spend; compare platform-attributed ROAS with true iROAS and a built-in two-proportion z-test |
+| 6 | **OpenRTB Auction Lab** | A2 | Adjust CPM bids and latency for three DSPs, `tmax`, bid floor, and first / second-price rules; the timeline shows request broadcast, timeouts, floor filtering, winner, and clearing price, with four pipeline nodes lighting up in sequence |
+| 7 | **Traffic Integrity Desk** | A3 | Scan four traffic samples (normal user, data-center bot, click farm, ad stacking); six signal layers light up in sequence, producing a risk score, verdict, and response advice; switch samples mid-scan or reset |
+| 8 | **Sample Size & Power Lab** | A1 | Adjust baseline conversion rate, relative MDE, α, power, and daily traffic; compute sample per group and expected days; SVG curves show the H₀ / H₁ distributions, rejection region, and power |
+| 9 | **Glossary quick reference** | A4 | 55 terms in five categories; combinable keyword search and category filters, live counts, empty state, Escape to clear, and a jump-back link from every card to its source chapter |
+| 10 | **Ad Format Gallery** | A5 | 4 platforms × 20 placements rendered live: TikTok 10, Google 4, Meta 4, Amazon 2; switch, replay, and move to the next format; includes countdown skip, carousels, likes, LIVE interactions, lead forms, install progress, Stories landing pages, and product-card clicks |
 
-1. **Inside ad serving (M03)** — the four pre-launch gates light up; a phone feed requests an ad; five candidate ads are retrieved, scored by pCTR / pCVR and re-sorted as eCPM bars grow; candidates failing budget or frequency capping are excluded; the winner flies into the phone as a *Sponsored* post; then the post-click feedback loop lights up step by step. Includes a synchronized millisecond clock, narration, timeline and worked formula.
-2. **Three networks (M03)** — three lanes for online (milliseconds), nearline (seconds–minutes) and offline (hours–days) show continuous data flow at visibly different speeds, illustrating how real-time serving, fresh counters and model training collaborate.
-3. **Incrementality Lab (M08)** — randomized control vs treatment groups; adjustable conversion rates, sample size, AOV and ad spend; animated bars and count-ups; platform-attributed ROAS beside true incremental iROAS; a built-in two-proportion z-test flags when a difference is not statistically significant.
-4. **ROAS Decomposition Lab (M06)** — adjust CTR / CVR / AOV / CPM / gross margin and watch ROAS, the break-even line and a per-¥1,000 P&L update; one-click “+10%” levers demonstrate sensitivity.
-5. **OpenRTB Auction Lab (Appendix B)** — adjustable CPM bids and latency for three DSPs, `tmax`, bid floor and first / second-price selection; the animated timeline shows request broadcast, bid arrivals, timeouts, floor filtering, winner highlight and clearing price; four pipeline nodes (validate → select → Win/Loss notice → impression/billing) light up in sequence; covers default, unsold (all timed out), below-floor and single-valid-bid (second price pays the floor) scenarios.
+**Other interactive controls**: ecosystem map, 9-step campaign flow, account-structure tree, eCPM auction, metrics lab, audience pools, attribution models and windows, three reporting pipelines, dual-path deduplication, `ttclid` relay, before/after consent tag loading, three-step troubleshooting case, skills checklist, and the final quiz.
 
-6. **IVT Triage Lab (Appendix C)** — four traffic samples (normal user, data-center bot, click farm, ad stacking); clicking “Start scan” reveals the six signal layers one by one (360 ms apart) with evidence and a normal / suspicious / anomalous badge; the risk score then counts up (8 / 94 / 88 / 82), the gradient gauge fills, and a low / high-risk verdict with response advice appears; switching samples mid-scan cancels pending timers.
+## Learning support
 
-7. **Budget Pacing Lab (M05)** — drag the daily budget and switch between Standard and Accelerated delivery; 24 hourly spend bars animate in sequence while pale background columns show available opportunity and 18:00–22:00 is marked as the high-conversion evening window. Default ¥6,000: Standard spends through 24:00 and fully covers the evening, while Accelerated runs out at 10:42, misses the evening peak and shows a warning; readouts show spent budget, when budget runs out, evening coverage and an explanation of the result. Supports “▶ Simulate one day”, reset and boundary budgets such as ¥20,000 / ¥1,000.
+- **Auto-generated chapter outlines**: every module gets a collapsible table of contents linking to its interactive widgets and in-depth sections.
+- **Full-text search**: the sidebar searches chapter and section titles, paragraphs, list items, and table cells, locating matching passages across all 13 modules and 5 appendices and showing the module and a snippet for each hit.
+- **Local progress**: read modules and the last location are stored in `localStorage` (`ad-tech-101-progress-v1`); on return, the course restores progress and offers “Continue where you left off”.
+- **Quiz progress and retry**: answers and missed-question records are stored in `ad-tech-101-quiz-v1`. Once all 20 questions are answered, a missed-question review links back to each question and explanation, and “Retry missed questions” resets only the wrong answers while preserving correct ones. Resetting clears the record.
+- **Persisted skills checklist**: the 24-item checklist is stored in `ad-tech-101-skills-v1`, restored on refresh, and can be cleared in one click.
+- **Print / export PDF**: before printing, all 47 `details` (29 static collapses + 18 generated chapter outlines) open automatically and restore afterward; scroll-reveal elements are forced visible. Interactive labs collapse to a titled note (“Interactive lab — available in the web edition”) while prose, formulas, tables, and self-check explanations remain intact. Each module starts on a new page.
+- **Accessibility and responsiveness**: semantic markup, `aria-label` / `aria-live`, keyboard-operable controls, `prefers-reduced-motion` fallbacks, and responsive layouts with no horizontal overflow at 390 px.
+- **Data boundary**: no backend, no cookies, no third-party analytics; learning records stay in the local browser.
 
-**Visual lab**
+## Fact-checking and references
 
-8. **Sample Size & Power Lab (Appendix A)** — five parameter controls plus α / power segmented buttons; count-up numbers for sample per group, total sample and expected days; animated SVG curves of the H₀ and H₁ distributions with the right-tail α/2 region and power shaded. Defaults (4% baseline, 10% relative MDE, α = 0.05, power 80%) give 39,475 per group, 78,950 total and 8 days; moving MDE to 5% gives 154,304 per group and 31 days.
+Platform products, event names, and documentation change continuously. The course underwent a **fact-check pass in December 2026**. Key updates and their official sources:
 
-**Interactive quick reference and gallery**
+- **TikTok standard event names**: effective May 1, 2025 for Web / Offline / CRM, `CompletePayment` became `Purchase` and `SubmitForm` became `Lead`, with legacy names still accepted. `ClickButton` and `PlaceAnOrder` entered soft deprecation: removed from documentation in 2025, still supported through 2027. App-channel changes followed in H2 2025. See [TikTok Ads Manager — How to Adopt TikTok’s Updated Standard Events](https://ads.tiktok.com/resources/help/article/how-to-adopt-tiktoks-updated-standard-events).
+- **TikTok Shop Ads and GMV Max**: from July 2025, GMV Max is the default and only supported campaign type for TikTok Shop Ads, covering Product GMV Max and LIVE GMV Max; LIVE Shopping Ads, Product Shopping Ads, and Video Shopping Ads can no longer be created. LIVE GMV Max drives traffic to livestreams; its optimization objective and reporting definitions follow the official documentation. See [TikTok Ads Manager — Differences between LIVE Shopping Ads and LIVE GMV Max campaigns](https://ads.tiktok.com/resources/help/article/differences-between-live-shopping-ads-and-live-gmv-max-campaigns).
+- **Video Shopping Ads and Catalog Ads**: since April 2023, Collection Ads and Dynamic Showcase Ads have been discontinued, with their core capabilities folded into Video Shopping Ads; Catalog Ads is the catalog-driven shopping format. See [TikTok Ads Manager — Product Sales Advertising Objective](https://ads.tiktok.com/help/article/new-product-sales-advertising-objective).
+- **Privacy and protocols**: AdAttributionKit has been the successor to SKAdNetwork since iOS 17.4. OpenRTB 2.6 places the GDPR applicability flag and the TCF consent string in `regs.gdpr` and `user.consent`, and supports GPP. Actual field support depends on the IAB Tech Lab specification, exchanges, and platform documentation.
+- **Browser storage and third-party cookies**: Chrome announced in 2025 that it would keep third-party cookies while adjusting Privacy Sandbox APIs; Safari ITP and private browsing modes may still restrict storage and tracking. Browser policy is fast-moving; consult official vendor announcements.
 
-9. **Glossary quick reference (Appendix D)** — 55 core terms across five categories: Ecosystem & Trading (10), Auctions & Billing (10), Metrics, Attribution & Statistics (16), Tracking & Privacy (9), Anti-Fraud & Traffic Quality (10). Supports keyword search and category filtering (combinable), a live result count, an empty state and Escape to clear; every card links to its source chapter.
+For everything else (OpenRTB, MMPs, ad platforms, and verification vendors), refer to the respective official documentation and market policies. Opinions, numeric examples, and teaching simplifications are the author’s own and do not represent any platform or vendor.
 
-10. **Ad Format Gallery (Appendix E)** — live-rendered animated illustrations of 20 mainstream placements: 10 on TikTok, 4 on Google (incl. YouTube), 4 on Meta and 2 on Amazon. Phone, browser, search-results and video-player shells change with the placement, with automatic entrance, carousel, chat, floating hearts and progress-bar animation; expand and submit a lead form, click “Install” to watch install progress and a postback note, click “Skip ad” to enter the content or feed, click “Shop Now” to simulate a landing page, or click “Boost with Spark” to turn an organic post into a Sponsored one. The illustrative stage sits next to “Where it appears / Demo highlights / When to use · What to measure”; 20 dots mark your position, with replay and next-format controls.
+## Architecture and local setup
 
-**Other interactive work**: ecosystem map, 9-step campaign flow, account-structure tree, eCPM auction, budget pacing, metrics lab, audience pools, attribution models and windows, three reporting pipelines, dual-path dedup, `ttclid` relay, before/after consent, troubleshooting case, ad format gallery, skills checklist (saved locally) and final quiz.
-
-The search index covers module headings and sub-headings (including h4 titles inside cards), so terms such as `SRM`, `MDE`, `ttclid` and `attribution` jump straight to the relevant passage.
-
-## Learning experience
-
-- **Auto-generated chapter contents** — every module has a collapsible outline linking directly to widgets and deep-dive sections.
-- **Full-text topic search** — the sidebar searches chapter headings, paragraphs, list items and table cells. Type `eCPM`, `ttclid`, `CTIT`, `GIVT`, `SIVT`, `consent`, `SRM` and similar terms to locate and jump to headings or body passages across all 13 modules and 5 appendices; body hits show the module and a matching snippet.
-- **Local learning progress** — read modules and the last location are saved in browser `localStorage`; on return the course restores progress and offers “Continue where you left off”. Quiz answers and missed-question records plus the 24-item skills checklist are saved locally too (keys `ad-tech-101-progress-v1`, `-quiz-v1`, `-skills-v1`). Data never leaves the browser.
-- **Print / Save as PDF** — use “Print / Save as PDF” in the sidebar (footer on mobile) or the browser’s print command; before printing, all collapsed self-check answers and chapter contents open automatically (47 `<details>` in total: 29 static collapses + 18 generated chapter outlines) and restore afterward. Scroll-reveal elements are forced visible for print to prevent blank pages. A4 pagination starts each module on a new page, and interactive labs collapse to a titled note (“Interactive lab — available in the web edition”) so controls and dynamic states do not break pagination; prose, formulas, tables and self-check explanations are preserved in full.
-- **Quiz progress and missed-question retry** — answers to the 20 questions are saved in browser `localStorage`, so a refresh or later visit resumes where you stopped. After finishing, a **missed-question review** lists every wrong answer (click to jump to the question and its explanation) and offers “Retry missed questions” — only the wrong answers are reset while correct ones stay locked; the all-correct state shows a perfect-review note. “Retake quiz” clears the saved record.
-- **Skills checklist progress** — the 24-item checklist is saved automatically and restored on refresh or a later visit; “↺ Clear” resets all ticks and removes the local record, making periodic self-review easy.
-- **Instructional scaffolding** — “You will learn” objectives, collapsible self-check questions with answers, skills checklist, final quiz and comprehensive exercises.
-- **Accessibility & responsiveness** — semantic landmarks, `aria-label` / `aria-live` announcements, keyboard-operable diagram nodes, `prefers-reduced-motion` fallbacks, responsive layouts for desktop and mobile.
-
-## Architecture
-
-| Item | Detail |
+| Item | Notes |
 |---|---|
-| Stack | HTML5, CSS3 (custom properties, Grid / Flexbox, keyframes, `prefers-reduced-motion`), vanilla JavaScript (ES6+, no dependencies) |
-| Build | None. Static files are the product |
+| Stack | HTML5, CSS3 (custom properties, Grid / Flexbox, Keyframes, `prefers-reduced-motion`), vanilla JavaScript (ES6+, no dependencies) |
+| Build | None. The static files are the product |
 | Chinese edition | [`index.html`](index.html) + `assets/style.css` + `assets/app.js` |
-| English edition | [`en/index.html`](en/index.html) + `assets/style.css` + `assets/app-en.js` (referenced via `../assets/`) |
-| Deployment | GitHub Actions → GitHub Pages; pushing to `main` publishes automatically |
-| Data & privacy | No backend, no cookies, no third-party analytics; only `localStorage` for local progress |
-| Browsers | Modern evergreen browsers (recent Chrome / Edge / Safari / Firefox) |
+| English edition | [`en/index.html`](en/index.html) + `assets/style.css` + `assets/app-en.js` (references `../assets/`) |
+| Deployment | GitHub Actions → GitHub Pages; pushes to `main` deploy automatically |
+| Data and privacy | No backend, no cookies, no third-party analytics; `localStorage` only for local learning records |
+| Browser support | Current evergreen Chrome / Edge / Safari / Firefox from the last two years |
 
-## Run locally
-
-No installation or build step is required:
+No dependencies to install and no build step:
 
 ```bash
-# Option 1 — open directly
-open index.html
-# English edition: open en/index.html
+# Option 1: open directly
+open en/index.html
+# Chinese edition: open index.html
 
-# Option 2 (recommended) — local static server
+# Option 2 (recommended): local static server
 python3 -m http.server 8080
-# Chinese: http://localhost:8080/
 # English: http://localhost:8080/en/
+# Chinese: http://localhost:8080/
 ```
 
 ## Project structure
@@ -151,58 +198,66 @@ python3 -m http.server 8080
 .
 ├── index.html                      # Chinese edition: 13 modules + Appendices A/B/C/D/E (section#m1..#m18)
 ├── en/
-│   └── index.html                  # English edition (same structure)
+│   └── index.html                  # English edition (mirrors the Chinese edition)
 ├── assets/
-│   ├── style.css                   # design tokens, layout, animations, responsive & a11y fallbacks
+│   ├── style.css                   # design tokens, layout, animations, responsiveness, a11y fallbacks
 │   ├── app.js                      # Chinese interaction logic
-│   ├── app-en.js                   # English interaction logic (same architecture & behavior)
+│   ├── app-en.js                   # English interaction logic (same architecture and behavior)
 │   ├── preview.png                 # README preview image (homepage)
 │   └── preview-gallery.png         # README preview image (Appendix E gallery)
-├── .github/workflows/pages.yml     # automated GitHub Pages deployment
+├── .github/workflows/pages.yml     # GitHub Pages deployment
 ├── .nojekyll                       # serve static files as-is
 ├── README.md                       # Chinese README
-└── README.en.md                    # this file
+└── README.en.md                    # English README
 ```
 
 ## Extending the course
 
-- **Add a module**: follow the existing `<section class="module" id="mN" data-mod="mN">` pattern in `index.html`, then update the sidebar `.side-link`, the `moduleIds` array at the top of `assets/app.js`, and the progress total / `#progtext`. Mirror the changes in `en/index.html` and `assets/app-en.js`.
-- **Add a quiz item**: append `{ q, opts, a, expl }` to `QUIZ` in both `assets/app.js` and `assets/app-en.js` (`a` is the correct option index).
-- **Tune the ad-serving animation**: candidates live in `SIM_ADS` (bid, pCTR, pCVR, eligibility); phase durations and narration live in `PHASES`; visuals live in the `adsim` section of `assets/style.css`.
-- **Add an interactive lab**: follow the existing pattern — locate by `id`, listen to `input` / `click`, announce results with `aria-live="polite"`; prefer CSS transitions / keyframes and honor `prefers-reduced-motion`.
-- **Tip**: when adding Chinese content, update the English edition in the same change; if an update must be staged, record the gap in the editorial notes of this README.
+- **Add a module**: follow the existing `<section class="module" id="mN" data-mod="mN">` pattern in `index.html`; update the sidebar `.side-link`, `moduleIds` at the top of `assets/app.js`, the progress denominator, and `#progtext`. Mirror the change in the English edition and `assets/app-en.js`.
+- **Add a quiz question**: append `{ q, opts, a, expl }` to the `QUIZ` array in `assets/app.js` and `assets/app-en.js`, where `a` is the index of the correct option.
+- **Tune the ad-serving animation**: candidate ads are defined in `SIM_ADS` (bid, pCTR, pCVR, compliance), phase durations and narration in `PHASES`, and styles in the `adsim` section of `assets/style.css`.
+- **Add an interactive lab**: follow the existing pattern — select by `id`, listen for `input` / `click`, announce results with `aria-live="polite"`, prefer CSS transition / keyframes, and honor `prefers-reduced-motion`.
+- **Update platform facts**: when changing event names, product names, or placements, update both language editions, the interaction scripts, the “What’s new” section, and the references above, then re-run the regression and parity checks.
 
 ## Quality assurance
 
-The development edition was verified with Playwright at desktop (1440 × 950) and mobile (390 × 844) viewports; test scripts are not committed to the repository:
+The development edition is verified with Playwright at desktop (1440 × 950) and mobile (390 × 844) viewports; test scripts are for development verification only and are not committed to the repository.
 
-- **Core regression**: 80 assertions for each edition, covering module structure, all interactive controls (auction, **budget pacing**, metrics, attribution, tracking, consent, troubleshooting, 20-question final quiz, skills checklist with persistence, the appendix sample-size lab, OpenRTB auction lab, IVT triage lab, glossary quick reference and the **ad format gallery** with YouTube skip), computed values, quiz-progress saving and clearing, and the progress bar.
-- **Animation checks**: all 7 phases of the ad-serving simulation, single-stepping, 2× playback and terminal state; the three-network flow widget; the Incrementality Lab in four scenarios (positive, zero, negative lift, insufficient sample); ROAS Lab defaults, levers and break-even verdict; a dedicated 44-check Budget Pacing Lab suite (33 Chinese + 11 English: Standard default, Accelerated running out at 10:42, ¥20,000 covering 75% of the evening, ¥1,000 running out at 02:02, reset, seamless zero bars and bar-height animation); a dedicated 25-check OpenRTB Lab suite (first / second-price clearing, C winning after its latency drops, A below floor, all-timeout no-bid, single valid bid paying the floor, reset, mid-animation clock, search hit); a dedicated 27-check IVT Triage Lab suite (scores 8 / 94 / 88 / 82, normal / suspicious / anomalous signal counts, mid-scan state, sample-switch timer cancellation, reset and search hit).
-- **Navigation & persistence**: 18 auto-generated outlines (13 modules + 5 appendices), no duplicate static ids, full-text search jumps (headings and body: `SRM`, `bid shading`, `CTIT`, `GIVT`, …), `localStorage` progress restore and “continue where you left off”; a dedicated 28-check skills suite (14 per language: save ticks, restore on reload, uncheck, clear and clear-persists-after-reload).
-- **Bilingual parity**: the English and Chinese editions share the same 278 / 278 static DOM ids and identical tag structure; all 80 English interaction assertions pass; language-switch links work both ways.
-- **Final quiz and missed-question retry**: **54 dedicated assertions** across both languages cover saving answers across reloads, wrong-answer explanations, the missed-question review, retrying only missed questions (correct answers preserved), the perfect score state, reset clearing storage, and mobile layout.
-- **Print / export**: all **27** dedicated checks pass — `beforeprint` opens all 47 `details`, `afterprint` restores the previous state, print CSS hides navigation, sidebar and interactive controls while forcing reveal elements visible, widgets collapse to a titled note, and each module uses `break-before: page`. PDFs were generated in Chrome and validated with `pdfinfo` / `pdftotext`: **62 pages** for Chinese (6.72 MB, 106,633 text chars) and **62 pages** for English (3.83 MB, 250,805 text chars), both containing Appendices D and E with no blank pages.
-- **Appendix D glossary**: **34 dedicated assertions** (25 Chinese + 9 English) cover rendering of 55 terms, category counts 10 / 10 / 16 / 9 / 10, category filtering, English/Chinese search, empty state, Escape reset, reachable chapter links, click navigation and no mobile overflow.
-- **Appendix E ad format gallery**: **192 dedicated assertions** (116 Chinese + 76 English) plus **20 mobile layout checks**; they cover rendering, copy, info panels, unique IDs, stage fit, switching, replay, next and wrap-around for all 4 platforms × 20 formats; interactions include like / unlike, TopView skip into the feed, Spark boost, carousel autoplay and dot jump, Collection product click, lead form open / submit, LIVE viewer and comment increments / buy, search typing, install progress / open, Dynamic Showcase rotation, Google search typing, Display creative rotation, YouTube countdown skip into content, Shopping product click, Facebook / Instagram likes, Stories landing round-trip, Reels CTA and Amazon product clicks. At 390px all 20 formats have no horizontal overflow in Chinese or English.
-- **Responsive**: no horizontal overflow on mobile; both editions share one design system.
+| Check | Coverage | Result |
+|---|---|---|
+| Core regression (Chinese / English) | Module structure, all interactive controls, computed values, quiz and skills persistence, appendices, progress bar | **80 / 80** in each edition, 0 failures |
+| Bilingual parity | Static DOM ids, tag structure, language switch, CJK residue on English pages | **278 / 278** static ids identical; identical tag structure; only the language switch keeps 7 Chinese characters |
+| Ad Format Gallery suite | 20 formats rendered, info panels, switching / replay / next, all interactions, mobile layout per format | Chinese **116** + English **76** + mobile **20**, all passing |
+| Budget Pacing Lab | Standard / Accelerated, budgets 1k / 6k / 20k, spend-out time, zero bars, bar animation, reset | **44** checks passing (33 Chinese + 11 English) |
+| Skills checklist persistence | Save ticks, restore on reload, uncheck, clear, clear-persists-after-reload | **28** checks passing (14 per language) |
+| Final quiz and missed-question retry | Answer persistence, reload restore, missed-question review, retry only missed, perfect score, reset, mobile | **54** checks passing |
+| Appendix D glossary | 55 terms, category counts, filtering, search, empty state, Escape, chapter links, mobile | **34** checks passing (25 Chinese + 9 English) |
+| Print / PDF | `beforeprint` / `afterprint`, print CSS, real Chrome A4 PDF and text extraction | **27** checks passing; 47 `details`; Chinese 64 pages / 111,106 chars; English 63 pages / 258,723 chars |
+| Animations and navigation | Ad-serving animation 7 phases / stepping / speed / terminal state; three-network flow; incrementality 4 scenarios; ROAS levers; 25 OpenRTB checks; 27 IVT checks; 18 generated outlines; full-text search; no mobile horizontal overflow | All passing; no console errors |
 
-## Editorial notes and scope
+**PDF measurements** (Chrome A4, verified with `pdfinfo` / `pdftotext`): Chinese **64 pages** (6.78 MB, 111,106 text chars) and English **63 pages** (3.87 MB, 258,723 text chars); both contain Appendices D and E in full with no blank pages.
 
-- **Teaching simplifications**: formulas, auction mechanics, attribution and window definitions are distilled for understanding. Rules, default windows, product names and billing details of real platforms (TikTok, Google, Meta, etc.) change over time; rely on each platform’s official help center / Ads Manager / documentation.
-- **Animations are conceptual**: candidate counts, the ~150 ms timeline, competitor bids and model details in M03 are simplified. Production system boundaries, latency and rules vary by platform; multi-path retrieval, coarse / fine ranking and online / nearline / offline compute are common industry practice.
-- **Field-observation cases**: the examples in M09 / M10 (cross-page loss of `ttclid`, tag-loading differences before and after consent, a server-side tag sharing an `event_id` with a browser pixel, anonymous events without `external_id`) come from a one-off observation of public websites via a US egress on 2026-12-22. They illustrate phenomena only and **do not represent any brand’s complete or current configuration**, nor do they assert anything about tracking compliance.
-- **Privacy and compliance**: privacy rules and consent mechanisms evolve continuously; references to legislation and platform capabilities are for technical discussion and are not legal advice.
-- **Numbers**: every amount, conversion rate, sample size and z-test output is a teaching example and does not correspond to a real account.
-- **Statistical approximation**: Appendix A uses the normal-approximation sample-size formula for a two-proportion test (equal groups, two-sided). Small samples, very low conversion rates, unequal allocation or cluster-randomized designs need exact calculation / simulation and adjustments appropriate to the actual design.
-- **Protocols and market rules**: Appendix B’s OpenRTB fields, examples and auction descriptions are teaching excerpts based on common OpenRTB 2.x usage. IAB Tech Lab spec versions, extension fields, exchange clearing rules, deal terms and supply-chain requirements vary — rely on the official specifications and each exchange’s documentation.
-- **Anti-fraud data**: all channels, devices, CTIT values, retention figures and risk scores in the Appendix C Traffic Integrity Desk are fictional teaching data. GIVT / SIVT taxonomies and IVT decisions vary by verification vendor, industry and region; real decisions should combine independent verification, raw logs, contract terms and legal advice.
-- **Glossary & formulas**: Appendix D definitions and formulas use the course’s unified teaching conventions. Some terms differ slightly across organizations and regions; refer to official documentation and platform definitions for production use.
-- **Ad format gallery scope**: every interface, animation, data point and brand in Appendix E is a teaching illustration, not an official platform screenshot or a real ad. TikTok, Google, YouTube, Meta, Facebook, Instagram, Amazon and other names are trademarks of their respective owners and are used only to identify and teach about the platforms. Placement names, availability, creative specs, interactions, billing and measurement definitions vary by region, version and time; rely on each platform’s official Ads Manager, Help Center and policies. GlowSkin, FitPulse, LumaLeaf and other brands are fictional.
+## Scope and editorial boundaries
 
-## License and usage
+- **Teaching simplifications**: formulas, auction mechanics, attribution, and window definitions are distilled for understanding. Real platform rules, default windows, product names, and billing details change over time; consult each platform’s official help center / Ads Manager / documentation.
+- **Animations are conceptual**: the candidate counts, the ~100–200 ms latency range, competitor behavior, and model details in Module 03 are simplified. Production system boundaries, latency, and rules vary by platform; multi-path retrieval, coarse / fine ranking, and online / nearline / offline compute are common industry practice.
+- **Field-observation cases**: the examples in Modules 09 / 10 (cross-page loss of `ttclid`, tag-loading differences before and after consent, a server-side tag sharing an `event_id` with a browser pixel, anonymous events without `external_id`) come from a one-off observation of public websites via a US egress on 2026-12-22. They illustrate phenomena only and **do not represent any brand’s complete or current configuration, nor do they assert anything about a brand’s compliance status**.
+- **Privacy and compliance**: privacy rules and consent mechanisms evolve continuously; references to legislation, platform capabilities, and engineering practices are for technical discussion and are not legal advice.
+- **Numbers**: every amount, conversion rate, sample size, and z-test output is a teaching example and does not correspond to a real account.
+- **Statistical approximation**: Appendix A uses the normal-approximation sample-size formula for a two-proportion test (equal groups, two-sided). Small samples, very low conversion rates, unequal allocation, or cluster-randomized designs need exact calculation / simulation and adjustments appropriate to the design.
+- **Protocols and market rules**: Appendix B’s OpenRTB fields, examples, and auction descriptions are teaching excerpts based on common OpenRTB 2.x usage. IAB Tech Lab spec versions, extension fields, exchange clearing rules, deal terms, and supply-chain requirements vary — rely on the official specifications and each exchange’s documentation.
+- **Anti-fraud data**: all channels, devices, CTIT values, retention figures, and risk scores in the Appendix C Traffic Integrity Desk are fictional teaching data. GIVT / SIVT taxonomies and IVT decisions vary by verification vendor, industry, and region; real decisions should combine independent verification, raw logs, contract terms, and legal advice.
+- **Glossary and formulas**: Appendix D definitions and formulas use the course’s unified teaching conventions. Some terms differ slightly across organizations and regions; refer to official documentation and platform definitions for production use.
+- **Ad Format Gallery**: every interface, animation, data point, and brand in Appendix E is a teaching illustration, not an official platform screenshot or a real ad. TikTok, Google, YouTube, Meta, Facebook, Instagram, Amazon, and other names are trademarks of their respective owners and are used only to identify and teach about the platforms. Placement names, availability, creative specs, interactions, billing, and measurement definitions vary by region, version, and time; rely on each platform’s official Ads Manager, Help Center, and policies. GlowSkin, FitPulse, LumaLeaf, and other brands are fictional.
 
-Course content and code are shared for learning and reference. Please contact the author before republishing, commercial use or distribution in paid training; forking for personal study is welcome — please keep a link back to the original.
+## Feedback and contributions
+
+Please use GitHub Issues for questions, corrections, and content suggestions. Pull requests should keep both language editions in sync and describe the official sources checked for any platform-related change (with links and publication dates) along with the checks performed.
+
+## License
+
+Course content and code are provided for learning and discussion. For reposting, commercial use, or training redistribution, please contact the author first. Forks for personal study are welcome; please retain a link to the original source.
 
 ---
 
-**Built with care for people who want to understand how advertising actually works.**
+**Ad Tech 101** · Built for readers who want to understand how advertising systems actually work.

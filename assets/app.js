@@ -166,15 +166,15 @@
      3. M02 投放全流程
      ============================================================ */
   const JOURNEY = [
-    { short: '目标', emoji: '🎯', title: '定目标：到底想要什么结果？', text: '卖货（成交）、拿线索、拉新安装，还是只想让更多人知道？目标决定后面优化哪个事件、按什么方式计费、怎么衡量成功。', eg: '例：一双 $49.99 的洞洞鞋做新客首单 → 目标选「成交」，优化事件 = Purchase / CompletePayment。' },
-    { short: '预算', emoji: '💳', title: '设预算与出价：愿意花多少钱', text: '日预算 / 总预算是“最多花多少”，出价是“为了想要的行动愿意付多少”。出价方式会决定平台怎么帮你抢曝光（见模块 05）。', eg: '例：每天预算 ¥1,000，oCPM 出价 ¥20（每笔购买的期望出价）。' },
+    { short: '目标', emoji: '🎯', title: '定目标：到底想要什么结果？', text: '卖货（成交）、拿线索、拉新安装，还是只想让更多人知道？目标决定后面优化哪个事件、按什么方式计费、怎么衡量成功。', eg: '例：一双 $49.99 的洞洞鞋做新客首单 → 目标选「成交」，优化事件 = Purchase（TikTok 旧名 CompletePayment）。' },
+    { short: '预算', emoji: '💳', title: '设预算与出价：愿意花多少钱', text: '日预算 / 总预算是“最多花多少”，出价是“为了想要的行动愿意付多少”。出价方式会决定平台怎么帮你抢曝光（见模块 05）。', eg: '例：每天预算 ¥1,000，oCPM 出价 ¥20（每笔购买的目标成本）。' },
     { short: '定向', emoji: '🎛️', title: '选人：给谁看、不给谁看', text: '用地域、年龄、兴趣、行为、自定义名单、相似受众来圈人；也别忘了排除已购用户。', eg: '例：女性 18–34 岁、对时尚/购物感兴趣、近 30 天看过商品页但未购买；排除 30 天内已购。' },
     { short: '素材', emoji: '🎨', title: '做素材与落地页：用什么吸引、到哪里接住', text: '素材负责让人停下并点击（CTR），落地页负责让人愿意加购/下单（CVR）。两者要一致：视频说什么，页面就有什么。', eg: '例：15 秒视频前 3 秒展示「冬日新款，满 2 双 8 折」→ 点击进同款商品页，首屏有折扣和尺码。' },
     { short: '竞价', emoji: '⚖️', title: '竞价与曝光：广告系统决定“这次给谁”', text: '用户打开 App 的一瞬间，平台用 eCPM 给候选广告排序：出价 × 预估点击率 × 预估转化率。赢的广告被展示，同时预算计入消耗。', eg: '例：你和 2 个对手抢同一次曝光，你的 eCPM ¥52 > A ¥45 > B ¥38 → 曝光给你。' },
     { short: '点击', emoji: '👆', title: '用户点击，进入落地页', text: '点击会产生 CPC 消耗（按点击计费时）。URL 上通常会带上 click ID（TikTok 是 ttclid）和 UTM 参数，用来把这次点击和后续转化串起来。', eg: '例：用户点进商品页，URL = /p/classic-clog?cid=001&ttclid=…；页面 JS 将 ttclid 写入 cookie。' },
     { short: '转化', emoji: '🛒', title: '落地页里的转化：加购、结账、购买', text: '用户的每一步行为都由埋点上报给平台和你的分析工具：Pageview、ViewContent、AddToCart、InitiateCheckout、Purchase……参数（value、content_id、currency）必须准确。', eg: '例：用户选尺码 → 加购（AddToCart）→ 去结账（InitiateCheckout）→ 填写支付 → 购买（Purchase，value=49.99）。' },
     { short: '归因', emoji: '🧾', title: '归因：这笔订单算谁的？', text: '平台把这次支付和之前的点击/曝光关联合并，决定归给哪条广告、哪个素材、哪个计划。归因窗口、点击/曝光模型不同，结果就不同。', eg: '例：归因窗口内最后一次点击来自 TikTok 广告 → 记 1 个 Purchase；服务端和浏览器同时报也按 event_id 只算 1 单。' },
-    { short: '复盘', emoji: '🔄', title: '复盘与优化：再跑一圈', text: '看数据找问题：是素材不吸睛、落地页不转化、受众太泛、还是事件没上报？调参数后再跑 1–3 天；平台也会持续学习转化样本。', eg: '例：CTR 只有 0.8% → 换前 3 秒钩子；CVR 太低且加购多 → 优化价格/运费展示；ROAS 高但退款多 → 看净收入与复购。' }
+    { short: '复盘', emoji: '🔄', title: '复盘与优化：再跑一圈', text: '看数据找问题：是素材不吸睛、落地页不转化、受众太泛、还是事件没上报？每次只改一个变量，跑够样本（通常要几天）再判断；平台也会持续学习转化样本。', eg: '例：CTR 只有 0.8% → 换前 3 秒钩子；CVR 太低且加购多 → 优化价格/运费展示；ROAS 高但退款多 → 看净收入与复购。' }
   ];
   (function initJourney() {
     const stepsEl = id('journey-steps'); if (!stepsEl) return;
@@ -370,7 +370,7 @@
     { name: '兴趣 / 行为', width: 36, val: '360 万', desc: '按用户的兴趣标签、看过的内容、买过的品类来定向。', need: '平台自带的行为数据，不需要你自己的名单。', eg: '「最近看过运动鞋 / 近期有电商购买行为」的女性用户。', pit: '条件堆太多 → 人群过窄、CPM 变贵、学习样本不足。' },
     { name: '相似受众 Lookalike', width: 12, val: '120 万', desc: '用一组“种子用户”（如已购客户）的画像，找平台上和 TA 们相似的人。', need: '高质量种子：各平台最低数量不同，通常几百到几千条；可来自邮箱/手机号哈希或 Pixel 人群。', eg: '上传 2,000 名已购客户 → 生成 1% 相似受众用来扩量。', pit: '种子质量差（比如抽奖参与者）→ 扩出来的人也不精准；受众太大/太小都不好。' },
     { name: '再营销 Retargeting', width: 5, val: '50 万', desc: '把和你有过互动的人再拉回来：看过商品、加购未买、注册未付。', need: 'Pixel / SDK 收集的站内行为，或你自己上传的名单。', eg: '「过去 7 天加购但未购买」→ 发优惠券或展示同款商品。', pit: '窗口别太长（人群会过时）；频次太高会打扰用户；记得排除已购。' },
-    { name: '排除 Exclusion', width: 8, val: '80 万', desc: '不给他们看：已购、已注册、内部员工、已退订。', need: '自己的客户/订单名单，或 Pixel 的 CompletePayment 人群。', eg: '把「过去 30 天已购」的人从新客广告中排除，避免重复花钱。', pit: '排除人群太大 → 可投的人太少或偏；名单要记得更新。' }
+    { name: '排除 Exclusion', width: 8, val: '80 万', desc: '不给他们看：已购、已注册、内部员工、已退订。', need: '自己的客户/订单名单，或 Pixel 的 Purchase 人群。', eg: '把「过去 30 天已购」的人从新客广告中排除，避免重复花钱。', pit: '排除人群太大 → 可投的人太少或偏；名单要记得更新。' }
   ];
   (function initAudience() {
     const pool = id('aud-pool'); if (!pool) return;
@@ -449,7 +449,7 @@
         if (parts.length) return '<b>线性（Linear）</b>：窗口内 ' + parts.length + ' 个有效触点平分 100% 功劳 → ' + parts.join(' + ') + '，各得 <b>' + (100 / parts.length).toFixed(1) + '%</b>。这还取决于“曝光算不算触点”——各平台/各模型口径不同。';
         return '<b>线性（Linear）</b>：窗口内没有任何有效触点 → 未归因。';
       }
-      if (eViews.length) return '<b>曝光归因（View-through）</b>：Day 4 的 Meta <strong>曝光</strong>距购买 1 天，恰好落在 ' + VIEW_WINDOW + ' 天曝光窗口内 → Meta 拿走 100% 功劳。用户<strong>没有点</strong> Meta 广告也算——这就是 view-through 与其他模型的巨大差异。';
+      if (eViews.length) return '<b>曝光归因（View-through）</b>：Day 4 的 Meta <strong>曝光</strong>距购买 1 天，恰好落在 ' + VIEW_WINDOW + ' 天曝光窗口内 → Meta 拿走 100% 功劳。用户<strong>没有点</strong> Meta 广告也算——这就是 view-through 与其他模型的巨大差异。注意：真实平台大多“点击优先”，窗口内有有效点击（这里是 Day 2 的 Google）时，曝光通常拿不到功劳；这里单独演示曝光规则。';
       return '<b>曝光归因（View-through）</b>：没有落在曝光窗口内的曝光 → 未归因。';
     }
     function render() {
@@ -491,7 +491,7 @@
   const PIPE = {
     pixel: {
       stages: [
-        { k: '01 · 触发', t: '页面里的 JS', d: 'ttq.load(像素ID); ttq.track("CompletePayment", {value, currency})' },
+        { k: '01 · 触发', t: '页面里的 JS', d: 'ttq.load(像素ID); ttq.track("Purchase", {value, currency})' },
         { k: '02 · 传输', t: '浏览器 HTTPS POST', d: 'analytics.tiktok.com/api/v2/pixel，带 event_id、context.ad.callback(ttclid)、匿名 ID' },
         { k: '03 · 接收', t: 'TikTok 像素服务', d: '校验、去重、入库（同一个 event_id 只算一次）' },
         { k: '04 · 结果', t: '事件管理 & 报表', d: '归因到广告/素材/系列，可作为优化事件' }
@@ -512,7 +512,7 @@
         { k: '01 · 触发', t: 'App 内事件', d: '安装、注册、试用、付费、订阅…' },
         { k: '02 · 传输', t: 'SDK → MMP', d: 'AppsFlyer / Adjust / Branch 等收集设备信息与事件，再回传给广告平台' },
         { k: '03 · 接收', t: 'MMP + 平台', d: '安装归因、in-app 事件回传、防作弊（作弊点击/假安装）' },
-        { k: '04 · 结果', t: 'SKAN / 平台报表', d: 'iOS 受 ATT 授权影响；被拒后依赖 SKAdNetwork 的聚合与延迟数据' }
+        { k: '04 · 结果', t: 'SKAN / 平台报表', d: 'iOS 受 ATT 授权影响；被拒后依赖 SKAdNetwork / AdAttributionKit 的聚合与延迟数据' }
       ],
       note: '✅ 优点：App 内行为最全；MMP 解决跨渠道归因与反作弊。<br>⚠️ 缺点：iOS ATT 之后个人级数据受限，SKAN 有延迟、转化窗口与隐私阈值，App 广告归因越来越“模糊”。'
     }
@@ -599,7 +599,7 @@
       $$('#consent-toggle button').forEach(x => x.classList.toggle('active', x.dataset.consent === state));
       const t = state === 'after';
       id('cm-tiktok').textContent = t ? '100%' : '0%';
-      id('cm-attr').textContent = t ? '100%（示意）' : '0%';
+      id('cm-attr').textContent = t ? '100%（仅限已同意用户，示意）' : '0%';
       id('cm-bar-tiktok').style.width = t ? '100%' : '0%';
       id('cm-bar-attr').style.width = t ? '100%' : '0%';
       id('consent-note').innerHTML = t
@@ -615,7 +615,7 @@
      ============================================================ */
   const CASE = [
     {
-      q: '广告主说：TikTok 后台 120 单，自家后台只有 80 单。你第一步做什么？',
+      q: '广告主说：TikTok 后台 120 单，自家 GA4 只归给 TikTok 80 单。你第一步做什么？',
       opts: [
         { t: '立即建议客户把出价降低 40%', ok: false },
         { t: '先对齐口径：转化定义、归因模型、归因窗口、时区、退款规则', ok: true },
@@ -626,18 +626,18 @@
       explNo: '先别改投放、也别重装埋点。第一步一定是口径对齐——双方的转化定义、归因窗口、时区、退款规则可能根本不同。'
     },
     {
-      q: '对齐口径后，差异集中在两类：①有一部分是归因窗口内、但客户按“下单当天”统计的延迟转化；②另一部分发生在加购/结账页，Pixel 和 Events API 都收不到事件。接下来优先查什么？',
+      q: '对齐口径后，差异大部分能用“平台含 1 天曝光归因、按点击日统计”解释；但抽样 20 个订单号时，发现有 3 个订单在 TikTok 事件日志里出现了两条 Purchase。接下来优先查什么？',
       opts: [
-        { t: 'ttclid 是否只在落地页读取、后续页面丢了 callback；以及结账链路的事件是否覆盖', ok: true },
+        { t: '对比这几单的 Pixel 与 Events API payload：event_id 是否一致，感谢页刷新或服务端重试是否生成了新 ID', ok: true },
         { t: '把出价减半，再看一周', ok: false },
         { t: '把归因窗口直接改成 30 天', ok: false },
         { t: '换一批素材', ok: false }
       ],
-      explOk: '对。延迟转化先把时间窗口对齐；结账页事件缺失，重点看 click ID 传递断点（ttclid 没存 cookie / 后续没带）以及结账页有没有埋 Purchase 事件。',
-      explNo: '投放动作（出价、素材、窗口）改不了“事件缺失”的事实。差异已经定位到数据链路，就该查 ttclid 的传递与结账页事件覆盖。'
+      explOk: '对。口径差异用规则对齐即可；“同一订单两条 Purchase”是真正的工程问题，最常见的根因是两条链路的 event_id 不一致，或刷新 / 重试时重新生成了 ID。',
+      explNo: '投放动作（出价、素材、窗口）改变不了“同一订单被报两次”的事实。差异已经定位到数据链路，就该拿订单样本去比对两条链路的 event_id。'
     },
     {
-      q: '修好 ttclid 与结账事件后，客户又问：“为什么 Pixel 和 Events API 都报 Purchase，TikTok 只算 1 单？” 你怎么回答？',
+      q: '修好 event_id 后，客户又问：“为什么 Pixel 和 Events API 都报 Purchase，TikTok 只算 1 单？” 你怎么回答？',
       opts: [
         { t: '这是平台 bug，吞了一半转化', ok: false },
         { t: '因为两个请求用了同一个 event_id，平台按 event_id 去重，同一次购买只算一次——这是正确行为', ok: true },
@@ -706,7 +706,7 @@
       { key: 'request', dur: 1800, tick: '请求', k: '实时 · t = 0 ms', title: '用户上滑刷新，App 发起广告请求', text: '每次打开 App 或上滑刷新，你会看到十几条内容，其中穿插着广告。App 立刻向广告服务器发出请求：我是谁（设备、地区、语言等）、我正在看什么内容、广告位多大、这次能放几条广告。' },
       { key: 'retrieve', dur: 2000, tick: '召回', k: '实时 · t ≈ 15 ms', title: '召回 Retrieval：从几百万条里“海选”', text: '广告池里有海量在投广告。系统先用又快又便宜的方式粗筛：谁的定向匹配这个用户？谁的预算还没花完？谁没有触发频控？广告位和素材格式是否合适？这一步把候选从几百万缩到几百～几千条。动画里只拿 5 条做示意。' },
       { key: 'rank', dur: 2300, tick: '排序', k: '实时 · t ≈ 45 ms', title: '排序 Ranking：模型给每条广告打分', text: '对每个候选广告，系统用模型预估这个用户点击它的概率 pCTR，以及点击后还会转化的概率 pCVR。把出价和两个预估值相乘，就得到每千次曝光的预期价值 eCPM = 出价 × pCTR × pCVR × 1000（按转化出价时）。预估越准，排序越靠谱。' },
-      { key: 'filter', dur: 2100, tick: '竞价', k: '实时 · t ≈ 95 ms', title: '竞价 & 过滤：预算、频控、质量的最后一关', text: '分数高还不够：预算已经花光的（TastyBite）不能投；同一个用户今天已经看过 3 次、触发频控的（LazyCat）也要出局。剩下的广告里 eCPM 最高、质量与相关性达标的赢家（GlowSkin）拿到这次曝光。' },
+      { key: 'filter', dur: 2100, tick: '竞价', k: '实时 · t ≈ 95 ms', title: '竞价 & 过滤：预算、频控、质量的最后一关', text: '分数高还不够。召回时读到的预算和频次可能已经过时，最终竞价前要用实时计数再复核一次：就在这几十毫秒里，TastyBite 的预算被其他请求花完了；LazyCat 对这个用户今天的展示也刚到 3 次上限。两条都出局。剩下的广告里 eCPM 最高、质量与相关性达标的赢家（GlowSkin）拿到这次曝光。' },
       { key: 'render', dur: 1900, tick: '渲染', k: '实时 · t ≈ 120–150 ms', title: '返回 & 渲染：广告出现在你的屏幕上', text: '服务器把赢家的素材地址、标题、CTA 按钮、曝光监测地址等返回给 App。App 把广告插进信息流，渲染成和普通视频几乎一样的样子，只多了一个小小的 “Sponsored” 标识。从请求到展示，通常就在 100～200 毫秒内完成。' },
       { key: 'feedback', dur: 3000, tick: '反馈', k: '展示之后', title: '展示不是终点：反馈让下一次更准', text: '你停留观看、点击 CTA、进落地页、加购、付款——这些动作会通过 Pixel、SDK 或 Events API 回传。平台把转化归到合适的曝光/点击上，生成报表；同时把这些“谁会点、谁会买”的真实结果喂回模型。下一次请求时，pCTR / pCVR 的预估会更准。这就是广告系统越投越“懂你”的循环。' }
     ];
@@ -938,15 +938,15 @@
      12. M12 结业测验
      ============================================================ */
   const QUIZ = [
-    { q: '显示 100 万次曝光，带来 20,000 次点击。CTR 是多少？', opts: ['2%', '0.2%', '20%', '5%'], a: 0, expl: 'CTR = Clicks ÷ Impressions = 20,000 ÷ 1,000,000 = 0.02 = <b>2%</b>。' },
+    { q: '一条广告获得 100 万次曝光，带来 20,000 次点击。CTR 是多少？', opts: ['2%', '0.2%', '20%', '5%'], a: 0, expl: 'CTR = Clicks ÷ Impressions = 20,000 ÷ 1,000,000 = 0.02 = <b>2%</b>。' },
     { q: 'CPM 为 ¥50，CTR = 2%。按 CPM 计费时，每次点击的等效成本（CPC）是多少？', opts: ['¥0.10', '¥1.00', '¥2.50', '¥25.00'], a: 2, expl: 'CPC = CPM ÷ (1000 × CTR) = 50 ÷ (1000 × 0.02) = 50 ÷ 20 = <b>¥2.50</b>。' },
-    { q: '按点击出价 ¥2，平台预估 pCTR = 3%、pCVR = 5%。这条广告的 eCPM 约是多少？', opts: ['¥0.30', '¥3.00', '¥60.00', '¥200.00'], a: 2, expl: '按点击出价时：eCPM = 出价 × pCTR × 1000 = 2 × 0.03 × 1000 = <b>¥60</b>。pCVR 影响的是后续的 CPA/转化，不改变按点击计费时的 eCPM。' },
+    { q: '按点击出价 ¥2，平台预估 pCTR = 3%、pCVR = 5%。这条广告的 eCPM 约是多少？', opts: ['¥0.30', '¥3.00', '¥60.00', '¥200.00'], a: 2, expl: '按点击出价时：eCPM = 出价 × pCTR × 1000 = 2 × 0.03 × 1000 = <b>¥60</b>。pCVR 影响的是后续的 CPA/转化，不改变按点击出价时的 eCPM。' },
     { q: '想衡量“广告带来的真正增量收入”，最直接的方法是？', opts: ['看 ROAS', '看 CTR 和曝光量', '做对照实验，算 iROAS = 增量收入 ÷ 花费', '看点击量'], a: 2, expl: 'ROAS 用的是“被归因到的全部收入”，其中可能包含本来就会买的人。真正增量要靠<b>对照组实验</b>（看广告 vs 不看广告），用 <b>iROAS</b> 衡量。' },
     { q: '同一次购买，Pixel 和 Events API 都上报了，平台主要按什么去重？', opts: ['ttclid', 'event_id', '用户 IP', '订单金额'], a: 1, expl: '平台按 <b>event_id</b> 去重：两边用同一个 event_id 就只算一次；不一致才会被当成两次。<code>ttclid</code> 是用来把点击和转化关联起来的，不负责事件去重。' },
-    { q: '落地页 URL 上带的 ttclid，最主要的作用是？', opts: ['把这次广告点击和后续的转化关联起来', '加密用户的邮箱', '决定你的出价高低', '防止广告素材被拒审'], a: 0, expl: '<b>ttclid</b> 是 TikTok 的 click ID：让平台知道“这次点击带来的后续行为”。所以要写进 cookie 并在后续事件中带回去（context.ad.callback），跨页丢了就会归因断链。' },
-    { q: '用户未同意 Cookie 时，某站点不加载 TikTok Pixel。最直接的后果是？', opts: ['用户无法下单', '广告一定被拒审', '平台会自动补全这些用户的全部转化', 'TikTok 在这些用户上的曝光/转化数据缺失，报表可能低估'], a: 3, expl: '未同意就不加载标签，平台当然就看不到这些人的行为 → 数据缺失、归因偏低。这不是平台“作弊”，而是隐私规则下的必然代价；可用同意模式或服务端补报改善。' },
+    { q: '落地页 URL 上带的 ttclid，最主要的作用是？', opts: ['把这次广告点击和后续的转化关联起来', '加密用户的邮箱', '决定你的出价高低', '防止广告素材被拒审'], a: 0, expl: '<b>ttclid</b> 是 TikTok 的 click ID：让平台知道“这次点击带来的后续行为”。所以要写进 cookie 并在后续事件中带回去（Pixel 请求里是 context.ad.callback，Events API 里是 user.ttclid），跨页丢了就会归因断链。' },
+    { q: '用户未同意 Cookie 时，某站点不加载 TikTok Pixel。最直接的后果是？', opts: ['用户无法下单', '广告一定被拒审', '平台会自动补全这些用户的全部转化', 'TikTok 收不到这些用户的站内事件与转化，报表可能低估'], a: 3, expl: '未同意就不加载标签，平台就看不到这些人在站内的行为 → 转化数据缺失、归因偏低。这不是平台“作弊”，而是隐私规则下的必然代价；可以提高同意率、接入同意信号与建模来改善，但不能绕过同意补发数据。' },
     { q: '某广告 CTR 很高，但 CVR 很低。以下哪个原因最可能？', opts: ['出价设得太低', '曝光量太小', '素材很吸引点击，但落地页 / 价格 / 受众与承诺不匹配', '归因窗口太长'], a: 2, expl: 'CTR 高说明素材“钩子”强；CVR 低说明点进来之后的事没接住：落地页慢或不一致、价格/库存/受众不符、结账太麻烦。拆开看点击→加购→结账→支付哪段漏最多。' },
-    { q: 'iOS 14.5 之后，App 广告归因主要受哪两项影响？', opts: ['HTTPS 与 CDN', 'ATT 授权 + SKAdNetwork（SKAN）', 'TCP 慢启动', 'LocalStorage 容量'], a: 1, expl: 'iOS 要求 App 通过 <b>ATT</b> 弹窗获得追踪许可；用户拒绝后个人级追踪受限，归因依赖 Apple 的 <b>SKAdNetwork / SKAN</b>：数据聚合、延迟、转化值有限。' },
+    { q: 'iOS 14.5 之后，App 广告归因主要受哪两项影响？', opts: ['HTTPS 与 CDN', 'ATT 授权 + SKAdNetwork（SKAN）', 'TCP 慢启动', 'LocalStorage 容量'], a: 1, expl: 'iOS 要求 App 通过 <b>ATT</b> 弹窗获得追踪许可；用户拒绝后个人级追踪受限，归因依赖 Apple 的 <b>SKAdNetwork / SKAN</b>（及其继任者 AdAttributionKit）：数据聚合、延迟、转化值有限。' },
     { q: 'ROAS = 3.5 最准确的说法是？', opts: ['广告带来的增量利润是 3.5 倍', '每单的毛利是 3.5 元', '点击率是 3.5%', '每 1 元广告花费被归因到 3.5 元收入'], a: 3, expl: 'ROAS = 归因收入 ÷ 花费，所以 3.5 表示每 1 元花费“被归因到” 3.5 元收入。它没扣商品成本/运费/退货，也不等于增量利润——要看毛利润、LTV 和 iROAS。' },
     { q: '基线转化率 4%，希望检测 10% 的相对提升（α = 0.05，功效 80%）。如果把目标改为 5% 的相对提升（其他条件不变），每组所需样本量大约变为？', opts: ['约一半', '约 2 倍', '约 4 倍', '不变'], a: 2, expl: '样本量与效应大小的平方成反比：n ∝ 1 ÷ (p₂ − p₁)²。相对提升从 10% 减半到 5%，所需样本量约变为 4 倍（附录 A 实验室：39,475 → 154,304 人 / 组）。' },
     { q: '实验报告 p = 0.03，α = 0.05。以下哪种解释最准确？', opts: ['若 H₀ 为真，观察到当前或更极端差异的概率约为 3%', 'H₀ 为真的概率是 3%', 'H₁ 为真的概率是 97%', '效应量的大小是 3%'], a: 0, expl: 'p 值是在“H₀ 为真”的假设下，观察到当前或更极端差异的概率。p = 0.03 不是“H₀ 为真的概率”，也不等于效应量；因为 0.03 &lt; 0.05，在 α = 0.05 下拒绝 H₀。' },
@@ -956,7 +956,7 @@
     { q: 'OpenRTB BidRequest 中的 imp.bidfloor 指的是？', opts: ['最低点击出价', '每次曝光的固定预算', '广告位的最低可见性比例', '卖方要求的 CPM 底价'], a: 3, expl: 'imp.bidfloor 是卖方愿意接受的最低 CPM 底价（与 price 同单位，由 bidfloorcur 指定币种）。低于底价的出价不会成交；它不是 CPC 出价、单次曝光预算或可见性比例。' },
     { q: 'OpenRTB 的 BidResponse 中，nurl、lurl 与 burl 常见的用途分别是？', opts: ['nurl 通知源站，lurl 记录转化，burl 记录点击', 'nurl 用于 Win 通知 / 按需返回素材，lurl 用于 Loss 通知，burl 用于计费通知', '三者只是同一个通知 URL 的别名', 'nurl 控预算，lurl 控频控，burl 控出价'], a: 1, expl: 'nurl 是中标时触发的 Win 通知 URL，也可用于中标后按需返回素材；lurl 是未中标时的 Loss 通知 URL（如配置了）；burl 是计费通知 URL，在赢得的曝光进入可计费状态时触发。具体触发规则因交易平台而异。' },
     { q: 'ads.txt、sellers.json 与 schain 共同解决的主要问题是？', opts: ['提升素材加载速度', '降低 iOS 安装归因延迟', '验证卖方授权、身份与供给链的透明度', '加密用户 ID 防止泄露'], a: 2, expl: 'ads.txt / app-ads.txt 声明哪些卖方被授权销售媒体的库存；sellers.json 帮助验证卖方身份；OpenRTB 的 schain 描述请求经过的中间商。三者共同提升供应链透明度，降低域名欺骗与未授权转售风险。' },
-    { q: '某渠道 CTR 从 2% 涨到 8%、安装量上升，但 D7 留存从 28% 跌到 3%，CTIT 集中在点击后 30–45 秒。最合理的判断是？', opts: ['按 SIVT 调查（如点击农场 / 点击注入）：先限流，并核验 CTIT、设备指纹与留存', 'CTR 高说明素材非常成功，应追加预算', '安装量上升说明一定是真实增量，无需再查', '这是 iOS ATT 导致的正常波动，无法调查'], a: 0, expl: 'CTR 升高叠加 D7 留存崩塌、CTIT 高度集中在 30–45 秒，是点击农场或点击注入等 SIVT 的典型组合信号。应先限流、冻结原始日志，并用设备指纹、留存与独立验证复核，而不是只看安装量追加预算。' },
+    { q: '某渠道 CTR 从 2% 涨到 8%、安装量上升，但 D7 留存从 28% 跌到 3%，CTIT 集中在点击后 30–45 秒。最合理的判断是？', opts: ['按 SIVT 调查（如点击农场 / 设备农场）：先限流，并核验 CTIT、设备指纹与留存', 'CTR 高说明素材非常成功，应追加预算', '安装量上升说明一定是真实增量，无需再查', '这是 iOS ATT 导致的正常波动，无法调查'], a: 0, expl: 'CTR 升高叠加 D7 留存崩塌、CTIT 高度集中在 30–45 秒，是点击农场、设备农场等 SIVT 的典型组合信号（点击注入的 CTIT 通常更短，只有几秒）。应先限流、冻结原始日志，并用设备指纹、留存与独立验证复核，而不是只看安装量追加预算。' },
     { q: '某服务端 postback 通过了 HMAC 签名校验。以下哪项最准确？', opts: ['说明这次点击一定来自真实用户', '说明这笔安装一定不能被扣量', '说明这笔转化一定归因给 TikTok', '只证明消息未被篡改且来自持有密钥的一方，不代表流量真实有效'], a: 3, expl: 'HMAC 签名证明消息完整且来自持有共享密钥的一方，但不能证明点击者是人、安装是真实的；设备农场同样可以产生签名合法的回调。还要结合 CTIT、设备指纹、留存、重复事件与授权链综合判断。' }
   ];
   (function initQuiz() {
@@ -1145,7 +1145,7 @@
       pill.textContent = v.inc > 0 ? '广告增量 +' + v.inc.toLocaleString('en-US') + ' 单' : (v.inc < 0 ? '负增量 ' + v.inc.toLocaleString('en-US') + ' 单' : '增量 0 单');
       const vd = el('lift-verdict');
       const sig = Math.abs(v.z) >= 1.96;
-      const zb = sig ? '<span class="zbadge ok">差异显著 · z≈' + Math.abs(v.z).toFixed(2) + '</span>' : '<span class="zbadge bad">样本不足 · z≈' + Math.abs(v.z).toFixed(2) + '</span>';
+      const zb = sig ? '<span class="zbadge ok">差异显著 · z≈' + Math.abs(v.z).toFixed(2) + '</span>' : '<span class="zbadge bad">不显著 · z≈' + Math.abs(v.z).toFixed(2) + '</span>';
       vd.className = 'lift-verdict' + (v.inc < 0 ? ' neg' : '');
       if (!sig) {
         vd.innerHTML = zb + '两组转化差异在统计上<b>不显著</b>（|z| &lt; 1.96，约 95% 置信）：现在的差别可能只是随机波动。样本量不够时，别急着下“广告有效 / 无效”的结论——增加每组人数再看。';
@@ -1784,7 +1784,7 @@
       ['CPC · 单次点击成本', 'Cost Per Click', 'bid', '每次点击的成本；CPC = 花费 ÷ 点击 = CPM ÷（1000 × CTR）。', '#m6', 'M06'],
       ['CPA · 单次转化成本', 'Cost Per Acquisition / Action', 'bid', '每次目标转化的成本；CPA = 花费 ÷ 转化 = CPM ÷（1000 × CTR × CVR）。', '#m6', 'M06'],
       ['oCPM · 目标转化出价', 'Optimized CPM', 'bid', '以“优化后的千次曝光成本”出价：按转化目标竞价、按曝光计费；eCPM = 出价 × pCTR × pCVR × 1000。', '#m5', 'M05'],
-      ['eCPM · 有效千次曝光价值', 'Effective CPM', 'bid', '用于排序与竞价的“预期千次曝光价值”，由出价与预估点击 / 转化率换算而来，不等于实际计费金额。', '#m5', 'M05'],
+      ['eCPM · 有效千次曝光价值', 'Effective CPM', 'bid', '本教程里指用于排序与竞价的“预期千次曝光价值”，由出价与预估点击 / 转化率换算而来，不等于实际计费金额；媒体侧报表里的 eCPM 则是事后统计的“收入 ÷ 曝光 × 1000”。', '#m5', 'M05'],
       ['bidfloor · 底价', 'Bid Floor', 'bid', '卖方愿意接受的最低 CPM；低于底价的出价通常不会成交。', '#m15', 'A2'],
       ['tmax · 竞价时限', 'Maximum Auction Time', 'bid', 'OpenRTB 请求中允许竞价的毫秒上限；晚于 tmax 到达的响应视为无出价。', '#m15', 'A2'],
       ['第一价格拍卖', 'First-price Auction', 'bid', '赢家支付自己的出价；DSP 需要通过 bid shading 平衡赢率与支付成本。', '#m15', 'A2'],
@@ -1815,7 +1815,7 @@
       ['Consent · 用户同意', 'Consent', 'trk', '用户对 Cookie、数据使用或个性化广告的授权；未同意时应按政策降级或停止相关标签与数据传输。', '#m10', 'M10'],
       ['TCF · 透明与同意框架', 'Transparency and Consent Framework', 'trk', 'IAB Europe 的同意信号框架，常见为 TCF 字符串，向供应商传递同意目的与范围。', '#m10', 'M10'],
       ['ATT · 应用跟踪透明度', 'App Tracking Transparency', 'trk', 'iOS 的 App 跟踪授权框架；用户拒绝后，广告主无法获取 IDFA 等跨 App 追踪标识。', '#m10', 'M10'],
-      ['SKAdNetwork / SKAN', 'StoreKit Ad Network', 'trk', 'Apple 的隐私保护归因框架：不直接暴露用户标识，用带隐私阈值的回传与聚合报告衡量安装与转化。', '#m10', 'M10'],
+      ['SKAdNetwork / SKAN', 'StoreKit Ad Network', 'trk', 'Apple 的隐私保护归因框架：不直接暴露用户标识，用带隐私阈值的回传与聚合报告衡量安装与转化；继任框架是 AdAttributionKit（iOS 17.4+）。', '#m10', 'M10'],
       ['ITP · 智能防跟踪', 'Intelligent Tracking Prevention', 'trk', 'Safari 的防跟踪机制，会限制第三方 Cookie 与脚本可写入 Cookie 的生存期，影响网页归因。', '#m10', 'M10'],
 
       ['IVT · 无效流量', 'Invalid Traffic', 'ivt', '不应计入计费或应被过滤 / 折价的流量，包括一般无效流量（GIVT）与复杂无效流量（SIVT）。', '#m16', 'A3'],
@@ -1825,8 +1825,8 @@
       ['Viewability · 可见性', 'Viewability', 'ivt', '广告是否真的进入用户视口；常见 MRC 标准为展示广告 50% 像素可见 ≥1 秒、视频 ≥2 秒（以最新口径为准）。', '#m16', 'A3'],
       ['HMAC 签名', 'Hash-based Message Authentication Code', 'ivt', '用共享密钥对回调参数生成的消息认证码，验证完整性与来源；不证明点击者是真人与转化有效。', '#m16', 'A3'],
       ['Replay Attack · 重放攻击', 'Replay Attack', 'ivt', '截获并重复发送合法请求或回调以重复计费 / 计数；用 nonce、时间戳窗口与 event_id 幂等防御。', '#m16', 'A3'],
-      ['Click Injection · 点击注入', 'Click Injection', 'ivt', 'Android 上监听安装广播并在安装前伪造“最后点击”，窃取自然量或其它渠道归因的作弊手法。', '#m16', 'A3'],
-      ['Click Flooding · 点击洪水', 'Click Flooding', 'ivt', '在转化前密集发送大量点击，以挤掉其它渠道的末次点击归因；表现为异常点击次数与短窗口集中。', '#m16', 'A3'],
+      ['Click Injection · 点击注入', 'Click Injection', 'ivt', 'Android 上恶意 App 监听“新应用安装”广播，在应用首次打开前伪造一次点击，抢走自然量或其他渠道的末次点击归因；典型信号是 CTIT 极短。', '#m16', 'A3'],
+      ['Click Flooding · 点击洪水', 'Click Flooding', 'ivt', '在用户不知情时批量上报假点击，赌其中一部分人之后会自然安装，从而抢走末次点击归因；表现为点击量巨大但转化率极低、CTIT 分布又长又平。', '#m16', 'A3'],
       ['Ad Stacking · 广告堆叠', 'Ad Stacking', 'ivt', '把多个广告重叠或藏进不可见像素，却上报多次曝光；信号包括极低可见性与单设备并发多版位曝光。', '#m16', 'A3']
     ];
     const input = id('glossary-q'), list = id('glossary-list'), cats = id('glossary-cats'), empty = id('glossary-empty'), count = id('glossary-count');
@@ -1975,12 +1975,12 @@
       { k: 'tt_topview', p: 'tiktok', name: '开屏 / TopView', en: 'TopView', tag: '全屏视频 · 开屏第一眼', where: '打开 TikTok 后的第一屏（首刷开屏位）。', sub: '打开 App 立刻占满屏幕的品牌视频，带倒计时 / 跳过与品牌 CTA。', demo: '倒计时 3 秒后「跳过」按钮可点；点击后广告退场，进入信息流。', watch: '适合新品发布、大事件、品牌记忆度。看触达、播放 / 完播、品牌搜索与回忆度；可用性、时长与计费因市场与档期而异。' },
       { k: 'tt_spark', p: 'tiktok', name: 'Spark Ads · 加热原生帖', en: 'Spark Ads', tag: '原生帖 · 作者授权', where: 'For You 信息流中，以品牌或创作者的原生帖子形态出现。', sub: '不是重新做一条广告，而是把已有的原生 TikTok 帖子用 Spark 加热；保留原帖的点赞、评论与转发。', demo: '点「用 Spark 加热」：帖子出现 Sponsored · Spark Ads 标记与 Reach 提示，互动数据保持原生。真实投放需帖子作者授权。', watch: '适合放大已验证的爆款或达人内容、积累社交证明。看互动率、完播、关注与转化；确保获得作者授权并核对可推广范围。' },
       { k: 'tt_carousel', p: 'tiktok', name: '轮播广告 · Carousel', en: 'Carousel Ads', tag: '多卡片 · 可左右滑', where: 'For You 信息流中以多张可滑动卡片出现。', sub: '一个广告位里放多张图片 / 卡片，用户左右滑动查看不同卖点或商品。', demo: '卡片每 1.9 秒自动轮播；点圆点可跳到「修护、防晒、面膜、眼霜」任意一张。', watch: '适合多 SKU、分步骤讲卖点、对比场景。看首卡点击、滑动到第 N 张的比例、各卡转化；卡数不宜堆太多。' },
-      { k: 'tt_collection', p: 'tiktok', name: 'Collection Ads · 视频 + 商品卡', en: 'Collection Ads', tag: '视频 + 即点商品网格', where: 'For You 中：视频下方 / 全屏内嵌一组商品卡。', sub: '用一条视频吸引注意，同时直接展示多个可点击商品，用户可快速进入商品详情或购物流程。', demo: '视频播放后商品面板自动滑入；点任意商品卡，底部会显示「已选商品 → 商品页」提示。', watch: '适合电商与多 SKU 零售，缩短「看到 → 选商品」的路径。看商品卡点击、加购与购买；确保商品目录、价格与库存同步。' },
+      { k: 'tt_collection', p: 'tiktok', name: 'Video Shopping Ads · 视频 + 商品卡', en: 'Video Shopping Ads', tag: '视频 + 即点商品网格', where: 'For You 中：视频下方 / 全屏内嵌一组商品卡。', sub: '用一条视频吸引注意，同时直接展示多个可点击商品，用户可快速进入商品详情或购物流程。这种版式早期叫 Collection Ads，2023 年起并入 Video Shopping Ads。', demo: '视频播放后商品面板自动滑入；点任意商品卡，底部会显示「已选商品 → 商品页」提示。', watch: '适合电商与多 SKU 零售，缩短「看到 → 选商品」的路径。看商品卡点击、加购与购买；确保商品目录、价格与库存同步。' },
       { k: 'tt_leadgen', p: 'tiktok', name: 'Lead Generation Ads · 线索表单', en: 'Lead Generation Ads', tag: '站内表单 · 自动填充', where: 'For You 信息流中的广告 + 点击 CTA 后在站内展开的表单。', sub: '用户不用离开 App，就能用已填好的个人资料提交线索（姓名、邮箱等由平台提供且受用户授权约束）。', demo: '点「获取专属方案」展开表单；点「提交」显示 ✓ 提交成功与 Lead 事件提示。', watch: '适合线索型业务（医美、教育、B2B、本地服务）。看表单打开率、提交率、有效线索率与后续成交；注意同意与线索质量。' },
-      { k: 'tt_live', p: 'tiktok', name: 'LIVE Shopping Ads · 直播购物', en: 'LIVE Shopping Ads', tag: '直播带货 · 实时互动', where: '直播广场 / For You 的直播入口与直播卡片；广告把人带进直播间。', sub: '直播本身就是转化的发生地：主播试用、评论区、置顶商品卡与限时优惠共同推动现场下单。', demo: '「LIVE」闪烁、观众数递增、爱心上浮、评论滚动；点「去购买」提示打开直播间商品卡。', watch: '适合新品首发、限时促销、达人带货。看进房率、人均观看时长、商品点击、GMV 与退货率；广告目标是「带对的人进房」，不是只看曝光。' },
+      { k: 'tt_live', p: 'tiktok', name: '直播购物广告 · LIVE GMV Max', en: 'LIVE GMV Max', tag: '直播带货 · 实时互动', where: '直播广场 / For You 的直播入口与直播卡片；广告把人带进直播间。', sub: '直播本身就是转化的发生地：主播试用、评论区、置顶商品卡与限时优惠共同推动现场下单。原名 LIVE Shopping Ads；2025 年 7 月起，在 TikTok Shop 成交的直播广告统一用 LIVE GMV Max 创建。', demo: '「LIVE」闪烁、观众数递增、爱心上浮、评论滚动；点「去购买」提示打开直播间商品卡。', watch: '适合新品首发、限时促销、达人带货。看进房率、人均观看时长、商品点击、GMV 与退货率；广告目标是「带对的人进房」，不是只看曝光。' },
       { k: 'tt_search', p: 'tiktok', name: 'Search Ads · 搜索结果广告', en: 'Search Ads', tag: '搜索词触发 · 列表顶部', where: 'TikTok 搜索结果页中，与用户搜索词匹配的广告结果。', sub: '用户在主动搜索时出现，意图比信息流更强；结果中明确标注 Ad / 广告。', demo: '搜索框自动输入 glow serum，结果渐显：第一条带「Ad · 广告」与 Shop now，下面才是自然结果。', watch: '适合品牌词防守、品类词截流与商品购买。看搜索词相关性、CTR、转化率与 CPA；把「品牌词」与「品类词」分开评估。' },
       { k: 'tt_app', p: 'tiktok', name: 'App Promotion Ads · 应用推广', en: 'App Promotion Ads', tag: '应用下载 / 打开 · 安装后事件', where: 'For You 等信息流：带应用图标、评分与 Install CTA 的广告。', sub: '目标是下载、打开或应用内行为，而不是站内购买；可与 MMP / Events API 度量安装后事件。', demo: '点「Install」：进度条从 0 到 100%，按钮变成 Open，并出现 app_install → MMP / 回传提示。', watch: '适合 App 拉新、激活、付费。看安装成本、激活率、次留 / 付费与 ROI；用深层链接直达关键页面，区分点击与真实安装。' },
-      { k: 'tt_dynamic', p: 'tiktok', name: 'Dynamic Showcase Ads · 动态展示', en: 'Dynamic Showcase Ads', tag: '按行为推荐的商品橱窗', where: 'For You 信息流中以多商品橱窗形式出现（需要商品目录与信号）。', sub: '基于商品目录和用户行为（浏览、加购、购买等）动态组合要展示的卡片，让每个人看到不同的橱窗。', demo: '顶部展示行为标签；四张商品卡依次被高亮为「为你推荐」。点任意商品查看提示。', watch: '适合 SKU 多、想再营销或做个性化推荐的电商。看商品点击、加购与 ROAS；先保证 feed 数据干净、价格库存与授权一致。' },
+      { k: 'tt_dynamic', p: 'tiktok', name: 'Catalog Ads · 动态商品广告', en: 'Catalog Ads', tag: '按行为推荐的商品橱窗', where: 'For You 信息流中以多商品橱窗形式出现（需要商品目录与信号）。', sub: '基于商品目录和用户行为（浏览、加购、购买等）动态组合要展示的卡片，让每个人看到不同的橱窗。原名 Dynamic Showcase Ads，现已并入 Video Shopping Ads（Catalog）。', demo: '顶部展示行为标签；四张商品卡依次被高亮为「为你推荐」。点任意商品查看提示。', watch: '适合 SKU 多、想再营销或做个性化推荐的电商。看商品点击、加购与 ROAS；先保证 feed 数据干净、价格库存与授权一致。' },
       { k: 'gg_search', p: 'google', name: 'Google 搜索广告', en: 'Search Ads', tag: '文字链 + 附加链接 · CPC', where: 'Google 搜索结果页顶部 / 底部，与搜索词高度相关的位置。', sub: '用标题、描述与附加链接直接回答搜索意图；通常按点击计费（具体出价与版式以 Google Ads 为准）。', demo: '搜索框输入 best running shoes，首条带 Sponsored 的结果展开：标题、描述与多条附加链接。', watch: '适合有明确检索需求的品类与品牌词 / 品类词。看展示份额、点击率、转化率与 CPA；定期复盘搜索词与否定词。' },
       { k: 'gg_display', p: 'google', name: 'Google 展示广告 · Display（GDN）', en: 'Responsive Display Ads', tag: '图片 / 自适应 · 跨网站', where: 'Google 展示广告网络中的新闻 / 博客 / App 等内容页侧栏、文中等位置。', sub: '响应式展示广告会根据可用尺寸自动组合图片、标题与 CTA，出现在大量合作网站与 App 上。', demo: '文章页 300×250 侧栏广告每 1.8 秒轮换一个创意版本（图片 + 标题 + CTA），展示「自动组合」的感觉。', watch: '适合再营销、认知与低成本流量。看展示、点击、转化与可见性；注意频控、品牌安全与「展示多、转化少」的漏斗。' },
       { k: 'gg_youtube', p: 'google', name: 'YouTube 可跳过插播广告', en: 'Skippable In-Stream', tag: '视频前贴片 · 5 秒后可跳过', where: 'YouTube 视频播放前 / 中的视频广告位。', sub: '观众通常 5 秒后可以跳过（具体规则以 Google 官方为准）；演示缩短为 3 秒倒计时，方便体验。', demo: '点「跳过广告」或等倒计时结束再点：广告退场，进入正片；可重播再看一遍。', watch: '适合品牌故事、产品演示与再营销。看有效观看、观看时长、互动与转化；前 5 秒给出留下来的理由。' },
@@ -2081,7 +2081,7 @@
       <div class="fg-app-prog" id="fg-app-prog"><i id="fg-app-progfill"></i></div>
       <div class="fg-app-note" id="fg-app-note">安装后由 MMP / Events API 回传 app_install</div>`);
     V.tt_dynamic = () => PH('ttv tt-dsa', `
-      <div class="fg-dsa-head"><b>Dynamic Showcase</b><span>为你推荐</span></div>
+      <div class="fg-dsa-head"><b>Catalog Ads</b><span>为你推荐</span></div>
       <div class="fg-dsa-chips"><span>👀 浏览 · 跑步鞋</span><span>🛒 加购 · 瑜伽垫</span><span>🔁 复购 · 面膜</span></div>
       <div class="fg-dsa-grid">
         ${[['轻跑鞋', '¥299', '👟'], ['瑜伽垫', '¥89', '🧘'], ['修护面膜', '¥69', '🧖'], ['清透防晒', '¥129', '☀️']].map((c, i) => `<button type="button" class="fg-dsa-item" data-act="tt-dsa" data-name="${c[0]}" data-note="点选「{name}」→ 进入商品页；商品卡会按行为动态组合" style="animation-delay:${i * 0.25}s"><span>${c[2]}</span><b>${c[0]}</b><em>${c[1]}</em></button>`).join('')}
