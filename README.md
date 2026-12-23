@@ -6,7 +6,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-中文-4f46e5?style=flat-square)](https://norwinyu.github.io/ad-tech-101/)
 [![English Edition](https://img.shields.io/badge/Live%20Demo-English-0d9488?style=flat-square)](https://norwinyu.github.io/ad-tech-101/en/)
-[![Version](https://img.shields.io/badge/version-v2.2-0d9488?style=flat-square)](#本版更新)
+[![Version](https://img.shields.io/badge/version-v2.3-0d9488?style=flat-square)](#本版更新)
 [![Updated](https://img.shields.io/badge/updated-2026--12-64748b?style=flat-square)](#本版更新)
 [![Static](https://img.shields.io/badge/site-pure%20HTML%20%C2%B7%20CSS%20%C2%B7%20JS-f59e0b?style=flat-square)](#技术架构与本地运行)
 [![No Build](https://img.shields.io/badge/build-none-64748b?style=flat-square)](#技术架构与本地运行)
@@ -15,9 +15,13 @@
 
 与停留在名词解释的科普不同，本课程按**教科书**的结构编写：每个模块由学习目标、互动实验、深度精讲（定义、原理、公式推导、数值例题与常见误区）、要点小结和可折叠自测组成；实验设计与统计（M08）、OpenRTB（M05）、反作弊（M09）与 20 种主流广告位图鉴（M12）以专题形式嵌入对应模块，末尾保留一个可搜索的术语与公式速查附录。读者不仅能建立完整心智模型，也能把同一套方法用于账户诊断、归因对账、埋点验收与技术排障。
 
+**另配独立《教师手册》**：中英双语教师用书提供 13 份逐模块教案、3 套排课方案（6h 工作坊 / 18h 标准课 / 30h 学期课）、20 题测验蓝图、评分量规与课堂组织方法，可直接用于高校选修、训练营与企业内训。
+
 ![课程首页预览](assets/preview.png)
 
 ![M12 广告形态图鉴：20 种主流广告位的动态示意](assets/preview-gallery.png)
+
+![教师手册预览：课程概览、排课与教案入口](assets/preview-instructor.png)
 
 ---
 
@@ -31,6 +35,7 @@
 - [课程大纲](#课程大纲)
 - [互动实验室与动画](#互动实验室与动画)
 - [学习支持](#学习支持)
+- [教师手册与课程教案](#教师手册与课程教案)
 - [事实核验与参考来源](#事实核验与参考来源)
 - [技术架构与本地运行](#技术架构与本地运行)
 - [项目结构](#项目结构)
@@ -49,8 +54,10 @@
 | 中文版 | https://norwinyu.github.io/ad-tech-101/ |
 | English Edition | https://norwinyu.github.io/ad-tech-101/en/ |
 | English README | [README.en.md](README.en.md) |
+| 教师手册（中文） | https://norwinyu.github.io/ad-tech-101/instructor.html |
+| Instructor Guide (English) | https://norwinyu.github.io/ad-tech-101/en/instructor.html |
 
-两个版本逐节对应，可在页面顶栏切换（`EN` / `中文`）。所有交互均在浏览器本地运行，不依赖后端服务。
+两个版本逐节对应，可在页面顶栏切换（`EN` / `中文`）。教师手册同样提供中英双语页面；所有交互均在浏览器本地运行，不依赖后端服务。
 
 ## 课程速览
 
@@ -62,10 +69,18 @@
 | 测评 | 20 题结业测验（含错题回顾与只重做错题）、24 项能力自检、模块自测与 3 道综合练习 |
 | 语言 | 中文 / English 双语；静态 DOM id 与标签结构一致 |
 | 学习支持 | 自动章节目录、全文搜索、本地学习进度、能力自检持久化、打印 / 导出 PDF |
+| 教师手册 | **13 份逐模块教案**；**3 套排课方案**（6h / 18h / 30h）；20 题测验蓝图；三级评分量规、课程项目、课堂组织与资源索引 |
 | 工程 | 原生 HTML / CSS / JavaScript；无框架、无构建、无第三方脚本、无外部 CDN；可完全离线 |
 | 质量 | Playwright 自动化回归；双语结构一致性检查；Chrome A4 PDF 实际生成并校验正文 |
 
 ## 本版更新
+
+**v2.3 · 2026-12**
+
+- **新增《教师手册》**（独立双语页面 [`instructor.html`](instructor.html) / [`en/instructor.html`](en/instructor.html)）：13 份逐模块教案（核心问题、建议课时、学习目标、分环节课堂流程、讨论题、常见误区、课后任务与评估）；互动排课器覆盖 **6h 体验工作坊（6 次 / 360 分钟）、18h 标准课（12 × 90 分钟）、30h 学期课（15 × 120 分钟）**，每次课列出模块与课堂产出。
+- **测评与课堂工具**：20 题结业测验蓝图（能力领域 × 题号 × 答案 × 考点，覆盖 1–20 题）、权重建议、三级评分量规、课程项目说明、POEE 教学法、按学员背景的分层建议、常见课堂问题 FAQ、资源索引与开课前检查清单。
+- **入口与学习时长校准**：学员版侧栏与页脚新增教师手册入口；学员版建议学习时长从「约 4–5 小时」校准为「约 8–12 小时 · 可分次学习」。
+- **验证基线**：教师手册专项 **64 / 64**（双语渲染、排课器 3 方案与分钟数、教案流程 / 目标、20 题蓝图、导航与打印按钮、移动端与打印 CSS）；教师手册 PDF **18 / 18**（中文 22 页 / 26,302 字符；英文 29 页 / 65,647 字符）；核心回归新增教师手册入口检查后中英文各 **81 / 81**；学员版 PDF 同步为中文 62 页 / 110,422 字符，英文 61 页 / 259,367 字符。
 
 **v2.2 · 2026-12**
 
@@ -88,7 +103,8 @@
 - 广告技术初学者、在校学生，以及准备进入广告平台、投放系统或数据团队的工程师；
 - 后端 / 数据 / 客户端工程师：需要理解广告系统链路、指标口径、埋点协议与实验方法；
 - QA、技术支持、产品与运营同学：需要能读懂账户配置、归因报表与主流广告位；
-- 希望系统补齐广告业务知识的从业者。
+- 希望系统补齐广告业务知识的从业者；
+- 高校教师、内训讲师与训练营导师：需要可直接开课的教案、排课方案与评分工具；[教师手册](instructor.html) 与学员版逐模块对应。
 
 **先修要求**：无需广告经验。基础 HTTP / JSON、比例与概率常识即可；统计部分（α、功效、p 值）在 M08 的实验设计与统计专题中从概念讲起，并配有可动手的样本量实验室。
 
@@ -156,7 +172,20 @@
 - **能力自检持久化**：24 项技能勾选保存在 `ad-tech-101-skills-v1`，刷新恢复，可一键清空。
 - **打印 / 导出 PDF**：打印前自动展开全部 43 个 `details`（29 个静态折叠 + 14 个自动章节大纲）并在打印后恢复原状；滚动入场元素强制可见；交互实验室在打印版中收缩为带「互动实验 · 请在网页版体验」提示的标题框，正文、公式、表格与自测解析完整保留；每个模块另起一页。
 - **无障碍与适配**：语义化标签、`aria-label` / `aria-live`、键盘可操作控件、`prefers-reduced-motion` 动效降级；桌面与移动端响应式布局，390px 宽度无横向溢出。
+- **教师手册入口**：学员版侧栏「教师手册 · 课程教案」与页脚链接进入独立教师版；手册提供 13 份教案、互动排课器与评分工具。
 - **数据边界**：无后端、无 Cookie、无第三方分析；学习记录仅保存在本机浏览器。
+
+## 教师手册与课程教案
+
+**在线入口**：中文 https://norwinyu.github.io/ad-tech-101/instructor.html ；English https://norwinyu.github.io/ad-tech-101/en/instructor.html 。源文件为 [`instructor.html`](instructor.html) / [`en/instructor.html`](en/instructor.html)，交互脚本为 [`assets/instructor.js`](assets/instructor.js) / [`assets/instructor-en.js`](assets/instructor-en.js)。
+
+- **课程概览与用法**：四步使用流程、适用场景（高校选修、训练营、企业内训、带导师自学）、先修与报名建议。
+- **互动排课器**：6h 体验工作坊（6 次共 360 分钟）、18h 标准课（12 次 × 90 分钟）、30h 学期课（15 次 × 120 分钟）；每次课给出模块、课堂主线与可检查的课堂产出；排课原则随方案提示。
+- **13 份逐模块教案**：与学员版 M01–M13 一一对应，含核心问题、建议课时、学习目标、分环节课堂流程（教师动作 / 学员活动 / 时间）、课堂讨论、常见误区、课后任务、评估与「打开学员版」直达链接；覆盖全部 13 个模块（M05 / M08 / M09 / M12 包含并入的 OpenRTB、实验统计、反作弊与形态图鉴专题）。
+- **考核与评分**：建议权重表；20 题结业测验教师答案蓝图（按 6 个能力领域汇总，覆盖 1–20 题）；三级评分量规（问题与口径 / 证据与计算 / 工程落地 / 表达与复盘）；30h 课程项目说明。
+- **课堂组织**：POEE 四步教学法（预测 → 观察 → 解释 → 变式）；四类学员背景的重点 / 拓展建议；线上 / 线下与设备准备；常见课堂问题 FAQ。
+- **资源与课前准备**：11 项配套资源直达学员版对应章节；开课前 15 分钟检查清单；事实时效与版本说明；反馈与改进建议。
+- **打印**：教师手册可单独打印（自动隐藏导航与排课按钮）；中文 PDF **22 页**、英文 PDF **29 页**；共享学员版 `assets/style.css`，无新增构建或依赖，排课器交互为本地原生 JavaScript。
 
 ## 事实核验与参考来源
 
@@ -178,6 +207,7 @@
 | 构建 | 无。静态文件即产物 |
 | 中文版 | [`index.html`](index.html) + `assets/style.css` + `assets/app.js` |
 | 英文版 | [`en/index.html`](en/index.html) + `assets/style.css` + `assets/app-en.js`（引用 `../assets/`） |
+| 教师手册 | [`instructor.html`](instructor.html)（中文）+ [`en/instructor.html`](en/instructor.html)（English）+ `assets/instructor.js` / `assets/instructor-en.js`；共享 `assets/style.css` |
 | 部署 | GitHub Actions → GitHub Pages；推送到 `main` 自动发布 |
 | 数据与隐私 | 无后端、无 Cookie、无第三方分析脚本；仅使用 `localStorage` 保存本地学习记录 |
 | 浏览器支持 | 近两年的 Chrome / Edge / Safari / Firefox 常青版本 |
@@ -188,11 +218,15 @@
 # 方式一：直接打开
 open index.html
 # 英文版：open en/index.html
+# 教师手册：open instructor.html
+# Instructor Guide: open en/instructor.html
 
 # 方式二（推荐）：本地静态服务器
 python3 -m http.server 8080
 # 中文：http://localhost:8080/
 # English: http://localhost:8080/en/
+# 教师手册：http://localhost:8080/instructor.html
+# Instructor Guide: http://localhost:8080/en/instructor.html
 ```
 
 ## 项目结构
@@ -200,14 +234,19 @@ python3 -m http.server 8080
 ```text
 .
 ├── index.html                      # 中文版：13 个模块 + 1 个术语与公式速查附录（section#m1..#m14）
+├── instructor.html                 # 中文版教师手册：排课器、13 份教案、测评蓝图与课堂组织
 ├── en/
-│   └── index.html                  # 英文版（与中文版逐节对应）
+│   ├── index.html                  # 英文版（与中文版逐节对应）
+│   └── instructor.html             # 英文版教师手册
 ├── assets/
 │   ├── style.css                   # 设计变量、布局、动画、响应式与无障碍降级
 │   ├── app.js                      # 中文版交互逻辑
 │   ├── app-en.js                   # 英文版交互逻辑（同一架构与行为）
+│   ├── instructor.js               # 中文版教师手册：PLANS / LESSONS / BLUEPRINT 与渲染逻辑
+│   ├── instructor-en.js            # 英文版教师手册脚本
 │   ├── preview.png                 # README 预览图（首页）
-│   └── preview-gallery.png         # README 预览图（M12 广告形态图鉴）
+│   ├── preview-gallery.png         # README 预览图（M12 广告形态图鉴）
+│   └── preview-instructor.png      # README 预览图（教师手册）
 ├── .github/workflows/pages.yml     # GitHub Pages 自动部署
 ├── .nojekyll                       # 静态资源直出
 ├── README.md                       # 中文说明
@@ -221,6 +260,7 @@ python3 -m http.server 8080
 - **调整广告系统动画**：候选广告定义在 `SIM_ADS`（出价、pCTR、pCVR、合规状态），阶段时长与旁白在 `PHASES`，样式位于 `assets/style.css` 的 `adsim` 段。
 - **新增互动实验室**：沿用现有模式——通过 `id` 定位、监听 `input` / `click`、使用 `aria-live="polite"` 播报结果；动效优先采用 CSS transition / keyframes，并兼容 `prefers-reduced-motion`。
 - **更新平台事实**：修改事件名、产品名或版位时，请同时更新中英文正文、交互脚本、README 的「本版更新」与事实参考，并复核下表所列的回归与双语一致性。
+- **同步教师手册**：新增或调整模块时，同步修改 `assets/instructor.js` / `assets/instructor-en.js` 中的 `PLANS`（每次课模块与产出）、`LESSONS`（13 份教案）、`BLUEPRINT`（测验题号 / 答案）以及教师版 HTML 的章节链接；保持 `Mxx` 代码与学员版模块对应。
 
 ## 质量验证
 
@@ -228,17 +268,19 @@ python3 -m http.server 8080
 
 | 检查项 | 覆盖范围 | 结果 |
 |---|---|---|
-| 核心回归（中 / 英） | 模块结构（14 节）、全部交互控件、数据结果、测验与能力自检保存、进度条 | 各 **80 / 80** 通过，0 失败 |
+| 核心回归（中 / 英） | 模块结构（14 节）、全部交互控件、数据结果、测验与能力自检保存、进度条、教师手册入口 | 各 **81 / 81** 通过，0 失败 |
 | 双语一致性 | 静态 DOM id、标签结构、语言切换、英文页 CJK 残留 | **278 / 278** 静态 id 一致；标签结构一致；仅语言切换保留 7 个汉字 |
 | 广告形态图鉴专项 | 20 形态渲染、信息面板、切换 / 重播 / 下一项、全部交互、移动端逐形态布局 | 中文 **116** + 英文 **76** + 移动端 **20**，全部通过 |
 | 预算节奏实验室 | 标准 / 加速、预算 1k / 6k / 20k、耗尽时刻、零柱、柱高动画、重置 | **44** 项通过（中 33 + 英 11） |
 | 能力自检持久化 | 勾选保存、刷新恢复、取消勾选、清空、清空后刷新 | **28** 项通过（中英各 14） |
 | 结业测验与错题重练 | 作答保存、刷新恢复、错题回顾、只重做错题、满分、重置、移动端 | **54** 项通过 |
 | 附录 · 术语与公式速查 | 55 术语、分类计数、筛选、搜索、空态、Escape、章节跳转（含合并后锚点）、移动端 | **34** 项通过（中 25 + 英 9） |
-| 打印 / PDF | `beforeprint` / `afterprint`、打印 CSS、真实 Chrome A4 PDF 与正文抽取 | **27** 项通过；43 个 `details`；中文 62 页 / 110,412 字符；英文 61 页 / 259,348 字符 |
+| 教师手册专项 | 双语渲染；13 份教案 / 流程与目标；排课器 3 方案（6 / 360、18 / 1080、30 / 1800 分钟）、切换与 ARIA；20 题蓝图 1–20 与答案；导航锁定；打印按钮；移动端溢出；双语静态 id / 标签一致 | **64 / 64** 通过 |
+| 教师手册打印 / PDF | 打印 CSS 隐藏导航与控件、教案与排课表可见、真实 Chrome A4 PDF 与正文抽取 | **18 / 18**；中文 22 页 / 26,302 字符；英文 29 页 / 65,647 字符 |
+| 打印 / PDF | `beforeprint` / `afterprint`、打印 CSS、真实 Chrome A4 PDF 与正文抽取 | **27** 项通过；43 个 `details`；中文 62 页 / 110,422 字符；英文 61 页 / 259,367 字符 |
 | 动画与导航 | 广告系统动画 7 阶段 / 单步 / 倍速 / 结束态；三张网；增量实验室 4 场景；ROAS 杠杆；OpenRTB 25 项；IVT 27 项；14 个自动目录；全文搜索；移动端无横向溢出 | 全部通过；无 console error |
 
-**PDF 实测**（Chrome A4，`pdfinfo` / `pdftotext` 校验）：中文 **62 页**（6.74 MB，110,412 字符正文），英文 **61 页**（3.89 MB，259,348 字符正文）；均完整包含合并后的全部专题与术语附录，无空白页。
+**PDF 实测**（Chrome A4，`pdfinfo` / `pdftotext` 校验）：学员版中文 **62 页**（6.74 MB，110,422 字符正文），英文 **61 页**（3.89 MB，259,367 字符正文）；均完整包含合并后的全部专题与术语附录，无空白页。教师手册 PDF 另计：中文 **22 页 / 26,302 字符**，英文 **29 页 / 65,647 字符**。
 
 ## 内容边界
 

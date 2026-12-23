@@ -6,7 +6,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-English-0d9488?style=flat-square)](https://norwinyu.github.io/ad-tech-101/en/)
 [![中文版](https://img.shields.io/badge/Live%20Demo-中文-4f46e5?style=flat-square)](https://norwinyu.github.io/ad-tech-101/)
-[![Version](https://img.shields.io/badge/version-v2.2-0d9488?style=flat-square)](#whats-new)
+[![Version](https://img.shields.io/badge/version-v2.3-0d9488?style=flat-square)](#whats-new)
 [![Updated](https://img.shields.io/badge/updated-2026--12-64748b?style=flat-square)](#whats-new)
 [![Static](https://img.shields.io/badge/site-pure%20HTML%20%C2%B7%20CSS%20%C2%B7%20JS-f59e0b?style=flat-square)](#architecture-and-local-setup)
 [![No Build](https://img.shields.io/badge/build-none-64748b?style=flat-square)](#architecture-and-local-setup)
@@ -15,9 +15,13 @@
 
 Rather than stopping at definitions, the course is structured like a **textbook**. Each module consists of learning objectives, an interactive lab, an in-depth treatment (definitions, principles, formula derivations, worked examples, and common pitfalls), a summary, and collapsible self-checks. Experiment design and statistics (M08), OpenRTB (M05), anti-fraud (M09), and the animated gallery of 20 mainstream ad placements (M12) are embedded as dedicated in-depth topics in the relevant modules; a single searchable glossary and formula appendix closes the book. Readers build both a durable mental model and a practical toolkit for account diagnostics, attribution reconciliation, event-tracking QA, and technical troubleshooting.
 
+**Also included: a separate bilingual Instructor Guide.** The teacher-facing handbook provides 13 module-by-module lesson plans, three scheduling plans (6h workshop / 18h standard course / 30h semester course), a 20-question quiz blueprint, grading rubrics, and classroom facilitation methods—ready for university electives, bootcamps, and in-house training.
+
 ![Course homepage preview](assets/preview.png)
 
 ![M12 Ad Format Gallery: animated illustrations of 20 mainstream ad placements](assets/preview-gallery.png)
+
+![Instructor Guide preview: course overview, scheduling plans and lesson-plan entry points](assets/preview-instructor.png)
 
 ---
 
@@ -31,6 +35,7 @@ Rather than stopping at definitions, the course is structured like a **textbook*
 - [Curriculum](#curriculum)
 - [Interactive labs and animations](#interactive-labs-and-animations)
 - [Learning support](#learning-support)
+- [Instructor Guide and lesson plans](#instructor-guide-and-lesson-plans)
 - [Fact-checking and references](#fact-checking-and-references)
 - [Architecture and local setup](#architecture-and-local-setup)
 - [Project structure](#project-structure)
@@ -49,8 +54,10 @@ Rather than stopping at definitions, the course is structured like a **textbook*
 | English | https://norwinyu.github.io/ad-tech-101/en/ |
 | 中文版 | https://norwinyu.github.io/ad-tech-101/ |
 | 中文 README | [README.md](README.md) |
+| Instructor Guide (English) | https://norwinyu.github.io/ad-tech-101/en/instructor.html |
+| 教师手册（中文） | https://norwinyu.github.io/ad-tech-101/instructor.html |
 
-Both editions mirror each other section by section and can be switched from the top bar (`中文` / `EN`). Every interaction runs locally in the browser; no backend is required.
+Both editions mirror each other section by section and can be switched from the top bar (`中文` / `EN`). The Instructor Guide is also published in both languages; every interaction runs locally in the browser with no backend required.
 
 ## At a glance
 
@@ -62,10 +69,18 @@ Both editions mirror each other section by section and can be switched from the 
 | Assessment | 20-question final quiz with missed-question review and retry, a 24-item skills checklist, module self-checks, and 3 comprehensive exercises |
 | Languages | Chinese / English; identical static DOM ids and tag structure across editions |
 | Learning support | Auto-generated chapter outlines, full-text search, local progress, persisted skills checklist, print / PDF export |
+| Instructor Guide | **13 module-by-module lesson plans**; **3 scheduling plans** (6h / 18h / 30h); 20-question quiz blueprint; three-level rubric, course project, facilitation methods, and resource index |
 | Engineering | Vanilla HTML / CSS / JavaScript; no framework, no build, no third-party scripts, no external CDN; fully offline-capable |
 | Quality | Playwright regression suites, bilingual structural parity checks, and real Chrome A4 PDF generation verified with text extraction |
 
 ## What’s new
+
+**v2.3 · December 2026**
+
+- **New bilingual Instructor Guide** (separate pages [`instructor.html`](instructor.html) / [`en/instructor.html`](en/instructor.html)): 13 module-by-module lesson plans (core question, suggested class time, learning objectives, stage-by-stage flow with teacher and learner actions, discussion prompts, common pitfalls, homework, and assessment); an interactive scheduling builder covering **6h workshop (6 sessions / 360 min), 18h standard course (12 × 90 min), and 30h semester course (15 × 120 min)** with modules and classroom deliverables for every session.
+- **Assessment and facilitation toolkit**: teacher answer key and blueprint for the 20-question final quiz (competency area × question number × answer × concept, covering questions 1–20), suggested grade weights, a three-level rubric, a course-project brief, the POEE teaching routine, audience-specific emphasis, classroom FAQ, resource index, and a 15-minute pre-class checklist.
+- **Entry points and realistic study time**: the learner editions now link to the Instructor Guide from the sidebar and footer; the suggested self-study time is recalibrated from “~4–5 hours” to “~8–12 hours · learn in parts”.
+- **Verification baseline**: Instructor Guide suite **64 / 64** (bilingual rendering, all three schedules and minute totals, lesson-plan flows/objectives, 20-question blueprint, navigation and print wiring, mobile layout, and print CSS); Instructor Guide PDF checks **18 / 18** (Chinese 22 pages / 26,302 chars; English 29 pages / 65,647 chars); core regression is now **81 / 81** in each language with the guide-link checks; learner-edition PDFs re-measured at Chinese 62 pages / 110,422 chars and English 61 pages / 259,367 chars.
 
 **v2.2 · December 2026**
 
@@ -88,7 +103,8 @@ Both editions mirror each other section by section and can be switched from the 
 - Beginners and students preparing for work on ad platforms, delivery systems, or data teams;
 - Backend, data, and client engineers who need to understand ad-serving flows, metric definitions, tracking protocols, and experiment design;
 - QA, technical support, product, and operations staff who need to read account configurations, attribution reports, and mainstream placements;
-- Practitioners who want a structured foundation in advertising technology.
+- Practitioners who want a structured foundation in advertising technology;
+- University lecturers, corporate trainers, and bootcamp instructors who need ready-to-teach lesson plans, schedules, and grading tools; the [Instructor Guide](instructor.html) maps one-to-one to the learner modules.
 
 **Prerequisites**: no prior advertising experience is required. Basic HTTP / JSON and comfort with ratios and probability are sufficient. Statistical concepts (α, power, p-values) are introduced from first principles in the Experiment Design & Statistics topic in M08 and supported by a hands-on sample-size lab.
 
@@ -156,7 +172,20 @@ Both editions mirror each other section by section and can be switched from the 
 - **Persisted skills checklist**: the 24-item checklist is stored in `ad-tech-101-skills-v1`, restored on refresh, and can be cleared in one click.
 - **Print / export PDF**: before printing, all 43 `details` (29 static collapses + 14 generated chapter outlines) open automatically and restore afterward; scroll-reveal elements are forced visible. Interactive labs collapse to a titled note (“Interactive lab — available in the web edition”) while prose, formulas, tables, and self-check explanations remain intact. Each module starts on a new page.
 - **Accessibility and responsiveness**: semantic markup, `aria-label` / `aria-live`, keyboard-operable controls, `prefers-reduced-motion` fallbacks, and responsive layouts with no horizontal overflow at 390 px.
+- **Instructor Guide entry points**: the learner-edition sidebar (“Instructor Guide · Lesson Plans”) and footer link to the teacher edition, with 13 lesson plans, an interactive scheduling builder, and assessment tools.
 - **Data boundary**: no backend, no cookies, no third-party analytics; learning records stay in the local browser.
+
+## Instructor Guide and lesson plans
+
+**Live pages**: English https://norwinyu.github.io/ad-tech-101/en/instructor.html · Chinese https://norwinyu.github.io/ad-tech-101/instructor.html . Source files: [`instructor.html`](instructor.html) / [`en/instructor.html`](en/instructor.html); interaction scripts: [`assets/instructor.js`](assets/instructor.js) / [`assets/instructor-en.js`](assets/instructor-en.js).
+
+- **How to use the handbook**: a four-step preparation workflow, target settings (university electives, bootcamps, corporate training, mentored self-study), prerequisites, and enrollment advice.
+- **Interactive scheduling builder**: 6h workshop (6 sessions / 360 minutes), 18h standard course (12 × 90 minutes), and 30h semester course (15 × 120 minutes). Each session lists its modules, classroom thread, and a tangible deliverable; scheduling principles accompany each choice.
+- **13 module-by-module lesson plans**: mapped one-to-one to learner modules M01–M13, each with a core question, suggested class time, learning objectives, a stage-by-stage flow (time, teacher action, learner action), discussion prompts, common pitfalls, homework, assessment, and a direct “Open learner edition” link. All 13 modules are covered, including the merged topics inside M05 / M08 / M09 / M12.
+- **Assessment and grading**: suggested grade weights; a teacher answer key and blueprint for the 20-question final quiz across six competency areas (covering questions 1–20); a three-level rubric for problem framing, evidence and calculations, engineering practicality, and communication/reflection; plus a 30h course-project brief.
+- **Facilitation**: the POEE teaching routine (predict → observe → explain → vary), recommended emphasis for four learner backgrounds, online/offline and equipment preparation, and a classroom FAQ.
+- **Resources and pre-class prep**: 11 resources linked straight into the matching learner sections, a 15-minute pre-class checklist, notes on fact freshness and versions, and feedback guidance.
+- **Printing**: the handbook prints separately (navigation and scheduler controls hidden automatically): Chinese PDF **22 pages**, English PDF **29 pages**. It shares `assets/style.css`, adds no build step or dependencies, and the scheduler is local vanilla JavaScript.
 
 ## Fact-checking and references
 
@@ -178,6 +207,7 @@ For everything else (OpenRTB, MMPs, ad platforms, and verification vendors), ref
 | Build | None. The static files are the product |
 | Chinese edition | [`index.html`](index.html) + `assets/style.css` + `assets/app.js` |
 | English edition | [`en/index.html`](en/index.html) + `assets/style.css` + `assets/app-en.js` (references `../assets/`) |
+| Instructor Guide | [`instructor.html`](instructor.html) (Chinese) + [`en/instructor.html`](en/instructor.html) (English) + `assets/instructor.js` / `assets/instructor-en.js`; shares `assets/style.css` |
 | Deployment | GitHub Actions → GitHub Pages; pushes to `main` deploy automatically |
 | Data and privacy | No backend, no cookies, no third-party analytics; `localStorage` only for local learning records |
 | Browser support | Current evergreen Chrome / Edge / Safari / Firefox from the last two years |
@@ -188,11 +218,15 @@ No dependencies to install and no build step:
 # Option 1: open directly
 open en/index.html
 # Chinese edition: open index.html
+# Instructor Guide: open instructor.html
+# English Instructor Guide: open en/instructor.html
 
 # Option 2 (recommended): local static server
 python3 -m http.server 8080
 # English: http://localhost:8080/en/
 # Chinese: http://localhost:8080/
+# Instructor Guide: http://localhost:8080/instructor.html
+# English Instructor Guide: http://localhost:8080/en/instructor.html
 ```
 
 ## Project structure
@@ -200,14 +234,19 @@ python3 -m http.server 8080
 ```text
 .
 ├── index.html                      # Chinese edition: 13 modules + glossary & formula appendix (section#m1..#m14)
+├── instructor.html                 # Chinese Instructor Guide: scheduler, 13 lesson plans, assessment blueprint, facilitation
 ├── en/
-│   └── index.html                  # English edition (mirrors the Chinese edition)
+│   ├── index.html                  # English edition (mirrors the Chinese edition)
+│   └── instructor.html             # English Instructor Guide
 ├── assets/
 │   ├── style.css                   # design tokens, layout, animations, responsiveness, a11y fallbacks
 │   ├── app.js                      # Chinese interaction logic
 │   ├── app-en.js                   # English interaction logic (same architecture and behavior)
+│   ├── instructor.js               # Chinese Instructor Guide: PLANS / LESSONS / BLUEPRINT and rendering logic
+│   ├── instructor-en.js            # English Instructor Guide script
 │   ├── preview.png                 # README preview image (homepage)
-│   └── preview-gallery.png         # README preview image (M12 Ad Format Gallery)
+│   ├── preview-gallery.png         # README preview image (M12 Ad Format Gallery)
+│   └── preview-instructor.png      # README preview image (Instructor Guide)
 ├── .github/workflows/pages.yml     # GitHub Pages deployment
 ├── .nojekyll                       # serve static files as-is
 ├── README.md                       # Chinese README
@@ -221,6 +260,7 @@ python3 -m http.server 8080
 - **Tune the ad-serving animation**: candidate ads are defined in `SIM_ADS` (bid, pCTR, pCVR, compliance), phase durations and narration in `PHASES`, and styles in the `adsim` section of `assets/style.css`.
 - **Add an interactive lab**: follow the existing pattern — select by `id`, listen for `input` / `click`, announce results with `aria-live="polite"`, prefer CSS transition / keyframes, and honor `prefers-reduced-motion`.
 - **Update platform facts**: when changing event names, product names, or placements, update both language editions, the interaction scripts, the “What’s new” section, and the references above, then re-run the regression and parity checks.
+- **Keep the Instructor Guide in sync**: when adding or reshaping modules, update `PLANS` (sessions and deliverables), `LESSONS` (13 lesson plans), and `BLUEPRINT` (quiz numbers / answers) in `assets/instructor.js` / `assets/instructor-en.js`, plus the teacher-page links; keep `Mxx` codes mapped to the same learner modules.
 
 ## Quality assurance
 
@@ -228,17 +268,19 @@ The development edition is verified with Playwright at desktop (1440 × 950) and
 
 | Check | Coverage | Result |
 |---|---|---|
-| Core regression (Chinese / English) | Module structure (14 sections), all interactive controls, computed values, quiz and skills persistence, progress bar | **80 / 80** in each edition, 0 failures |
+| Core regression (Chinese / English) | Module structure (14 sections), all interactive controls, computed values, quiz and skills persistence, progress bar, Instructor Guide links | **81 / 81** in each edition, 0 failures |
 | Bilingual parity | Static DOM ids, tag structure, language switch, CJK residue on English pages | **278 / 278** static ids identical; identical tag structure; only the language switch keeps 7 Chinese characters |
 | Ad Format Gallery suite | 20 formats rendered, info panels, switching / replay / next, all interactions, mobile layout per format | Chinese **116** + English **76** + mobile **20**, all passing |
 | Budget Pacing Lab | Standard / Accelerated, budgets 1k / 6k / 20k, spend-out time, zero bars, bar animation, reset | **44** checks passing (33 Chinese + 11 English) |
 | Skills checklist persistence | Save ticks, restore on reload, uncheck, clear, clear-persists-after-reload | **28** checks passing (14 per language) |
 | Final quiz and missed-question retry | Answer persistence, reload restore, missed-question review, retry only missed, perfect score, reset, mobile | **54** checks passing |
 | Glossary & formula appendix | 55 terms, category counts, filtering, search, empty state, Escape, chapter links (including remapped anchors), mobile | **34** checks passing (25 Chinese + 9 English) |
-| Print / PDF | `beforeprint` / `afterprint`, print CSS, real Chrome A4 PDF and text extraction | **27** checks passing; 43 `details`; Chinese 62 pages / 110,412 chars; English 61 pages / 259,348 chars |
+| Instructor Guide suite | Bilingual rendering; 13 lesson plans / flows / objectives; scheduler 3 plans (6 / 360, 18 / 1080, 30 / 1800 minutes), switching and ARIA; 20-question blueprint 1–20 and answers; active-nav lock; print wiring; mobile overflow; bilingual static ids / tag structure | **64 / 64** passing |
+| Instructor Guide print / PDF | Print CSS hides navigation and controls, lesson plans and schedule remain visible, real Chrome A4 PDF and text extraction | **18 / 18**; Chinese 22 pages / 26,302 chars; English 29 pages / 65,647 chars |
+| Print / PDF | `beforeprint` / `afterprint`, print CSS, real Chrome A4 PDF and text extraction | **27** checks passing; 43 `details`; Chinese 62 pages / 110,422 chars; English 61 pages / 259,367 chars |
 | Animations and navigation | Ad-serving animation 7 phases / stepping / speed / terminal state; three-network flow; incrementality 4 scenarios; ROAS levers; 25 OpenRTB checks; 27 IVT checks; 14 generated outlines; full-text search; no mobile horizontal overflow | All passing; no console errors |
 
-**PDF measurements** (Chrome A4, verified with `pdfinfo` / `pdftotext`): Chinese **62 pages** (6.74 MB, 110,412 text chars) and English **61 pages** (3.89 MB, 259,348 text chars); both contain all merged topics and the glossary appendix in full, with no blank pages.
+**PDF measurements** (Chrome A4, verified with `pdfinfo` / `pdftotext`): learner-edition Chinese **62 pages** (6.74 MB, 110,422 text chars) and English **61 pages** (3.89 MB, 259,367 text chars); both contain all merged topics and the glossary appendix in full, with no blank pages. The Instructor Guide PDFs measure Chinese **22 pages / 26,302 chars** and English **29 pages / 65,647 chars**.
 
 ## Scope and editorial boundaries
 

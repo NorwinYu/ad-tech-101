@@ -1774,3 +1774,82 @@ h3[id^="toc-"], h4[id^="toc-"] { scroll-margin-top: 84px; }
   .fg-fb-media { height:168px; }
   .fg-platforms button span { display:none; }
 }
+
+/* ============================================================
+   Instructor Guide / 教师手册
+   ============================================================ */
+.guide-link { display:flex; align-items:center; justify-content:center; gap:6px; width:100%; margin:0 0 12px; padding:8px 10px; font:700 12px var(--sans); color:var(--indigo); background:var(--indigo-soft); border:1px solid #dcdffb; border-radius:10px; text-decoration:none; }
+.guide-link:hover { background:#eceeff; text-decoration:none; }
+.guide-link:focus-visible { outline:2px solid var(--indigo-2); outline-offset:2px; }
+.page-foot a.guide-link-foot { color:var(--indigo); font-weight:700; text-decoration:none; }
+.page-foot a.guide-link-foot:hover { text-decoration:underline; }
+
+.ig-top-tag { font:700 11.5px var(--sans); color:var(--muted); }
+.ig-hero { margin-bottom: 16px; }
+.ig-hero .hero-grid { grid-template-columns: 1.2fr .8fr; }
+.ig-hero-panel { align-self: stretch; display:flex; flex-direction:column; justify-content:center; }
+.ig-hero-list { list-style:none; display:flex; flex-direction:column; gap:10px; margin:0; padding:0; }
+.ig-hero-list li { display:flex; gap:10px; align-items:flex-start; font-size:12.5px; color:#dbe2ff; line-height:1.55; }
+.ig-hero-list b { flex:none; font:800 12px var(--mono); color:#a5b4fc; background:rgba(255,255,255,.08); border:1px solid rgba(255,255,255,.14); border-radius:7px; padding:3px 7px; }
+.ig-usage { border-left:4px solid var(--indigo); margin-top:16px; }
+.ig-usage .callout { margin-bottom:0; }
+.ig-usage .grid-4 { margin-bottom:12px; }
+
+.ig-plan .seg { margin:2px 0 12px; }
+.ig-plan-summary { display:flex; flex-wrap:wrap; align-items:baseline; gap:6px 12px; background:var(--indigo-soft); border:1px solid #dfe1fb; border-radius:12px; padding:9px 12px; font-size:12.5px; color:var(--ink-2); line-height:1.55; margin:10px 0 12px; }
+.ig-plan-summary b { font-size:13.5px; color:var(--indigo); }
+.ig-table td { vertical-align:top; line-height:1.6; }
+.ig-table th, .ig-table td { font-size:12px; }
+.ig-table td:nth-child(1) { width:48px; }
+.ig-table td:nth-child(2) { width:82px; white-space:nowrap; font-family:var(--mono); font-size:11px; color:var(--muted); }
+.ig-table td:nth-child(3) { width:150px; font-weight:700; color:var(--ink); }
+.ig-plan .hint { margin:6px 0 0; }
+
+.ig-lessons { display:flex; flex-direction:column; gap:0; }
+.ig-lesson { padding:20px 22px; margin:10px 0; border-left:4px solid var(--indigo); scroll-margin-top:86px; }
+.ig-lesson-head { display:flex; align-items:flex-start; gap:10px; flex-wrap:wrap; margin-bottom:8px; }
+.ig-lesson-head .mnum { margin-top:2px; }
+.ig-lesson-title { flex:1; min-width:200px; }
+.ig-lesson-title h3 { margin:0 0 3px; font-size:16.5px; }
+.ig-lesson-q { margin:0; color:var(--ink-2); font-size:13px; line-height:1.55; }
+.ig-time { flex:none; font:700 11px var(--mono); color:var(--indigo); background:var(--indigo-soft); border:1px solid #dfe1fb; border-radius:99px; padding:4px 9px; white-space:nowrap; }
+.ig-goals { background:#fbfaf7; border:1px solid var(--line); border-radius:12px; padding:9px 12px; margin:10px 0; }
+.ig-goals > b { display:block; font-size:11px; letter-spacing:.04em; color:var(--muted); margin-bottom:2px; }
+.ig-goals ul.clean { margin:2px 0 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2px 14px; font-size:12.5px; color:var(--ink-2); }
+.ig-flow { font-size:12px; }
+.ig-flow td { vertical-align:top; line-height:1.55; }
+.ig-flow td:nth-child(1) { white-space:nowrap; font-weight:700; }
+.ig-flow td:nth-child(2) { white-space:nowrap; font-family:var(--mono); font-size:11px; color:var(--muted); }
+.ig-flow td:nth-child(3), .ig-flow td:nth-child(4) { min-width:170px; }
+.ig-lesson-notes { margin-top:10px; }
+.ig-lesson-notes .mini { padding:10px 12px; }
+.ig-lesson-notes ul.clean { margin:3px 0 0; font-size:12px; color:var(--ink-2); }
+.ig-lesson-foot { display:flex; flex-wrap:wrap; gap:6px 14px; align-items:center; margin-top:11px; padding-top:10px; border-top:1px dashed var(--line-2); font-size:12px; color:var(--ink-2); line-height:1.55; }
+.ig-lesson-foot span { flex:1 1 260px; }
+.ig-lesson-foot b { color:var(--muted); font-size:10.5px; letter-spacing:.03em; }
+.ig-open { flex:none; text-decoration:none; }
+.ig-open:hover { text-decoration:none; }
+#blueprint-body code { font-weight:700; letter-spacing:.05em; }
+.teacher .module-head .mnum { margin-top:4px; }
+
+@media (max-width: 1000px) {
+  .ig-hero .hero-grid { grid-template-columns:1fr; }
+  .ig-hero-panel { margin-top:12px; }
+  .ig-goals ul.clean { grid-template-columns:1fr; }
+}
+@media (max-width: 620px) {
+  .ig-usage .grid-4 { grid-template-columns:1fr 1fr; }
+  .ig-table td:nth-child(2) { width:60px; }
+  .ig-table td:nth-child(3) { width:104px; }
+  .ig-lesson { padding:16px 14px; }
+  .ig-time { margin-left:0; }
+  .ig-lesson-head .mnum { margin-top:0; }
+  .ig-hero-list li { font-size:12px; }
+}
+@media print {
+  .guide-link, .guide-link-foot, .ig-plan-seg { display:none !important; }
+  .ig-lesson { break-inside:auto; page-break-inside:auto; }
+  .ig-lesson-head, .ig-lesson-foot { break-inside:avoid; page-break-inside:avoid; }
+  .ig-table td:nth-child(3) { width:120px; }
+  .teacher .hero { padding:16mm 10mm !important; }
+}
