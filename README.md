@@ -6,7 +6,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-中文-4f46e5?style=flat-square)](https://norwinyu.github.io/ad-tech-101/)
 [![English Edition](https://img.shields.io/badge/Live%20Demo-English-0d9488?style=flat-square)](https://norwinyu.github.io/ad-tech-101/en/)
-[![Version](https://img.shields.io/badge/version-v2.3-0d9488?style=flat-square)](#本版更新)
+[![Version](https://img.shields.io/badge/version-v2.4-0d9488?style=flat-square)](#本版更新)
 [![Updated](https://img.shields.io/badge/updated-2026--12-64748b?style=flat-square)](#本版更新)
 [![Static](https://img.shields.io/badge/site-pure%20HTML%20%C2%B7%20CSS%20%C2%B7%20JS-f59e0b?style=flat-square)](#技术架构与本地运行)
 [![No Build](https://img.shields.io/badge/build-none-64748b?style=flat-square)](#技术架构与本地运行)
@@ -17,11 +17,15 @@
 
 **另配独立《教师手册》**：中英双语教师用书提供 13 份逐模块教案、3 套排课方案（6h 工作坊 / 18h 标准课 / 30h 学期课）、20 题测验蓝图、评分量规与课堂组织方法，可直接用于高校选修、训练营与企业内训。
 
+**再配一枚学习路径诊断**：[`path.html`](path.html) 用 2 分钟问卷，按背景、目标、已有基础与每周可投入时间生成一条 13 站学习路线，可保存、重置、打印；不评分、不联网、只存本机。
+
 ![课程首页预览](assets/preview.png)
 
 ![M12 广告形态图鉴：20 种主流广告位的动态示意](assets/preview-gallery.png)
 
 ![教师手册预览：课程概览、排课与教案入口](assets/preview-instructor.png)
+
+![学习路径诊断预览：数据增长向的 13 站路线、建议时长与优先标签](assets/preview-path.png)
 
 ---
 
@@ -35,6 +39,7 @@
 - [课程大纲](#课程大纲)
 - [互动实验室与动画](#互动实验室与动画)
 - [学习支持](#学习支持)
+- [学习路径诊断](#学习路径诊断)
 - [教师手册与课程教案](#教师手册与课程教案)
 - [事实核验与参考来源](#事实核验与参考来源)
 - [技术架构与本地运行](#技术架构与本地运行)
@@ -56,8 +61,10 @@
 | English README | [README.en.md](README.en.md) |
 | 教师手册（中文） | https://norwinyu.github.io/ad-tech-101/instructor.html |
 | Instructor Guide (English) | https://norwinyu.github.io/ad-tech-101/en/instructor.html |
+| 学习路径诊断 | https://norwinyu.github.io/ad-tech-101/path.html |
+| Learning Path Finder | https://norwinyu.github.io/ad-tech-101/en/path.html |
 
-两个版本逐节对应，可在页面顶栏切换（`EN` / `中文`）。教师手册同样提供中英双语页面；所有交互均在浏览器本地运行，不依赖后端服务。
+两个版本逐节对应，可在页面顶栏切换（`EN` / `中文`）。教师手册与学习路径诊断同样提供中英双语页面；所有交互均在浏览器本地运行，不依赖后端服务。
 
 ## 课程速览
 
@@ -70,10 +77,18 @@
 | 语言 | 中文 / English 双语；静态 DOM id 与标签结构一致 |
 | 学习支持 | 自动章节目录、全文搜索、本地学习进度、能力自检持久化、打印 / 导出 PDF |
 | 教师手册 | **13 份逐模块教案**；**3 套排课方案**（6h / 18h / 30h）；20 题测验蓝图；三级评分量规、课程项目、课堂组织与资源索引 |
+| 学习路径 | 2 分钟诊断（5 背景 × 5 目标 × 8 主题自评 × 3 时间预算）→ 13 站路径、优先标签与建议周期；保存 / 重置 / 打印；4 条快捷典型路线 |
 | 工程 | 原生 HTML / CSS / JavaScript；无框架、无构建、无第三方脚本、无外部 CDN；可完全离线 |
 | 质量 | Playwright 自动化回归；双语结构一致性检查；Chrome A4 PDF 实际生成并校验正文 |
 
 ## 本版更新
+
+**v2.4 · 2026-12**
+
+- **新增《学习路径诊断》**（独立双语页面 [`path.html`](path.html) / [`en/path.html`](en/path.html)）：5 种背景角色 × 5 种学习目标 × 8 项已有主题自评 × 3 档每周时间；校验后生成 13 站个性化路线，含路径标题与依据、**约 6–11 小时**预计自学时长、**2–8 周**建议周期、优先 / 先测模块数量、第一站与 13 张带标签步骤卡（优先精学 / 先测后学 / 快速扫读 / 按序精学 / 结业检验），全部直达学员版对应模块。
+- **快捷路线与本地保存**：4 条典型背景路径一键生成；回答与结果保存在 `localStorage`（`ad-tech-101-path-v1`），刷新自动恢复，「重置诊断」清空；无需账号、无网络请求；可单独打印结果（自动隐藏表单与按钮）。
+- **跨站入口与移动端优化**：学员版侧栏 / 页脚新增学习路径入口；教师手册资源索引新增诊断入口（12 项资源）；学员版与教师版移动端侧栏只保留单行章节导航，打印、路径与教师手册入口留在页脚。学员版粘性导航由 **151px** 降到约 **53px**。
+- **验证基线**：学习路径专项 **65 / 65**（双语、校验错误、生成 / 标签 / 时长 / 周数 / 全部已知下限 6h、保存恢复、重置、4 快捷路线、打印按钮 / CSS、导航、移动端、结构一致）；学习路径打印 / PDF **14 / 14**（中文 5 页 / 4,157 字符；英文 6 页 / 10,491 字符）；核心回归中英文各 **82 / 82**；教师手册 **64 / 64** 与打印 **18 / 18** 复跑（中文 22 页 / 26,270 字符；英文 29 页 / 65,858 字符）；学员版打印 **27 / 27** 复跑（中文 62 页 / 110,422 字符；英文 61 页 / 259,367 字符）。
 
 **v2.3 · 2026-12**
 
@@ -172,8 +187,21 @@
 - **能力自检持久化**：24 项技能勾选保存在 `ad-tech-101-skills-v1`，刷新恢复，可一键清空。
 - **打印 / 导出 PDF**：打印前自动展开全部 43 个 `details`（29 个静态折叠 + 14 个自动章节大纲）并在打印后恢复原状；滚动入场元素强制可见；交互实验室在打印版中收缩为带「互动实验 · 请在网页版体验」提示的标题框，正文、公式、表格与自测解析完整保留；每个模块另起一页。
 - **无障碍与适配**：语义化标签、`aria-label` / `aria-live`、键盘可操作控件、`prefers-reduced-motion` 动效降级；桌面与移动端响应式布局，390px 宽度无横向溢出。
+- **学习路径诊断入口**：侧栏「学习路径诊断」与页脚链接进入 [`path.html`](path.html)；2 分钟生成 13 站路线，不评分；结果保存在 `ad-tech-101-path-v1`，可重置；移动端侧栏只保留章节导航以节省屏幕空间。
 - **教师手册入口**：学员版侧栏「教师手册 · 课程教案」与页脚链接进入独立教师版；手册提供 13 份教案、互动排课器与评分工具。
 - **数据边界**：无后端、无 Cookie、无第三方分析；学习记录仅保存在本机浏览器。
+
+## 学习路径诊断
+
+**在线入口**：中文 https://norwinyu.github.io/ad-tech-101/path.html ；English https://norwinyu.github.io/ad-tech-101/en/path.html 。源文件为 [`path.html`](path.html) / [`en/path.html`](en/path.html)，脚本为 [`assets/path.js`](assets/path.js) / [`assets/path-en.js`](assets/path-en.js)，共享 `assets/style.css`。
+
+- **4 组诊断问题**：5 种背景角色；5 种本次目标；3 档每周时间预算；8 个主题的已有把握自评（可多选，不确定就不选）。
+- **个性化生成**：每种背景有一条 13 站顺序（全部模块保留，只调整先学后学）；目标决定 4–8 个强调模块；已勾选的已知主题标为「先测后学 / 快速扫读」，其余标为「优先精学 / 按序精学」，M13 始终作结业检验。
+- **结果面板**：路径标题与依据、预计自学时长（6–11 小时，按已知主题折半计入）、建议周期（按每周 1.5 / 3.5 / 5.5 小时换算）、优先 / 先测数量、第一站、13 张带标签步骤卡与直达学员版模块链接。
+- **持久化与重来**：结果保存在 `localStorage`（`ad-tech-101-path-v1`），刷新自动恢复；「重置诊断」清空记录与表单；无需账号、无网络请求、无第三方分析。
+- **快捷路径**：4 条典型背景路线一键填入并生成；另给出 M01 → M13 完整顺序与教师手册 / 结业测验 / 术语附录直达链接。
+- **隐私与边界**：路径是学习建议而非考试或能力认证，不替代教师排课；规则与权重全部在前端，内容更新时需同步权重与顺序。
+- **打印**：结果可单独打印（表单与控件自动隐藏），中文 PDF **5 页 / 4,157 字符**，英文 **6 页 / 10,491 字符**。
 
 ## 教师手册与课程教案
 
@@ -184,7 +212,7 @@
 - **13 份逐模块教案**：与学员版 M01–M13 一一对应，含核心问题、建议课时、学习目标、分环节课堂流程（教师动作 / 学员活动 / 时间）、课堂讨论、常见误区、课后任务、评估与「打开学员版」直达链接；覆盖全部 13 个模块（M05 / M08 / M09 / M12 包含并入的 OpenRTB、实验统计、反作弊与形态图鉴专题）。
 - **考核与评分**：建议权重表；20 题结业测验教师答案蓝图（按 6 个能力领域汇总，覆盖 1–20 题）；三级评分量规（问题与口径 / 证据与计算 / 工程落地 / 表达与复盘）；30h 课程项目说明。
 - **课堂组织**：POEE 四步教学法（预测 → 观察 → 解释 → 变式）；四类学员背景的重点 / 拓展建议；线上 / 线下与设备准备；常见课堂问题 FAQ。
-- **资源与课前准备**：11 项配套资源直达学员版对应章节；开课前 15 分钟检查清单；事实时效与版本说明；反馈与改进建议。
+- **资源与课前准备**：12 项配套资源直达学员版对应章节；开课前 15 分钟检查清单；事实时效与版本说明；反馈与改进建议。
 - **打印**：教师手册可单独打印（自动隐藏导航与排课按钮）；中文 PDF **22 页**、英文 PDF **29 页**；共享学员版 `assets/style.css`，无新增构建或依赖，排课器交互为本地原生 JavaScript。
 
 ## 事实核验与参考来源
@@ -208,6 +236,7 @@
 | 中文版 | [`index.html`](index.html) + `assets/style.css` + `assets/app.js` |
 | 英文版 | [`en/index.html`](en/index.html) + `assets/style.css` + `assets/app-en.js`（引用 `../assets/`） |
 | 教师手册 | [`instructor.html`](instructor.html)（中文）+ [`en/instructor.html`](en/instructor.html)（English）+ `assets/instructor.js` / `assets/instructor-en.js`；共享 `assets/style.css` |
+| 学习路径诊断 | [`path.html`](path.html)（中文）+ [`en/path.html`](en/path.html)（English）+ `assets/path.js` / `assets/path-en.js`；共享 `assets/style.css` |
 | 部署 | GitHub Actions → GitHub Pages；推送到 `main` 自动发布 |
 | 数据与隐私 | 无后端、无 Cookie、无第三方分析脚本；仅使用 `localStorage` 保存本地学习记录 |
 | 浏览器支持 | 近两年的 Chrome / Edge / Safari / Firefox 常青版本 |
@@ -220,6 +249,8 @@ open index.html
 # 英文版：open en/index.html
 # 教师手册：open instructor.html
 # Instructor Guide: open en/instructor.html
+# 学习路径诊断：open path.html
+# Learning Path Finder: open en/path.html
 
 # 方式二（推荐）：本地静态服务器
 python3 -m http.server 8080
@@ -227,6 +258,8 @@ python3 -m http.server 8080
 # English: http://localhost:8080/en/
 # 教师手册：http://localhost:8080/instructor.html
 # Instructor Guide: http://localhost:8080/en/instructor.html
+# 学习路径诊断：http://localhost:8080/path.html
+# Learning Path Finder: http://localhost:8080/en/path.html
 ```
 
 ## 项目结构
@@ -235,18 +268,23 @@ python3 -m http.server 8080
 .
 ├── index.html                      # 中文版：13 个模块 + 1 个术语与公式速查附录（section#m1..#m14）
 ├── instructor.html                 # 中文版教师手册：排课器、13 份教案、测评蓝图与课堂组织
+├── path.html                       # 中文版学习路径诊断：问卷、路径引擎与结果
 ├── en/
 │   ├── index.html                  # 英文版（与中文版逐节对应）
-│   └── instructor.html             # 英文版教师手册
+│   ├── instructor.html             # 英文版教师手册
+│   └── path.html                   # 英文版学习路径诊断
 ├── assets/
 │   ├── style.css                   # 设计变量、布局、动画、响应式与无障碍降级
 │   ├── app.js                      # 中文版交互逻辑
 │   ├── app-en.js                   # 英文版交互逻辑（同一架构与行为）
 │   ├── instructor.js               # 中文版教师手册：PLANS / LESSONS / BLUEPRINT 与渲染逻辑
 │   ├── instructor-en.js            # 英文版教师手册脚本
+│   ├── path.js                     # 学习路径诊断：MODULES / TRACKS / GOALS / TOPICS 与本地生成逻辑
+│   ├── path-en.js                  # 英文版学习路径诊断脚本
 │   ├── preview.png                 # README 预览图（首页）
 │   ├── preview-gallery.png         # README 预览图（M12 广告形态图鉴）
-│   └── preview-instructor.png      # README 预览图（教师手册）
+│   ├── preview-instructor.png      # README 预览图（教师手册）
+│   └── preview-path.png            # README 预览图（学习路径诊断结果）
 ├── .github/workflows/pages.yml     # GitHub Pages 自动部署
 ├── .nojekyll                       # 静态资源直出
 ├── README.md                       # 中文说明
@@ -261,6 +299,7 @@ python3 -m http.server 8080
 - **新增互动实验室**：沿用现有模式——通过 `id` 定位、监听 `input` / `click`、使用 `aria-live="polite"` 播报结果；动效优先采用 CSS transition / keyframes，并兼容 `prefers-reduced-motion`。
 - **更新平台事实**：修改事件名、产品名或版位时，请同时更新中英文正文、交互脚本、README 的「本版更新」与事实参考，并复核下表所列的回归与双语一致性。
 - **同步教师手册**：新增或调整模块时，同步修改 `assets/instructor.js` / `assets/instructor-en.js` 中的 `PLANS`（每次课模块与产出）、`LESSONS`（13 份教案）、`BLUEPRINT`（测验题号 / 答案）以及教师版 HTML 的章节链接；保持 `Mxx` 代码与学员版模块对应。
+- **同步学习路径诊断**：调整模块内容 / 顺序时，同步更新 `assets/path.js` / `assets/path-en.js` 的 `MODULES`（代码、标题、权重）、`TRACKS`（5 条 13 站顺序）、`GOALS`（强调模块）、`TOPICS`（已有主题到模块的映射）与三档时间预算；保持 13 个 `mN` 目标与学员版 `section#mN` 对应，并同步教师手册资源表。
 
 ## 质量验证
 
@@ -268,7 +307,9 @@ python3 -m http.server 8080
 
 | 检查项 | 覆盖范围 | 结果 |
 |---|---|---|
-| 核心回归（中 / 英） | 模块结构（14 节）、全部交互控件、数据结果、测验与能力自检保存、进度条、教师手册入口 | 各 **81 / 81** 通过，0 失败 |
+| 核心回归（中 / 英） | 模块结构（14 节）、全部交互控件、数据结果、测验与能力自检保存、进度条、教师手册与学习路径入口 | 各 **82 / 82** 通过，0 失败 |
+| 学习路径诊断专项 | 5 背景 × 5 目标 × 3 时间 × 8 主题；必填校验；13 站顺序 / 标签 / 链接；6–11 小时与 8 / 4 / 2 周换算；已知主题下限 6 小时；保存恢复 / 重置；4 快捷路线；打印按钮 / CSS；导航与移动端；双语静态 id / 标签一致 | **65 / 65** 通过 |
+| 学习路径打印 / PDF | 打印 CSS 隐藏表单与控件、结果与 13 站可见、真实 Chrome A4 PDF 与正文抽取 | **14 / 14**；中文 5 页 / 4,157 字符；英文 6 页 / 10,491 字符 |
 | 双语一致性 | 静态 DOM id、标签结构、语言切换、英文页 CJK 残留 | **278 / 278** 静态 id 一致；标签结构一致；仅语言切换保留 7 个汉字 |
 | 广告形态图鉴专项 | 20 形态渲染、信息面板、切换 / 重播 / 下一项、全部交互、移动端逐形态布局 | 中文 **116** + 英文 **76** + 移动端 **20**，全部通过 |
 | 预算节奏实验室 | 标准 / 加速、预算 1k / 6k / 20k、耗尽时刻、零柱、柱高动画、重置 | **44** 项通过（中 33 + 英 11） |
@@ -276,11 +317,11 @@ python3 -m http.server 8080
 | 结业测验与错题重练 | 作答保存、刷新恢复、错题回顾、只重做错题、满分、重置、移动端 | **54** 项通过 |
 | 附录 · 术语与公式速查 | 55 术语、分类计数、筛选、搜索、空态、Escape、章节跳转（含合并后锚点）、移动端 | **34** 项通过（中 25 + 英 9） |
 | 教师手册专项 | 双语渲染；13 份教案 / 流程与目标；排课器 3 方案（6 / 360、18 / 1080、30 / 1800 分钟）、切换与 ARIA；20 题蓝图 1–20 与答案；导航锁定；打印按钮；移动端溢出；双语静态 id / 标签一致 | **64 / 64** 通过 |
-| 教师手册打印 / PDF | 打印 CSS 隐藏导航与控件、教案与排课表可见、真实 Chrome A4 PDF 与正文抽取 | **18 / 18**；中文 22 页 / 26,302 字符；英文 29 页 / 65,647 字符 |
+| 教师手册打印 / PDF | 打印 CSS 隐藏导航与控件、教案与排课表可见、真实 Chrome A4 PDF 与正文抽取 | **18 / 18**；中文 22 页 / 26,270 字符；英文 29 页 / 65,858 字符 |
 | 打印 / PDF | `beforeprint` / `afterprint`、打印 CSS、真实 Chrome A4 PDF 与正文抽取 | **27** 项通过；43 个 `details`；中文 62 页 / 110,422 字符；英文 61 页 / 259,367 字符 |
 | 动画与导航 | 广告系统动画 7 阶段 / 单步 / 倍速 / 结束态；三张网；增量实验室 4 场景；ROAS 杠杆；OpenRTB 25 项；IVT 27 项；14 个自动目录；全文搜索；移动端无横向溢出 | 全部通过；无 console error |
 
-**PDF 实测**（Chrome A4，`pdfinfo` / `pdftotext` 校验）：学员版中文 **62 页**（6.74 MB，110,422 字符正文），英文 **61 页**（3.89 MB，259,367 字符正文）；均完整包含合并后的全部专题与术语附录，无空白页。教师手册 PDF 另计：中文 **22 页 / 26,302 字符**，英文 **29 页 / 65,647 字符**。
+**PDF 实测**（Chrome A4，`pdfinfo` / `pdftotext` 校验）：学员版中文 **62 页**（6.74 MB，110,422 字符正文），英文 **61 页**（3.89 MB，259,367 字符正文）；均完整包含合并后的全部专题与术语附录，无空白页。教师手册 PDF 另计：中文 **22 页 / 26,270 字符**，英文 **29 页 / 65,858 字符**；学习路径诊断 PDF 为中文 **5 页 / 4,157 字符**，英文 **6 页 / 10,491 字符**。
 
 ## 内容边界
 

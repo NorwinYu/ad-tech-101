@@ -1860,3 +1860,105 @@ h3[id^="toc-"], h4[id^="toc-"] { scroll-margin-top: 84px; }
   .teacher .sidebar { padding-top:0; }
   .teacher .side-nav { padding-top:10px; }
 }
+
+/* ============================================================
+   Path Finder / 学习路径诊断
+   ============================================================ */
+.pf-hero { margin-bottom: 16px; }
+.pf-hero .hero-grid { grid-template-columns: 1.22fr .78fr; }
+.pf-hero-panel { align-self: stretch; display: flex; flex-direction: column; justify-content: center; }
+.pf-usage { margin-top: 16px; }
+.pf-usage .mini p { margin: 0; }
+.pf-form-card { padding: 24px 26px; }
+.pf-fieldset { border: 0; margin: 0 0 20px; padding: 0; min-width: 0; }
+.pf-legend { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14.5px; color: var(--ink); margin: 0 0 3px; line-height: 1.5; }
+.pf-qn { display: inline-flex; align-items: center; justify-content: center; width: 23px; height: 23px; flex: none; border-radius: 7px; background: var(--indigo-soft); color: var(--indigo); font: 800 11px var(--mono); }
+.pf-qhint { margin: 0 0 9px 31px; font-size: 12px; color: var(--muted); line-height: 1.55; }
+.pf-opts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pf-opt { display: flex; gap: 8px; align-items: flex-start; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fcfcfa; cursor: pointer; transition: border-color .15s, background .15s, box-shadow .15s; }
+.pf-opt:hover { border-color: #c7cbf9; background: #fff; }
+.pf-opt input { flex: none; margin: 3px 0 0; width: 15px; height: 15px; accent-color: var(--indigo); }
+.pf-opt span { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+.pf-opt b { font-size: 13px; font-weight: 750; color: var(--ink); }
+.pf-opt small { font-size: 11.5px; color: var(--muted); }
+.pf-opt:has(input:checked) { border-color: var(--indigo); background: #f5f6ff; box-shadow: 0 0 0 1px rgba(79,70,229,.12); }
+.pf-opt input:focus-visible { outline: 2px solid var(--indigo); outline-offset: 2px; }
+.pf-opts-time { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pf-opt-time { padding: 9px 12px; align-items: center; }
+.pf-opt-time span { font-size: 12.5px; font-weight: 700; color: var(--ink); }
+.pf-opts-known { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.pf-opt-check { padding: 9px 11px; }
+.pf-opt-check span { font-size: 12.5px; }
+.pf-error { margin: 12px 0; padding: 9px 12px; border-radius: 10px; background: #fff1f4; border: 1px solid #f4b6c2; color: #9f1239; font-size: 13px; line-height: 1.55; }
+.pf-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 14px 0 8px; }
+.pf-submit { padding: 10px 18px; font-size: 13.5px; }
+.pf-status { margin: 10px 0 0; font-size: 12.5px; color: #047857; min-height: 1.2em; }
+.pf-result { margin-top: 16px; padding: 24px 26px; border-left: 4px solid var(--indigo); scroll-margin-top: 86px; }
+.pf-result[hidden] { display: none !important; }
+.pf-kicker { display: block; font-size: 11px; font-weight: 800; letter-spacing: .12em; color: var(--indigo); text-transform: uppercase; margin-bottom: 4px; }
+.pf-result-head h3 { font-size: clamp(20px, 2.4vw, 27px); font-weight: 850; margin: 0 0 6px; letter-spacing: -.02em; outline: none; }
+.pf-result-summary { margin: 0; font-size: 13.5px; color: var(--ink-2); line-height: 1.7; max-width: 840px; }
+.pf-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 16px 0 12px; }
+.pf-stat { background: #fbfaf7; border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px; display: flex; flex-direction: column; gap: 2px; }
+.pf-stat strong { font-size: 15px; font-weight: 850; color: var(--ink); line-height: 1.35; overflow-wrap: anywhere; }
+.pf-stat small { font-size: 11px; color: var(--muted); line-height: 1.45; }
+.pf-result-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 10px; }
+.pf-steps { list-style: none; padding: 0; margin: 14px 0 4px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.pf-step { background: #fcfcfa; border: 1px solid var(--line); border-radius: 13px; padding: 11px 12px; display: flex; flex-direction: column; gap: 4px; }
+.pf-step-top { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.pf-step-n { font: 800 10.5px var(--mono); color: var(--muted); }
+.pf-step-code { font: 800 11px var(--mono); color: var(--indigo); background: var(--indigo-soft); border-radius: 6px; padding: 2px 5px; }
+.pf-tag { margin-left: auto; font-size: 10.5px; font-weight: 700; padding: 2px 7px; border-radius: 99px; white-space: nowrap; color: var(--muted); background: #f1efe9; }
+.pf-step.pf-tag-priority .pf-tag { color: #9f1239; background: #fff1f4; }
+.pf-step.pf-tag-pretest .pf-tag { color: #92400e; background: #fff7e6; }
+.pf-step.pf-tag-skim .pf-tag { color: var(--muted); background: #f1efe9; }
+.pf-step.pf-tag-learn .pf-tag { color: var(--indigo); background: var(--indigo-soft); }
+.pf-step.pf-tag-capstone .pf-tag { color: #047857; background: var(--green-soft); }
+.pf-step h4 { margin: 1px 0 0; font-size: 13.5px; font-weight: 800; line-height: 1.45; }
+.pf-step p { margin: 0; font-size: 12px; color: var(--muted); line-height: 1.6; }
+.pf-step-link { margin-top: 2px; font-size: 12px; font-weight: 700; color: var(--indigo); }
+.pf-quick { appearance: none; border: 1px solid #dfe1fb; background: var(--indigo-soft); color: var(--indigo); border-radius: 9px; padding: 6px 10px; font: 700 12px var(--sans); cursor: pointer; margin-top: 7px; }
+.pf-quick:hover { background: #e9ebff; }
+.pf-track p { margin: 0 0 2px; }
+.pf-full-order { margin-top: 14px; }
+.pf-inline-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.pf-inline-links .btn { text-decoration: none; }
+
+@media (max-width: 1000px) {
+  .pf-hero .hero-grid { grid-template-columns: 1fr; }
+  .pf-hero-panel { margin-top: 12px; }
+  .pf-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 700px) {
+  .pf-steps, .pf-opts, .pf-opts-known, .pf-opts-time { grid-template-columns: 1fr; }
+  .pf-form-card, .pf-result { padding: 18px 15px; }
+  .pf-result { scroll-margin-top: 70px; }
+  .pf-legend { align-items: flex-start; font-size: 13.5px; }
+  .pf-qhint { margin-left: 0; }
+  .pf-opt { padding: 9px 10px; }
+  .pf-actions .btn { flex: 1 1 auto; }
+  .pf-stat strong { font-size: 14px; }
+  .pf-result-actions .btn { flex: 1 1 auto; }
+}
+@media print {
+  .pathfinder .pf-form-card, .pathfinder .pf-usage, .pathfinder .pf-quick, .pathfinder .pf-result-actions, .pathfinder .pf-hero-cta, .pathfinder .pf-inline-links { display: none !important; }
+  .pathfinder .pf-result { display: block; border-left: 0; padding: 0; margin: 0 0 8mm; break-inside: auto; }
+  .pathfinder .pf-result[hidden] { display: none !important; }
+  .pathfinder .pf-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pathfinder .pf-step, .pathfinder .pf-stat { break-inside: avoid; page-break-inside: avoid; }
+}
+
+/* Shared sidebar/footer link styles for Path Finder */
+.path-link { display:flex; align-items:center; justify-content:center; gap:6px; width:100%; margin:0 0 12px; padding:8px 10px; font:700 12px var(--sans); color:var(--indigo); background:#eef0ff; border:1px solid #d5d8fb; border-radius:10px; text-decoration:none; }
+.path-link:hover { background:#e5e8ff; text-decoration:none; }
+.path-link:focus-visible { outline:2px solid var(--indigo-2); outline-offset:2px; }
+.page-foot a.path-link-foot { color:var(--indigo); font-weight:700; text-decoration:none; }
+.page-foot a.path-link-foot:hover { text-decoration:underline; }
+@media (max-width: 900px) {
+  /* Learner edition on phones: keep only the chapter bar; footer exposes print, path and teacher links. */
+  .sidebar .print-trigger, .sidebar .guide-link, .sidebar .path-link { display:none; }
+  .side-nav { padding-top:10px; }
+}
+@media print {
+  .path-link, .path-link-foot { display:none !important; }
+}

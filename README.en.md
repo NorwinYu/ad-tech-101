@@ -6,7 +6,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-English-0d9488?style=flat-square)](https://norwinyu.github.io/ad-tech-101/en/)
 [![中文版](https://img.shields.io/badge/Live%20Demo-中文-4f46e5?style=flat-square)](https://norwinyu.github.io/ad-tech-101/)
-[![Version](https://img.shields.io/badge/version-v2.3-0d9488?style=flat-square)](#whats-new)
+[![Version](https://img.shields.io/badge/version-v2.4-0d9488?style=flat-square)](#whats-new)
 [![Updated](https://img.shields.io/badge/updated-2026--12-64748b?style=flat-square)](#whats-new)
 [![Static](https://img.shields.io/badge/site-pure%20HTML%20%C2%B7%20CSS%20%C2%B7%20JS-f59e0b?style=flat-square)](#architecture-and-local-setup)
 [![No Build](https://img.shields.io/badge/build-none-64748b?style=flat-square)](#architecture-and-local-setup)
@@ -17,11 +17,15 @@ Rather than stopping at definitions, the course is structured like a **textbook*
 
 **Also included: a separate bilingual Instructor Guide.** The teacher-facing handbook provides 13 module-by-module lesson plans, three scheduling plans (6h workshop / 18h standard course / 30h semester course), a 20-question quiz blueprint, grading rubrics, and classroom facilitation methods—ready for university electives, bootcamps, and in-house training.
 
+**Plus a Learning Path Finder.** [`path.html`](path.html) asks four quick questions and builds a 13-stop route from your background, goal, prior knowledge, and weekly study time; save, reset, or print it. No score, no network requests, and everything stays on your device.
+
 ![Course homepage preview](assets/preview.png)
 
 ![M12 Ad Format Gallery: animated illustrations of 20 mainstream ad placements](assets/preview-gallery.png)
 
 ![Instructor Guide preview: course overview, scheduling plans and lesson-plan entry points](assets/preview-instructor.png)
+
+![Learning Path Finder preview: a data-and-growth route with 13 stops, estimated hours, and priority labels](assets/preview-path.png)
 
 ---
 
@@ -35,6 +39,7 @@ Rather than stopping at definitions, the course is structured like a **textbook*
 - [Curriculum](#curriculum)
 - [Interactive labs and animations](#interactive-labs-and-animations)
 - [Learning support](#learning-support)
+- [Learning path finder](#learning-path-finder)
 - [Instructor Guide and lesson plans](#instructor-guide-and-lesson-plans)
 - [Fact-checking and references](#fact-checking-and-references)
 - [Architecture and local setup](#architecture-and-local-setup)
@@ -56,8 +61,10 @@ Rather than stopping at definitions, the course is structured like a **textbook*
 | 中文 README | [README.md](README.md) |
 | Instructor Guide (English) | https://norwinyu.github.io/ad-tech-101/en/instructor.html |
 | 教师手册（中文） | https://norwinyu.github.io/ad-tech-101/instructor.html |
+| Learning Path Finder | https://norwinyu.github.io/ad-tech-101/en/path.html |
+| 学习路径诊断（中文） | https://norwinyu.github.io/ad-tech-101/path.html |
 
-Both editions mirror each other section by section and can be switched from the top bar (`中文` / `EN`). The Instructor Guide is also published in both languages; every interaction runs locally in the browser with no backend required.
+Both editions mirror each other section by section and can be switched from the top bar (`中文` / `EN`). The Instructor Guide and the Learning Path Finder are also published in both languages; every interaction runs locally in the browser with no backend required.
 
 ## At a glance
 
@@ -70,10 +77,18 @@ Both editions mirror each other section by section and can be switched from the 
 | Languages | Chinese / English; identical static DOM ids and tag structure across editions |
 | Learning support | Auto-generated chapter outlines, full-text search, local progress, persisted skills checklist, print / PDF export |
 | Instructor Guide | **13 module-by-module lesson plans**; **3 scheduling plans** (6h / 18h / 30h); 20-question quiz blueprint; three-level rubric, course project, facilitation methods, and resource index |
+| Learning path | A 2-minute diagnostic (5 backgrounds × 5 goals × 8 self-rated topics × 3 time budgets) → 13-stop route, priority labels and suggested pace; save / reset / print; 4 quick-start routes |
 | Engineering | Vanilla HTML / CSS / JavaScript; no framework, no build, no third-party scripts, no external CDN; fully offline-capable |
 | Quality | Playwright regression suites, bilingual structural parity checks, and real Chrome A4 PDF generation verified with text extraction |
 
 ## What’s new
+
+**v2.4 · December 2026**
+
+- **New Learning Path Finder** (separate bilingual pages [`path.html`](path.html) / [`en/path.html`](en/path.html)): 5 backgrounds × 5 learning goals × an 8-topic self-rating × 3 weekly time budgets. After validation it generates a personalized 13-stop route with a title and rationale, **~6–11 hours** of estimated self-study, a **2–8 week** suggested pace, counts for priority and test-first modules, the first stop, and 13 labeled step cards (Priority focus / Test first / Quick skim / In sequence / Final check), each linking directly to the matching learner module.
+- **Quick-start routes and local storage**: 4 typical background routes fill the form and generate the full path in one click. Answers and results are stored in `localStorage` (`ad-tech-101-path-v1`) and restored on reload; “Reset diagnostic” clears them. No account, no server requests; the result prints on its own with the form and controls hidden.
+- **Cross-site entry points and mobile refinement**: the learner edition now links to the Path Finder from its sidebar and footer, and the Instructor Guide resource index includes the diagnostic (12 resources). On mobile, both learner and teacher sidebars keep only the single-row chapter bar; print, path, and Instructor Guide links remain in the footer. The learner sticky bar drops from **151px** to about **53px**.
+- **Verification baseline**: Path Finder suite **65 / 65** (bilingual, validation errors, generation / tags / hours / weeks / all-known 6h floor, save-restore, reset, 4 quick routes, print button / CSS, active navigation, mobile, structural parity); Path Finder print / PDF **14 / 14** (Chinese 5 pages / 4,157 chars; English 6 pages / 10,491 chars); core regression **82 / 82** in each language; Instructor Guide suite **64 / 64** and print **18 / 18** re-run (Chinese 22 pages / 26,270 chars; English 29 pages / 65,858 chars); learner print **27 / 27** re-run (Chinese 62 pages / 110,422 chars; English 61 pages / 259,367 chars).
 
 **v2.3 · December 2026**
 
@@ -172,8 +187,21 @@ Both editions mirror each other section by section and can be switched from the 
 - **Persisted skills checklist**: the 24-item checklist is stored in `ad-tech-101-skills-v1`, restored on refresh, and can be cleared in one click.
 - **Print / export PDF**: before printing, all 43 `details` (29 static collapses + 14 generated chapter outlines) open automatically and restore afterward; scroll-reveal elements are forced visible. Interactive labs collapse to a titled note (“Interactive lab — available in the web edition”) while prose, formulas, tables, and self-check explanations remain intact. Each module starts on a new page.
 - **Accessibility and responsiveness**: semantic markup, `aria-label` / `aria-live`, keyboard-operable controls, `prefers-reduced-motion` fallbacks, and responsive layouts with no horizontal overflow at 390 px.
+- **Learning Path Finder entry points**: the sidebar (“Learning Path Finder”) and footer link to [`path.html`](path.html), which builds a 13-stop route in 2 minutes without scoring. The result is stored in `ad-tech-101-path-v1` and can be reset; on mobile the sticky sidebar keeps only the chapter links to save screen space.
 - **Instructor Guide entry points**: the learner-edition sidebar (“Instructor Guide · Lesson Plans”) and footer link to the teacher edition, with 13 lesson plans, an interactive scheduling builder, and assessment tools.
 - **Data boundary**: no backend, no cookies, no third-party analytics; learning records stay in the local browser.
+
+## Learning path finder
+
+**Live pages**: English https://norwinyu.github.io/ad-tech-101/en/path.html · Chinese https://norwinyu.github.io/ad-tech-101/path.html . Source files: [`path.html`](path.html) / [`en/path.html`](en/path.html); scripts: [`assets/path.js`](assets/path.js) / [`assets/path-en.js`](assets/path-en.js); shared `assets/style.css`.
+
+- **Four diagnostic questions**: 5 backgrounds; 5 goals for this course; 3 weekly time budgets; an 8-topic self-rating of what you can already explain (multi-select; leave unsure items unchecked).
+- **Personalized generation**: each background has its own 13-stop order (all modules stay included; only the sequence changes). The goal highlights 4–8 emphasis modules; checked topics turn their modules into “Test first / Quick skim,” while the rest become “Priority focus / In sequence.” M13 is always the final check.
+- **Result panel**: route title and rationale, estimated self-study time (6–11 hours, counting known topics at reduced time), suggested pace (1.5 / 3.5 / 5.5 hours per week), priority / test-first count, first stop, and 13 labeled step cards linking straight to the learner modules.
+- **Persistence and restart**: results are stored in `localStorage` (`ad-tech-101-path-v1`) and restore on reload; “Reset diagnostic” clears the record and form. No account, network request, or third-party analytics.
+- **Quick-start paths**: four typical background routes fill and generate in one click; a full M01 → M13 order is also shown with direct links to the Instructor Guide, final quiz, and glossary appendix.
+- **Privacy and scope**: the path is a learning suggestion, not an exam or a credential, and does not replace teacher scheduling. All rules and weights run client-side and must be kept in sync when modules change.
+- **Printing**: the generated path prints on its own (form and controls hidden): Chinese PDF **5 pages / 4,157 chars**, English **6 pages / 10,491 chars**.
 
 ## Instructor Guide and lesson plans
 
@@ -184,7 +212,7 @@ Both editions mirror each other section by section and can be switched from the 
 - **13 module-by-module lesson plans**: mapped one-to-one to learner modules M01–M13, each with a core question, suggested class time, learning objectives, a stage-by-stage flow (time, teacher action, learner action), discussion prompts, common pitfalls, homework, assessment, and a direct “Open learner edition” link. All 13 modules are covered, including the merged topics inside M05 / M08 / M09 / M12.
 - **Assessment and grading**: suggested grade weights; a teacher answer key and blueprint for the 20-question final quiz across six competency areas (covering questions 1–20); a three-level rubric for problem framing, evidence and calculations, engineering practicality, and communication/reflection; plus a 30h course-project brief.
 - **Facilitation**: the POEE teaching routine (predict → observe → explain → vary), recommended emphasis for four learner backgrounds, online/offline and equipment preparation, and a classroom FAQ.
-- **Resources and pre-class prep**: 11 resources linked straight into the matching learner sections, a 15-minute pre-class checklist, notes on fact freshness and versions, and feedback guidance.
+- **Resources and pre-class prep**: 12 resources linked straight into the matching learner sections, a 15-minute pre-class checklist, notes on fact freshness and versions, and feedback guidance.
 - **Printing**: the handbook prints separately (navigation and scheduler controls hidden automatically): Chinese PDF **22 pages**, English PDF **29 pages**. It shares `assets/style.css`, adds no build step or dependencies, and the scheduler is local vanilla JavaScript.
 
 ## Fact-checking and references
@@ -208,6 +236,7 @@ For everything else (OpenRTB, MMPs, ad platforms, and verification vendors), ref
 | Chinese edition | [`index.html`](index.html) + `assets/style.css` + `assets/app.js` |
 | English edition | [`en/index.html`](en/index.html) + `assets/style.css` + `assets/app-en.js` (references `../assets/`) |
 | Instructor Guide | [`instructor.html`](instructor.html) (Chinese) + [`en/instructor.html`](en/instructor.html) (English) + `assets/instructor.js` / `assets/instructor-en.js`; shares `assets/style.css` |
+| Learning Path Finder | [`path.html`](path.html) (Chinese) + [`en/path.html`](en/path.html) (English) + `assets/path.js` / `assets/path-en.js`; shares `assets/style.css` |
 | Deployment | GitHub Actions → GitHub Pages; pushes to `main` deploy automatically |
 | Data and privacy | No backend, no cookies, no third-party analytics; `localStorage` only for local learning records |
 | Browser support | Current evergreen Chrome / Edge / Safari / Firefox from the last two years |
@@ -220,6 +249,8 @@ open en/index.html
 # Chinese edition: open index.html
 # Instructor Guide: open instructor.html
 # English Instructor Guide: open en/instructor.html
+# Learning Path Finder: open path.html
+# 学习路径诊断：open en/path.html
 
 # Option 2 (recommended): local static server
 python3 -m http.server 8080
@@ -227,6 +258,8 @@ python3 -m http.server 8080
 # Chinese: http://localhost:8080/
 # Instructor Guide: http://localhost:8080/instructor.html
 # English Instructor Guide: http://localhost:8080/en/instructor.html
+# Learning Path Finder: http://localhost:8080/path.html
+# 学习路径诊断：http://localhost:8080/en/path.html
 ```
 
 ## Project structure
@@ -235,18 +268,23 @@ python3 -m http.server 8080
 .
 ├── index.html                      # Chinese edition: 13 modules + glossary & formula appendix (section#m1..#m14)
 ├── instructor.html                 # Chinese Instructor Guide: scheduler, 13 lesson plans, assessment blueprint, facilitation
+├── path.html                       # Chinese Learning Path Finder: diagnostic form, route engine, results
 ├── en/
 │   ├── index.html                  # English edition (mirrors the Chinese edition)
-│   └── instructor.html             # English Instructor Guide
+│   ├── instructor.html             # English Instructor Guide
+│   └── path.html                   # English Learning Path Finder
 ├── assets/
 │   ├── style.css                   # design tokens, layout, animations, responsiveness, a11y fallbacks
 │   ├── app.js                      # Chinese interaction logic
 │   ├── app-en.js                   # English interaction logic (same architecture and behavior)
 │   ├── instructor.js               # Chinese Instructor Guide: PLANS / LESSONS / BLUEPRINT and rendering logic
 │   ├── instructor-en.js            # English Instructor Guide script
+│   ├── path.js                     # Path Finder: MODULES / TRACKS / GOALS / TOPICS and local generator logic
+│   ├── path-en.js                  # English Path Finder script
 │   ├── preview.png                 # README preview image (homepage)
 │   ├── preview-gallery.png         # README preview image (M12 Ad Format Gallery)
-│   └── preview-instructor.png      # README preview image (Instructor Guide)
+│   ├── preview-instructor.png      # README preview image (Instructor Guide)
+│   └── preview-path.png            # README preview image (Learning Path Finder result)
 ├── .github/workflows/pages.yml     # GitHub Pages deployment
 ├── .nojekyll                       # serve static files as-is
 ├── README.md                       # Chinese README
@@ -261,6 +299,7 @@ python3 -m http.server 8080
 - **Add an interactive lab**: follow the existing pattern — select by `id`, listen for `input` / `click`, announce results with `aria-live="polite"`, prefer CSS transition / keyframes, and honor `prefers-reduced-motion`.
 - **Update platform facts**: when changing event names, product names, or placements, update both language editions, the interaction scripts, the “What’s new” section, and the references above, then re-run the regression and parity checks.
 - **Keep the Instructor Guide in sync**: when adding or reshaping modules, update `PLANS` (sessions and deliverables), `LESSONS` (13 lesson plans), and `BLUEPRINT` (quiz numbers / answers) in `assets/instructor.js` / `assets/instructor-en.js`, plus the teacher-page links; keep `Mxx` codes mapped to the same learner modules.
+- **Keep the Learning Path Finder in sync**: when module content or order changes, update `MODULES` (codes, titles, weights), `TRACKS` (five 13-stop orders), `GOALS` (emphasis modules), `TOPICS` (topic-to-module mapping), and the three time budgets in `assets/path.js` / `assets/path-en.js`; keep the 13 `mN` targets mapped to the learner `section#mN` ids and update the Instructor Guide resource row.
 
 ## Quality assurance
 
@@ -268,7 +307,9 @@ The development edition is verified with Playwright at desktop (1440 × 950) and
 
 | Check | Coverage | Result |
 |---|---|---|
-| Core regression (Chinese / English) | Module structure (14 sections), all interactive controls, computed values, quiz and skills persistence, progress bar, Instructor Guide links | **81 / 81** in each edition, 0 failures |
+| Core regression (Chinese / English) | Module structure (14 sections), all interactive controls, computed values, quiz and skills persistence, progress bar, Instructor Guide and Path Finder links | **82 / 82** in each edition, 0 failures |
+| Learning Path Finder suite | 5 backgrounds × 5 goals × 3 time budgets × 8 topics; required-field validation; 13-stop order / tags / links; 6–11 hours and 8 / 4 / 2-week conversions; known-topic 6h floor; save / restore / reset; 4 quick routes; print button / CSS; navigation and mobile; bilingual static ids / tag structure | **65 / 65** passing |
+| Path Finder print / PDF | Print CSS hides form and controls, reveals result and 13 stops; real Chrome A4 PDF and text extraction | **14 / 14**; Chinese 5 pages / 4,157 chars; English 6 pages / 10,491 chars |
 | Bilingual parity | Static DOM ids, tag structure, language switch, CJK residue on English pages | **278 / 278** static ids identical; identical tag structure; only the language switch keeps 7 Chinese characters |
 | Ad Format Gallery suite | 20 formats rendered, info panels, switching / replay / next, all interactions, mobile layout per format | Chinese **116** + English **76** + mobile **20**, all passing |
 | Budget Pacing Lab | Standard / Accelerated, budgets 1k / 6k / 20k, spend-out time, zero bars, bar animation, reset | **44** checks passing (33 Chinese + 11 English) |
@@ -276,11 +317,11 @@ The development edition is verified with Playwright at desktop (1440 × 950) and
 | Final quiz and missed-question retry | Answer persistence, reload restore, missed-question review, retry only missed, perfect score, reset, mobile | **54** checks passing |
 | Glossary & formula appendix | 55 terms, category counts, filtering, search, empty state, Escape, chapter links (including remapped anchors), mobile | **34** checks passing (25 Chinese + 9 English) |
 | Instructor Guide suite | Bilingual rendering; 13 lesson plans / flows / objectives; scheduler 3 plans (6 / 360, 18 / 1080, 30 / 1800 minutes), switching and ARIA; 20-question blueprint 1–20 and answers; active-nav lock; print wiring; mobile overflow; bilingual static ids / tag structure | **64 / 64** passing |
-| Instructor Guide print / PDF | Print CSS hides navigation and controls, lesson plans and schedule remain visible, real Chrome A4 PDF and text extraction | **18 / 18**; Chinese 22 pages / 26,302 chars; English 29 pages / 65,647 chars |
+| Instructor Guide print / PDF | Print CSS hides navigation and controls, lesson plans and schedule remain visible, real Chrome A4 PDF and text extraction | **18 / 18**; Chinese 22 pages / 26,270 chars; English 29 pages / 65,858 chars |
 | Print / PDF | `beforeprint` / `afterprint`, print CSS, real Chrome A4 PDF and text extraction | **27** checks passing; 43 `details`; Chinese 62 pages / 110,422 chars; English 61 pages / 259,367 chars |
 | Animations and navigation | Ad-serving animation 7 phases / stepping / speed / terminal state; three-network flow; incrementality 4 scenarios; ROAS levers; 25 OpenRTB checks; 27 IVT checks; 14 generated outlines; full-text search; no mobile horizontal overflow | All passing; no console errors |
 
-**PDF measurements** (Chrome A4, verified with `pdfinfo` / `pdftotext`): learner-edition Chinese **62 pages** (6.74 MB, 110,422 text chars) and English **61 pages** (3.89 MB, 259,367 text chars); both contain all merged topics and the glossary appendix in full, with no blank pages. The Instructor Guide PDFs measure Chinese **22 pages / 26,302 chars** and English **29 pages / 65,647 chars**.
+**PDF measurements** (Chrome A4, verified with `pdfinfo` / `pdftotext`): learner-edition Chinese **62 pages** (6.74 MB, 110,422 text chars) and English **61 pages** (3.89 MB, 259,367 text chars); both contain all merged topics and the glossary appendix in full, with no blank pages. The Instructor Guide PDFs measure Chinese **22 pages / 26,270 chars** and English **29 pages / 65,858 chars**; the Learning Path Finder PDFs measure Chinese **5 pages / 4,157 chars** and English **6 pages / 10,491 chars**.
 
 ## Scope and editorial boundaries
 
