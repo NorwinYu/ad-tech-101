@@ -6,7 +6,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-中文-4f46e5?style=flat-square)](https://norwinyu.github.io/ad-tech-101/)
 [![English Edition](https://img.shields.io/badge/Live%20Demo-English-0d9488?style=flat-square)](https://norwinyu.github.io/ad-tech-101/en/)
-[![Version](https://img.shields.io/badge/version-v2.4-0d9488?style=flat-square)](#本版更新)
+[![Version](https://img.shields.io/badge/version-v2.5-0d9488?style=flat-square)](#本版更新)
 [![Updated](https://img.shields.io/badge/updated-2026--12-64748b?style=flat-square)](#本版更新)
 [![Static](https://img.shields.io/badge/site-pure%20HTML%20%C2%B7%20CSS%20%C2%B7%20JS-f59e0b?style=flat-square)](#技术架构与本地运行)
 [![No Build](https://img.shields.io/badge/build-none-64748b?style=flat-square)](#技术架构与本地运行)
@@ -19,6 +19,8 @@
 
 **再配一枚学习路径诊断**：[`path.html`](path.html) 用 2 分钟问卷，按背景、目标、已有基础与每周可投入时间生成一条 13 站学习路线，可保存、重置、打印；不评分、不联网、只存本机。
 
+**还给教师准备了 52 张《课堂讲解卡》**：[`deck.html`](deck.html) 把每个模块讲成 4 张投影卡（问题 → 机制 → 互动 → 收束），支持 ←/→ 翻页、F 全屏、N 讲稿开关、刷新续播；投影模式只留下当前卡，打印时自动生成 52 页带讲稿的讲义。
+
 ![课程首页预览](assets/preview.png)
 
 ![M12 广告形态图鉴：20 种主流广告位的动态示意](assets/preview-gallery.png)
@@ -26,6 +28,8 @@
 ![教师手册预览：课程概览、排课与教案入口](assets/preview-instructor.png)
 
 ![学习路径诊断预览：数据增长向的 13 站路线、建议时长与优先标签](assets/preview-path.png)
+
+![课堂讲解卡预览：52 张投影卡、讲稿与放映控制](assets/preview-deck.png)
 
 ---
 
@@ -40,6 +44,7 @@
 - [互动实验室与动画](#互动实验室与动画)
 - [学习支持](#学习支持)
 - [学习路径诊断](#学习路径诊断)
+- [课堂讲解卡与投影模式](#课堂讲解卡与投影模式)
 - [教师手册与课程教案](#教师手册与课程教案)
 - [事实核验与参考来源](#事实核验与参考来源)
 - [技术架构与本地运行](#技术架构与本地运行)
@@ -63,8 +68,10 @@
 | Instructor Guide (English) | https://norwinyu.github.io/ad-tech-101/en/instructor.html |
 | 学习路径诊断 | https://norwinyu.github.io/ad-tech-101/path.html |
 | Learning Path Finder | https://norwinyu.github.io/ad-tech-101/en/path.html |
+| 课堂讲解卡（中文） | https://norwinyu.github.io/ad-tech-101/deck.html |
+| Teaching Deck (English) | https://norwinyu.github.io/ad-tech-101/en/deck.html |
 
-两个版本逐节对应，可在页面顶栏切换（`EN` / `中文`）。教师手册与学习路径诊断同样提供中英双语页面；所有交互均在浏览器本地运行，不依赖后端服务。
+两个版本逐节对应，可在页面顶栏切换（`EN` / `中文`）。教师手册、学习路径诊断与课堂讲解卡同样提供中英双语页面；所有交互均在浏览器本地运行，不依赖后端服务。
 
 ## 课程速览
 
@@ -78,10 +85,19 @@
 | 学习支持 | 自动章节目录、全文搜索、本地学习进度、能力自检持久化、打印 / 导出 PDF |
 | 教师手册 | **13 份逐模块教案**；**3 套排课方案**（6h / 18h / 30h）；20 题测验蓝图；三级评分量规、课程项目、课堂组织与资源索引 |
 | 学习路径 | 2 分钟诊断（5 背景 × 5 目标 × 8 主题自评 × 3 时间预算）→ 13 站路径、优先标签与建议周期；保存 / 重置 / 打印；4 条快捷典型路线 |
+| 课堂讲解卡 | **13 套 × 4 张 = 52 张投影卡**（问题 / 机制 / 互动 / 收束）；全屏放映、键盘翻页、讲稿开关、刷新续播；结果可打印（中英各 52 页 PDF）；13 套直达学员版实验室与教师教案 |
 | 工程 | 原生 HTML / CSS / JavaScript；无框架、无构建、无第三方脚本、无外部 CDN；可完全离线 |
 | 质量 | Playwright 自动化回归；双语结构一致性检查；Chrome A4 PDF 实际生成并校验正文 |
 
 ## 本版更新
+
+**v2.5 · 2026-12**
+
+- **新增《课堂讲解卡》**（独立双语页面 [`deck.html`](deck.html) / [`en/deck.html`](en/deck.html)）：13 个模块 × 4 张 = **52 张投影卡**，固定顺序为「核心问题卡 → 机制卡 → 互动卡 → 收束卡」；每张含模块代码、类型、建议时长、标题、要点 / 公式 / 示例（或预测、步骤、出口卡）与讲稿。
+- **投影交互**：← / → 翻页（边界不回绕）、Home / End 首尾、N 开关讲稿、F 全屏；全屏时只保留当前投影卡、翻页条与进度，自动隐藏顶部栏、模块选择、页面说明与讲稿，Esc 退出；13 个模块 Tab 与总览卡可直达首张；刷新后恢复上次卡片位置与讲稿开关（`ad-tech-101-deck-v1`）。
+- **与教学的衔接**：每张互动卡提供「打开互动实验室」（直达学员版 M01–M13）与「看完整教案」（直达教师手册 `#lesson-mN`）；教师手册侧栏、页脚与资源索引新增课堂讲解卡入口（13 项配套资源）。
+- **打印 / 导出 PDF**：无论当前翻到哪张，打印版都包含全部 52 张卡且每张单独成页、附讲稿；中英各 52 页。
+- **验证基线**：课堂讲解卡专项 **72 / 72**（13×4 结构、全部卡片类型与必需字段、52 张打印副本、键盘与边界、13 个 Tab / 总览 / 实验室与教案链接、保存恢复与 N、全屏模拟、打印 CSS、移动端、双语结构一致）；课堂讲解卡打印 / PDF **16 / 16**（中文 52 页 / 14,432 字符；英文 52 页 / 40,253 字符）；核心回归中英文各 **82 / 82**；教师手册 **66 / 66** 与打印 **18 / 18** 复跑（中文 22 页 / 26,355 字符；英文 29 页 / 66,219 字符）；学习路径诊断 **65 / 65**、打印 **14 / 14** 与学员版打印 **27 / 27** 回归通过。
 
 **v2.4 · 2026-12**
 
@@ -119,7 +135,7 @@
 - 后端 / 数据 / 客户端工程师：需要理解广告系统链路、指标口径、埋点协议与实验方法；
 - QA、技术支持、产品与运营同学：需要能读懂账户配置、归因报表与主流广告位；
 - 希望系统补齐广告业务知识的从业者；
-- 高校教师、内训讲师与训练营导师：需要可直接开课的教案、排课方案与评分工具；[教师手册](instructor.html) 与学员版逐模块对应。
+- 高校教师、内训讲师与训练营导师：需要可直接开课的教案、排课方案、投影讲解卡与评分工具；[教师手册](instructor.html)、[课堂讲解卡](deck.html) 与学员版逐模块对应。
 
 **先修要求**：无需广告经验。基础 HTTP / JSON、比例与概率常识即可；统计部分（α、功效、p 值）在 M08 的实验设计与统计专题中从概念讲起，并配有可动手的样本量实验室。
 
@@ -187,6 +203,7 @@
 - **能力自检持久化**：24 项技能勾选保存在 `ad-tech-101-skills-v1`，刷新恢复，可一键清空。
 - **打印 / 导出 PDF**：打印前自动展开全部 43 个 `details`（29 个静态折叠 + 14 个自动章节大纲）并在打印后恢复原状；滚动入场元素强制可见；交互实验室在打印版中收缩为带「互动实验 · 请在网页版体验」提示的标题框，正文、公式、表格与自测解析完整保留；每个模块另起一页。
 - **无障碍与适配**：语义化标签、`aria-label` / `aria-live`、键盘可操作控件、`prefers-reduced-motion` 动效降级；桌面与移动端响应式布局，390px 宽度无横向溢出。
+- **课堂讲解卡入口**：教师手册侧栏「课堂讲解卡 · 投影模式」、页脚链接与资源索引进入 [`deck.html`](deck.html)；13 套投影卡支持左右键翻页、Home/End、N 讲稿、F 全屏；刷新续播；本机只保存当前卡片索引与讲稿开关（`ad-tech-101-deck-v1`）。
 - **学习路径诊断入口**：侧栏「学习路径诊断」与页脚链接进入 [`path.html`](path.html)；2 分钟生成 13 站路线，不评分；结果保存在 `ad-tech-101-path-v1`，可重置；移动端侧栏只保留章节导航以节省屏幕空间。
 - **教师手册入口**：学员版侧栏「教师手册 · 课程教案」与页脚链接进入独立教师版；手册提供 13 份教案、互动排课器与评分工具。
 - **数据边界**：无后端、无 Cookie、无第三方分析；学习记录仅保存在本机浏览器。
@@ -203,6 +220,17 @@
 - **隐私与边界**：路径是学习建议而非考试或能力认证，不替代教师排课；规则与权重全部在前端，内容更新时需同步权重与顺序。
 - **打印**：结果可单独打印（表单与控件自动隐藏），中文 PDF **5 页 / 4,157 字符**，英文 **6 页 / 10,491 字符**。
 
+## 课堂讲解卡与投影模式
+
+**在线入口**：中文 https://norwinyu.github.io/ad-tech-101/deck.html ；English https://norwinyu.github.io/ad-tech-101/en/deck.html 。源文件为 [`deck.html`](deck.html) / [`en/deck.html`](en/deck.html)，脚本为 [`assets/deck.js`](assets/deck.js) / [`assets/deck-en.js`](assets/deck-en.js)，共享 `assets/style.css`。
+
+- **13 套 × 4 张 = 52 张**：M01–M13 每模块四张——开场问题卡（核心问题、为何重要、先预测）、机制卡（要点、公式、数值或业务示例）、互动卡（先预测、3 步课堂操作、对应实验室与完整教案直达）、收束卡（3–4 条要点、出口卡、课后任务与学员版模块入口）。
+- **与教师手册一致**：卡片顺序、核心问题、实验名称与教案一一对应；互动卡打开学员版 `#mN` 或教师手册 `#lesson-mN`（新标签打开，不丢放映位置）。
+- **键盘与全屏**：`←` / `→` / `PageUp` / `PageDown` 翻页；`Home` / `End` 首尾；`N` 开关讲稿；`F` 请求全屏 / 退出全屏，Esc 退出全屏。全屏放映时只显示当前卡、翻页条和进度，讲稿自动隐藏；退出全屏后可在舞台下方阅读当前卡讲稿。
+- **导航与续播**：左侧 13 个模块 Tab、下方 13 张总览卡（含每模块开场问题）直达该套第一张；当前卡索引与讲稿开关保存在 `ad-tech-101-deck-v1`，刷新恢复。
+- **打印 / PDF**：打印版包含全部 52 张卡，白底排版、每张一页，隐藏按钮、链接与投影背景，保留卡片内容与讲稿；中文 **52 页 / 14,432 字符**，英文 **52 页 / 40,253 字符**。
+- **内容边界**：讲解卡是 45–120 分钟课堂的投影骨架，不替代教师手册的完整教案与学员版的公式推导；平台命名与产品（如 TikTok 2025 `Purchase` / `Lead`、GMV Max）以官方最新文档为准。
+
 ## 教师手册与课程教案
 
 **在线入口**：中文 https://norwinyu.github.io/ad-tech-101/instructor.html ；English https://norwinyu.github.io/ad-tech-101/en/instructor.html 。源文件为 [`instructor.html`](instructor.html) / [`en/instructor.html`](en/instructor.html)，交互脚本为 [`assets/instructor.js`](assets/instructor.js) / [`assets/instructor-en.js`](assets/instructor-en.js)。
@@ -212,7 +240,7 @@
 - **13 份逐模块教案**：与学员版 M01–M13 一一对应，含核心问题、建议课时、学习目标、分环节课堂流程（教师动作 / 学员活动 / 时间）、课堂讨论、常见误区、课后任务、评估与「打开学员版」直达链接；覆盖全部 13 个模块（M05 / M08 / M09 / M12 包含并入的 OpenRTB、实验统计、反作弊与形态图鉴专题）。
 - **考核与评分**：建议权重表；20 题结业测验教师答案蓝图（按 6 个能力领域汇总，覆盖 1–20 题）；三级评分量规（问题与口径 / 证据与计算 / 工程落地 / 表达与复盘）；30h 课程项目说明。
 - **课堂组织**：POEE 四步教学法（预测 → 观察 → 解释 → 变式）；四类学员背景的重点 / 拓展建议；线上 / 线下与设备准备；常见课堂问题 FAQ。
-- **资源与课前准备**：12 项配套资源直达学员版对应章节；开课前 15 分钟检查清单；事实时效与版本说明；反馈与改进建议。
+- **资源与课前准备**：13 项配套资源直达学员版对应章节；开课前 15 分钟检查清单；事实时效与版本说明；反馈与改进建议。
 - **打印**：教师手册可单独打印（自动隐藏导航与排课按钮）；中文 PDF **22 页**、英文 PDF **29 页**；共享学员版 `assets/style.css`，无新增构建或依赖，排课器交互为本地原生 JavaScript。
 
 ## 事实核验与参考来源
@@ -237,6 +265,7 @@
 | 英文版 | [`en/index.html`](en/index.html) + `assets/style.css` + `assets/app-en.js`（引用 `../assets/`） |
 | 教师手册 | [`instructor.html`](instructor.html)（中文）+ [`en/instructor.html`](en/instructor.html)（English）+ `assets/instructor.js` / `assets/instructor-en.js`；共享 `assets/style.css` |
 | 学习路径诊断 | [`path.html`](path.html)（中文）+ [`en/path.html`](en/path.html)（English）+ `assets/path.js` / `assets/path-en.js`；共享 `assets/style.css` |
+| 课堂讲解卡 | [`deck.html`](deck.html)（中文）+ [`en/deck.html`](en/deck.html)（English）+ `assets/deck.js` / `assets/deck-en.js`；共享 `assets/style.css` |
 | 部署 | GitHub Actions → GitHub Pages；推送到 `main` 自动发布 |
 | 数据与隐私 | 无后端、无 Cookie、无第三方分析脚本；仅使用 `localStorage` 保存本地学习记录 |
 | 浏览器支持 | 近两年的 Chrome / Edge / Safari / Firefox 常青版本 |
@@ -251,6 +280,8 @@ open index.html
 # Instructor Guide: open en/instructor.html
 # 学习路径诊断：open path.html
 # Learning Path Finder: open en/path.html
+# 课堂讲解卡：open deck.html
+# Teaching Deck: open en/deck.html
 
 # 方式二（推荐）：本地静态服务器
 python3 -m http.server 8080
@@ -260,6 +291,8 @@ python3 -m http.server 8080
 # Instructor Guide: http://localhost:8080/en/instructor.html
 # 学习路径诊断：http://localhost:8080/path.html
 # Learning Path Finder: http://localhost:8080/en/path.html
+# 课堂讲解卡：http://localhost:8080/deck.html
+# Teaching Deck: http://localhost:8080/en/deck.html
 ```
 
 ## 项目结构
@@ -269,10 +302,12 @@ python3 -m http.server 8080
 ├── index.html                      # 中文版：13 个模块 + 1 个术语与公式速查附录（section#m1..#m14）
 ├── instructor.html                 # 中文版教师手册：排课器、13 份教案、测评蓝图与课堂组织
 ├── path.html                       # 中文版学习路径诊断：问卷、路径引擎与结果
+├── deck.html                       # 中文版课堂讲解卡：13×4 投影卡、全屏放映与打印版
 ├── en/
 │   ├── index.html                  # 英文版（与中文版逐节对应）
 │   ├── instructor.html             # 英文版教师手册
-│   └── path.html                   # 英文版学习路径诊断
+│   ├── path.html                   # 英文版学习路径诊断
+│   └── deck.html                   # 英文版课堂讲解卡
 ├── assets/
 │   ├── style.css                   # 设计变量、布局、动画、响应式与无障碍降级
 │   ├── app.js                      # 中文版交互逻辑
@@ -281,10 +316,13 @@ python3 -m http.server 8080
 │   ├── instructor-en.js            # 英文版教师手册脚本
 │   ├── path.js                     # 学习路径诊断：MODULES / TRACKS / GOALS / TOPICS 与本地生成逻辑
 │   ├── path-en.js                  # 英文版学习路径诊断脚本
+│   ├── deck.js                     # 课堂讲解卡：DECKS（13×4 数据）与键盘 / 全屏 / 存储 / 打印逻辑
+│   ├── deck-en.js                  # 英文版课堂讲解卡脚本
 │   ├── preview.png                 # README 预览图（首页）
 │   ├── preview-gallery.png         # README 预览图（M12 广告形态图鉴）
 │   ├── preview-instructor.png      # README 预览图（教师手册）
-│   └── preview-path.png            # README 预览图（学习路径诊断结果）
+│   ├── preview-path.png            # README 预览图（学习路径诊断结果）
+│   └── preview-deck.png            # README 预览图（课堂讲解卡）
 ├── .github/workflows/pages.yml     # GitHub Pages 自动部署
 ├── .nojekyll                       # 静态资源直出
 ├── README.md                       # 中文说明
@@ -300,6 +338,7 @@ python3 -m http.server 8080
 - **更新平台事实**：修改事件名、产品名或版位时，请同时更新中英文正文、交互脚本、README 的「本版更新」与事实参考，并复核下表所列的回归与双语一致性。
 - **同步教师手册**：新增或调整模块时，同步修改 `assets/instructor.js` / `assets/instructor-en.js` 中的 `PLANS`（每次课模块与产出）、`LESSONS`（13 份教案）、`BLUEPRINT`（测验题号 / 答案）以及教师版 HTML 的章节链接；保持 `Mxx` 代码与学员版模块对应。
 - **同步学习路径诊断**：调整模块内容 / 顺序时，同步更新 `assets/path.js` / `assets/path-en.js` 的 `MODULES`（代码、标题、权重）、`TRACKS`（5 条 13 站顺序）、`GOALS`（强调模块）、`TOPICS`（已有主题到模块的映射）与三档时间预算；保持 13 个 `mN` 目标与学员版 `section#mN` 对应，并同步教师手册资源表。
+- **同步课堂讲解卡**：修改模块内容、实验或教案时，同步更新 `assets/deck.js` / `assets/deck-en.js` 的 `DECKS`（每模块 4 张，类型顺序 `cover → concept → lab → exit`）、公式、数字与讲稿；互动卡链接指向 `#mN` 与教师手册 `#lesson-mN`，重新生成并复核 52 页打印 PDF。
 
 ## 质量验证
 
@@ -316,12 +355,14 @@ python3 -m http.server 8080
 | 能力自检持久化 | 勾选保存、刷新恢复、取消勾选、清空、清空后刷新 | **28** 项通过（中英各 14） |
 | 结业测验与错题重练 | 作答保存、刷新恢复、错题回顾、只重做错题、满分、重置、移动端 | **54** 项通过 |
 | 附录 · 术语与公式速查 | 55 术语、分类计数、筛选、搜索、空态、Escape、章节跳转（含合并后锚点）、移动端 | **34** 项通过（中 25 + 英 9） |
-| 教师手册专项 | 双语渲染；13 份教案 / 流程与目标；排课器 3 方案（6 / 360、18 / 1080、30 / 1800 分钟）、切换与 ARIA；20 题蓝图 1–20 与答案；导航锁定；打印按钮；移动端溢出；双语静态 id / 标签一致 | **64 / 64** 通过 |
-| 教师手册打印 / PDF | 打印 CSS 隐藏导航与控件、教案与排课表可见、真实 Chrome A4 PDF 与正文抽取 | **18 / 18**；中文 22 页 / 26,270 字符；英文 29 页 / 65,858 字符 |
+| 课堂讲解卡专项 | 13 套 × 4 张类型与字段；52 张打印副本；←/→/Home/End/PageUp/PageDown 与边界；N 讲稿、F 全屏模拟；13 个 Tab / 总览；13 个实验室与教案链接；位置 / 讲稿恢复；打印 CSS；移动端；双语静态 id / 标签一致 | **72 / 72** 通过 |
+| 课堂讲解卡打印 / PDF | 打印版含全部 52 张（与当前屏幕位置无关）、隐藏按钮与链接、每张独立成页并保留讲稿、真实 Chrome A4 PDF 与正文抽取 | **16 / 16**；中文 52 页 / 14,432 字符；英文 52 页 / 40,253 字符 |
+| 教师手册专项 | 双语渲染；13 份教案 / 流程与目标；排课器 3 方案（6 / 360、18 / 1080、30 / 1800 分钟）、切换与 ARIA；20 题蓝图 1–20 与答案；导航锁定；打印按钮；移动端溢出；课堂讲解卡入口与资源行；双语静态 id / 标签一致 | **66 / 66** 通过 |
+| 教师手册打印 / PDF | 打印 CSS 隐藏导航与控件、教案与排课表可见、真实 Chrome A4 PDF 与正文抽取 | **18 / 18**；中文 22 页 / 26,355 字符；英文 29 页 / 66,219 字符 |
 | 打印 / PDF | `beforeprint` / `afterprint`、打印 CSS、真实 Chrome A4 PDF 与正文抽取 | **27** 项通过；43 个 `details`；中文 62 页 / 110,422 字符；英文 61 页 / 259,367 字符 |
 | 动画与导航 | 广告系统动画 7 阶段 / 单步 / 倍速 / 结束态；三张网；增量实验室 4 场景；ROAS 杠杆；OpenRTB 25 项；IVT 27 项；14 个自动目录；全文搜索；移动端无横向溢出 | 全部通过；无 console error |
 
-**PDF 实测**（Chrome A4，`pdfinfo` / `pdftotext` 校验）：学员版中文 **62 页**（6.74 MB，110,422 字符正文），英文 **61 页**（3.89 MB，259,367 字符正文）；均完整包含合并后的全部专题与术语附录，无空白页。教师手册 PDF 另计：中文 **22 页 / 26,270 字符**，英文 **29 页 / 65,858 字符**；学习路径诊断 PDF 为中文 **5 页 / 4,157 字符**，英文 **6 页 / 10,491 字符**。
+**PDF 实测**（Chrome A4，`pdfinfo` / `pdftotext` 校验）：学员版中文 **62 页**（6.74 MB，110,422 字符正文），英文 **61 页**（3.89 MB，259,367 字符正文）；均完整包含合并后的全部专题与术语附录，无空白页。教师手册 PDF 另计：中文 **22 页 / 26,355 字符**，英文 **29 页 / 66,219 字符**；学习路径诊断 PDF 为中文 **5 页 / 4,157 字符**，英文 **6 页 / 10,491 字符**；课堂讲解卡 PDF 为中文 **52 页 / 14,432 字符**，英文 **52 页 / 40,253 字符**。
 
 ## 内容边界
 

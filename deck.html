@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>课堂讲解卡 · 广告技术 101 | 13 套 × 4 张投影卡与讲稿</title>
+<meta name="description" content="《广告技术 101》课堂讲解卡：13 个模块 × 4 张 = 52 张投影卡，按「核心问题 → 机制 → 互动实验室 → 出口卡」组织；支持键盘翻页、全屏放映、讲稿开关、位置恢复与 A4 打印 PDF。">
+<meta name="theme-color" content="#141a3a">
+<link rel="alternate" hreflang="en" href="en/deck.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' font-weight='800' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body id="top" class="deckpage">
+
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">A</span>广告技术 101 <small>· 课堂讲解卡</small></a>
+  <div class="top-progress"><span class="tptext">课堂投影模式</span><span class="ig-top-tag">13 套 · 52 张卡</span></div>
+  <a class="lang-switch" href="en/deck.html" hreflang="en" lang="en" title="Switch to English">EN</a>
+  <a class="top-cta" href="instructor.html">教师手册 →</a>
+</header>
+
+<div class="deck-shell">
+  <aside class="deck-side" aria-label="模块选择">
+    <p class="side-title">13 套讲解卡 · 52 张</p>
+    <p class="deck-pick-hint">选择模块，跳到该套第 1 张卡。</p>
+    <div class="deck-tabs" id="deck-tabs" role="tablist" aria-label="选择模块讲解卡" aria-orientation="vertical"></div>
+    <p class="side-foot">每套 4 张：<strong>问题 → 机制 → 互动 → 收束</strong>。<br>配合<a href="instructor.html">教师手册</a>的 13 份教案与排课器使用；<a href="index.html">打开学员版</a>。<br>投影时按 <kbd>F</kbd> 全屏，<kbd>←</kbd> / <kbd>→</kbd> 翻页，<kbd>N</kbd> 开关讲稿。</p>
+  </aside>
+
+  <main class="deck-main">
+    <header class="deck-head">
+      <div>
+        <p class="deck-eyebrow">TEACHING DECK · 课堂讲解卡</p>
+        <h1>把一节课，讲成四张卡</h1>
+      </div>
+      <div class="deck-head-actions">
+        <button type="button" class="btn small" id="dk-notes-toggle" aria-pressed="true" data-on="讲稿：开" data-off="讲稿：关">讲稿：开</button>
+        <button type="button" class="btn small" id="dk-print-btn" title="打印全部 52 张讲解卡与讲稿">打印 / 导出 PDF</button>
+        <a class="btn small" href="instructor.html">教师手册 →</a>
+      </div>
+    </header>
+    <p class="deck-intro">每套 4 张投影卡：先把问题抛给学员，再用机制讲清，接着打开互动实验室，最后用出口卡收束。13 套与学员版 M01–M13 一一对应；讲稿显示在舞台下方（投影全屏时自动隐藏），打印时每张卡单独成页并附讲稿。</p>
+
+    <section class="deck-stage" id="deck-stage" aria-label="课堂讲解卡放映区">
+      <article class="deck-slide dk-cover" id="deck-slide" aria-live="polite">正在加载讲解卡…</article>
+    </section>
+
+    <div class="deck-transport" aria-label="放映控制">
+      <button type="button" class="btn" id="dk-prev">← 上一张</button>
+      <div class="deck-progress">
+        <span id="dk-pos">1 / 52</span>
+        <span class="deck-bar" aria-hidden="true"><i id="dk-bar"></i></span>
+        <span id="dk-module-label">M01 · 广告生态地图</span>
+      </div>
+      <button type="button" class="btn" id="dk-full" data-on="⛶ 全屏" data-off="退出全屏" aria-pressed="false">⛶ 全屏</button>
+      <button type="button" class="btn primary" id="dk-next">下一张 →</button>
+    </div>
+    <p class="deck-hint">快捷键：<kbd>←</kbd> / <kbd>→</kbd> 翻页 · <kbd>Home</kbd> / <kbd>End</kbd> 首尾 · <kbd>N</kbd> 讲稿开关 · <kbd>F</kbd> 全屏（全屏时讲稿不投屏，Esc 退出）。当前卡片与讲稿状态会保存在本机，刷新后接着放。</p>
+
+    <section class="deck-notes" id="deck-notes" aria-label="当前卡讲稿" aria-live="polite">
+      <span class="tag">讲稿 · 当前卡</span>
+      <p id="deck-note-text"></p>
+    </section>
+    <noscript><div class="callout warn"><b class="t">需要启用 JavaScript</b>课堂讲解卡、讲稿与全屏放映由本地脚本渲染；请在浏览器中启用 JavaScript 后刷新。</div></noscript>
+
+    <section class="deck-overview" aria-labelledby="deck-outline-title">
+      <div class="deck-overview-head">
+        <h2 id="deck-outline-title">13 套讲解卡总览</h2>
+        <p>点任意模块跳到它的第 1 张卡；每套 4 张（问题 / 机制 / 互动 / 收束），共 52 张。</p>
+      </div>
+      <div id="deck-outline" class="deck-outline"></div>
+    </section>
+
+    <footer class="page-foot">
+      <span>广告技术 101 · 课堂讲解卡 · 教师演示模式</span>
+      <span>配合学员版与教师手册使用；示例与平台口径以官方文档为准。<a class="path-link-foot" href="instructor.html">教师手册</a> · <a class="path-link-foot" href="path.html">学习路径诊断</a></span>
+    </footer>
+  </main>
+</div>
+
+<div id="deck-print" class="deck-print" aria-hidden="true">正在生成打印版讲解卡…</div>
+<script src="assets/deck.js"></script>
+</body>
+</html>

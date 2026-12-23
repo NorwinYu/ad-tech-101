@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Teaching Deck · Ad Tech 101 | 13 × 4 projection cards with speaker notes</title>
+<meta name="description" content="The Ad Tech 101 Teaching Deck: 13 modules × 4 = 52 projection cards, organized as Core question → Mechanism → Interactive lab → Exit ticket. Supports keyboard navigation, fullscreen presentation, a speaker notes toggle, position restore, and A4 print-to-PDF.">
+<meta name="theme-color" content="#141a3a">
+<link rel="alternate" hreflang="zh-CN" href="../deck.html">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' font-weight='800' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top" class="deckpage">
+
+<header class="topbar">
+  <a class="brand" href="../index.html"><span class="brand-mark">A</span>Ad Tech 101 <small>· Teaching Deck</small></a>
+  <div class="top-progress"><span class="tptext">Classroom projection mode</span><span class="ig-top-tag">13 sets · 52 cards</span></div>
+  <a class="lang-switch" href="../deck.html" hreflang="zh-CN" lang="zh-CN" title="Switch to Chinese">中文</a>
+  <a class="top-cta" href="../instructor.html">Instructor Guide →</a>
+</header>
+
+<div class="deck-shell">
+  <aside class="deck-side" aria-label="Module selection">
+    <p class="side-title">13 sets of teaching cards · 52 cards</p>
+    <p class="deck-pick-hint">Pick a module to jump to its first card.</p>
+    <div class="deck-tabs" id="deck-tabs" role="tablist" aria-label="Choose a module's teaching cards" aria-orientation="vertical"></div>
+    <p class="side-foot">4 cards per set: <strong>Question → Mechanism → Interaction → Wrap-up</strong>.<br>Use with the <a href="../instructor.html">Instructor Guide</a>'s 13 lesson plans and scheduling planner; <a href="../index.html">open the learner edition</a>.<br>When projecting, press <kbd>F</kbd> for fullscreen, <kbd>←</kbd> / <kbd>→</kbd> to change cards, and <kbd>N</kbd> to toggle speaker notes.</p>
+  </aside>
+
+  <main class="deck-main">
+    <header class="deck-head">
+      <div>
+        <p class="deck-eyebrow">TEACHING DECK · Classroom projection cards</p>
+        <h1>Turn one lesson into four cards</h1>
+      </div>
+      <div class="deck-head-actions">
+        <button type="button" class="btn small" id="dk-notes-toggle" aria-pressed="true" data-on="Notes: on" data-off="Notes: off">Notes: on</button>
+        <button type="button" class="btn small" id="dk-print-btn" title="Print all 52 teaching cards with speaker notes">Print / Export PDF</button>
+        <a class="btn small" href="../instructor.html">Instructor Guide →</a>
+      </div>
+    </header>
+    <p class="deck-intro">Each set has 4 projection cards: pose the question to learners first, explain the mechanism, open the interactive lab, and close with an exit ticket. The 13 sets map one-to-one to M01–M13 in the learner edition. Speaker notes appear below the stage in normal view and are hidden automatically in fullscreen projection; in print, each card starts on its own page with its speaker notes.</p>
+
+    <section class="deck-stage" id="deck-stage" aria-label="Teaching card projection area">
+      <article class="deck-slide dk-cover" id="deck-slide" aria-live="polite">Loading teaching cards…</article>
+    </section>
+
+    <div class="deck-transport" aria-label="Projection controls">
+      <button type="button" class="btn" id="dk-prev">← Previous card</button>
+      <div class="deck-progress">
+        <span id="dk-pos">1 / 52</span>
+        <span class="deck-bar" aria-hidden="true"><i id="dk-bar"></i></span>
+        <span id="dk-module-label">M01 · The Ad Ecosystem Map</span>
+      </div>
+      <button type="button" class="btn" id="dk-full" data-on="⛶ Fullscreen" data-off="Exit fullscreen" aria-pressed="false">⛶ Fullscreen</button>
+      <button type="button" class="btn primary" id="dk-next">Next card →</button>
+    </div>
+    <p class="deck-hint">Shortcuts: <kbd>←</kbd> / <kbd>→</kbd> change cards · <kbd>Home</kbd> / <kbd>End</kbd> jump to first / last · <kbd>N</kbd> toggle speaker notes (shown below the stage in normal view, hidden automatically in fullscreen) · <kbd>F</kbd> fullscreen (Esc exits). Your current card and speaker notes setting are saved on this device, so you can pick up where you left off after a refresh.</p>
+
+    <section class="deck-notes" id="deck-notes" aria-label="Speaker notes for the current card" aria-live="polite">
+      <span class="tag">Speaker notes · Current card</span>
+      <p id="deck-note-text"></p>
+    </section>
+    <noscript><div class="callout warn"><b class="t">JavaScript is required</b> Teaching cards, speaker notes, and fullscreen presentation are rendered by a local script; enable JavaScript in your browser and refresh.</div></noscript>
+
+    <section class="deck-overview" aria-labelledby="deck-outline-title">
+      <div class="deck-overview-head">
+        <h2 id="deck-outline-title">13 teaching card sets at a glance</h2>
+        <p>Click any module to jump to its first card. Each set has 4 cards (Question / Mechanism / Interaction / Wrap-up), 52 in total.</p>
+      </div>
+      <div id="deck-outline" class="deck-outline"></div>
+    </section>
+
+    <footer class="page-foot">
+      <span>Ad Tech 101 · Teaching Deck · Instructor presentation mode</span>
+      <span>Use alongside the learner edition and the Instructor Guide; examples and platform definitions follow the official documentation. <a class="path-link-foot" href="../instructor.html">Instructor Guide</a> · <a class="path-link-foot" href="../path.html">Learning Path Finder</a></span>
+    </footer>
+  </main>
+</div>
+
+<div id="deck-print" class="deck-print" aria-hidden="true">Generating the print edition of the teaching cards…</div>
+<script src="../assets/deck-en.js"></script>
+</body>
+</html>

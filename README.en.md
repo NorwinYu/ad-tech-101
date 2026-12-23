@@ -6,7 +6,7 @@
 
 [![Live Demo](https://img.shields.io/badge/Live%20Demo-English-0d9488?style=flat-square)](https://norwinyu.github.io/ad-tech-101/en/)
 [![中文版](https://img.shields.io/badge/Live%20Demo-中文-4f46e5?style=flat-square)](https://norwinyu.github.io/ad-tech-101/)
-[![Version](https://img.shields.io/badge/version-v2.4-0d9488?style=flat-square)](#whats-new)
+[![Version](https://img.shields.io/badge/version-v2.5-0d9488?style=flat-square)](#whats-new)
 [![Updated](https://img.shields.io/badge/updated-2026--12-64748b?style=flat-square)](#whats-new)
 [![Static](https://img.shields.io/badge/site-pure%20HTML%20%C2%B7%20CSS%20%C2%B7%20JS-f59e0b?style=flat-square)](#architecture-and-local-setup)
 [![No Build](https://img.shields.io/badge/build-none-64748b?style=flat-square)](#architecture-and-local-setup)
@@ -19,6 +19,8 @@ Rather than stopping at definitions, the course is structured like a **textbook*
 
 **Plus a Learning Path Finder.** [`path.html`](path.html) asks four quick questions and builds a 13-stop route from your background, goal, prior knowledge, and weekly study time; save, reset, or print it. No score, no network requests, and everything stays on your device.
 
+**And 52 Classroom Teaching Cards for instructors.** [`deck.html`](deck.html) turns each module into 4 projection cards (Question → Mechanism → Interaction → Wrap-up) with ←/→ paging, F fullscreen, an N speaker-notes toggle, and resume-on-refresh. Presenting mode leaves only the current card on screen; printing produces a 52-page handout with speaker notes automatically.
+
 ![Course homepage preview](assets/preview.png)
 
 ![M12 Ad Format Gallery: animated illustrations of 20 mainstream ad placements](assets/preview-gallery.png)
@@ -26,6 +28,8 @@ Rather than stopping at definitions, the course is structured like a **textbook*
 ![Instructor Guide preview: course overview, scheduling plans and lesson-plan entry points](assets/preview-instructor.png)
 
 ![Learning Path Finder preview: a data-and-growth route with 13 stops, estimated hours, and priority labels](assets/preview-path.png)
+
+![Teaching Deck preview: 52 projection cards, speaker notes and presentation controls](assets/preview-deck.png)
 
 ---
 
@@ -40,6 +44,7 @@ Rather than stopping at definitions, the course is structured like a **textbook*
 - [Interactive labs and animations](#interactive-labs-and-animations)
 - [Learning support](#learning-support)
 - [Learning path finder](#learning-path-finder)
+- [Teaching deck and presentation mode](#teaching-deck-and-presentation-mode)
 - [Instructor Guide and lesson plans](#instructor-guide-and-lesson-plans)
 - [Fact-checking and references](#fact-checking-and-references)
 - [Architecture and local setup](#architecture-and-local-setup)
@@ -63,8 +68,10 @@ Rather than stopping at definitions, the course is structured like a **textbook*
 | 教师手册（中文） | https://norwinyu.github.io/ad-tech-101/instructor.html |
 | Learning Path Finder | https://norwinyu.github.io/ad-tech-101/en/path.html |
 | 学习路径诊断（中文） | https://norwinyu.github.io/ad-tech-101/path.html |
+| Teaching Deck (English) | https://norwinyu.github.io/ad-tech-101/en/deck.html |
+| 课堂讲解卡（中文） | https://norwinyu.github.io/ad-tech-101/deck.html |
 
-Both editions mirror each other section by section and can be switched from the top bar (`中文` / `EN`). The Instructor Guide and the Learning Path Finder are also published in both languages; every interaction runs locally in the browser with no backend required.
+Both editions mirror each other section by section and can be switched from the top bar (`中文` / `EN`). The Instructor Guide, the Learning Path Finder, and the Teaching Deck are also published in both languages; every interaction runs locally in the browser with no backend required.
 
 ## At a glance
 
@@ -78,10 +85,19 @@ Both editions mirror each other section by section and can be switched from the 
 | Learning support | Auto-generated chapter outlines, full-text search, local progress, persisted skills checklist, print / PDF export |
 | Instructor Guide | **13 module-by-module lesson plans**; **3 scheduling plans** (6h / 18h / 30h); 20-question quiz blueprint; three-level rubric, course project, facilitation methods, and resource index |
 | Learning path | A 2-minute diagnostic (5 backgrounds × 5 goals × 8 self-rated topics × 3 time budgets) → 13-stop route, priority labels and suggested pace; save / reset / print; 4 quick-start routes |
+| Teaching deck | **13 sets × 4 cards = 52 projection cards** (Question / Mechanism / Interaction / Wrap-up); fullscreen presenting, keyboard paging, notes toggle, resume on refresh; printable (52-page PDF in each language); each set links to its learner lab and teacher lesson plan |
 | Engineering | Vanilla HTML / CSS / JavaScript; no framework, no build, no third-party scripts, no external CDN; fully offline-capable |
 | Quality | Playwright regression suites, bilingual structural parity checks, and real Chrome A4 PDF generation verified with text extraction |
 
 ## What’s new
+
+**v2.5 · December 2026**
+
+- **New Classroom Teaching Deck** (separate bilingual pages [`deck.html`](deck.html) / [`en/deck.html`](en/deck.html)): 13 modules × 4 = **52 projection cards**, always in the order “Core question → Mechanism → Interaction → Wrap-up.” Each card carries the module code, card type, suggested time, title, key points / formula / example (or prediction, steps, exit ticket), and a speaker note.
+- **Presentation controls**: ←/→ page (no wrap), Home/End jump to first/last, N toggles speaker notes, and F enters/exits fullscreen. Fullscreen keeps only the current card, transport, and progress—hiding the top bar, module picker, page intro, and notes; Esc exits. 13 module tabs and overview cards jump to a set's first card; refresh restores your last card and notes setting (`ad-tech-101-deck-v1`).
+- **Classroom integration**: every interaction card offers “Open interactive lab” (straight to learner M01–M13) and “View full lesson plan” (straight to `#lesson-mN` in the Instructor Guide). The Instructor Guide sidebar, footer, and resource index now link to the Teaching Deck (13 companion resources).
+- **Printing / PDF**: regardless of what is on screen, the print version includes all 52 cards, one card per page with its speaker note; 52 pages in each language.
+- **Verification baseline**: Teaching Deck suite **72 / 72** (13×4 structure, every card type and required field, 52 print copies, keyboard and boundaries, 13 tabs / overview / lab and lesson links, save-restore and N, fullscreen simulation, print CSS, mobile, bilingual structure parity); Teaching Deck print / PDF **16 / 16** (Chinese 52 pages / 14,432 chars; English 52 pages / 40,253 chars); core regression **82 / 82** in each language; Instructor Guide **66 / 66** and print **18 / 18** re-run (Chinese 22 pages / 26,355 chars; English 29 pages / 66,219 chars); Learning Path Finder **65 / 65**, print **14 / 14**, and learner print **27 / 27** regression checks pass.
 
 **v2.4 · December 2026**
 
@@ -119,7 +135,7 @@ Both editions mirror each other section by section and can be switched from the 
 - Backend, data, and client engineers who need to understand ad-serving flows, metric definitions, tracking protocols, and experiment design;
 - QA, technical support, product, and operations staff who need to read account configurations, attribution reports, and mainstream placements;
 - Practitioners who want a structured foundation in advertising technology;
-- University lecturers, corporate trainers, and bootcamp instructors who need ready-to-teach lesson plans, schedules, and grading tools; the [Instructor Guide](instructor.html) maps one-to-one to the learner modules.
+- University lecturers, corporate trainers, and bootcamp instructors who need ready-to-teach lesson plans, schedules, projection cards, and grading tools; the [Instructor Guide](instructor.html) and [Teaching Deck](deck.html) map one-to-one to the learner modules.
 
 **Prerequisites**: no prior advertising experience is required. Basic HTTP / JSON and comfort with ratios and probability are sufficient. Statistical concepts (α, power, p-values) are introduced from first principles in the Experiment Design & Statistics topic in M08 and supported by a hands-on sample-size lab.
 
@@ -187,6 +203,7 @@ Both editions mirror each other section by section and can be switched from the 
 - **Persisted skills checklist**: the 24-item checklist is stored in `ad-tech-101-skills-v1`, restored on refresh, and can be cleared in one click.
 - **Print / export PDF**: before printing, all 43 `details` (29 static collapses + 14 generated chapter outlines) open automatically and restore afterward; scroll-reveal elements are forced visible. Interactive labs collapse to a titled note (“Interactive lab — available in the web edition”) while prose, formulas, tables, and self-check explanations remain intact. Each module starts on a new page.
 - **Accessibility and responsiveness**: semantic markup, `aria-label` / `aria-live`, keyboard-operable controls, `prefers-reduced-motion` fallbacks, and responsive layouts with no horizontal overflow at 390 px.
+- **Teaching Deck entry points**: the Instructor Guide sidebar (“Teaching Deck · Present Mode”), footer, and resource index link to [`deck.html`](deck.html); 13 decks support ←/→ paging, Home/End, N for notes, and F for fullscreen, and resume on refresh; only the current card index and notes setting are stored locally (`ad-tech-101-deck-v1`).
 - **Learning Path Finder entry points**: the sidebar (“Learning Path Finder”) and footer link to [`path.html`](path.html), which builds a 13-stop route in 2 minutes without scoring. The result is stored in `ad-tech-101-path-v1` and can be reset; on mobile the sticky sidebar keeps only the chapter links to save screen space.
 - **Instructor Guide entry points**: the learner-edition sidebar (“Instructor Guide · Lesson Plans”) and footer link to the teacher edition, with 13 lesson plans, an interactive scheduling builder, and assessment tools.
 - **Data boundary**: no backend, no cookies, no third-party analytics; learning records stay in the local browser.
@@ -203,6 +220,17 @@ Both editions mirror each other section by section and can be switched from the 
 - **Privacy and scope**: the path is a learning suggestion, not an exam or a credential, and does not replace teacher scheduling. All rules and weights run client-side and must be kept in sync when modules change.
 - **Printing**: the generated path prints on its own (form and controls hidden): Chinese PDF **5 pages / 4,157 chars**, English **6 pages / 10,491 chars**.
 
+## Teaching deck and presentation mode
+
+**Live pages**: English https://norwinyu.github.io/ad-tech-101/en/deck.html · Chinese https://norwinyu.github.io/ad-tech-101/deck.html . Source files: [`deck.html`](deck.html) / [`en/deck.html`](en/deck.html); scripts: [`assets/deck.js`](assets/deck.js) / [`assets/deck-en.js`](assets/deck-en.js); shared `assets/style.css`.
+
+- **13 sets × 4 cards = 52 cards**: every module M01–M13 has four cards—an opening Question card (core question, why it matters, predict-first prompt), a Mechanism card (key points, formula, numeric or business example), an Interaction card (predict-first, 3 classroom steps, links to its lab and full lesson plan), and a Wrap-up card (3–4 takeaways, exit ticket, homework, and a learner-module link).
+- **Aligned with the Instructor Guide**: card order, core questions, lab names, and lesson plans match one-to-one; interaction cards open `#mN` in the learner edition or `#lesson-mN` in the Instructor Guide in a new tab so your place is preserved.
+- **Keyboard and fullscreen**: `←`/`→`/`PageUp`/`PageDown` page, `Home`/`End` jump to first/last, `N` toggles notes, and `F` requests/exits fullscreen; Esc exits fullscreen. In fullscreen presenting only the current card, transport, and progress remain visible; notes are hidden automatically and can be read below the stage in normal view.
+- **Navigation and resume**: 13 module tabs and 13 overview cards (showing each module's opening question) jump to a set's first card; the current card index and notes setting are stored in `ad-tech-101-deck-v1` and restored on refresh.
+- **Print / PDF**: the print edition contains all 52 cards on white pages, one per page; buttons, links, and projection backgrounds are hidden while card content and speaker notes remain. Chinese: **52 pages / 14,432 chars**; English: **52 pages / 40,253 chars**.
+- **Scope**: the cards are the projection backbone for a 45–120 minute class; they do not replace the full lesson plans in the Instructor Guide or the formula derivations in the learner edition. Platform naming and products (e.g., TikTok 2025 `Purchase` / `Lead`, GMV Max) remain subject to the latest official documentation.
+
 ## Instructor Guide and lesson plans
 
 **Live pages**: English https://norwinyu.github.io/ad-tech-101/en/instructor.html · Chinese https://norwinyu.github.io/ad-tech-101/instructor.html . Source files: [`instructor.html`](instructor.html) / [`en/instructor.html`](en/instructor.html); interaction scripts: [`assets/instructor.js`](assets/instructor.js) / [`assets/instructor-en.js`](assets/instructor-en.js).
@@ -212,7 +240,7 @@ Both editions mirror each other section by section and can be switched from the 
 - **13 module-by-module lesson plans**: mapped one-to-one to learner modules M01–M13, each with a core question, suggested class time, learning objectives, a stage-by-stage flow (time, teacher action, learner action), discussion prompts, common pitfalls, homework, assessment, and a direct “Open learner edition” link. All 13 modules are covered, including the merged topics inside M05 / M08 / M09 / M12.
 - **Assessment and grading**: suggested grade weights; a teacher answer key and blueprint for the 20-question final quiz across six competency areas (covering questions 1–20); a three-level rubric for problem framing, evidence and calculations, engineering practicality, and communication/reflection; plus a 30h course-project brief.
 - **Facilitation**: the POEE teaching routine (predict → observe → explain → vary), recommended emphasis for four learner backgrounds, online/offline and equipment preparation, and a classroom FAQ.
-- **Resources and pre-class prep**: 12 resources linked straight into the matching learner sections, a 15-minute pre-class checklist, notes on fact freshness and versions, and feedback guidance.
+- **Resources and pre-class prep**: 13 resources linked straight into the matching learner sections, a 15-minute pre-class checklist, notes on fact freshness and versions, and feedback guidance.
 - **Printing**: the handbook prints separately (navigation and scheduler controls hidden automatically): Chinese PDF **22 pages**, English PDF **29 pages**. It shares `assets/style.css`, adds no build step or dependencies, and the scheduler is local vanilla JavaScript.
 
 ## Fact-checking and references
@@ -237,6 +265,7 @@ For everything else (OpenRTB, MMPs, ad platforms, and verification vendors), ref
 | English edition | [`en/index.html`](en/index.html) + `assets/style.css` + `assets/app-en.js` (references `../assets/`) |
 | Instructor Guide | [`instructor.html`](instructor.html) (Chinese) + [`en/instructor.html`](en/instructor.html) (English) + `assets/instructor.js` / `assets/instructor-en.js`; shares `assets/style.css` |
 | Learning Path Finder | [`path.html`](path.html) (Chinese) + [`en/path.html`](en/path.html) (English) + `assets/path.js` / `assets/path-en.js`; shares `assets/style.css` |
+| Teaching Deck | [`deck.html`](deck.html) (Chinese) + [`en/deck.html`](en/deck.html) (English) + `assets/deck.js` / `assets/deck-en.js`; shares `assets/style.css` |
 | Deployment | GitHub Actions → GitHub Pages; pushes to `main` deploy automatically |
 | Data and privacy | No backend, no cookies, no third-party analytics; `localStorage` only for local learning records |
 | Browser support | Current evergreen Chrome / Edge / Safari / Firefox from the last two years |
@@ -251,6 +280,8 @@ open en/index.html
 # English Instructor Guide: open en/instructor.html
 # Learning Path Finder: open path.html
 # 学习路径诊断：open en/path.html
+# Teaching Deck: open deck.html
+# 课堂讲解卡：open en/deck.html
 
 # Option 2 (recommended): local static server
 python3 -m http.server 8080
@@ -260,6 +291,8 @@ python3 -m http.server 8080
 # English Instructor Guide: http://localhost:8080/en/instructor.html
 # Learning Path Finder: http://localhost:8080/path.html
 # 学习路径诊断：http://localhost:8080/en/path.html
+# Teaching Deck: http://localhost:8080/deck.html
+# 课堂讲解卡：http://localhost:8080/en/deck.html
 ```
 
 ## Project structure
@@ -269,10 +302,12 @@ python3 -m http.server 8080
 ├── index.html                      # Chinese edition: 13 modules + glossary & formula appendix (section#m1..#m14)
 ├── instructor.html                 # Chinese Instructor Guide: scheduler, 13 lesson plans, assessment blueprint, facilitation
 ├── path.html                       # Chinese Learning Path Finder: diagnostic form, route engine, results
+├── deck.html                       # Chinese Teaching Deck: 13×4 projection cards, fullscreen presenting, print
 ├── en/
 │   ├── index.html                  # English edition (mirrors the Chinese edition)
 │   ├── instructor.html             # English Instructor Guide
-│   └── path.html                   # English Learning Path Finder
+│   ├── path.html                   # English Learning Path Finder
+│   └── deck.html                   # English Teaching Deck
 ├── assets/
 │   ├── style.css                   # design tokens, layout, animations, responsiveness, a11y fallbacks
 │   ├── app.js                      # Chinese interaction logic
@@ -281,10 +316,13 @@ python3 -m http.server 8080
 │   ├── instructor-en.js            # English Instructor Guide script
 │   ├── path.js                     # Path Finder: MODULES / TRACKS / GOALS / TOPICS and local generator logic
 │   ├── path-en.js                  # English Path Finder script
+│   ├── deck.js                     # Teaching Deck: DECKS (13×4 data) and keyboard / fullscreen / storage / print logic
+│   ├── deck-en.js                  # English Teaching Deck script
 │   ├── preview.png                 # README preview image (homepage)
 │   ├── preview-gallery.png         # README preview image (M12 Ad Format Gallery)
 │   ├── preview-instructor.png      # README preview image (Instructor Guide)
-│   └── preview-path.png            # README preview image (Learning Path Finder result)
+│   ├── preview-path.png            # README preview image (Learning Path Finder result)
+│   └── preview-deck.png            # README preview image (Teaching Deck)
 ├── .github/workflows/pages.yml     # GitHub Pages deployment
 ├── .nojekyll                       # serve static files as-is
 ├── README.md                       # Chinese README
@@ -300,6 +338,7 @@ python3 -m http.server 8080
 - **Update platform facts**: when changing event names, product names, or placements, update both language editions, the interaction scripts, the “What’s new” section, and the references above, then re-run the regression and parity checks.
 - **Keep the Instructor Guide in sync**: when adding or reshaping modules, update `PLANS` (sessions and deliverables), `LESSONS` (13 lesson plans), and `BLUEPRINT` (quiz numbers / answers) in `assets/instructor.js` / `assets/instructor-en.js`, plus the teacher-page links; keep `Mxx` codes mapped to the same learner modules.
 - **Keep the Learning Path Finder in sync**: when module content or order changes, update `MODULES` (codes, titles, weights), `TRACKS` (five 13-stop orders), `GOALS` (emphasis modules), `TOPICS` (topic-to-module mapping), and the three time budgets in `assets/path.js` / `assets/path-en.js`; keep the 13 `mN` targets mapped to the learner `section#mN` ids and update the Instructor Guide resource row.
+- **Keep the Teaching Deck in sync**: when changing module content, labs, or lesson plans, update `DECKS` in `assets/deck.js` / `assets/deck-en.js` (four cards per module in the order `cover → concept → lab → exit`), including formulas, numbers, and speaker notes. Interaction cards link to `#mN` and the Instructor Guide `#lesson-mN`; regenerate and verify the 52-page print PDF.
 
 ## Quality assurance
 
@@ -316,12 +355,14 @@ The development edition is verified with Playwright at desktop (1440 × 950) and
 | Skills checklist persistence | Save ticks, restore on reload, uncheck, clear, clear-persists-after-reload | **28** checks passing (14 per language) |
 | Final quiz and missed-question retry | Answer persistence, reload restore, missed-question review, retry only missed, perfect score, reset, mobile | **54** checks passing |
 | Glossary & formula appendix | 55 terms, category counts, filtering, search, empty state, Escape, chapter links (including remapped anchors), mobile | **34** checks passing (25 Chinese + 9 English) |
-| Instructor Guide suite | Bilingual rendering; 13 lesson plans / flows / objectives; scheduler 3 plans (6 / 360, 18 / 1080, 30 / 1800 minutes), switching and ARIA; 20-question blueprint 1–20 and answers; active-nav lock; print wiring; mobile overflow; bilingual static ids / tag structure | **64 / 64** passing |
-| Instructor Guide print / PDF | Print CSS hides navigation and controls, lesson plans and schedule remain visible, real Chrome A4 PDF and text extraction | **18 / 18**; Chinese 22 pages / 26,270 chars; English 29 pages / 65,858 chars |
+| Teaching Deck suite | 13 sets × 4 card types and fields; 52 print copies; ←/→/Home/End/PageUp/PageDown and boundaries; N notes, F fullscreen simulation; 13 tabs / overview; 13 lab and lesson-plan links; position / notes restore; print CSS; mobile; bilingual static ids / tag structure | **72 / 72** passing |
+| Teaching Deck print / PDF | Print edition contains all 52 cards regardless of current screen position, hides buttons and links, one card per page with speaker notes; real Chrome A4 PDF and text extraction | **16 / 16**; Chinese 52 pages / 14,432 chars; English 52 pages / 40,253 chars |
+| Instructor Guide suite | Bilingual rendering; 13 lesson plans / flows / objectives; scheduler 3 plans (6 / 360, 18 / 1080, 30 / 1800 minutes), switching and ARIA; 20-question blueprint 1–20 and answers; active-nav lock; print wiring; mobile overflow; Teaching Deck entry and resource row; bilingual static ids / tag structure | **66 / 66** passing |
+| Instructor Guide print / PDF | Print CSS hides navigation and controls, lesson plans and schedule remain visible, real Chrome A4 PDF and text extraction | **18 / 18**; Chinese 22 pages / 26,355 chars; English 29 pages / 66,219 chars |
 | Print / PDF | `beforeprint` / `afterprint`, print CSS, real Chrome A4 PDF and text extraction | **27** checks passing; 43 `details`; Chinese 62 pages / 110,422 chars; English 61 pages / 259,367 chars |
 | Animations and navigation | Ad-serving animation 7 phases / stepping / speed / terminal state; three-network flow; incrementality 4 scenarios; ROAS levers; 25 OpenRTB checks; 27 IVT checks; 14 generated outlines; full-text search; no mobile horizontal overflow | All passing; no console errors |
 
-**PDF measurements** (Chrome A4, verified with `pdfinfo` / `pdftotext`): learner-edition Chinese **62 pages** (6.74 MB, 110,422 text chars) and English **61 pages** (3.89 MB, 259,367 text chars); both contain all merged topics and the glossary appendix in full, with no blank pages. The Instructor Guide PDFs measure Chinese **22 pages / 26,270 chars** and English **29 pages / 65,858 chars**; the Learning Path Finder PDFs measure Chinese **5 pages / 4,157 chars** and English **6 pages / 10,491 chars**.
+**PDF measurements** (Chrome A4, verified with `pdfinfo` / `pdftotext`): learner-edition Chinese **62 pages** (6.74 MB, 110,422 text chars) and English **61 pages** (3.89 MB, 259,367 text chars); both contain all merged topics and the glossary appendix in full, with no blank pages. The Instructor Guide PDFs measure Chinese **22 pages / 26,355 chars** and English **29 pages / 66,219 chars**; the Learning Path Finder PDFs measure Chinese **5 pages / 4,157 chars** and English **6 pages / 10,491 chars**; the Teaching Deck PDFs measure Chinese **52 pages / 14,432 chars** and English **52 pages / 40,253 chars**.
 
 ## Scope and editorial boundaries
 
