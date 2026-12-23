@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>广告技术 101 · 互动教程 | 从投放、竞价到归因与埋点</title>
-<meta name="description" content="写给初学者和工程师的广告业务互动教程：13 个模块 + 4 个附录（实验设计统计、程序化 OpenRTB、反作弊与无效流量、术语表与公式速查）、可动手的竞价/指标/归因/埋点实验，以及完整的广告系统投放动画，从 0 看懂一次广告投放。">
+<meta name="description" content="写给初学者和工程师的广告业务互动教程：13 个模块 + 5 个附录（实验设计统计、程序化 OpenRTB、反作弊与无效流量、术语表与公式速查、广告形态图鉴）、可动手的竞价/指标/归因/埋点实验，以及完整的广告系统投放动画，从 0 看懂一次广告投放。">
 <meta name="theme-color" content="#141a3a">
 <link rel="alternate" hreflang="en" href="en/index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' font-weight='800' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
   <div class="top-progress">
     <span class="tptext">学习进度</span>
     <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="readbar"></div></div>
-    <span id="progtext">0 / 17</span>
+    <span id="progtext">0 / 18</span>
   </div>
   <a class="lang-switch" href="en/index.html" hreflang="en" lang="en" title="Switch to English">EN</a>
   <a class="top-cta" href="#m13">结业测验</a>
@@ -25,7 +25,7 @@
 
 <div class="shell">
   <aside class="sidebar" aria-label="模块导航">
-    <p class="side-title">13 个模块 + 4 附录</p>
+    <p class="side-title">13 个模块 + 5 附录</p>
     <div class="side-search"><input id="search-input" type="search" placeholder="搜索：eCPM、ttclid、归因…" autocomplete="off" aria-label="搜索知识点"><div id="search-results" class="search-results" hidden></div></div>
     <button type="button" class="print-trigger" title="打印或导出 PDF（会自动展开所有折叠内容）"><span aria-hidden="true">🖨️</span>打印 / 导出 PDF</button>
     <nav class="side-nav" id="sidenav">
@@ -46,6 +46,7 @@
       <a class="side-link" href="#m15" data-mod="m15"><span class="n">A2</span>附录 · 程序化与 OpenRTB<span class="dot"></span></a>
       <a class="side-link" href="#m16" data-mod="m16"><span class="n">A3</span>附录 · 反作弊与无效流量<span class="dot"></span></a>
       <a class="side-link" href="#m17" data-mod="m17"><span class="n">A4</span>附录 · 术语表与公式速查<span class="dot"></span></a>
+      <a class="side-link" href="#m18" data-mod="m18"><span class="n">A5</span>附录 · 广告形态图鉴<span class="dot"></span></a>
     </nav>
     <p class="side-foot">广告技术是“业务 × 数据 × 工程”的交汇处。<br>这页教程不依赖任何外部库，所有交互都可以本地运行。<br><a href="#" id="resume-link" style="display:none;font-weight:700;color:var(--indigo)"></a></p>
   </aside>
@@ -57,9 +58,9 @@
         <div>
           <span class="eyebrow"><i></i>Ad Tech 101 · 互动教程</span>
           <h1>从“投一条广告”到<br><em>算清每一笔账</em></h1>
-          <p class="lead">写给初学者和后端工程师的广告业务系统课：不讲玄学，用 13 个模块、可动手的小实验和一段完整的广告系统动画，把一次广告投放从创建、审核、竞价、展示到归因、计费与排障——每个流程都走通讲透。</p>
+          <p class="lead">写给初学者和后端工程师的广告业务系统课：不讲玄学，用 13 个模块、5 个深度附录、可动手的小实验和一段完整的广告系统动画，把一次广告投放从创建、审核、竞价、展示到归因、计费与排障——每个流程都走通讲透。</p>
           <div class="hero-meta">
-            <span>🧩 13 个模块 + 4 附录</span><span>⏱️ 约 4 小时</span><span>🎬 广告系统全流程动画</span><span>🎛️ 10+ 互动实验</span><span>📝 20 题结业测验</span><span>📦 零依赖 · 可离线</span>
+            <span>🧩 13 个模块 + 5 附录</span><span>⏱️ 约 4–5 小时</span><span>🎬 广告系统全流程动画</span><span>🎛️ 12+ 互动实验室</span><span>🎞️ 20 种广告位动态图鉴</span><span>📝 20 题结业测验</span><span>📦 零依赖 · 可离线</span>
           </div>
           <div class="hero-cta">
             <a class="btn-primary-hero" href="#m1">开始学习 ↓</a>
@@ -741,6 +742,31 @@
 
         <div class="callout tip"><b class="t">本节小结</b>出价 × pCTR × pCVR × 1000 是 eCPM；计费事件 ≠ 优化事件；预算是硬约束、pacing 决定节奏；好素材提升概率、降低有效成本。</div>
         <details class="qa"><summary>自测：CPM 出价 ¥40、CTR 2%、CVR 5%。等效的 CPC 和 CPA 分别是多少？</summary><div class="qa-body"><p>CPC = 40 ÷ (1000 × 0.02) = <b>¥2.00</b>。CPA = 40 ÷ (1000 × 0.02 × 0.05) = 40 ÷ 1 = <b>¥40.00</b>（也可理解为：20 次点击才有 1 次转化，每次点击 ¥2 → 每次转化 ¥40）。</p></div></details>
+      </div>
+
+      <div class="widget reveal" id="pacing-lab">
+        <div class="widget-head"><span class="wi">⏳</span><h3>互动动画：预算节奏实验室——预算在一天里怎么花？</h3><span class="hint">标准投放 vs 加速投放 · 24 小时消耗</span></div>
+        <div class="widget-body">
+          <div class="pac-grid">
+            <div class="pac-controls">
+              <div class="slider-row"><span>日预算</span><input type="range" id="pac-budget" min="1000" max="20000" step="500" value="6000" aria-label="日预算"><output id="pac-budget-out">¥6,000</output></div>
+              <div class="ss-segrow"><span class="hint">消耗节奏 pacing</span><div class="seg" id="pac-mode" role="group" aria-label="消耗节奏"><button type="button" data-mode="standard" class="active">标准投放</button><button type="button" data-mode="accelerated">加速投放</button></div></div>
+              <div class="ss-btns"><button class="btn primary small" id="pac-run" type="button">▶ 模拟一天</button><button class="btn small" id="pac-reset" type="button">↺ 重置</button></div>
+              <div class="pac-stats">
+                <div class="pac-stat"><span>已花费</span><b id="pac-spent">—</b><em id="pac-spent-sub">—</em></div>
+                <div class="pac-stat"><span>预算耗尽时刻</span><b id="pac-exhaust">—</b><em>当地时间</em></div>
+                <div class="pac-stat"><span>晚间高峰覆盖</span><b id="pac-evening">—</b><em>18–22 时 · 高转化机会</em></div>
+              </div>
+              <p class="hint" style="margin:8px 0 0;font-size:11px">教学简化：可用机会按夜间低、午间与晚间高的日曲线分配，全天合计 ¥24,000；标准节奏按流量占比花完预算，加速节奏尽量提前花完。真实平台的 pacing 会随预测、竞争与转化动态调整。</p>
+            </div>
+            <div class="pac-stage">
+              <div class="pac-chart-head"><b>每小时花费（柱）与可用流量机会（浅色底）</b><span class="pac-legend"><i class="gl-ghost"></i>可用机会 <i class="gl-spend"></i>花费 <i class="gl-hi"></i>18–22 时</span></div>
+              <div class="pac-chart" id="pac-chart" role="img" aria-label="24 小时每小时花费柱状图"></div>
+              <div class="pac-axis" aria-hidden="true"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div>
+            </div>
+          </div>
+          <div class="pac-verdict" id="pac-verdict" aria-live="polite">—</div>
+        </div>
       </div>
 
     </section>
@@ -1675,6 +1701,7 @@
         <div class="callout warn"><b class="t">示例里的数字只是示例</b>目标成本 $25、$100 日预算、出价方式等，因行业、地区、客单价、毛利与竞争而异；真实投放要用自己的数据与试验来找。示例的价值在于<strong>配置的逻辑与顺序</strong>：目标 → 事件 → 数据 → 受众 / 素材 → 学习 → 诊断 → 迭代。</div>
         <div class="callout tip"><b class="t">本节小结</b>TikTok 投放不是“选个目标就完事”：要把业务目标翻译成优化事件，把事件埋准（Pixel + API + ttclid + event_id），再让系统学习，最后用正确的口径读报表、用增量判断真假。</div>
         <details class="qa"><summary>自测：报表里“结果”是 120、点击是 3,000、花费是 $1,500。能直接算出 CPA 吗？</summary><div class="qa-body"><p>要看“结果”是不是“转化”。如果目标选的是“购买”，那 CPA = $1,500 ÷ 120 = $12.50；如果目标选的是“点击”，此时“结果”其实是点击（120 和 3,000 对不上，也说明要确认口径），CPA 不能直接算。结论：<strong>先确认目标、结果与转化、点击的定义，再做除法。</strong></p></div></details>
+        <div class="callout info"><b class="t">想看这些广告形态真正长什么样？</b>去 <a href="#m18"><strong>附录 E · 广告形态图鉴</strong></a>：20 种主流广告位（TikTok 10 种、Google 含 YouTube 4 种、Meta 4 种、Amazon 2 种）的动态示意，可点、可重播，还能直接对比不同版位的素材与埋点差异。</div>
       </div>
 
     </section>
@@ -1759,7 +1786,7 @@
             <button class="skill-item" type="button">写出一份包含证据、根因、修复与监控的排查报告</button>
           </div>
         </div>
-        <div class="skill-meter"><span>已掌握 <b id="skill-count">0</b> / 24</span><div class="cm-bar"><i id="skill-bar"></i></div></div>
+        <div class="skill-meter"><span>已掌握 <b id="skill-count">0</b> / 24</span><div class="cm-bar"><i id="skill-bar"></i></div><button class="btn small" id="skill-reset" type="button">↺ 清空</button></div>
       </div>
 
       <div class="card reveal">
@@ -2373,7 +2400,99 @@
       <span>说明：本教程为教学简化版，平台政策与产品口径可能随时间变化，请以各平台官方文档为准。</span>
       <button type="button" class="print-trigger footer-print" title="打印或导出 PDF（会自动展开所有折叠内容）"><span aria-hidden="true">🖨️</span>打印 / 导出 PDF</button>
     </footer>
-  </main>
+      <!-- ============================== M18 · 附录 E 广告形态图鉴 ============================== -->
+    <section class="module" id="m18" data-mod="m18">
+      <div class="module-head">
+        <span class="mnum">A5</span>
+        <div>
+          <h2>附录 E · 广告形态图鉴：TikTok 与主流平台的广告位长什么样</h2>
+          <p class="sub">20 种主流广告位的动态示意：TikTok 10 种 · Google（含 YouTube）4 种 · Meta（Facebook / Instagram）4 种 · Amazon 2 种。</p>
+        </div>
+      </div>
+      <div class="goals"><span>说出 TikTok 信息流、开屏、Spark、轮播、直播、搜索等形态的差别</span><span>认出 Google、Meta、Amazon 的主流广告位</span><span>从版位反推素材规格、CTA 与可追踪事件</span><span>知道每种形态适合什么目标、看什么指标</span></div>
+
+      <div class="card reveal">
+        <p class="lead-p">同一个 GlowSkin 修护精华，在 TikTok 信息流里是一条全屏竖视频，在 Google 搜索里是一段蓝色文字链接，在 Instagram Stories 里是一张占满屏幕的竖版卡片，在 Amazon 搜索结果里则是带价格和星级的“Sponsored”商品行。广告不是只有“素材”这一个变量——<strong>广告位（placement / format）</strong>决定了它在哪出现、给用户什么动作、以及你能拿到什么数据。</p>
+        <p>这个附录把 20 个主流广告位做成了<strong>可切换、可重播的动态示意图</strong>：每个演示都会自动播放进入、轮播、滚动、进度条等动画，部分还能点击体验（点赞、跳过广告、提交表单、加热原生帖、安装 App 等）。它们是教学示意，不是平台官方截图；真实界面、可用形态与度量口径会因地区、版本、行业变化，请以平台最新文档为准。</p>
+        <h4>先记住：一个广告位由 4 件事决定</h4>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">注意力场景</span><h4>用户此刻在做什么？</h4><p>刷视频（被动浏览）、搜索（主动找答案）、逛电商（比价）、看 Stories（沉浸翻页）…… 场景决定素材的节奏与开场 3 秒的钩子。</p></div>
+          <div class="mini"><span class="tag">容器与尺寸</span><h4>广告能占多大、多久？</h4><p>全屏竖版、信息流卡片、搜索文字链、侧栏 banner、可跳过视频…… 容器决定比例、时长与是否需要静音可懂。</p></div>
+          <div class="mini"><span class="tag">动作与追踪</span><h4>用户下一步能做什么？</h4><p>点击 CTA、进 App、提交表单、加入购物车、看直播下单…… 每个动作要映射到明确的 event 与归因方式（模块 09 / 10）。</p></div>
+        </div>
+      </div>
+
+      <div class="widget reveal" id="fmt-gallery">
+        <div class="widget-head"><span class="wi">🎞️</span><h3>互动图鉴：20 种广告位长什么样——选平台和形态，看动态演示</h3><span class="hint">实时渲染示意 · 部分可点击 · 非官方截图</span></div>
+        <div class="widget-body">
+          <div class="fg-platforms" id="fg-platforms" role="tablist" aria-label="选择平台"></div>
+          <div class="fg-formats" id="fg-formats" role="tablist" aria-label="选择广告形态"></div>
+          <div class="fg-main">
+            <div class="fg-visual">
+              <div class="fg-viewport" id="fg-stage" aria-live="polite"></div>
+              <div class="fg-caption" id="fg-caption">—</div>
+            </div>
+            <aside class="fg-info" id="fg-info"></aside>
+          </div>
+          <div class="fg-foot">
+            <div class="fg-dots" id="fg-dots" aria-hidden="true"></div>
+            <div class="fg-actions"><button type="button" class="btn small" id="fg-replay">↺ 重播演示</button><button type="button" class="btn small" id="fg-next">下一个形态 →</button></div>
+          </div>
+          <p class="fg-disclaimer">示意动画：版式、按钮位置与交互均为教学简化，非任何平台官方截图或真实广告；各平台 UI 与广告位会因地区、版本与实验而异，实际以官方 Ads Manager / 帮助中心为准。GlowSkin、FitPulse、LumaLeaf 等品牌为虚构。</p>
+        </div>
+      </div>
+
+
+      <div class="card reveal">
+        <h3>1. 四大平台的主流广告位对照</h3>
+        <p class="lead-p">同样的营销目标（让人知道、让人点击、让人留下、让人购买），不同平台把广告位放在了不同的决策时刻。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>平台</th><th>主流版位 / 形态</th><th>用户心智</th><th>主要转化动作</th><th>典型度量</th></tr></thead>
+            <tbody>
+              <tr><td><strong>TikTok</strong></td><td>In-Feed、TopView、Spark Ads、Carousel、Collection、Lead Gen、LIVE Shopping、Search Ads、App Promotion、Dynamic Showcase</td><td>发现与娱乐：刷到“不期而遇”，对真实感内容接受度高</td><td>点击 CTA / 站内表单 / 商品页 / 下载 App / 进直播</td><td>播放与观看、CTR、CVR、CPA、CPS、ROAS、直播 GMV（视目标）</td></tr>
+              <tr><td><strong>Google</strong></td><td>Search Ads、Display Ads（GDN 自适应展示）、YouTube 可跳过插播、Shopping Ads</td><td>搜索 = 意图明确；展示 = 浏览内容；视频 = 观看 / 娱乐</td><td>点击访问、拨打电话、加购 / 购买、YouTube 观看或跳转</td><td>Search：点击 / 转化价值；Display：展示、点击、转化；视频：观看时长 / 有效观看；Shopping：点击与销售</td></tr>
+              <tr><td><strong>Meta</strong></td><td>Facebook Feed、Instagram Feed、Instagram Stories、Instagram Reels</td><td>社交与兴趣：关注的人、社群与身份表达；Stories / Reels 更沉浸</td><td>点击外链、Shop Now、发消息、加购 / 购买</td><td>触达、点击、CPA / ROAS；社交互动（赞 / 评 / 分享）</td></tr>
+              <tr><td><strong>Amazon</strong></td><td>Sponsored Products、Sponsored Brands（以及商品详情页 / DSP 展示位）</td><td>购物意图最强：已经在搜索商品、比较价格与评价</td><td>点击商品、加购、购买</td><td>点击、广告销售额、ACOS / ROAS、商品详情页浏览</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">各平台的广告产品名称、可用范围与度量定义会调整（例如 Google Display 也有其他程序化外延，Meta 的版位名随界面更新，Amazon 不同站点可用性不同）；上表只做结构对照。</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>2. 同一件商品，为什么每个版位都要重做素材？</h3>
+        <div class="grid-2">
+          <div class="mini"><span class="tag">搜索</span><h4>用户已经有意图：把答案写清楚</h4><p>Google Search / TikTok Search / Amazon 的素材本质是“标题 + 价格 + 可信理由 + 明确 CTA”。关键词、商品标题、评分、落地页与库存必须对得上，否则点击即跳出。</p></div>
+          <div class="mini"><span class="tag">信息流与故事</span><h4>用户没在找你：要在 1–3 秒内给不划走的理由</h4><p>TikTok In-Feed、Meta Feed / Stories / Reels：开场展示结果或冲突、原生画风、清晰品牌或商品、单一 CTA；竖版 9:16 与安全区（避开右侧按钮和底部文案）是基础。</p></div>
+          <div class="mini"><span class="tag">可跳过视频</span><h4>跳过按钮出现前，必须兑现一个承诺</h4><p>YouTube 可跳过插播：观众通常几秒后就可以跳过，所以品牌 / 问题 / 看点要前置，并准备长一点的版本完成说服；观看时长与有效观看（而非仅曝光）更重要。</p></div>
+          <div class="mini"><span class="tag">直播 / 互动</span><h4>把“当场发生的信任”放大</h4><p>TikTok LIVE Shopping：直播内容本身是素材，商品卡 / 评论 / 限时优惠促成当场转化；广告的任务是把对的人带进直播间。Lead Gen 则要尽量减少表单摩擦并重视线索质量与同意。</p></div>
+        </div>
+        <div class="callout info"><b class="t">从格式反推埋点</b>不管形态怎么变，追踪都回答三个问题：<strong>① 谁看到了？</strong>（曝光 / 播放事件，视频完成 / 观看时长）<strong>② 做了什么？</strong>（点击、滑动、进直播间、提交表单、加购）<strong>③ 最终发生了什么？</strong>（购买 / 安装 / 注册 / 线索）。不同版位支持的事件和参数不同；上线前逐条对照官方文档与模块 09 的验收清单。</div>
+      </div>
+
+      <div class="card reveal">
+        <h3>3. 选一个版位：从目标出发，而不是从“哪种最火”出发</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>你的目标</th><th>优先测试的形态</th><th>为什么</th><th>先盯住的指标</th></tr></thead>
+            <tbody>
+              <tr><td>让更多人认识品牌</td><td>TikTok TopView / In-Feed、IG Stories / Reels、YouTube 可跳过插播</td><td>强视觉、全屏或高注意力场景，适合打造记忆点</td><td>触达、播放完成度 / 有效观看、互动率、品牌搜索量</td></tr>
+              <tr><td>拿到高意图点击与直接成交</td><td>Google Search、Shopping、TikTok Search / Collection / In-Feed CTA</td><td>用户正在搜索或比对商品，离购买更近</td><td>点击率、转化率、CPA / ROAS（结合保本 ROAS 与毛利）</td></tr>
+              <tr><td>收集销售线索</td><td>TikTok Lead Generation Ads、Meta Lead Ads（如可用）</td><td>站内表单自动填充，减少跳转损耗</td><td>表单开启率、提交率、单条有效线索成本、线索后续质量</td></tr>
+              <tr><td>推 App 下载 / 激活</td><td>TikTok App Promotion Ads、YouTube / Display 的 App 安装目标</td><td>直达 App Store / 应用内事件，适合安装后行为优化</td><td>安装成本、激活 / 留存、应用内事件（MMP / Events API）</td></tr>
+              <tr><td>老客复购 / 多商品展示</td><td>TikTok Dynamic Showcase、Carousel、Meta Carousel、Amazon Sponsored Brands</td><td>一次展示多个 SKU，或按行为个性化组合商品</td><td>商品点击率、加购率、ROAS、商品维度转化（需商品目录准确）</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip"><b class="t">本节小结</b>版位不是装饰，它改写素材的“语法”：搜索位卖的是<strong>明确答案</strong>，信息流 / Stories 卖的是<strong>前几秒的停留</strong>，可跳过视频卖的是<strong>留下来的理由</strong>，电商搜索卖的是<strong>价格、评分与相关性的组合</strong>。先定目标与事件，再选版位、做素材、埋点与测量。</div>
+        <details class="qa"><summary>自测 1：为什么同一条横版 16:9 视频，通常不能直接投 TikTok 信息流和 IG Stories？</summary><div class="qa-body"><p>这两个版位都是全屏竖屏消费场景：横版素材会缩小、留黑边或被裁切，主体和字幕可能在安全区之外，完播与点击都会被拖累。应准备 9:16 竖版、把卖点与品牌放在前 1–3 秒，并避让右侧互动栏与底部文案区。</p></div></details>
+        <details class="qa"><summary>自测 2：YouTube 可跳过插播广告和 TikTok In-Feed 广告，考核的“观看”有什么不同？</summary><div class="qa-body"><p>YouTube 可跳过插播的用户可以在通常 5 秒后跳过（以 Google 官方为准），因此更看重是否值得留下来继续看：有效观看（如 30 秒或互动，依具体格式）、观看时长、转化和品牌提升。TikTok In-Feed 是原生信息流里的全屏视频，考核播放 / 观看指标之外，更看“刷到即消费”的完播、点击、互动与最终转化；两者都要避免只看曝光。</p></div></details>
+        <details class="qa"><summary>自测 3：为什么 Amazon 和 Google 搜索广告的文案都离不开“搜索词、标题、落地页一致”？</summary><div class="qa-body"><p>搜索用户意图明确，广告位以文字 / 图文列表呈现，点击成本通常按 CPC 计费。如果关键词、标题、页面与库存不一致，用户会立即返回，你为无效点击付费。搜索广告的基础是“关键词—广告—落地页”的相关性；量上去后，用否词、站内搜索词报告与转化价值优化结构。</p></div></details>
+      </div>
+    </section>
+
+</main>
 </div>
 
 <button id="toTop" type="button" aria-label="回到顶部">↑</button>

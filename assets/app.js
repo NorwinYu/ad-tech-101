@@ -14,7 +14,7 @@
   /* ============================================================
      1. 全局：滚动进度 / 侧栏高亮 / reveal / 回顶
      ============================================================ */
-  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15', 'm16', 'm17'];
+  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15', 'm16', 'm17', 'm18'];
   const readSet = new Set();
   const PROGRESS_KEY = 'ad-tech-101-progress-v1';
   let lastActive = 'm1';
@@ -1053,19 +1053,31 @@
   (function initSkills() {
     const wrap = id('skills'); if (!wrap) return;
     const items = $$('.skill-item', wrap);
+    const STORE_KEY = 'ad-tech-101-skills-v1';
+    function readSaved() { try { const a = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+    function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(items.map((b, i) => b.classList.contains('on') ? i : -1).filter(i => i >= 0))); } catch (e) {} }
     function update() {
       const on = items.filter(b => b.classList.contains('on')).length;
       id('skill-count').textContent = on;
       id('skill-bar').style.width = (on / items.length * 100) + '%';
     }
-    items.forEach(b => {
-      b.setAttribute('aria-pressed', 'false');
+    const saved = readSaved();
+    items.forEach((b, i) => {
+      const isOn = saved.indexOf(i) !== -1;
+      b.classList.toggle('on', isOn);
+      b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
       b.addEventListener('click', () => {
         const on = !b.classList.contains('on');
         b.classList.toggle('on', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        update();
+        save(); update();
       });
+    });
+    const reset = id('skill-reset');
+    if (reset) reset.addEventListener('click', () => {
+      items.forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+      update();
     });
     update();
   })();
@@ -1846,6 +1858,412 @@
     input.addEventListener('input', render);
     input.addEventListener('keydown', e => { if (e.key === 'Escape') { input.value = ''; render(); } });
     render();
+  })();
+
+  /* ============================================================
+     M05 · 预算节奏实验室（Pacing Lab）
+     ============================================================ */
+  (function initPacingLab() {
+    const root = id('pacing-lab'); if (!root) return;
+    const W = [1.8, 1.2, 0.8, 0.6, 0.6, 0.8, 1.4, 2.2, 3.0, 3.3, 3.5, 3.6, 3.9, 3.7, 3.5, 3.4, 3.7, 4.1, 4.8, 5.2, 5.4, 5.0, 4.1, 2.9];
+    const SUM = W.reduce((a, b) => a + b, 0);
+    const SH = W.map(v => v / SUM);
+    const POTENTIAL = 24000, HI = [18, 19, 20, 21];
+    const MAXCAP = POTENTIAL * Math.max.apply(null, SH);
+    const HI_SHARE = HI.reduce((a, h) => a + SH[h], 0);
+    const CUM18 = SH.slice(0, 18).reduce((a, b) => a + b, 0);
+    let mode = 'standard', raf = 0;
+    const fmtY = (n) => '¥' + Math.round(n).toLocaleString('en-US');
+    const fmtClock = (t) => { let h = Math.floor(t), m = Math.round((t - h) * 60); if (m === 60) { h += 1; m = 0; } h = Math.min(24, h); return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0'); };
+    function compute() {
+      const budget = +id('pac-budget').value;
+      const spend = new Array(24).fill(0);
+      let exhaust = 24;
+      if (mode === 'standard') {
+        for (let h = 0; h < 24; h++) spend[h] = budget * SH[h];
+      } else {
+        const cap = SH.map(s => POTENTIAL * s);
+        let rem = budget;
+        for (let h = 0; h < 24 && rem > 0.005; h++) {
+          spend[h] = Math.min(cap[h], rem);
+          rem -= spend[h];
+          if (rem <= 0.005) exhaust = Math.min(24, h + spend[h] / cap[h]);
+        }
+      }
+      const total = spend.reduce((a, b) => a + b, 0);
+      let coverage = 1;
+      if (mode === 'accelerated') {
+        const target = budget / POTENTIAL;
+        coverage = Math.max(0, Math.min(1, (target - CUM18) / HI_SHARE));
+      }
+      return { budget: budget, spend: spend, exhaust: exhaust, total: total, coverage: coverage };
+    }
+    function render(animate) {
+      if (raf) cancelAnimationFrame(raf);
+      const r = compute();
+      id('pac-budget-out').textContent = fmtY(r.budget);
+      id('pac-spent').textContent = fmtY(r.total);
+      id('pac-spent-sub').textContent = '预算 ' + fmtY(r.budget) + ' · ' + Math.round(r.total / r.budget * 100) + '%';
+      id('pac-exhaust').textContent = mode === 'standard' ? '24:00' : fmtClock(r.exhaust);
+      const cov = Math.round(r.coverage * 100);
+      const evEl = id('pac-evening');
+      evEl.textContent = cov >= 100 ? '完整覆盖' : (cov <= 0 ? '未覆盖' : '覆盖约 ' + cov + '%');
+      evEl.className = cov >= 100 ? 'good' : (cov <= 0 ? 'bad' : 'mid');
+      id('pac-exhaust').className = (mode === 'accelerated' && r.exhaust < 18) ? 'bad' : 'good';
+      const chart = id('pac-chart');
+      chart.dataset.mode = mode;
+      chart.innerHTML = SH.map((s, h) => {
+        const cap = POTENTIAL * s;
+        const ghost = (cap / MAXCAP * 100).toFixed(1);
+        const fill = (r.spend[h] / MAXCAP * 100).toFixed(2);
+        const hi = HI.indexOf(h) !== -1 ? ' hi' : '';
+        const label = String(h).padStart(2, '0') + ':00–' + String(h).padStart(2, '0') + ':59 · 花费 ' + fmtY(r.spend[h]) + ' · 可用机会 ' + fmtY(cap);
+        return '<div class="pac-col' + hi + '" title="' + label + '"><i class="pc-ghost" style="height:' + ghost + '%"></i><b class="pc-fill' + (r.spend[h] <= 0.005 ? ' zero' : '') + '" style="height:0%" data-h="' + fill + '%"></b></div>';
+      }).join('');
+      const fills = Array.from(chart.querySelectorAll('.pc-fill'));
+      const apply = () => fills.forEach((f, i) => { f.style.transitionDelay = (animate ? Math.min(i * 22, 420) : 0) + 'ms'; f.style.height = f.dataset.h; });
+      if (animate) requestAnimationFrame(() => requestAnimationFrame(apply)); else apply();
+      const vd = id('pac-verdict');
+      if (mode === 'standard') {
+        vd.className = 'pac-verdict good';
+        vd.innerHTML = '<b>✅ 标准投放：</b>预算按全天流量占比均匀消耗，24:00 正好花完 <b>' + fmtY(r.total) + '</b>；晚间 18–22 时的高转化机会被完整覆盖。适合希望全天平稳交付、不提前结束投放的账户。';
+      } else if (r.exhaust <= 18) {
+        vd.className = 'pac-verdict bad';
+        vd.innerHTML = '<b>⚠️ 加速投放：</b>预算在 <b>' + fmtClock(r.exhaust) + '</b> 就耗尽——到 18:00 之前已经没有预算，<b>错过晚间 18–22 时的高转化时段</b>（约占全天机会的 ' + Math.round(HI_SHARE * 100) + '%）。除非需要抢量且 CPA 可控，否则优先标准投放，或提高预算 / 降低放量速度。';
+      } else if (r.coverage < 1) {
+        vd.className = 'pac-verdict mid';
+        vd.innerHTML = '<b>◐ 加速投放：</b>预算在 <b>' + fmtClock(r.exhaust) + '</b> 耗尽，晚间高峰只覆盖约 <b>' + cov + '%</b> 的机会。提前放量能抢量，但会牺牲一部分晚间高转化时段；请对照 CPA 与预算决定是否切换标准投放。';
+      } else {
+        vd.className = 'pac-verdict good';
+        vd.innerHTML = '<b>加速投放：</b>预算能撑到 <b>' + fmtClock(r.exhaust) + '</b>，基本覆盖了晚间高峰。仍然要留意：加速投放可能在竞争高峰出价更高，导致 CPA 波动。';
+      }
+    }
+    id('pac-budget').addEventListener('input', () => render(false));
+    $$('#pac-mode button').forEach(b => b.addEventListener('click', () => {
+      mode = b.dataset.mode;
+      $$('#pac-mode button').forEach(x => x.classList.toggle('active', x === b));
+      render(true);
+    }));
+    id('pac-run').addEventListener('click', () => render(true));
+    id('pac-reset').addEventListener('click', () => {
+      id('pac-budget').value = '6000';
+      mode = 'standard';
+      $$('#pac-mode button').forEach(x => x.classList.toggle('active', x.dataset.mode === 'standard'));
+      render(true);
+    });
+    render(true);
+  })();
+
+  /* ============================================================
+     附录 E · 广告形态图鉴（Ad Format Gallery）
+     ============================================================ */
+  (function initFmtGallery() {
+    const root = id('fmt-gallery'); if (!root) return;
+    const stage = id('fg-stage'), info = id('fg-info'), cap = id('fg-caption'), plats = id('fg-platforms'), fmts = id('fg-formats'), dots = id('fg-dots');
+    let curP = 'tiktok', curK = 'tt_infeed', fgTO = [], fgIV = [];
+    const later = (fn, ms) => { const t = setTimeout(fn, ms); fgTO.push(t); return t; };
+    const every = (fn, ms) => { const t = setInterval(fn, ms); fgIV.push(t); return t; };
+    const clearFg = () => { fgTO.forEach(clearTimeout); fgIV.forEach(clearInterval); fgTO = []; fgIV = []; };
+    const PLATFORMS = [
+      { k: 'tiktok', name: 'TikTok', sub: '10 种形态 · 短视频 / 直播 / 搜索' },
+      { k: 'google', name: 'Google', sub: '4 种形态 · 搜索 / 展示 / YouTube / Shopping' },
+      { k: 'meta', name: 'Meta', sub: '4 种形态 · Facebook / Instagram' },
+      { k: 'amazon', name: 'Amazon', sub: '2 种形态 · 搜索与品牌广告' }
+    ];
+    const ITEMS = [
+      { k: 'tt_infeed', p: 'tiktok', name: '信息流广告', en: 'In-Feed Ads', tag: '竖屏视频 / 图片 · 自动播放', where: 'TikTok「For You」信息流：用户上下滑的视频之间。', sub: '最原生的 TikTok 广告：看起来像一条普通短视频，但在账号旁标有 Sponsored，并可带 CTA。', demo: '视频自动循环、进度条走完、音乐转盘旋转；点右侧 ♥ 点赞，计数会 +1。', watch: '适合曝光、点击、转化、App 安装等多种目标。看 2 秒 / 完播、互动、点击与最终转化；把「高播放、低转化」与「点击高、留存差」分开诊断。' },
+      { k: 'tt_topview', p: 'tiktok', name: '开屏 / TopView', en: 'TopView', tag: '全屏视频 · 开屏第一眼', where: '打开 TikTok 后的第一屏（首刷开屏位）。', sub: '打开 App 立刻占满屏幕的品牌视频，带倒计时 / 跳过与品牌 CTA。', demo: '倒计时 3 秒后「跳过」按钮可点；点击后广告退场，进入信息流。', watch: '适合新品发布、大事件、品牌记忆度。看触达、播放 / 完播、品牌搜索与回忆度；可用性、时长与计费因市场与档期而异。' },
+      { k: 'tt_spark', p: 'tiktok', name: 'Spark Ads · 加热原生帖', en: 'Spark Ads', tag: '原生帖 · 作者授权', where: 'For You 信息流中，以品牌或创作者的原生帖子形态出现。', sub: '不是重新做一条广告，而是把已有的原生 TikTok 帖子用 Spark 加热；保留原帖的点赞、评论与转发。', demo: '点「用 Spark 加热」：帖子出现 Sponsored · Spark Ads 标记与 Reach 提示，互动数据保持原生。真实投放需帖子作者授权。', watch: '适合放大已验证的爆款或达人内容、积累社交证明。看互动率、完播、关注与转化；确保获得作者授权并核对可推广范围。' },
+      { k: 'tt_carousel', p: 'tiktok', name: '轮播广告 · Carousel', en: 'Carousel Ads', tag: '多卡片 · 可左右滑', where: 'For You 信息流中以多张可滑动卡片出现。', sub: '一个广告位里放多张图片 / 卡片，用户左右滑动查看不同卖点或商品。', demo: '卡片每 1.9 秒自动轮播；点圆点可跳到「修护、防晒、面膜、眼霜」任意一张。', watch: '适合多 SKU、分步骤讲卖点、对比场景。看首卡点击、滑动到第 N 张的比例、各卡转化；卡数不宜堆太多。' },
+      { k: 'tt_collection', p: 'tiktok', name: 'Collection Ads · 视频 + 商品卡', en: 'Collection Ads', tag: '视频 + 即点商品网格', where: 'For You 中：视频下方 / 全屏内嵌一组商品卡。', sub: '用一条视频吸引注意，同时直接展示多个可点击商品，用户可快速进入商品详情或购物流程。', demo: '视频播放后商品面板自动滑入；点任意商品卡，底部会显示「已选商品 → 商品页」提示。', watch: '适合电商与多 SKU 零售，缩短「看到 → 选商品」的路径。看商品卡点击、加购与购买；确保商品目录、价格与库存同步。' },
+      { k: 'tt_leadgen', p: 'tiktok', name: 'Lead Generation Ads · 线索表单', en: 'Lead Generation Ads', tag: '站内表单 · 自动填充', where: 'For You 信息流中的广告 + 点击 CTA 后在站内展开的表单。', sub: '用户不用离开 App，就能用已填好的个人资料提交线索（姓名、邮箱等由平台提供且受用户授权约束）。', demo: '点「获取专属方案」展开表单；点「提交」显示 ✓ 提交成功与 Lead 事件提示。', watch: '适合线索型业务（医美、教育、B2B、本地服务）。看表单打开率、提交率、有效线索率与后续成交；注意同意与线索质量。' },
+      { k: 'tt_live', p: 'tiktok', name: 'LIVE Shopping Ads · 直播购物', en: 'LIVE Shopping Ads', tag: '直播带货 · 实时互动', where: '直播广场 / For You 的直播入口与直播卡片；广告把人带进直播间。', sub: '直播本身就是转化的发生地：主播试用、评论区、置顶商品卡与限时优惠共同推动现场下单。', demo: '「LIVE」闪烁、观众数递增、爱心上浮、评论滚动；点「去购买」提示打开直播间商品卡。', watch: '适合新品首发、限时促销、达人带货。看进房率、人均观看时长、商品点击、GMV 与退货率；广告目标是「带对的人进房」，不是只看曝光。' },
+      { k: 'tt_search', p: 'tiktok', name: 'Search Ads · 搜索结果广告', en: 'Search Ads', tag: '搜索词触发 · 列表顶部', where: 'TikTok 搜索结果页中，与用户搜索词匹配的广告结果。', sub: '用户在主动搜索时出现，意图比信息流更强；结果中明确标注 Ad / 广告。', demo: '搜索框自动输入 glow serum，结果渐显：第一条带「Ad · 广告」与 Shop now，下面才是自然结果。', watch: '适合品牌词防守、品类词截流与商品购买。看搜索词相关性、CTR、转化率与 CPA；把「品牌词」与「品类词」分开评估。' },
+      { k: 'tt_app', p: 'tiktok', name: 'App Promotion Ads · 应用推广', en: 'App Promotion Ads', tag: '应用下载 / 打开 · 安装后事件', where: 'For You 等信息流：带应用图标、评分与 Install CTA 的广告。', sub: '目标是下载、打开或应用内行为，而不是站内购买；可与 MMP / Events API 度量安装后事件。', demo: '点「Install」：进度条从 0 到 100%，按钮变成 Open，并出现 app_install → MMP / 回传提示。', watch: '适合 App 拉新、激活、付费。看安装成本、激活率、次留 / 付费与 ROI；用深层链接直达关键页面，区分点击与真实安装。' },
+      { k: 'tt_dynamic', p: 'tiktok', name: 'Dynamic Showcase Ads · 动态展示', en: 'Dynamic Showcase Ads', tag: '按行为推荐的商品橱窗', where: 'For You 信息流中以多商品橱窗形式出现（需要商品目录与信号）。', sub: '基于商品目录和用户行为（浏览、加购、购买等）动态组合要展示的卡片，让每个人看到不同的橱窗。', demo: '顶部展示行为标签；四张商品卡依次被高亮为「为你推荐」。点任意商品查看提示。', watch: '适合 SKU 多、想再营销或做个性化推荐的电商。看商品点击、加购与 ROAS；先保证 feed 数据干净、价格库存与授权一致。' },
+      { k: 'gg_search', p: 'google', name: 'Google 搜索广告', en: 'Search Ads', tag: '文字链 + 附加链接 · CPC', where: 'Google 搜索结果页顶部 / 底部，与搜索词高度相关的位置。', sub: '用标题、描述与附加链接直接回答搜索意图；通常按点击计费（具体出价与版式以 Google Ads 为准）。', demo: '搜索框输入 best running shoes，首条带 Sponsored 的结果展开：标题、描述与多条附加链接。', watch: '适合有明确检索需求的品类与品牌词 / 品类词。看展示份额、点击率、转化率与 CPA；定期复盘搜索词与否定词。' },
+      { k: 'gg_display', p: 'google', name: 'Google 展示广告 · Display（GDN）', en: 'Responsive Display Ads', tag: '图片 / 自适应 · 跨网站', where: 'Google 展示广告网络中的新闻 / 博客 / App 等内容页侧栏、文中等位置。', sub: '响应式展示广告会根据可用尺寸自动组合图片、标题与 CTA，出现在大量合作网站与 App 上。', demo: '文章页 300×250 侧栏广告每 1.8 秒轮换一个创意版本（图片 + 标题 + CTA），展示「自动组合」的感觉。', watch: '适合再营销、认知与低成本流量。看展示、点击、转化与可见性；注意频控、品牌安全与「展示多、转化少」的漏斗。' },
+      { k: 'gg_youtube', p: 'google', name: 'YouTube 可跳过插播广告', en: 'Skippable In-Stream', tag: '视频前贴片 · 5 秒后可跳过', where: 'YouTube 视频播放前 / 中的视频广告位。', sub: '观众通常 5 秒后可以跳过（具体规则以 Google 官方为准）；演示缩短为 3 秒倒计时，方便体验。', demo: '点「跳过广告」或等倒计时结束再点：广告退场，进入正片；可重播再看一遍。', watch: '适合品牌故事、产品演示与再营销。看有效观看、观看时长、互动与转化；前 5 秒给出留下来的理由。' },
+      { k: 'gg_shopping', p: 'google', name: 'Google Shopping 购物广告', en: 'Shopping Ads', tag: '商品图 + 价格 + 店铺', where: 'Google 搜索结果中的购物模块与 Shopping 标签页；商品信息来自 Merchant Center。', sub: '用真实商品图、标题、价格与商家信息展示在购物搜索中；用户已经在比较购买。', demo: '搜索 skincare gift set 后四张商品卡依次进入；点卡片显示进入商家商品页的提示。', watch: '适合电商与有商品目录的广告主。看商品点击、转化价值与 ROAS；保持 feed 的标题、价格、库存与评分实时准确。' },
+      { k: 'meta_fb', p: 'meta', name: 'Facebook Feed 赞助帖', en: 'Sponsored Post (Facebook Feed)', tag: '信息流 · 图片 / 视频 / 轮播', where: 'Facebook 桌面与移动端动态消息（Feed）中，来自主页的赞助贴。', sub: '以主页帖子的形式出现：头像 + 文案 + 图片 / 视频 / 轮播 + 链接卡与 CTA，并标注 Sponsored。', demo: '视频自动播放（示意）；点「赞」按钮：按钮变蓝、心情计数 +1；可点评论 / 分享区域观察反馈。', watch: '适合品牌认知、社区互动、引流与转化。看触达、互动率、链接点击、转化与频次；素材要像主页内容而不是硬广。' },
+      { k: 'meta_igfeed', p: 'meta', name: 'Instagram Feed 广告', en: 'Sponsored Post (Instagram Feed)', tag: '方形 / 竖版创意 · 信息流', where: 'Instagram 主页信息流（Feed）中，账号帖子之间。', sub: '以图片或视频帖子出现，带 Sponsored 标签与 CTA；视觉质量决定点击与收藏。', demo: '点创意区或 ♥ 点赞：心形弹出、计数 +1；底部「Shop Now」为明确 CTA。', watch: '适合视觉驱动品类与再营销。看触达、收藏 / 点赞、点击与转化；与 Stories / Reels 的素材比例不同，别混用。' },
+      { k: 'meta_igstories', p: 'meta', name: 'Instagram Stories 广告', en: 'Stories Ads', tag: '全屏竖版 · 沉浸翻页', where: 'Instagram 用户查看好友 Stories 之间的全屏插播。', sub: '全屏竖版（9:16）、带进度条与上滑 / 点击 CTA；更沉浸，适合品牌故事与导流。', demo: '点击底部「Shop Now ↑」：模拟跳转到落地页；点右上「×」或「返回」回到 Story。', watch: '适合品牌种草、新品与限时活动。看触达、故事完播 / 退出、上滑或点击、落地页转化；注意文字与 CTA 避开顶部、底部 UI。' },
+      { k: 'meta_igreels', p: 'meta', name: 'Instagram Reels 广告', en: 'Reels Ads', tag: '全屏竖视频 · Reels 之间', where: 'Instagram Reels 标签页中，用户上下滑动的短视频之间。', sub: '全屏竖屏视频，右侧互动栏、底部账号与文案、底部 CTA；靠内容本身赢取停留。', demo: '视频自动循环，右侧 ♥ / 评论 / 分享与底部 Shop Now 可点；点 CTA 出现链接提示。', watch: '适合种草、触达新受众与再营销。看 2 秒播放 / 完播、互动、点击与转化；内容需原生、节奏快。' },
+      { k: 'amz_sp', p: 'amazon', name: 'Amazon Sponsored Products', en: 'Sponsored Products', tag: '搜索结果 · 按点击计费', where: 'Amazon 搜索结果页（顶部 / 中部 / 底部）与商品详情页，带 Sponsored 标签。', sub: '把单个商品推到正在搜索或浏览同类商品的人面前，通常按点击计费（CPC）。', demo: '搜索结果页中两条「Sponsored」商品交替高亮；点任意一条显示进入商品详情页的提示。', watch: '适合已有商品页与评价的卖家。看点击、广告销售额、ACOS / ROAS；优化标题、主图、价格与评价。' },
+      { k: 'amz_sb', p: 'amazon', name: 'Amazon Sponsored Brands', en: 'Sponsored Brands', tag: '品牌横幅 + 商品组', where: 'Amazon 搜索结果页顶部的品牌广告位（不同站点可用性与版式略有差异）。', sub: '以品牌 logo、标题与一组商品卡片（常见 3 个）展示品牌与核心 SKU，通常按点击计费。', demo: '顶部品牌横幅滑入，多张商品卡依次出现；点「Shop GlowSkin」或商品卡显示提示。', watch: '适合品牌型卖家与系列商品。看品牌页 / 商品点击、广告销售额与 ACOS；用于建立品牌搜索与系列认知。' }
+    ];
+    const PH = (cls, inner) => `<div class="fg-phone ${cls}"><span class="fg-notch"></span>${inner}</div>`;
+    const B = (cls, url, inner) => `<div class="fg-browser ${cls}"><div class="fg-chrome"><i></i><i></i><i></i><span class="fg-url">${url}</span></div><div class="fg-page">${inner}</div></div>`;
+    const AMZNAV = (q) => `<div class="fg-amz-nav"><b>amazon</b><div class="fg-amz-search"><span>🔍</span>${q}</div><span class="fg-amz-cart">🛒</span></div>`;
+    const GLOW = (title = 'GLOWSKIN', sub = 'Repair Serum · 30ml') => `<div class="fg-tt-glow"></div><div class="fg-bottle"><i></i><i></i></div><div class="fg-hero-name">${title}</div><small>${sub}</small>`;
+    const V = {};
+    V.tt_infeed = () => PH('ttv tt-infeed', `
+      <div class="fg-tt-top"><span>Following</span><b>For You</b><span>🔍</span></div>
+      <div class="fg-tt-scene">${GLOW()}</div>
+      <span class="fg-spon">Sponsored</span>
+      <div class="fg-tt-rail">
+        <button type="button" class="fg-tt-like" data-act="tt-like" aria-pressed="false"><i>♥</i><em>12.4K</em></button>
+        <span class="fg-tt-ric">💬<em>2,048</em></span><span class="fg-tt-ric">↗<em>Share</em></span>
+      </div>
+      <div class="fg-tt-bottom">
+        <div class="fg-tt-user">@glowskin <span>· Follow</span></div>
+        <p>清晨 3 步，把熬夜脸救回来 ✨ <b>#skincare #glow</b></p>
+        <div class="fg-tt-cta">Shop now <span>›</span></div>
+      </div>
+      <div class="fg-tt-disc">♫</div><div class="fg-tt-sound">Original sound – glowskin</div>
+      <div class="fg-tt-prog"><i></i></div>`);
+    V.tt_topview = () => PH('ttv tt-topview', `
+      <div class="fg-tv-ad">
+        <div class="fg-tt-scene">${GLOW('GLOWSKIN', '清晨 3 分钟 · 肌肤醒过来')}</div>
+        <span class="fg-tv-tag">TopView · 开屏</span>
+        <button type="button" class="fg-tv-skip" data-act="tt-skip" disabled><span id="fg-tv-count">3</span> 秒后可跳过</button>
+        <div class="fg-tv-cta">立即体验 <span>›</span></div>
+      </div>
+      <div class="fg-tv-feed"><div class="fg-tv-feedtop"><b>For You</b></div>
+        <div class="fg-tv-feedcard"><span class="fg-ava g1"></span><div><b>@daily.lin</b><p>你已经进入信息流 · 继续下滑看视频</p></div></div>
+        <div class="fg-tv-feedcard"><span class="fg-ava g2"></span><div><b>@momo.skin</b><p>开屏之后，第一条自然视频</p></div></div>
+        <div class="fg-tv-feedcard"><span class="fg-ava g3"></span><div><b>@fitpulse</b><p>7 分钟训练开始</p></div></div>
+      </div>`);
+    V.tt_spark = () => PH('ttv tt-spark', `
+      <div class="fg-tt-top"><span>Following</span><b>For You</b><span>🔍</span></div>
+      <div class="fg-tt-scene v2">${GLOW('GLOWSKIN', '7-day repair routine')}</div>
+      <span class="fg-spon">Natural post</span><span class="fg-spark-tag">Sponsored · Spark Ads 🚀</span>
+      <div class="fg-tt-rail">
+        <span class="fg-tt-ric">♥<em>8.2K</em></span><span class="fg-tt-ric">💬<em>318</em></span><span class="fg-tt-ric">↗<em>Share</em></span>
+      </div>
+      <div class="fg-tt-bottom">
+        <div class="fg-tt-user">@glowskin.official <span>· 3h</span></div>
+        <p>My 7-day repair routine, no filter ✨ <b>#glowskin #spark</b></p>
+        <div class="fg-tt-cta">Shop now <span>›</span></div>
+        <button type="button" class="fg-spark-btn" data-act="tt-boost" aria-pressed="false" data-on="🔥 加热中 · Spark Ads 生效" data-off="🚀 用 Spark 加热这条原生帖">🚀 用 Spark 加热这条原生帖</button>
+      </div>
+      <div class="fg-tt-disc">♫</div><div class="fg-tt-sound">Original sound – glowskin.official</div>
+      <div class="fg-tt-prog"><i></i></div>`);
+    V.tt_carousel = () => PH('ttv tt-carouself', `
+      <div class="fg-car-head"><span class="fg-spon-inline">Sponsored</span><b>GlowSkin</b><span>Shop now ›</span></div>
+      <div class="fg-car-win"><div class="fg-car-track" id="fg-car-track">
+        ${[['修护精华', 'Repair Serum', 'v1'], ['清透防晒', 'UV Shield', 'v2'], ['舒缓面膜', 'Calm Mask', 'v3'], ['焕亮眼霜', 'Eye Cream', 'v4']].map((c, i) => `<div class="fg-car-card ${c[2]}" data-title="${c[0]} · ${c[1]}"><div class="fg-bottle"><i></i><i></i></div><span class="fg-car-series">GLOWSKIN · 0${i + 1}</span><b>${c[0]}</b><small>${c[1]}</small></div>`).join('')}
+      </div></div>
+      <div class="fg-car-dots" id="fg-car-dots">${[0, 1, 2, 3].map(i => `<button type="button" class="${i === 0 ? 'on' : ''}" data-act="tt-car-dot" data-i="${i}" aria-label="第 ${i + 1} 张"></button>`).join('')}</div>
+      <div class="fg-car-cap" id="fg-car-cap">1 / 4 · 修护精华 · Repair Serum</div>
+      <div class="fg-car-cta">Shop now <span>›</span></div>`);
+    V.tt_collection = () => PH('ttv tt-coll', `
+      <div class="fg-tt-top"><span>Following</span><b>For You</b><span>🔍</span></div>
+      <div class="fg-coll-video"><div class="fg-tt-scene">${GLOW('GLOWSKIN', 'Your 7-day glow ritual')}</div><span class="fg-spon">Sponsored</span><div class="fg-coll-copy"><div class="fg-tt-user">@glowskin</div><p>一套搞定晨间护肤</p></div></div>
+      <div class="fg-coll-sheet"><div class="fg-coll-hd"><b>Shop the routine</b><span>4 items</span></div><div class="fg-coll-grid">
+        ${[['修护精华', '¥188', 'fg-c1'], ['清透防晒', '¥129', 'fg-c2'], ['舒缓面膜', '¥69', 'fg-c3'], ['焕亮眼霜', '¥159', 'fg-c4']].map(c => `<button type="button" class="fg-coll-item ${c[2]}" data-act="tt-coll" data-name="${c[0]}" data-note="已选「{name}」→ 进入商品详情页（示意）"><i></i><b>${c[0]}</b><span>${c[1]}</span></button>`).join('')}
+      </div></div>
+      <div class="fg-coll-toast" id="fg-coll-toast">点任一商品卡查看反馈</div>`);
+    V.tt_leadgen = () => PH('ttv tt-lead', `
+      <div class="fg-tt-top"><span>Following</span><b>For You</b><span>🔍</span></div>
+      <div class="fg-lead-hero"><div class="fg-tt-glow"></div><div class="fg-bottle"><i></i><i></i></div><span class="fg-spon">Sponsored</span><b>免费领取 7 天护肤方案</b><small>填写后由 GlowSkin 顾问联系</small></div>
+      <button type="button" class="fg-lead-open" data-act="tt-lead-open">获取专属方案</button>
+      <div class="fg-lead-panel"><div class="fg-lead-hd"><b>领取专属方案</b><small>一键填充 · 无需跳出</small></div><label>姓名<input type="text" value="Lin" readonly></label><label>Email<input type="text" value="lin@example.com" readonly></label><button type="button" class="fg-lead-submit" data-act="tt-lead-submit">提交</button><div class="fg-lead-ok">✓ 提交成功 <em>Lead → Events API</em></div></div>`);
+    V.tt_live = () => PH('ttv tt-livef', `
+      <div class="fg-live-scene"><div class="fg-live-glow"></div><div class="fg-bottle"><i></i><i></i></div><div class="fg-live-host">🌸 GlowSkin 官方直播<small>主播正在试用修护精华</small></div></div>
+      <div class="fg-live-top"><span class="fg-live-badge"><i></i>LIVE</span><span class="fg-live-viewers"><b id="fg-live-viewers">2,318</b> 人正在看</span><span class="fg-live-x">✕</span></div>
+      <div class="fg-live-hearts"><i>❤</i><i>❤</i><i>😍</i><i>❤</i><i>✨</i><i>❤</i></div>
+      <div class="fg-live-chat" id="fg-live-chat"><p>小鹿：这个精华好用吗？</p><p>Momo：已下单！</p><p>Kiki：主播皮肤好好 😍</p></div>
+      <div class="fg-live-pin"><i class="fg-pin-pic"></i><div><b>修护精华 30ml</b><span>¥188 <s>¥239</s></span><em>直播专享</em></div><button type="button" data-act="tt-live-buy" data-done="已打开商品卡 ›">去购买</button></div>`);
+    V.tt_search = () => PH('ttv tt-searchf', `
+      <div class="fg-sbar"><span>🔍</span><b id="fg-squery"></b><i class="fg-caret"></i><span class="fg-sbtn">Search</span></div>
+      <div class="fg-ttabs"><span class="on">Top</span><span>Users</span><span>Videos</span><span>Sounds</span><span>LIVE</span><span>Products</span></div>
+      <div class="fg-sres">
+        <div class="fg-sres-item fg-sres-ad"><div class="fg-sres-head"><span class="fg-ad-pill">Ad · 广告</span><span>GlowSkin</span></div><div class="fg-sres-thumb v3"><i class="fg-bottle sm"><i></i><i></i></i></div><div class="fg-sres-body"><b>GlowSkin Repair Serum</b><p>7 天焕亮 · 修护屏障 · 敏感肌可用</p><span class="fg-sres-cta">Shop now ›</span></div></div>
+        <div class="fg-sres-item"><div class="fg-sres-thumb v1"><span>▶</span></div><div class="fg-sres-body"><b>#glowroutine 早安护肤 vlog</b><p>@daily.lin · 12.1K plays</p></div></div>
+        <div class="fg-sres-item"><div class="fg-sres-thumb v2"><span>▶</span></div><div class="fg-sres-body"><b>“熬夜脸”急救精华实测</b><p>@momo.skin · 8.7K plays</p></div></div>
+      </div>`);
+    V.tt_app = () => PH('ttv tt-appf', `
+      <div class="fg-tt-top"><span>Following</span><b>For You</b><span>🔍</span></div>
+      <div class="fg-app-hero"><div class="fg-app-ring"></div><div class="fg-app-phone"><div class="fg-app-phonein"><b>7 MIN</b><span>DAILY FIT</span></div></div><span class="fg-spon">Sponsored</span></div>
+      <div class="fg-app-copy"><p>每天 7 分钟，跟练燃脂不重样</p></div>
+      <div class="fg-app-card"><div class="fg-appicon">FP</div><div class="fg-app-meta"><b>FitPulse · 7 Min</b><span>★★★★★ 4.8 · Free</span><small>In-App Purchases</small></div><button type="button" class="fg-app-install" data-act="tt-app-install" data-installing="安装中…" data-open="打开" data-note="✓ 安装完成 · app_install 回传 MMP / Events API">Install</button></div>
+      <div class="fg-app-prog" id="fg-app-prog"><i id="fg-app-progfill"></i></div>
+      <div class="fg-app-note" id="fg-app-note">安装后由 MMP / Events API 回传 app_install</div>`);
+    V.tt_dynamic = () => PH('ttv tt-dsa', `
+      <div class="fg-dsa-head"><b>Dynamic Showcase</b><span>为你推荐</span></div>
+      <div class="fg-dsa-chips"><span>👀 浏览 · 跑步鞋</span><span>🛒 加购 · 瑜伽垫</span><span>🔁 复购 · 面膜</span></div>
+      <div class="fg-dsa-grid">
+        ${[['轻跑鞋', '¥299', '👟'], ['瑜伽垫', '¥89', '🧘'], ['修护面膜', '¥69', '🧖'], ['清透防晒', '¥129', '☀️']].map((c, i) => `<button type="button" class="fg-dsa-item" data-act="tt-dsa" data-name="${c[0]}" data-note="点选「{name}」→ 进入商品页；商品卡会按行为动态组合" style="animation-delay:${i * 0.25}s"><span>${c[2]}</span><b>${c[0]}</b><em>${c[1]}</em></button>`).join('')}
+      </div>
+      <div class="fg-dsa-note" id="fg-dsa-note">按行为动态组合商品卡 · 点一张试试</div>`);
+    V.gg_search = () => B('ggsearch', 'google.com/search?q=best+running+shoes', `
+      <div class="fg-ghead"><span class="fg-glogo"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></span><div class="fg-gsearch"><b id="fg-gquery"></b><i class="fg-caret"></i></div></div>
+      <div class="fg-gtabs"><span class="on">All</span><span>Shopping</span><span>Videos</span><span>News</span><span>Maps</span></div>
+      <div class="fg-gres">
+        <div class="fg-gad"><div class="fg-gad-top"><span class="fg-ad-pill">Sponsored</span><span>fitpulse.example</span></div><a class="fg-gtitle">FitPulse Running Shoes — Built for Daily Miles</a><p>Lightweight cushioning, breathable knit upper and all-day comfort. Free shipping on selected styles.</p><div class="fg-gsitelinks"><span>Shop now</span><span>Best sellers</span><span>Size guide</span><span>Reviews</span></div></div>
+        <div class="fg-gorganic"><span class="fg-gsite">runnerworld.example › guides</span><a class="fg-gtitle small">How to pick your first pair of running shoes</a><p>Stack height, drop and how to try shoes before you buy…</p></div>
+        <div class="fg-gorganic"><span class="fg-gsite">runningclub.example › tips</span><a class="fg-gtitle small">Cushioning vs stability: what actually matters</a><p>A practical guide based on your stride and weekly mileage…</p></div>
+      </div>
+      <div class="fg-gnote" id="fg-gnote">首条为搜索广告 · 带 Sponsored 标识与附加链接</div>`);
+    V.gg_display = () => B('ggdisplay', 'dailyread.example › sleep-habits', `
+      <div class="fg-art"><span class="fg-art-tag">Health · Sleep</span><h4>10 small habits for better sleep</h4><div class="fg-art-meta">By Maya Lin · 6 min read</div>
+        <div class="fg-art-cols"><div class="fg-art-text"><p>Small changes to your evening routine can make a noticeable difference…</p><div class="fg-skel"></div><div class="fg-skel w80"></div><div class="fg-skel"></div><div class="fg-skel w60"></div><div class="fg-skel"></div><div class="fg-skel w80"></div><div class="fg-skel"></div></div>
+          <aside class="fg-disp-slot" id="fg-disp-slot"><span class="fg-disp-label">Sponsored</span><div id="fg-disp-creative"></div></aside>
+        </div>
+        <div class="fg-skel w80"></div><div class="fg-skel"></div><div class="fg-skel w60"></div>
+      </div>`);
+    V.gg_youtube = () => B('ggyoutube', 'youtube.com/watch?v=zzzz', `
+      <div class="fg-yt-wrap"><div class="fg-yt-player" id="fg-yt">
+        <div class="fg-yt-adbg"><div class="fg-tt-scene">${GLOW('GLOWSKIN', 'Repair while you sleep')}</div></div>
+        <span class="fg-yt-adchip">Ad · GlowSkin · 30s</span>
+        <div class="fg-yt-cta">Shop now <span>›</span></div>
+        <button type="button" class="fg-yt-skipbtn" data-act="gg-yt-skip" disabled><span id="fg-yt-count">3</span> 秒后可跳过</button>
+        <div class="fg-yt-content"><b>正片开始 · 8 small habits for better sleep</b><small>▶ Playing · 0:00 / 6:12</small></div>
+        <div class="fg-yt-bar"><i></i></div>
+        <div class="fg-yt-ctrl">▶ 🔉 ⚙ ⛶</div>
+      </div>
+      <div class="fg-yt-below"><div class="fg-yt-title"><b>8 small habits for better sleep — and better skin</b><div class="fg-yt-meta"><span class="fg-yt-ava"></span><span>Daily Read</span><span>128K views · 1 day ago</span></div></div>
+        <div class="fg-yt-next"><span class="fg-yt-thumb"></span><div><b>Next: A 5-minute evening wind-down</b><small>Daily Read · 4:20</small></div></div></div>
+      </div>`);
+    V.gg_shopping = () => B('ggshop', 'google.com/search?q=skincare+gift+set&tbm=shop', `
+      <div class="fg-ghead"><span class="fg-glogo small">Shopping</span><div class="fg-gsearch"><span>skincare gift set</span></div></div>
+      <div class="fg-shoppromo">Sponsored products · 来自 Merchant Center 的商品 feed</div>
+      <div class="fg-shopgrid">
+        ${[['GlowSkin Repair Serum 30ml', '¥188', 'glowskin.example', 'kv1'], ['GlowSkin 7-Day Glow Set', '¥328', 'glowskin.example', 'kv2'], ['Hydra Boost Cream 50ml', '¥159', 'luma.example', 'kv3'], ['Calm Night Mask 5-pack', '¥99', 'luma.example', 'kv4']].map((p, i) => `<button type="button" class="fg-shopcard" data-act="gg-shop-card" data-name="${p[0]}" data-note="已进入「{name}」的商家商品页（示意）"><div class="fg-shopimg ${p[3]}"><div class="fg-bottle sm"><i></i><i></i></div><span>${i % 2 === 0 ? 'Sponsored' : '&nbsp;'}</span></div><b>${p[0]}</b><em>${p[1]}</em><small>${p[2]}</small></button>`).join('')}
+      </div>
+      <div class="fg-gnote" id="fg-gnote">商品图片、价格与商家来自 Merchant Center feed</div>`);
+    V.meta_fb = () => B('fgfb', 'facebook.com', `
+      <div class="fg-fb-top"><b>facebook</b><span class="fg-fb-tabs"><i>Home</i><i>Friends</i><i>Watch</i></span></div>
+      <div class="fg-fb-post"><div class="fg-fb-head"><span class="fg-avatar fb">G</span><div><b>GlowSkin</b><small>Sponsored · 🌐</small></div><span class="fg-fb-more">···</span></div>
+        <p class="fg-fb-copy">A fresh start for your skin. Meet the Repair Serum that works while you sleep. ✨</p>
+        <div class="fg-fb-media"><div class="fg-tt-glow"></div><div class="fg-bottle"><i></i><i></i></div><b>GLOWSKIN</b><small>Repair Serum · overnight ritual</small><span class="fg-fb-video">▶ 0:12 · 自动播放（示意）</span></div>
+        <div class="fg-fb-link"><div><small>glowskin.example › serum</small><b>GlowSkin Repair Serum — The overnight reset</b></div><span class="fg-fb-cta">Shop Now</span></div>
+        <div class="fg-fb-stats"><span id="fg-fb-likes">👍❤️ 2.1K</span><span>148 comments · 36 shares</span></div>
+        <div class="fg-fb-actions"><button type="button" data-act="fb-like" aria-pressed="false" data-on="👍 Liked" data-off="👍 Like" data-likes-on="👍❤️ 2.2K" data-likes-off="👍❤️ 2.1K">👍 Like</button><span>💬 Comment</span><span>↗ Share</span></div>
+      </div>`);
+    V.meta_igfeed = () => PH('ttv igfeedf', `
+      <div class="fg-ig-top"><b>Instagram</b><span>♡ ✎</span></div>
+      <div class="fg-ig-post"><div class="fg-ig-head"><span class="fg-avatar ig">G</span><div><b>glowskin</b><small>Sponsored</small></div><span>···</span></div>
+        <div class="fg-ig-media" data-act="ig-like-media"><div class="fg-tt-glow"></div><div class="fg-bottle"><i></i><i></i></div><b>GLOWSKIN</b><small>Repair Serum</small><i class="fg-ig-heartpop" id="fg-ig-heartpop">♥</i></div>
+        <div class="fg-ig-acts"><button type="button" class="fg-ig-like" data-act="ig-like" aria-pressed="false" data-on="♥" data-off="♡">♡</button><span>💬</span><span>➤</span><span class="fg-ig-save">🔖</span></div>
+        <div class="fg-ig-likes"><b id="fg-ig-count">8,420</b> likes</div>
+        <p><b>glowskin</b> The overnight reset your skin has been waiting for ✨ <span>#glowreset</span></p>
+        <div class="fg-ig-cta">Shop Now</div>
+      </div>`);
+    V.meta_igstories = () => PH('ttv igstoryf', `
+      <div class="fg-story-bg"><div class="fg-tt-glow"></div><div class="fg-bottle"><i></i><i></i></div><b>GLOWSKIN</b><small>Glow while you sleep</small></div>
+      <div class="fg-story-prog"><i></i><i></i></div>
+      <div class="fg-story-head"><span class="fg-avatar ig">G</span><b>glowskin</b><small>Sponsored</small><span class="fg-story-x">✕</span></div>
+      <button type="button" class="fg-story-cta" data-act="ig-story-cta">Shop Now <span>↗</span></button>
+      <div class="fg-story-landing"><div class="fg-story-url"><span>🔒</span>glowskin.example/serum</div><div class="fg-story-bottle"><div class="fg-bottle"><i></i><i></i></div></div><b>GlowSkin Repair Serum</b><span>¥188 · 30ml</span><a class="fg-story-buy">Add to Bag</a><button type="button" class="fg-story-back" data-act="ig-story-back">‹ Back to Story</button></div>`);
+    V.meta_igreels = () => PH('ttv igreelsf', `
+      <div class="fg-reel-bg"><div class="fg-tt-glow"></div><div class="fg-bottle"><i></i><i></i></div></div>
+      <div class="fg-reel-top"><b>Reels</b><span>📷</span></div>
+      <div class="fg-reel-rail"><span>♥<em>14.2K</em></span><span>💬<em>486</em></span><span>➤<em>Share</em></span><span>···</span></div>
+      <div class="fg-reel-meta"><div class="fg-tt-user"><span class="fg-avatar ig sm">G</span> glowskin <span class="fg-reel-sp">Sponsored</span></div><p>夜间修护 routine 🌙 让皮肤在你睡觉时偷偷变好 <b>#glowreset</b></p><button type="button" class="fg-reel-cta" data-act="ig-reel-cta">Shop Now ›</button></div>
+      <div class="fg-reel-toast" id="fg-reel-toast">glowskin.example/serum →</div>
+      <div class="fg-reel-hint">↑ 下一条 Reel</div>
+      <div class="fg-reel-bar"><i></i></div>`);
+    V.amz_sp = () => B('amzsp', 'amazon.com/s?k=vitamin+c+serum', `${AMZNAV('vitamin c serum')}
+      <div class="fg-amz-crumbs">Results · 1–16 of 3,000+ for “vitamin c serum”</div>
+      <div class="fg-amz-list">
+        <button type="button" class="fg-amz-row fg-amz-ad" data-act="amz-sp" data-note="已进入「GlowSkin Vitamin C Serum」商品详情页（示意）"><div class="fg-amz-thumb kv1"><div class="fg-bottle sm"><i></i><i></i></div></div><div class="fg-amz-info"><span class="fg-amz-spon">Sponsored</span><b>GlowSkin Vitamin C Serum — Brightening &amp; Hydrating, 30ml</b><div class="fg-amz-rate">★★★★☆ <small>1,284</small></div><span class="fg-amz-price">¥188.00</span><small>FREE delivery · In stock</small></div></button>
+        <div class="fg-amz-row"><div class="fg-amz-thumb kv2"></div><div class="fg-amz-info"><b>LumaLeaf Hydrating Toner 200ml — Alcohol Free</b><div class="fg-amz-rate">★★★★★ <small>3,901</small></div><span class="fg-amz-price">¥96.00</span><small>FREE delivery · In stock</small></div></div>
+        <button type="button" class="fg-amz-row fg-amz-ad ad2" data-act="amz-sp" data-note="已进入「GlowSkin Night Repair Cream」商品详情页（示意）"><div class="fg-amz-thumb kv3"><div class="fg-bottle sm"><i></i><i></i></div></div><div class="fg-amz-info"><span class="fg-amz-spon">Sponsored</span><b>GlowSkin Night Repair Cream — Overnight Barrier Care, 50ml</b><div class="fg-amz-rate">★★★★☆ <small>842</small></div><span class="fg-amz-price">¥159.00</span><small>FREE delivery · In stock</small></div></button>
+      </div>
+      <div class="fg-gnote" id="fg-gnote">Sponsored 商品与自然结果混排 · CPC 计费 · 点一条试试</div>`);
+    V.amz_sb = () => B('amzsb', 'amazon.com/s?k=glowskin', `${AMZNAV('glowskin')}
+      <div class="fg-sb-card"><div class="fg-sb-copy"><span class="fg-amz-spon">Sponsored</span><b>GlowSkin</b><span>焕亮修护系列 · 从早到晚的肌肤屏障</span><span class="fg-sb-link">Shop GlowSkin ›</span></div>
+        <div class="fg-sb-items">${[['修护精华', '¥188', 'kv1'], ['清透防晒', '¥129', 'kv2'], ['舒缓面膜', '¥69', 'kv3']].map(p => `<button type="button" class="fg-sb-item" data-act="amz-sb" data-name="${p[0]}" data-note="点选「{name}」→ 进入商品详情页（示意）"><div class="fg-sb-thumb ${p[2]}"><div class="fg-bottle sm"><i></i><i></i></div></div><b>${p[0]}</b><span>${p[1]}</span></button>`).join('')}</div>
+      </div>
+      <div class="fg-amz-list"><div class="fg-amz-row"><div class="fg-amz-thumb kv4"></div><div class="fg-amz-info"><b>GlowSkin Discovery Set — 3-Step Travel Kit</b><div class="fg-amz-rate">★★★★☆ <small>512</small></div><span class="fg-amz-price">¥99.00</span><small>FREE delivery · In stock</small></div></div></div>
+      <div class="fg-gnote" id="fg-gnote">品牌 logo + 标题 + 多商品卡片（常见 3 个）· 点商品试试</div>`);
+    const DS = [
+      '<div class="fg-disp-kv kv1"><div class="fg-bottle sm"><i></i><i></i></div></div><b>Wake up to glowing skin</b><span>GlowSkin Repair Serum</span><em>Shop now ›</em>',
+      '<div class="fg-disp-kv kv2"><div class="fg-bottle sm"><i></i><i></i></div></div><b>Your 7-night glow ritual</b><span>Save 20% this week</span><em>Shop now ›</em>',
+      '<div class="fg-disp-kv kv3"><div class="fg-bottle sm"><i></i><i></i></div></div><b>Sleep better. Glow brighter.</b><span>GlowSkin · Shop the set</span><em>Learn more ›</em>'
+    ];
+    function activate(k) {
+      root._fgCar = null;
+      if (k === 'tt_topview') {
+        let n = 3; const btn = stage.querySelector('.fg-tv-skip'), cnt = stage.querySelector('#fg-tv-count');
+        every(() => { if (btn.disabled && n > 0) { n--; if (n > 0) cnt.textContent = String(n); else { cnt.textContent = '0'; btn.disabled = false; btn.innerHTML = '跳过广告 ›'; } } }, 1000);
+      }
+      if (k === 'tt_carousel') {
+        const track = stage.querySelector('#fg-car-track'), capEl = stage.querySelector('#fg-car-cap'), dotsEl = stage.querySelector('#fg-car-dots'), cards = Array.from(stage.querySelectorAll('.fg-car-card'));
+        let i = 0;
+        const setCar = (n) => { i = (n + cards.length) % cards.length; track.style.transform = 'translateX(-' + (i * 100) + '%)'; dotsEl.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i)); capEl.textContent = (i + 1) + ' / ' + cards.length + ' · ' + cards[i].dataset.title; };
+        root._fgCar = setCar; setCar(0); every(() => setCar(i + 1), 1900);
+      }
+      if (k === 'tt_live') {
+        const msgs = ['小鹿：这个精华好用吗？', 'Momo：已下单！', 'Kiki：主播皮肤好好 😍', 'Nana：求链接！', '阿哲：已拍 2 瓶'];
+        let mi = 0, viewers = 2318;
+        every(() => { viewers += 3 + Math.floor(Math.random() * 8); const el = stage.querySelector('#fg-live-viewers'); if (el) el.textContent = viewers.toLocaleString('en-US'); }, 1200);
+        every(() => { const box = stage.querySelector('#fg-live-chat'); if (!box) return; const p = document.createElement('p'); p.textContent = msgs[mi++ % msgs.length]; box.appendChild(p); while (box.children.length > 3) box.removeChild(box.firstElementChild); }, 1500);
+      }
+      if (k === 'tt_search') {
+        const q = 'glow serum', el = stage.querySelector('#fg-squery'), res = stage.querySelector('.fg-sres'); let i = 0;
+        every(() => { if (i <= q.length) { el.textContent = q.slice(0, i); i++; } }, 95);
+        later(() => { if (res) res.classList.add('on'); }, 1150);
+      }
+      if (k === 'tt_dynamic') {
+        const items = Array.from(stage.querySelectorAll('.fg-dsa-item')); let i = 0;
+        if (items.length) every(() => { items.forEach((x, j) => x.classList.toggle('pulse', j === i)); i = (i + 1) % items.length; }, 1200);
+      }
+      if (k === 'gg_search') {
+        const q = 'best running shoes', el = stage.querySelector('#fg-gquery'), res = stage.querySelector('.fg-gres'); let i = 0;
+        every(() => { if (i <= q.length) { el.textContent = q.slice(0, i); i++; } }, 70);
+        later(() => { if (res) res.classList.add('on'); }, 1100);
+      }
+      if (k === 'gg_display') {
+        const el = stage.querySelector('#fg-disp-creative'); let i = 0;
+        const set = () => { if (!el) return; el.innerHTML = DS[i % DS.length]; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); i++; };
+        set(); every(set, 1900);
+      }
+      if (k === 'gg_youtube') {
+        let n = 3; const btn = stage.querySelector('.fg-yt-skipbtn'), cnt = stage.querySelector('#fg-yt-count');
+        every(() => { if (btn.disabled && n > 0) { n--; if (n > 0) cnt.textContent = String(n); else { cnt.textContent = '0'; btn.disabled = false; btn.innerHTML = '跳过广告 ›'; } } }, 1000);
+      }
+    }
+    stage.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-act]'); if (!b) return;
+      const act = b.dataset.act;
+      if (act === 'tt-like') { const on = b.classList.toggle('liked'); b.setAttribute('aria-pressed', String(on)); b.querySelector('em').textContent = on ? '12.5K' : '12.4K'; }
+      else if (act === 'tt-skip') { if (!b.disabled) { const ph = stage.querySelector('.tt-topview'); if (ph) ph.classList.add('skipped'); } }
+      else if (act === 'tt-boost') { const ph = stage.querySelector('.tt-spark'); const on = ph.classList.toggle('boosted'); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? b.dataset.on : b.dataset.off; }
+      else if (act === 'tt-car-dot') { if (root._fgCar) root._fgCar(+b.dataset.i); }
+      else if (act === 'tt-coll') { const el = stage.querySelector('#fg-coll-toast'); if (el) { el.textContent = b.dataset.note.replace('{name}', b.dataset.name); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } }
+      else if (act === 'tt-lead-open') { const ph = stage.querySelector('.tt-lead'); if (ph) ph.classList.add('opened'); }
+      else if (act === 'tt-lead-submit') { const ph = stage.querySelector('.tt-lead'); if (ph) ph.classList.add('submitted'); }
+      else if (act === 'tt-live-buy') { b.textContent = b.dataset.done; b.classList.add('done'); }
+      else if (act === 'tt-app-install') { b.disabled = true; b.textContent = b.dataset.installing; const ph = stage.querySelector('.tt-appf'); if (ph) ph.classList.add('installing'); later(() => { b.textContent = b.dataset.open; b.classList.add('open'); if (ph) ph.classList.add('done'); const nt = stage.querySelector('#fg-app-note'); if (nt) nt.textContent = b.dataset.note; }, 950); }
+      else if (act === 'tt-dsa') { const el = stage.querySelector('#fg-dsa-note'); if (el) el.textContent = b.dataset.note.replace('{name}', b.dataset.name); }
+      else if (act === 'gg-yt-skip') { if (!b.disabled) { const pl = stage.querySelector('.fg-yt-player'); if (pl) pl.classList.add('skipped'); } }
+      else if (act === 'gg-shop-card' || act === 'amz-sp' || act === 'amz-sb') { const el = stage.querySelector('#fg-gnote'); if (el) el.textContent = b.dataset.note.replace('{name}', b.dataset.name || ''); }
+      else if (act === 'fb-like') { const ph = stage.querySelector('.fgfb'); const on = ph.classList.toggle('liked'); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? b.dataset.on : b.dataset.off; const l = stage.querySelector('#fg-fb-likes'); if (l) l.textContent = on ? b.dataset.likesOn : b.dataset.likesOff; }
+      else if (act === 'ig-like' || act === 'ig-like-media') { const ph = stage.querySelector('.igfeedf'); const on = ph.classList.toggle('liked'); const btnL = stage.querySelector('.fg-ig-like'); if (btnL) { btnL.textContent = on ? btnL.dataset.on : btnL.dataset.off; btnL.setAttribute('aria-pressed', String(on)); } const c = stage.querySelector('#fg-ig-count'); if (c) c.textContent = on ? '8,421' : '8,420'; }
+      else if (act === 'ig-story-cta') { const ph = stage.querySelector('.igstoryf'); if (ph) ph.classList.add('landing'); }
+      else if (act === 'ig-story-back') { const ph = stage.querySelector('.igstoryf'); if (ph) ph.classList.remove('landing'); }
+      else if (act === 'ig-reel-cta') { const ph = stage.querySelector('.igreelsf'); if (ph) ph.classList.add('clicked'); }
+    });
+    function renderPlatforms() {
+      plats.innerHTML = PLATFORMS.map(p => '<button type="button" role="tab" data-p="' + p.k + '" aria-selected="' + (p.k === curP) + '" class="' + (p.k === curP ? 'on' : '') + '"><b>' + p.name + '</b><span>' + p.sub + '</span></button>').join('');
+      $$('button', plats).forEach(b => b.addEventListener('click', () => { if (curP === b.dataset.p) return; curP = b.dataset.p; curK = ITEMS.find(i => i.p === curP).k; renderAll(); }));
+    }
+    function renderFormats() {
+      fmts.innerHTML = ITEMS.filter(i => i.p === curP).map(i => '<button type="button" role="tab" data-k="' + i.k + '" aria-selected="' + (i.k === curK) + '" class="' + (i.k === curK ? 'on' : '') + '"><span>' + i.name + '</span><em>' + i.en + '</em></button>').join('');
+      $$('button', fmts).forEach(b => b.addEventListener('click', () => { if (curK === b.dataset.k) return; curK = b.dataset.k; renderAll(); }));
+    }
+    function renderAll() {
+      clearFg();
+      renderPlatforms(); renderFormats();
+      const it = ITEMS.find(i => i.k === curK) || ITEMS[0];
+      const p = PLATFORMS.find(x => x.k === it.p) || PLATFORMS[0];
+      const list = ITEMS.filter(i => i.p === it.p);
+      const idx = list.indexOf(it) + 1;
+      stage.innerHTML = V[curK] ? V[curK]() : '';
+      info.innerHTML = '<span class="fg-info-tag">' + it.tag + '</span><h4>' + it.name + ' <span>' + it.en + '</span></h4><p class="fg-info-sub">' + it.sub + '</p><dl><div><dt>出现在哪</dt><dd>' + it.where + '</dd></div><div><dt>演示看点</dt><dd>' + it.demo + '</dd></div><div><dt>何时用 · 看什么</dt><dd>' + it.watch + '</dd></div></dl>';
+      dots.innerHTML = ITEMS.map(i => '<i class="' + (i.k === it.k ? 'on ' : '') + (i.p === it.p ? 'cur' : '') + '"></i>').join('');
+      cap.textContent = p.name + ' · ' + it.name + '（' + it.en + '） · ' + idx + ' / ' + list.length + ' · 示意动画，非官方截图';
+      activate(curK);
+    }
+    id('fg-replay').addEventListener('click', renderAll);
+    id('fg-next').addEventListener('click', () => {
+      const n = ITEMS[(ITEMS.findIndex(i => i.k === curK) + 1) % ITEMS.length];
+      curK = n.k; curP = n.p; renderAll();
+    });
+    renderAll();
   })();
 
   // initial UI state

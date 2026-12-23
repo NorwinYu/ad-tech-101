@@ -14,7 +14,7 @@
   /* ============================================================
      1. Global: scroll progress / sidebar highlighting / reveal / back to top
      ============================================================ */
-  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15', 'm16', 'm17'];
+  const moduleIds = ['m1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8', 'm9', 'm10', 'm11', 'm12', 'm13', 'm14', 'm15', 'm16', 'm17', 'm18'];
   const readSet = new Set();
   const PROGRESS_KEY = 'ad-tech-101-progress-v1';
   let lastActive = 'm1';
@@ -1053,19 +1053,31 @@
   (function initSkills() {
     const wrap = id('skills'); if (!wrap) return;
     const items = $$('.skill-item', wrap);
+    const STORE_KEY = 'ad-tech-101-skills-v1';
+    function readSaved() { try { const a = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch (e) { return []; } }
+    function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(items.map((b, i) => b.classList.contains('on') ? i : -1).filter(i => i >= 0))); } catch (e) {} }
     function update() {
       const on = items.filter(b => b.classList.contains('on')).length;
       id('skill-count').textContent = on;
       id('skill-bar').style.width = (on / items.length * 100) + '%';
     }
-    items.forEach(b => {
-      b.setAttribute('aria-pressed', 'false');
+    const saved = readSaved();
+    items.forEach((b, i) => {
+      const isOn = saved.indexOf(i) !== -1;
+      b.classList.toggle('on', isOn);
+      b.setAttribute('aria-pressed', isOn ? 'true' : 'false');
       b.addEventListener('click', () => {
         const on = !b.classList.contains('on');
         b.classList.toggle('on', on);
         b.setAttribute('aria-pressed', on ? 'true' : 'false');
-        update();
+        save(); update();
       });
+    });
+    const reset = id('skill-reset');
+    if (reset) reset.addEventListener('click', () => {
+      items.forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+      update();
     });
     update();
   })();
@@ -1846,6 +1858,411 @@
     input.addEventListener('keydown', e => { if (e.key === 'Escape') { input.value = ''; render(); } });
     render();
   })();
+  /* ============================================================
+     M05 · Budget Pacing Lab
+     ============================================================ */
+  (function initPacingLab() {
+    const root = id('pacing-lab'); if (!root) return;
+    const W = [1.8, 1.2, 0.8, 0.6, 0.6, 0.8, 1.4, 2.2, 3.0, 3.3, 3.5, 3.6, 3.9, 3.7, 3.5, 3.4, 3.7, 4.1, 4.8, 5.2, 5.4, 5.0, 4.1, 2.9];
+    const SUM = W.reduce((a, b) => a + b, 0);
+    const SH = W.map(v => v / SUM);
+    const POTENTIAL = 24000, HI = [18, 19, 20, 21];
+    const MAXCAP = POTENTIAL * Math.max.apply(null, SH);
+    const HI_SHARE = HI.reduce((a, h) => a + SH[h], 0);
+    const CUM18 = SH.slice(0, 18).reduce((a, b) => a + b, 0);
+    let mode = 'standard', raf = 0;
+    const fmtY = (n) => '¥' + Math.round(n).toLocaleString('en-US');
+    const fmtClock = (t) => { let h = Math.floor(t), m = Math.round((t - h) * 60); if (m === 60) { h += 1; m = 0; } h = Math.min(24, h); return String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0'); };
+    function compute() {
+      const budget = +id('pac-budget').value;
+      const spend = new Array(24).fill(0);
+      let exhaust = 24;
+      if (mode === 'standard') {
+        for (let h = 0; h < 24; h++) spend[h] = budget * SH[h];
+      } else {
+        const cap = SH.map(s => POTENTIAL * s);
+        let rem = budget;
+        for (let h = 0; h < 24 && rem > 0.005; h++) {
+          spend[h] = Math.min(cap[h], rem);
+          rem -= spend[h];
+          if (rem <= 0.005) exhaust = Math.min(24, h + spend[h] / cap[h]);
+        }
+      }
+      const total = spend.reduce((a, b) => a + b, 0);
+      let coverage = 1;
+      if (mode === 'accelerated') {
+        const target = budget / POTENTIAL;
+        coverage = Math.max(0, Math.min(1, (target - CUM18) / HI_SHARE));
+      }
+      return { budget: budget, spend: spend, exhaust: exhaust, total: total, coverage: coverage };
+    }
+    function render(animate) {
+      if (raf) cancelAnimationFrame(raf);
+      const r = compute();
+      id('pac-budget-out').textContent = fmtY(r.budget);
+      id('pac-spent').textContent = fmtY(r.total);
+      id('pac-spent-sub').textContent = 'Budget ' + fmtY(r.budget) + ' · ' + Math.round(r.total / r.budget * 100) + '%';
+      id('pac-exhaust').textContent = mode === 'standard' ? '24:00' : fmtClock(r.exhaust);
+      const cov = Math.round(r.coverage * 100);
+      const evEl = id('pac-evening');
+      evEl.textContent = cov >= 100 ? 'Full coverage' : (cov <= 0 ? 'Not covered' : 'About ' + cov + '% covered');
+      evEl.className = cov >= 100 ? 'good' : (cov <= 0 ? 'bad' : 'mid');
+      id('pac-exhaust').className = (mode === 'accelerated' && r.exhaust < 18) ? 'bad' : 'good';
+      const chart = id('pac-chart');
+      chart.dataset.mode = mode;
+      chart.innerHTML = SH.map((s, h) => {
+        const cap = POTENTIAL * s;
+        const ghost = (cap / MAXCAP * 100).toFixed(1);
+        const fill = (r.spend[h] / MAXCAP * 100).toFixed(2);
+        const hi = HI.indexOf(h) !== -1 ? ' hi' : '';
+        const label = String(h).padStart(2, '0') + ':00–' + String(h).padStart(2, '0') + ':59 · Spend ' + fmtY(r.spend[h]) + ' · Available opportunity ' + fmtY(cap);
+        return '<div class="pac-col' + hi + '" title="' + label + '"><i class="pc-ghost" style="height:' + ghost + '%"></i><b class="pc-fill' + (r.spend[h] <= 0.005 ? ' zero' : '') + '" style="height:0%" data-h="' + fill + '%"></b></div>';
+      }).join('');
+      const fills = Array.from(chart.querySelectorAll('.pc-fill'));
+      const apply = () => fills.forEach((f, i) => { f.style.transitionDelay = (animate ? Math.min(i * 22, 420) : 0) + 'ms'; f.style.height = f.dataset.h; });
+      if (animate) requestAnimationFrame(() => requestAnimationFrame(apply)); else apply();
+      const vd = id('pac-verdict');
+      if (mode === 'standard') {
+        vd.className = 'pac-verdict good';
+        vd.innerHTML = '<b>✅ Standard delivery:</b> The budget is spent in proportion to traffic share throughout the day, running out right at 24:00 with <b>' + fmtY(r.total) + '</b> spent; the high-conversion opportunity during the evening peak (18–22h) is fully covered. A good fit for accounts that want steady delivery all day without ending early.';
+      } else if (r.exhaust <= 18) {
+        vd.className = 'pac-verdict bad';
+        vd.innerHTML = '<b>⚠️ Accelerated delivery:</b> The budget runs out at <b>' + fmtClock(r.exhaust) + '</b> — before 18:00 there is nothing left, so you <b>miss the high-conversion evening peak (18–22h)</b>, which represents about ' + Math.round(HI_SHARE * 100) + '% of total daily opportunity. Unless you need to capture volume while keeping CPA under control, prefer Standard delivery — or increase the budget / slow the spend rate.';
+      } else if (r.coverage < 1) {
+        vd.className = 'pac-verdict mid';
+        vd.innerHTML = '<b>◐ Accelerated delivery:</b> The budget runs out at <b>' + fmtClock(r.exhaust) + '</b>, leaving the evening peak with coverage of only about <b>' + cov + '%</b> of its opportunity. Front-loading spend can capture volume, but it sacrifices part of the high-conversion evening window; weigh CPA against budget when deciding whether to switch to Standard delivery.';
+      } else {
+        vd.className = 'pac-verdict good';
+        vd.innerHTML = '<b>Accelerated delivery:</b> The budget lasts until <b>' + fmtClock(r.exhaust) + '</b>, essentially covering the evening peak. Still, keep in mind that accelerated delivery may bid higher during peak competition, causing CPA to fluctuate.';
+      }
+    }
+    id('pac-budget').addEventListener('input', () => render(false));
+    $$('#pac-mode button').forEach(b => b.addEventListener('click', () => {
+      mode = b.dataset.mode;
+      $$('#pac-mode button').forEach(x => x.classList.toggle('active', x === b));
+      render(true);
+    }));
+    id('pac-run').addEventListener('click', () => render(true));
+    id('pac-reset').addEventListener('click', () => {
+      id('pac-budget').value = '6000';
+      mode = 'standard';
+      $$('#pac-mode button').forEach(x => x.classList.toggle('active', x.dataset.mode === 'standard'));
+      render(true);
+    });
+    render(true);
+  })();
+  /* ============================================================
+     Appendix E · Ad Format Gallery
+     ============================================================ */
+  (function initFmtGallery() {
+    const root = id('fmt-gallery'); if (!root) return;
+    const stage = id('fg-stage'), info = id('fg-info'), cap = id('fg-caption'), plats = id('fg-platforms'), fmts = id('fg-formats'), dots = id('fg-dots');
+    let curP = 'tiktok', curK = 'tt_infeed', fgTO = [], fgIV = [];
+    const later = (fn, ms) => { const t = setTimeout(fn, ms); fgTO.push(t); return t; };
+    const every = (fn, ms) => { const t = setInterval(fn, ms); fgIV.push(t); return t; };
+    const clearFg = () => { fgTO.forEach(clearTimeout); fgIV.forEach(clearInterval); fgTO = []; fgIV = []; };
+    const PLATFORMS = [
+      { k: 'tiktok', name: 'TikTok', sub: '10 formats · Short video / LIVE / Search' },
+      { k: 'google', name: 'Google', sub: '4 formats · Search / Display / YouTube / Shopping' },
+      { k: 'meta', name: 'Meta', sub: '4 formats · Facebook / Instagram' },
+      { k: 'amazon', name: 'Amazon', sub: '2 formats · Search and brand ads' }
+    ];
+    const ITEMS = [
+      { k: 'tt_infeed', p: 'tiktok', name: 'In-Feed Video Ads', en: 'In-Feed Ads', tag: 'Vertical video / image · Autoplay', where: 'TikTok’s For You feed, between videos as users swipe up and down.', sub: 'TikTok’s most native ad format: it looks like a regular short video, but carries a Sponsored label next to the account name and can include a CTA.', demo: 'The video loops automatically, the progress bar runs to the end, and the spinning record turns; tap the ♥ on the right to like, and the count increases by 1.', watch: 'Suits a wide range of objectives: impressions, clicks, conversions, app installs, and more. Track 2-second views / completions, engagement, clicks, and final conversions; diagnose "high views, low conversions" and "high clicks, poor retention" separately.' },
+      { k: 'tt_topview', p: 'tiktok', name: 'TopView / Splash', en: 'TopView', tag: 'Full-screen video · First thing on open', where: 'The first screen after opening TikTok (the first-impression splash placement).', sub: 'A full-screen brand video that fills the screen the moment the app opens, with a countdown / skip option and a brand CTA.', demo: 'After a 3-second countdown, the "Skip ad" button becomes clickable; click it and the ad exits into the feed.', watch: 'Good for product launches, major events, and brand recall. Track reach, plays / completions, branded search, and ad recall; availability, duration, and billing vary by market and flight dates.' },
+      { k: 'tt_spark', p: 'tiktok', name: 'Spark Ads · Boosted Posts', en: 'Spark Ads', tag: 'Organic post · Creator-authorized', where: 'The For You feed, appearing as a native post from the brand or creator.', sub: 'Rather than building a new ad, you use Spark to boost an existing organic TikTok post; the original post’s likes, comments, and shares stay with it.', demo: 'Click "Boost with Spark": the post gains a Sponsored · Spark Ads label and a Reach callout, while engagement data stays native. Live campaigns require authorization from the post author.', watch: 'Good for amplifying proven hits or creator content and building social proof. Track engagement rate, completion, follows, and conversions; secure author authorization and confirm the permitted promotion scope.' },
+      { k: 'tt_carousel', p: 'tiktok', name: 'Carousel Ads · Swipeable Cards', en: 'Carousel Ads', tag: 'Multiple cards · Swipeable', where: 'Appears in the For You feed as a set of swipeable cards.', sub: 'Multiple images / cards in a single placement; users swipe left and right to explore different selling points or products.', demo: 'Cards advance automatically every 1.9 seconds; click a dot to jump to any card — Repair Serum, UV Shield, Calm Mask, or Eye Cream.', watch: 'Good for multiple SKUs, step-by-step selling points, and comparison scenarios. Track first-card clicks, the share of users who swipe to card N, and conversions per card; keep the number of cards modest.' },
+      { k: 'tt_collection', p: 'tiktok', name: 'Collection Ads · Video + Product Cards', en: 'Collection Ads', tag: 'Video + tappable product grid', where: 'In the For You feed: a set of product cards below the video / embedded in the full screen.', sub: 'A video grabs attention while multiple clickable products are shown right away, letting users move quickly into product details or checkout.', demo: 'After the video plays, the product panel slides in automatically; tap any product card and the bottom toast shows a "Selected → Product page" prompt.', watch: 'Good for e-commerce and multi-SKU retail, shortening the path from "see" to "select product." Track product-card clicks, add-to-cart, and purchases; make sure your catalog, prices, and inventory stay in sync.' },
+      { k: 'tt_leadgen', p: 'tiktok', name: 'Lead Generation Ads · Lead Forms', en: 'Lead Generation Ads', tag: 'In-app form · Autofill', where: 'A For You feed ad with an on-platform form that opens after the user taps the CTA.', sub: 'Users can submit a lead without leaving the app, using pre-filled profile details (name, email, and so on are provided by the platform and subject to user consent).', demo: 'Click "Get my personalized plan" to open the form; click "Submit" for a ✓ success state and a Lead event notice.', watch: 'Good for lead-driven businesses (aesthetics, education, B2B, local services). Track form open rate, submission rate, qualified-lead rate, and downstream wins; pay attention to consent and lead quality.' },
+      { k: 'tt_live', p: 'tiktok', name: 'LIVE Shopping Ads · Live Commerce', en: 'LIVE Shopping Ads', tag: 'Live selling · Real-time interaction', where: 'LIVE entry points and live cards in the LIVE hub / For You; the ad brings people into the live room.', sub: 'The livestream itself is where conversion happens: host demos, the chat, pinned product cards, and limited-time offers work together to drive on-the-spot orders.', demo: '"LIVE" blinks, the viewer count climbs, hearts float up, and comments scroll; click "Buy now" to see a prompt that opens the live product card.', watch: 'Good for launches, flash sales, and creator selling. Track entry rate, average watch time, product clicks, GMV, and return rate; the goal is to bring the right people into the room, not just rack up impressions.' },
+      { k: 'tt_search', p: 'tiktok', name: 'Search Ads · Search Results', en: 'Search Ads', tag: 'Search-term triggered · Top of results', where: 'In TikTok search results, ad results matched to the user’s search query.', sub: 'Appears when users actively search, signaling stronger intent than the feed; results are clearly labeled Ad.', demo: 'The search box types glow serum automatically and the results fade in: the first item carries the Ad label and Shop now, with organic results below.', watch: 'Good for defending brand terms, capturing category terms, and driving product purchases. Track query relevance, CTR, CVR, and CPA; evaluate brand terms and category terms separately.' },
+      { k: 'tt_app', p: 'tiktok', name: 'App Promotion Ads · App Installs', en: 'App Promotion Ads', tag: 'App download / open · Post-install events', where: 'For You and other feeds: ads with an app icon, star rating, and Install CTA.', sub: 'The goal is a download, open, or in-app action rather than an on-platform purchase; post-install events can be measured with an MMP / Events API.', demo: 'Click "Install": the progress bar runs from 0 to 100%, the button changes to Open, and an app_install → MMP / postback notice appears.', watch: 'Good for app user acquisition, activation, and monetization. Track cost per install, activation rate, next-day retention / purchases, and ROI; use deep links to reach key screens and separate clicks from actual installs.' },
+      { k: 'tt_dynamic', p: 'tiktok', name: 'Dynamic Showcase Ads · Personalized Storefront', en: 'Dynamic Showcase Ads', tag: 'Product showcase recommended by behavior', where: 'Appears in the For You feed as a multi-product showcase (requires a product catalog and signals).', sub: 'Dynamically assembles cards from your product catalog and user behavior (views, add-to-cart, purchases, etc.), so everyone sees a different storefront.', demo: 'Behavior tags appear at the top; the four product cards are highlighted in turn as "Recommended for you." Click any product to see a prompt.', watch: 'Good for e-commerce brands with many SKUs that want retargeting or personalized recommendations. Track product clicks, add-to-cart, and ROAS; start with clean feed data and consistent prices, inventory, and entitlements.' },
+      { k: 'gg_search', p: 'google', name: 'Google Search Ads', en: 'Search Ads', tag: 'Text ad + sitelinks · CPC', where: 'Top / bottom of Google search results, where the ad closely matches the query.', sub: 'Headlines, descriptions, and sitelinks directly answer the search intent; typically billed on cost-per-click (see Google Ads for current bidding and formats).', demo: 'The search box types best running shoes, and the first Sponsored result expands to show a headline, description, and multiple sitelinks.', watch: 'Good for categories with clear search demand, and for brand terms / category terms. Track impression share, CTR, CVR, and CPA; review search terms and negative keywords regularly.' },
+      { k: 'gg_display', p: 'google', name: 'Google Display Ads (GDN)', en: 'Responsive Display Ads', tag: 'Image / responsive · Across sites', where: 'Google Display Network placements on news, blog, and app pages — sidebars, in-article units, and more.', sub: 'Responsive display ads automatically combine images, headlines, and CTAs to fit available sizes, appearing across a wide range of partner sites and apps.', demo: 'A 300×250 sidebar ad on an article page rotates a new creative version (image + headline + CTA) every 1.8 seconds, conveying the "automatic combination" idea.', watch: 'Good for retargeting, awareness, and low-cost traffic. Track impressions, clicks, conversions, and viewability; watch frequency capping, brand safety, and the "many impressions, few conversions" funnel.' },
+      { k: 'gg_youtube', p: 'google', name: 'YouTube Skippable In-Stream', en: 'Skippable In-Stream', tag: 'Pre-roll video · Skippable after 5 seconds', where: 'Video ad slots before / during YouTube videos.', sub: 'Viewers can usually skip after 5 seconds (see Google for the exact rules); the demo shortens the countdown to 3 seconds for easier exploration.', demo: 'Click "Skip ad" or wait for the countdown and then click: the ad exits and the main video starts; replay to watch again.', watch: 'Good for brand storytelling, product demos, and retargeting. Track engaged views, watch time, engagement, and conversions; give viewers a reason to stay in the first 5 seconds.' },
+      { k: 'gg_shopping', p: 'google', name: 'Google Shopping Ads', en: 'Shopping Ads', tag: 'Product image + price + merchant', where: 'Shopping modules and the Shopping tab in Google Search results; product data comes from Merchant Center.', sub: 'Shows real product images, titles, prices, and merchant information in shopping search, where users are already comparing purchases.', demo: 'After searching for skincare gift set, four product cards appear in sequence; click a card to see a prompt opening the merchant’s product page.', watch: 'Good for e-commerce and advertisers with a product catalog. Track product clicks, conversion value, and ROAS; keep feed titles, prices, inventory, and ratings accurate in real time.' },
+      { k: 'meta_fb', p: 'meta', name: 'Facebook Feed Sponsored Post', en: 'Sponsored Post (Facebook Feed)', tag: 'Feed · Image / video / carousel', where: 'Sponsored posts from Pages in the Facebook Feed on desktop and mobile.', sub: 'Appears as a Page post: profile image + copy + image / video / carousel + link card and CTA, labeled Sponsored.', demo: 'The video autoplays (illustrative); click the "Like" button and it turns blue, with the reaction count rising by 1; you can also click the Comment / Share areas to see the response.', watch: 'Good for awareness, community engagement, traffic, and conversions. Track reach, engagement rate, link clicks, conversions, and frequency; creative should feel like Page content, not a hard-sell ad.' },
+      { k: 'meta_igfeed', p: 'meta', name: 'Instagram Feed Ad', en: 'Sponsored Post (Instagram Feed)', tag: 'Square / vertical creative · Feed', where: 'In the Instagram home feed, between posts from accounts you follow.', sub: 'Appears as an image or video post with a Sponsored label and a CTA; visual quality drives clicks and saves.', demo: 'Click the creative or the ♥ to like: a heart pops up and the count rises by 1; the "Shop Now" CTA at the bottom gives a clear next step.', watch: 'Good for visual-first categories and retargeting. Track reach, saves / likes, clicks, and conversions; Stories / Reels use different aspect ratios, so do not mix assets.' },
+      { k: 'meta_igstories', p: 'meta', name: 'Instagram Stories Ad', en: 'Stories Ads', tag: 'Full-screen vertical · Immersive swiping', where: 'Full-screen placements between friends’ Stories on Instagram.', sub: 'Full-screen vertical (9:16) with a progress bar and an upward-swipe / tap CTA; more immersive, and well suited to brand stories and driving traffic.', demo: 'Click "Shop Now ↑" at the bottom to simulate a jump to the landing page; click "×" at the top right or "Back to Story" to return to the Story.', watch: 'Good for brand discovery, new launches, and limited-time offers. Track reach, Story completion / exits, swipes up or clicks, and landing-page conversions; keep text and CTAs clear of the top and bottom UI.' },
+      { k: 'meta_igreels', p: 'meta', name: 'Instagram Reels Ad', en: 'Reels Ads', tag: 'Full-screen vertical video · Between Reels', where: 'Between the short videos users swipe through on Instagram’s Reels tab.', sub: 'Full-screen vertical video with the interaction rail on the right, account and caption at the bottom, and a bottom CTA; the content itself earns the watch time.', demo: 'The video loops automatically; the ♥ / comment / share controls on the right and Shop Now at the bottom are clickable; click the CTA to see a link prompt.', watch: 'Good for product discovery, reaching new audiences, and retargeting. Track 2-second views / completions, engagement, clicks, and conversions; content should feel native and move fast.' },
+      { k: 'amz_sp', p: 'amazon', name: 'Amazon Sponsored Products', en: 'Sponsored Products', tag: 'Search results · Cost-per-click', where: 'Amazon search results (top / middle / bottom) and product detail pages, labeled Sponsored.', sub: 'Puts a single product in front of shoppers who are searching for or browsing similar products; typically billed on cost-per-click (CPC).', demo: 'Two "Sponsored" products alternate highlighting in the search results; click either one to see a prompt opening the product detail page.', watch: 'Good for sellers with product pages and reviews in place. Track clicks, ad-attributed sales, and ACOS / ROAS; optimize titles, main images, prices, and reviews.' },
+      { k: 'amz_sb', p: 'amazon', name: 'Amazon Sponsored Brands', en: 'Sponsored Brands', tag: 'Brand banner + product set', where: 'The brand ad placement at the top of Amazon search results (availability and layout vary slightly by marketplace).', sub: 'Shows the brand logo, headline, and a set of product cards (commonly 3) to feature the brand and core SKUs; typically billed on cost-per-click.', demo: 'The brand banner slides in at the top and multiple product cards appear in sequence; click "Shop GlowSkin" or a product card to see a prompt.', watch: 'Good for brand-registered sellers and product families. Track brand-page / product clicks, ad-attributed sales, and ACOS; use it to build branded search and product-line awareness.' }
+    ];
+    const PH = (cls, inner) => `<div class="fg-phone ${cls}"><span class="fg-notch"></span>${inner}</div>`;
+    const B = (cls, url, inner) => `<div class="fg-browser ${cls}"><div class="fg-chrome"><i></i><i></i><i></i><span class="fg-url">${url}</span></div><div class="fg-page">${inner}</div></div>`;
+    const AMZNAV = (q) => `<div class="fg-amz-nav"><b>amazon</b><div class="fg-amz-search"><span>🔍</span>${q}</div><span class="fg-amz-cart">🛒</span></div>`;
+    const GLOW = (title = 'GLOWSKIN', sub = 'Repair Serum · 30ml') => `<div class="fg-tt-glow"></div><div class="fg-bottle"><i></i><i></i></div><div class="fg-hero-name">${title}</div><small>${sub}</small>`;
+    const V = {};
+    V.tt_infeed = () => PH('ttv tt-infeed', `
+      <div class="fg-tt-top"><span>Following</span><b>For You</b><span>🔍</span></div>
+      <div class="fg-tt-scene">${GLOW()}</div>
+      <span class="fg-spon">Sponsored</span>
+      <div class="fg-tt-rail">
+        <button type="button" class="fg-tt-like" data-act="tt-like" aria-pressed="false"><i>♥</i><em>12.4K</em></button>
+        <span class="fg-tt-ric">💬<em>2,048</em></span><span class="fg-tt-ric">↗<em>Share</em></span>
+      </div>
+      <div class="fg-tt-bottom">
+        <div class="fg-tt-user">@glowskin <span>· Follow</span></div>
+        <p>3 morning steps to rescue late-night skin ✨ <b>#skincare #glow</b></p>
+        <div class="fg-tt-cta">Shop now <span>›</span></div>
+      </div>
+      <div class="fg-tt-disc">♫</div><div class="fg-tt-sound">Original sound – glowskin</div>
+      <div class="fg-tt-prog"><i></i></div>`);
+    V.tt_topview = () => PH('ttv tt-topview', `
+      <div class="fg-tv-ad">
+        <div class="fg-tt-scene">${GLOW('GLOWSKIN', '3 minutes each morning · Wake up your skin')}</div>
+        <span class="fg-tv-tag">TopView · Splash</span>
+        <button type="button" class="fg-tv-skip" data-act="tt-skip" disabled><span id="fg-tv-count">3</span>s until you can skip</button>
+        <div class="fg-tv-cta">Try it now <span>›</span></div>
+      </div>
+      <div class="fg-tv-feed"><div class="fg-tv-feedtop"><b>For You</b></div>
+        <div class="fg-tv-feedcard"><span class="fg-ava g1"></span><div><b>@daily.lin</b><p>You’re in the feed now · Keep swiping to watch videos</p></div></div>
+        <div class="fg-tv-feedcard"><span class="fg-ava g2"></span><div><b>@momo.skin</b><p>The first organic video after the splash ad</p></div></div>
+        <div class="fg-tv-feedcard"><span class="fg-ava g3"></span><div><b>@fitpulse</b><p>Your 7-minute workout starts now</p></div></div>
+      </div>`);
+    V.tt_spark = () => PH('ttv tt-spark', `
+      <div class="fg-tt-top"><span>Following</span><b>For You</b><span>🔍</span></div>
+      <div class="fg-tt-scene v2">${GLOW('GLOWSKIN', '7-day repair routine')}</div>
+      <span class="fg-spon">Natural post</span><span class="fg-spark-tag">Sponsored · Spark Ads 🚀</span>
+      <div class="fg-tt-rail">
+        <span class="fg-tt-ric">♥<em>8.2K</em></span><span class="fg-tt-ric">💬<em>318</em></span><span class="fg-tt-ric">↗<em>Share</em></span>
+      </div>
+      <div class="fg-tt-bottom">
+        <div class="fg-tt-user">@glowskin.official <span>· 3h</span></div>
+        <p>My 7-day repair routine, no filter ✨ <b>#glowskin #spark</b></p>
+        <div class="fg-tt-cta">Shop now <span>›</span></div>
+        <button type="button" class="fg-spark-btn" data-act="tt-boost" aria-pressed="false" data-on="🔥 Boosting · Spark Ads active" data-off="🚀 Boost with Spark">🚀 Boost with Spark</button>
+      </div>
+      <div class="fg-tt-disc">♫</div><div class="fg-tt-sound">Original sound – glowskin.official</div>
+      <div class="fg-tt-prog"><i></i></div>`);
+    V.tt_carousel = () => PH('ttv tt-carouself', `
+      <div class="fg-car-head"><span class="fg-spon-inline">Sponsored</span><b>GlowSkin</b><span>Shop now ›</span></div>
+      <div class="fg-car-win"><div class="fg-car-track" id="fg-car-track">
+        ${[['Repair Serum', 'Barrier repair', 'v1'], ['UV Shield', 'Daily UV defense', 'v2'], ['Calm Mask', 'Soothing hydration', 'v3'], ['Eye Cream', 'Brightening eye care', 'v4']].map((c, i) => `<div class="fg-car-card ${c[2]}" data-title="${c[0]} · ${c[1]}"><div class="fg-bottle"><i></i><i></i></div><span class="fg-car-series">GLOWSKIN · 0${i + 1}</span><b>${c[0]}</b><small>${c[1]}</small></div>`).join('')}
+      </div></div>
+      <div class="fg-car-dots" id="fg-car-dots">${[0, 1, 2, 3].map(i => `<button type="button" class="${i === 0 ? 'on' : ''}" data-act="tt-car-dot" data-i="${i}" aria-label="Card ${i + 1}"></button>`).join('')}</div>
+      <div class="fg-car-cap" id="fg-car-cap">1 / 4 · Repair Serum · Barrier repair</div>
+      <div class="fg-car-cta">Shop now <span>›</span></div>`);
+    V.tt_collection = () => PH('ttv tt-coll', `
+      <div class="fg-tt-top"><span>Following</span><b>For You</b><span>🔍</span></div>
+      <div class="fg-coll-video"><div class="fg-tt-scene">${GLOW('GLOWSKIN', 'Your 7-day glow ritual')}</div><span class="fg-spon">Sponsored</span><div class="fg-coll-copy"><div class="fg-tt-user">@glowskin</div><p>Your whole morning routine in one set</p></div></div>
+      <div class="fg-coll-sheet"><div class="fg-coll-hd"><b>Shop the routine</b><span>4 items</span></div><div class="fg-coll-grid">
+        ${[['Repair Serum', '¥188', 'fg-c1'], ['UV Shield', '¥129', 'fg-c2'], ['Calm Mask', '¥69', 'fg-c3'], ['Eye Cream', '¥159', 'fg-c4']].map(c => `<button type="button" class="fg-coll-item ${c[2]}" data-act="tt-coll" data-name="${c[0]}" data-note="Selected “{name}” → Go to the product page (illustrative)"><i></i><b>${c[0]}</b><span>${c[1]}</span></button>`).join('')}
+      </div></div>
+      <div class="fg-coll-toast" id="fg-coll-toast">Tap any product card to see the response</div>`);
+    V.tt_leadgen = () => PH('ttv tt-lead', `
+      <div class="fg-tt-top"><span>Following</span><b>For You</b><span>🔍</span></div>
+      <div class="fg-lead-hero"><div class="fg-tt-glow"></div><div class="fg-bottle"><i></i><i></i></div><span class="fg-spon">Sponsored</span><b>Claim your free 7-day skincare plan</b><small>A GlowSkin advisor will follow up after you submit</small></div>
+      <button type="button" class="fg-lead-open" data-act="tt-lead-open">Get my personalized plan</button>
+      <div class="fg-lead-panel"><div class="fg-lead-hd"><b>Get your personalized plan</b><small>One-tap autofill · No need to leave the app</small></div><label>Name<input type="text" value="Lin" readonly></label><label>Email<input type="text" value="lin@example.com" readonly></label><button type="button" class="fg-lead-submit" data-act="tt-lead-submit">Submit</button><div class="fg-lead-ok">✓ Submitted successfully <em>Lead → Events API</em></div></div>`);
+    V.tt_live = () => PH('ttv tt-livef', `
+      <div class="fg-live-scene"><div class="fg-live-glow"></div><div class="fg-bottle"><i></i><i></i></div><div class="fg-live-host">🌸 GlowSkin Official LIVE<small>The host is trying Repair Serum</small></div></div>
+      <div class="fg-live-top"><span class="fg-live-badge"><i></i>LIVE</span><span class="fg-live-viewers"><b id="fg-live-viewers">2,318</b> watching now</span><span class="fg-live-x">✕</span></div>
+      <div class="fg-live-hearts"><i>❤</i><i>❤</i><i>😍</i><i>❤</i><i>✨</i><i>❤</i></div>
+      <div class="fg-live-chat" id="fg-live-chat"><p>Xiaolu: Does this serum really work?</p><p>Momo: Just ordered!</p><p>Kiki: The host’s skin is glowing 😍</p></div>
+      <div class="fg-live-pin"><i class="fg-pin-pic"></i><div><b>Repair Serum 30ml</b><span>¥188 <s>¥239</s></span><em>LIVE exclusive</em></div><button type="button" data-act="tt-live-buy" data-done="Product card opened ›">Buy now</button></div>`);
+    V.tt_search = () => PH('ttv tt-searchf', `
+      <div class="fg-sbar"><span>🔍</span><b id="fg-squery"></b><i class="fg-caret"></i><span class="fg-sbtn">Search</span></div>
+      <div class="fg-ttabs"><span class="on">Top</span><span>Users</span><span>Videos</span><span>Sounds</span><span>LIVE</span><span>Products</span></div>
+      <div class="fg-sres">
+        <div class="fg-sres-item fg-sres-ad"><div class="fg-sres-head"><span class="fg-ad-pill">Ad</span><span>GlowSkin</span></div><div class="fg-sres-thumb v3"><i class="fg-bottle sm"><i></i><i></i></i></div><div class="fg-sres-body"><b>GlowSkin Repair Serum</b><p>7 days to brighter skin · Barrier repair · Safe for sensitive skin</p><span class="fg-sres-cta">Shop now ›</span></div></div>
+        <div class="fg-sres-item"><div class="fg-sres-thumb v1"><span>▶</span></div><div class="fg-sres-body"><b>#glowroutine Morning skincare vlog</b><p>@daily.lin · 12.1K plays</p></div></div>
+        <div class="fg-sres-item"><div class="fg-sres-thumb v2"><span>▶</span></div><div class="fg-sres-body"><b>“Late-night face” rescue serum tested</b><p>@momo.skin · 8.7K plays</p></div></div>
+      </div>`);
+    V.tt_app = () => PH('ttv tt-appf', `
+      <div class="fg-tt-top"><span>Following</span><b>For You</b><span>🔍</span></div>
+      <div class="fg-app-hero"><div class="fg-app-ring"></div><div class="fg-app-phone"><div class="fg-app-phonein"><b>7 MIN</b><span>DAILY FIT</span></div></div><span class="fg-spon">Sponsored</span></div>
+      <div class="fg-app-copy"><p>7 minutes a day, follow-along workouts that never get boring</p></div>
+      <div class="fg-app-card"><div class="fg-appicon">FP</div><div class="fg-app-meta"><b>FitPulse · 7 Min</b><span>★★★★★ 4.8 · Free</span><small>In-App Purchases</small></div><button type="button" class="fg-app-install" data-act="tt-app-install" data-installing="Installing…" data-open="Open" data-note="✓ Installed · app_install sent to MMP / Events API">Install</button></div>
+      <div class="fg-app-prog" id="fg-app-prog"><i id="fg-app-progfill"></i></div>
+      <div class="fg-app-note" id="fg-app-note">After install, app_install is reported via MMP / Events API</div>`);
+    V.tt_dynamic = () => PH('ttv tt-dsa', `
+      <div class="fg-dsa-head"><b>Dynamic Showcase</b><span>Recommended for you</span></div>
+      <div class="fg-dsa-chips"><span>👀 Viewed · Running Shoes</span><span>🛒 Added to cart · Yoga Mat</span><span>🔁 Repurchased · Repair Mask</span></div>
+      <div class="fg-dsa-grid">
+        ${[['Running Shoes', '¥299', '👟'], ['Yoga Mat', '¥89', '🧘'], ['Repair Mask', '¥69', '🧖'], ['UV Shield', '¥129', '☀️']].map((c, i) => `<button type="button" class="fg-dsa-item" data-act="tt-dsa" data-name="${c[0]}" data-note="Tap {name} → Go to the product page; cards combine dynamically based on behavior" style="animation-delay:${i * 0.25}s"><span>${c[2]}</span><b>${c[0]}</b><em>${c[1]}</em></button>`).join('')}
+      </div>
+      <div class="fg-dsa-note" id="fg-dsa-note">Product cards assembled dynamically from behavior · Try clicking one</div>`);
+    V.gg_search = () => B('ggsearch', 'google.com/search?q=best+running+shoes', `
+      <div class="fg-ghead"><span class="fg-glogo"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></span><div class="fg-gsearch"><b id="fg-gquery"></b><i class="fg-caret"></i></div></div>
+      <div class="fg-gtabs"><span class="on">All</span><span>Shopping</span><span>Videos</span><span>News</span><span>Maps</span></div>
+      <div class="fg-gres">
+        <div class="fg-gad"><div class="fg-gad-top"><span class="fg-ad-pill">Sponsored</span><span>fitpulse.example</span></div><a class="fg-gtitle">FitPulse Running Shoes — Built for Daily Miles</a><p>Lightweight cushioning, breathable knit upper and all-day comfort. Free shipping on selected styles.</p><div class="fg-gsitelinks"><span>Shop now</span><span>Best sellers</span><span>Size guide</span><span>Reviews</span></div></div>
+        <div class="fg-gorganic"><span class="fg-gsite">runnerworld.example › guides</span><a class="fg-gtitle small">How to pick your first pair of running shoes</a><p>Stack height, drop and how to try shoes before you buy…</p></div>
+        <div class="fg-gorganic"><span class="fg-gsite">runningclub.example › tips</span><a class="fg-gtitle small">Cushioning vs stability: what actually matters</a><p>A practical guide based on your stride and weekly mileage…</p></div>
+      </div>
+      <div class="fg-gnote" id="fg-gnote">Top result is a search ad · Marked Sponsored with sitelinks</div>`);
+    V.gg_display = () => B('ggdisplay', 'dailyread.example › sleep-habits', `
+      <div class="fg-art"><span class="fg-art-tag">Health · Sleep</span><h4>10 small habits for better sleep</h4><div class="fg-art-meta">By Maya Lin · 6 min read</div>
+        <div class="fg-art-cols"><div class="fg-art-text"><p>Small changes to your evening routine can make a noticeable difference…</p><div class="fg-skel"></div><div class="fg-skel w80"></div><div class="fg-skel"></div><div class="fg-skel w60"></div><div class="fg-skel"></div><div class="fg-skel w80"></div><div class="fg-skel"></div></div>
+          <aside class="fg-disp-slot" id="fg-disp-slot"><span class="fg-disp-label">Sponsored</span><div id="fg-disp-creative"></div></aside>
+        </div>
+        <div class="fg-skel w80"></div><div class="fg-skel"></div><div class="fg-skel w60"></div>
+      </div>`);
+    V.gg_youtube = () => B('ggyoutube', 'youtube.com/watch?v=zzzz', `
+      <div class="fg-yt-wrap"><div class="fg-yt-player" id="fg-yt">
+        <div class="fg-yt-adbg"><div class="fg-tt-scene">${GLOW('GLOWSKIN', 'Repair while you sleep')}</div></div>
+        <span class="fg-yt-adchip">Ad · GlowSkin · 30s</span>
+        <div class="fg-yt-cta">Shop now <span>›</span></div>
+        <button type="button" class="fg-yt-skipbtn" data-act="gg-yt-skip" disabled><span id="fg-yt-count">3</span>s until you can skip</button>
+        <div class="fg-yt-content"><b>Now playing · 8 small habits for better sleep</b><small>▶ Playing · 0:00 / 6:12</small></div>
+        <div class="fg-yt-bar"><i></i></div>
+        <div class="fg-yt-ctrl">▶ 🔉 ⚙ ⛶</div>
+      </div>
+      <div class="fg-yt-below"><div class="fg-yt-title"><b>8 small habits for better sleep — and better skin</b><div class="fg-yt-meta"><span class="fg-yt-ava"></span><span>Daily Read</span><span>128K views · 1 day ago</span></div></div>
+        <div class="fg-yt-next"><span class="fg-yt-thumb"></span><div><b>Next: A 5-minute evening wind-down</b><small>Daily Read · 4:20</small></div></div></div>
+      </div>`);
+    V.gg_shopping = () => B('ggshop', 'google.com/search?q=skincare+gift+set&tbm=shop', `
+      <div class="fg-ghead"><span class="fg-glogo small">Shopping</span><div class="fg-gsearch"><span>skincare gift set</span></div></div>
+      <div class="fg-shoppromo">Sponsored products · Product feed from Merchant Center</div>
+      <div class="fg-shopgrid">
+        ${[['GlowSkin Repair Serum 30ml', '¥188', 'glowskin.example', 'kv1'], ['GlowSkin 7-Day Glow Set', '¥328', 'glowskin.example', 'kv2'], ['Hydra Boost Cream 50ml', '¥159', 'luma.example', 'kv3'], ['Calm Night Mask 5-pack', '¥99', 'luma.example', 'kv4']].map((p, i) => `<button type="button" class="fg-shopcard" data-act="gg-shop-card" data-name="${p[0]}" data-note="Opening the merchant’s product page for “{name}” (illustrative)"><div class="fg-shopimg ${p[3]}"><div class="fg-bottle sm"><i></i><i></i></div><span>${i % 2 === 0 ? 'Sponsored' : '&nbsp;'}</span></div><b>${p[0]}</b><em>${p[1]}</em><small>${p[2]}</small></button>`).join('')}
+      </div>
+      <div class="fg-gnote" id="fg-gnote">Product images, prices, and merchants come from the Merchant Center feed</div>`);
+    V.meta_fb = () => B('fgfb', 'facebook.com', `
+      <div class="fg-fb-top"><b>facebook</b><span class="fg-fb-tabs"><i>Home</i><i>Friends</i><i>Watch</i></span></div>
+      <div class="fg-fb-post"><div class="fg-fb-head"><span class="fg-avatar fb">G</span><div><b>GlowSkin</b><small>Sponsored · 🌐</small></div><span class="fg-fb-more">···</span></div>
+        <p class="fg-fb-copy">A fresh start for your skin. Meet the Repair Serum that works while you sleep. ✨</p>
+        <div class="fg-fb-media"><div class="fg-tt-glow"></div><div class="fg-bottle"><i></i><i></i></div><b>GLOWSKIN</b><small>Repair Serum · overnight ritual</small><span class="fg-fb-video">▶ 0:12 · Autoplay (illustrative)</span></div>
+        <div class="fg-fb-link"><div><small>glowskin.example › serum</small><b>GlowSkin Repair Serum — The overnight reset</b></div><span class="fg-fb-cta">Shop Now</span></div>
+        <div class="fg-fb-stats"><span id="fg-fb-likes">👍❤️ 2.1K</span><span>148 comments · 36 shares</span></div>
+        <div class="fg-fb-actions"><button type="button" data-act="fb-like" aria-pressed="false" data-on="👍 Liked" data-off="👍 Like" data-likes-on="👍❤️ 2.2K" data-likes-off="👍❤️ 2.1K">👍 Like</button><span>💬 Comment</span><span>↗ Share</span></div>
+      </div>`);
+    V.meta_igfeed = () => PH('ttv igfeedf', `
+      <div class="fg-ig-top"><b>Instagram</b><span>♡ ✎</span></div>
+      <div class="fg-ig-post"><div class="fg-ig-head"><span class="fg-avatar ig">G</span><div><b>glowskin</b><small>Sponsored</small></div><span>···</span></div>
+        <div class="fg-ig-media" data-act="ig-like-media"><div class="fg-tt-glow"></div><div class="fg-bottle"><i></i><i></i></div><b>GLOWSKIN</b><small>Repair Serum</small><i class="fg-ig-heartpop" id="fg-ig-heartpop">♥</i></div>
+        <div class="fg-ig-acts"><button type="button" class="fg-ig-like" data-act="ig-like" aria-pressed="false" data-on="♥" data-off="♡">♡</button><span>💬</span><span>➤</span><span class="fg-ig-save">🔖</span></div>
+        <div class="fg-ig-likes"><b id="fg-ig-count">8,420</b> likes</div>
+        <p><b>glowskin</b> The overnight reset your skin has been waiting for ✨ <span>#glowreset</span></p>
+        <div class="fg-ig-cta">Shop Now</div>
+      </div>`);
+    V.meta_igstories = () => PH('ttv igstoryf', `
+      <div class="fg-story-bg"><div class="fg-tt-glow"></div><div class="fg-bottle"><i></i><i></i></div><b>GLOWSKIN</b><small>Glow while you sleep</small></div>
+      <div class="fg-story-prog"><i></i><i></i></div>
+      <div class="fg-story-head"><span class="fg-avatar ig">G</span><b>glowskin</b><small>Sponsored</small><span class="fg-story-x">✕</span></div>
+      <button type="button" class="fg-story-cta" data-act="ig-story-cta">Shop Now <span>↗</span></button>
+      <div class="fg-story-landing"><div class="fg-story-url"><span>🔒</span>glowskin.example/serum</div><div class="fg-story-bottle"><div class="fg-bottle"><i></i><i></i></div></div><b>GlowSkin Repair Serum</b><span>¥188 · 30ml</span><a class="fg-story-buy">Add to Bag</a><button type="button" class="fg-story-back" data-act="ig-story-back">‹ Back to Story</button></div>`);
+    V.meta_igreels = () => PH('ttv igreelsf', `
+      <div class="fg-reel-bg"><div class="fg-tt-glow"></div><div class="fg-bottle"><i></i><i></i></div></div>
+      <div class="fg-reel-top"><b>Reels</b><span>📷</span></div>
+      <div class="fg-reel-rail"><span>♥<em>14.2K</em></span><span>💬<em>486</em></span><span>➤<em>Share</em></span><span>···</span></div>
+      <div class="fg-reel-meta"><div class="fg-tt-user"><span class="fg-avatar ig sm">G</span> glowskin <span class="fg-reel-sp">Sponsored</span></div><p>Nighttime repair routine 🌙 Let your skin quietly improve while you sleep <b>#glowreset</b></p><button type="button" class="fg-reel-cta" data-act="ig-reel-cta">Shop Now ›</button></div>
+      <div class="fg-reel-toast" id="fg-reel-toast">glowskin.example/serum →</div>
+      <div class="fg-reel-hint">↑ Next Reel</div>
+      <div class="fg-reel-bar"><i></i></div>`);
+    V.amz_sp = () => B('amzsp', 'amazon.com/s?k=vitamin+c+serum', `${AMZNAV('vitamin c serum')}
+      <div class="fg-amz-crumbs">Results · 1–16 of 3,000+ for “vitamin c serum”</div>
+      <div class="fg-amz-list">
+        <button type="button" class="fg-amz-row fg-amz-ad" data-act="amz-sp" data-note="Opening the GlowSkin Vitamin C Serum product page (illustrative)"><div class="fg-amz-thumb kv1"><div class="fg-bottle sm"><i></i><i></i></div></div><div class="fg-amz-info"><span class="fg-amz-spon">Sponsored</span><b>GlowSkin Vitamin C Serum — Brightening &amp; Hydrating, 30ml</b><div class="fg-amz-rate">★★★★☆ <small>1,284</small></div><span class="fg-amz-price">¥188.00</span><small>FREE delivery · In stock</small></div></button>
+        <div class="fg-amz-row"><div class="fg-amz-thumb kv2"></div><div class="fg-amz-info"><b>LumaLeaf Hydrating Toner 200ml — Alcohol Free</b><div class="fg-amz-rate">★★★★★ <small>3,901</small></div><span class="fg-amz-price">¥96.00</span><small>FREE delivery · In stock</small></div></div>
+        <button type="button" class="fg-amz-row fg-amz-ad ad2" data-act="amz-sp" data-note="Opening the GlowSkin Night Repair Cream product page (illustrative)"><div class="fg-amz-thumb kv3"><div class="fg-bottle sm"><i></i><i></i></div></div><div class="fg-amz-info"><span class="fg-amz-spon">Sponsored</span><b>GlowSkin Night Repair Cream — Overnight Barrier Care, 50ml</b><div class="fg-amz-rate">★★★★☆ <small>842</small></div><span class="fg-amz-price">¥159.00</span><small>FREE delivery · In stock</small></div></button>
+      </div>
+      <div class="fg-gnote" id="fg-gnote">Sponsored products mixed with organic results · CPC billing · Try clicking one</div>`);
+    V.amz_sb = () => B('amzsb', 'amazon.com/s?k=glowskin', `${AMZNAV('glowskin')}
+      <div class="fg-sb-card"><div class="fg-sb-copy"><span class="fg-amz-spon">Sponsored</span><b>GlowSkin</b><span>Brightening repair collection · Barrier care from morning to night</span><span class="fg-sb-link">Shop GlowSkin ›</span></div>
+        <div class="fg-sb-items">${[['Repair Serum', '¥188', 'kv1'], ['UV Shield', '¥129', 'kv2'], ['Calm Mask', '¥69', 'kv3']].map(p => `<button type="button" class="fg-sb-item" data-act="amz-sb" data-name="${p[0]}" data-note="Tap {name} → Go to the product details page (illustrative)"><div class="fg-sb-thumb ${p[2]}"><div class="fg-bottle sm"><i></i><i></i></div></div><b>${p[0]}</b><span>${p[1]}</span></button>`).join('')}</div>
+      </div>
+      <div class="fg-amz-list"><div class="fg-amz-row"><div class="fg-amz-thumb kv4"></div><div class="fg-amz-info"><b>GlowSkin Discovery Set — 3-Step Travel Kit</b><div class="fg-amz-rate">★★★★☆ <small>512</small></div><span class="fg-amz-price">¥99.00</span><small>FREE delivery · In stock</small></div></div></div>
+      <div class="fg-gnote" id="fg-gnote">Brand logo + headline + multiple product cards (often 3) · Try clicking a product</div>`);
+    const DS = [
+      '<div class="fg-disp-kv kv1"><div class="fg-bottle sm"><i></i><i></i></div></div><b>Wake up to glowing skin</b><span>GlowSkin Repair Serum</span><em>Shop now ›</em>',
+      '<div class="fg-disp-kv kv2"><div class="fg-bottle sm"><i></i><i></i></div></div><b>Your 7-night glow ritual</b><span>Save 20% this week</span><em>Shop now ›</em>',
+      '<div class="fg-disp-kv kv3"><div class="fg-bottle sm"><i></i><i></i></div></div><b>Sleep better. Glow brighter.</b><span>GlowSkin · Shop the set</span><em>Learn more ›</em>'
+    ];
+    function activate(k) {
+      root._fgCar = null;
+      if (k === 'tt_topview') {
+        let n = 3; const btn = stage.querySelector('.fg-tv-skip'), cnt = stage.querySelector('#fg-tv-count');
+        every(() => { if (btn.disabled && n > 0) { n--; if (n > 0) cnt.textContent = String(n); else { cnt.textContent = '0'; btn.disabled = false; btn.innerHTML = 'Skip ad ›'; } } }, 1000);
+      }
+      if (k === 'tt_carousel') {
+        const track = stage.querySelector('#fg-car-track'), capEl = stage.querySelector('#fg-car-cap'), dotsEl = stage.querySelector('#fg-car-dots'), cards = Array.from(stage.querySelectorAll('.fg-car-card'));
+        let i = 0;
+        const setCar = (n) => { i = (n + cards.length) % cards.length; track.style.transform = 'translateX(-' + (i * 100) + '%)'; dotsEl.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i)); capEl.textContent = (i + 1) + ' / ' + cards.length + ' · ' + cards[i].dataset.title; };
+        root._fgCar = setCar; setCar(0); every(() => setCar(i + 1), 1900);
+      }
+      if (k === 'tt_live') {
+        const msgs = ['Xiaolu: Does this serum really work?', 'Momo: Just ordered!', 'Kiki: The host’s skin is glowing 😍', 'Nana: Link please!', 'Azhe: Just bought 2 bottles'];
+        let mi = 0, viewers = 2318;
+        every(() => { viewers += 3 + Math.floor(Math.random() * 8); const el = stage.querySelector('#fg-live-viewers'); if (el) el.textContent = viewers.toLocaleString('en-US'); }, 1200);
+        every(() => { const box = stage.querySelector('#fg-live-chat'); if (!box) return; const p = document.createElement('p'); p.textContent = msgs[mi++ % msgs.length]; box.appendChild(p); while (box.children.length > 3) box.removeChild(box.firstElementChild); }, 1500);
+      }
+      if (k === 'tt_search') {
+        const q = 'glow serum', el = stage.querySelector('#fg-squery'), res = stage.querySelector('.fg-sres'); let i = 0;
+        every(() => { if (i <= q.length) { el.textContent = q.slice(0, i); i++; } }, 95);
+        later(() => { if (res) res.classList.add('on'); }, 1150);
+      }
+      if (k === 'tt_dynamic') {
+        const items = Array.from(stage.querySelectorAll('.fg-dsa-item')); let i = 0;
+        if (items.length) every(() => { items.forEach((x, j) => x.classList.toggle('pulse', j === i)); i = (i + 1) % items.length; }, 1200);
+      }
+      if (k === 'gg_search') {
+        const q = 'best running shoes', el = stage.querySelector('#fg-gquery'), res = stage.querySelector('.fg-gres'); let i = 0;
+        every(() => { if (i <= q.length) { el.textContent = q.slice(0, i); i++; } }, 70);
+        later(() => { if (res) res.classList.add('on'); }, 1100);
+      }
+      if (k === 'gg_display') {
+        const el = stage.querySelector('#fg-disp-creative'); let i = 0;
+        const set = () => { if (!el) return; el.innerHTML = DS[i % DS.length]; el.classList.remove('show'); void el.offsetWidth; el.classList.add('show'); i++; };
+        set(); every(set, 1900);
+      }
+      if (k === 'gg_youtube') {
+        let n = 3; const btn = stage.querySelector('.fg-yt-skipbtn'), cnt = stage.querySelector('#fg-yt-count');
+        every(() => { if (btn.disabled && n > 0) { n--; if (n > 0) cnt.textContent = String(n); else { cnt.textContent = '0'; btn.disabled = false; btn.innerHTML = 'Skip ad ›'; } } }, 1000);
+      }
+    }
+    stage.addEventListener('click', (ev) => {
+      const b = ev.target.closest('[data-act]'); if (!b) return;
+      const act = b.dataset.act;
+      if (act === 'tt-like') { const on = b.classList.toggle('liked'); b.setAttribute('aria-pressed', String(on)); b.querySelector('em').textContent = on ? '12.5K' : '12.4K'; }
+      else if (act === 'tt-skip') { if (!b.disabled) { const ph = stage.querySelector('.tt-topview'); if (ph) ph.classList.add('skipped'); } }
+      else if (act === 'tt-boost') { const ph = stage.querySelector('.tt-spark'); const on = ph.classList.toggle('boosted'); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? b.dataset.on : b.dataset.off; }
+      else if (act === 'tt-car-dot') { if (root._fgCar) root._fgCar(+b.dataset.i); }
+      else if (act === 'tt-coll') { const el = stage.querySelector('#fg-coll-toast'); if (el) { el.textContent = b.dataset.note.replace('{name}', b.dataset.name); el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); } }
+      else if (act === 'tt-lead-open') { const ph = stage.querySelector('.tt-lead'); if (ph) ph.classList.add('opened'); }
+      else if (act === 'tt-lead-submit') { const ph = stage.querySelector('.tt-lead'); if (ph) ph.classList.add('submitted'); }
+      else if (act === 'tt-live-buy') { b.textContent = b.dataset.done; b.classList.add('done'); }
+      else if (act === 'tt-app-install') { b.disabled = true; b.textContent = b.dataset.installing; const ph = stage.querySelector('.tt-appf'); if (ph) ph.classList.add('installing'); later(() => { b.textContent = b.dataset.open; b.classList.add('open'); if (ph) ph.classList.add('done'); const nt = stage.querySelector('#fg-app-note'); if (nt) nt.textContent = b.dataset.note; }, 950); }
+      else if (act === 'tt-dsa') { const el = stage.querySelector('#fg-dsa-note'); if (el) el.textContent = b.dataset.note.replace('{name}', b.dataset.name); }
+      else if (act === 'gg-yt-skip') { if (!b.disabled) { const pl = stage.querySelector('.fg-yt-player'); if (pl) pl.classList.add('skipped'); } }
+      else if (act === 'gg-shop-card' || act === 'amz-sp' || act === 'amz-sb') { const el = stage.querySelector('#fg-gnote'); if (el) el.textContent = b.dataset.note.replace('{name}', b.dataset.name || ''); }
+      else if (act === 'fb-like') { const ph = stage.querySelector('.fgfb'); const on = ph.classList.toggle('liked'); b.setAttribute('aria-pressed', String(on)); b.textContent = on ? b.dataset.on : b.dataset.off; const l = stage.querySelector('#fg-fb-likes'); if (l) l.textContent = on ? b.dataset.likesOn : b.dataset.likesOff; }
+      else if (act === 'ig-like' || act === 'ig-like-media') { const ph = stage.querySelector('.igfeedf'); const on = ph.classList.toggle('liked'); const btnL = stage.querySelector('.fg-ig-like'); if (btnL) { btnL.textContent = on ? btnL.dataset.on : btnL.dataset.off; btnL.setAttribute('aria-pressed', String(on)); } const c = stage.querySelector('#fg-ig-count'); if (c) c.textContent = on ? '8,421' : '8,420'; }
+      else if (act === 'ig-story-cta') { const ph = stage.querySelector('.igstoryf'); if (ph) ph.classList.add('landing'); }
+      else if (act === 'ig-story-back') { const ph = stage.querySelector('.igstoryf'); if (ph) ph.classList.remove('landing'); }
+      else if (act === 'ig-reel-cta') { const ph = stage.querySelector('.igreelsf'); if (ph) ph.classList.add('clicked'); }
+    });
+    function renderPlatforms() {
+      plats.innerHTML = PLATFORMS.map(p => '<button type="button" role="tab" data-p="' + p.k + '" aria-selected="' + (p.k === curP) + '" class="' + (p.k === curP ? 'on' : '') + '"><b>' + p.name + '</b><span>' + p.sub + '</span></button>').join('');
+      $$('button', plats).forEach(b => b.addEventListener('click', () => { if (curP === b.dataset.p) return; curP = b.dataset.p; curK = ITEMS.find(i => i.p === curP).k; renderAll(); }));
+    }
+    function renderFormats() {
+      fmts.innerHTML = ITEMS.filter(i => i.p === curP).map(i => '<button type="button" role="tab" data-k="' + i.k + '" aria-selected="' + (i.k === curK) + '" class="' + (i.k === curK ? 'on' : '') + '"><span>' + i.name + '</span><em>' + i.en + '</em></button>').join('');
+      $$('button', fmts).forEach(b => b.addEventListener('click', () => { if (curK === b.dataset.k) return; curK = b.dataset.k; renderAll(); }));
+    }
+    function renderAll() {
+      clearFg();
+      renderPlatforms(); renderFormats();
+      const it = ITEMS.find(i => i.k === curK) || ITEMS[0];
+      const p = PLATFORMS.find(x => x.k === it.p) || PLATFORMS[0];
+      const list = ITEMS.filter(i => i.p === it.p);
+      const idx = list.indexOf(it) + 1;
+      stage.innerHTML = V[curK] ? V[curK]() : '';
+      info.innerHTML = '<span class="fg-info-tag">' + it.tag + '</span><h4>' + it.name + ' <span>' + it.en + '</span></h4><p class="fg-info-sub">' + it.sub + '</p><dl><div><dt>Where it appears</dt><dd>' + it.where + '</dd></div><div><dt>Demo highlights</dt><dd>' + it.demo + '</dd></div><div><dt>When to use · What to measure</dt><dd>' + it.watch + '</dd></div></dl>';
+      dots.innerHTML = ITEMS.map(i => '<i class="' + (i.k === it.k ? 'on ' : '') + (i.p === it.p ? 'cur' : '') + '"></i>').join('');
+      cap.textContent = p.name + ' · ' + it.name + ' (' + it.en + ') · ' + idx + ' / ' + list.length + ' · Illustrative animation · not an official screenshot';
+      activate(curK);
+    }
+    id('fg-replay').addEventListener('click', renderAll);
+    id('fg-next').addEventListener('click', () => {
+      const n = ITEMS[(ITEMS.findIndex(i => i.k === curK) + 1) % ITEMS.length];
+      curK = n.k; curP = n.p; renderAll();
+    });
+    renderAll();
+  })();
+
   // initial UI state
   updateProgressUI();
 })();

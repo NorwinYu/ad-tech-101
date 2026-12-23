@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Ad Tech 101 · Interactive Course | From Ad Serving and Auctions to Attribution and Tracking</title>
-<meta name="description" content="An interactive advertising-systems course for beginners and engineers: 13 modules plus four in-depth appendices (experiment design &amp; statistics, programmatic &amp; OpenRTB, ad fraud &amp; invalid traffic, glossary &amp; formulas), hands-on labs on auctions, metrics, attribution and tracking, plus a complete animated walkthrough of how an ad is served, attributed and billed.">
+<meta name="description" content="An interactive advertising-systems course for beginners and engineers: 13 modules plus five in-depth appendices (experiment design &amp; statistics, programmatic &amp; OpenRTB, ad fraud &amp; invalid traffic, glossary &amp; formulas, ad format gallery), hands-on labs on auctions, metrics, attribution and tracking, plus a complete animated walkthrough of how an ad is served, attributed and billed.">
 <meta name="theme-color" content="#141a3a">
 <link rel="alternate" hreflang="zh-CN" href="../index.html">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ctext x='32' y='43' font-size='32' font-family='Arial' font-weight='800' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
@@ -17,7 +17,7 @@
   <div class="top-progress">
     <span class="tptext">Learning progress</span>
     <div class="bar-track" aria-hidden="true"><div class="bar-fill" id="readbar"></div></div>
-    <span id="progtext">0 / 17</span>
+    <span id="progtext">0 / 18</span>
   </div>
   <a class="lang-switch" href="../index.html" hreflang="zh-CN" lang="zh-CN" title="切换到中文">中文</a>
   <a class="top-cta" href="#m13">Final quiz</a>
@@ -25,7 +25,7 @@
 
 <div class="shell">
   <aside class="sidebar" aria-label="Module navigation">
-    <p class="side-title">13 modules + 4 appendices</p>
+    <p class="side-title">13 modules + 5 appendices</p>
     <div class="side-search"><input id="search-input" type="search" placeholder="Search: eCPM, ttclid, attribution…" autocomplete="off" aria-label="Search topics"><div id="search-results" class="search-results" hidden></div></div>
     <button type="button" class="print-trigger" title="Print or export to PDF (expands all collapsed content automatically)"><span aria-hidden="true">🖨️</span>Print / Save as PDF</button>
     <nav class="side-nav" id="sidenav">
@@ -46,6 +46,7 @@
       <a class="side-link" href="#m15" data-mod="m15"><span class="n">A2</span>Appendix · Programmatic &amp; OpenRTB<span class="dot"></span></a>
       <a class="side-link" href="#m16" data-mod="m16"><span class="n">A3</span>Appendix · Fraud &amp; Invalid Traffic<span class="dot"></span></a>
       <a class="side-link" href="#m17" data-mod="m17"><span class="n">A4</span>Appendix · Glossary &amp; Formulas<span class="dot"></span></a>
+      <a class="side-link" href="#m18" data-mod="m18"><span class="n">A5</span>Appendix · Ad Format Gallery<span class="dot"></span></a>
     </nav>
     <p class="side-foot">Where business × data × engineering meet.<br>This course has no external dependencies; every interaction runs locally.<br><a href="#" id="resume-link" style="display:none;font-weight:700;color:var(--indigo)"></a></p>
   </aside>
@@ -57,9 +58,9 @@
         <div>
           <span class="eyebrow"><i></i>Ad Tech 101 · Interactive Course</span>
           <h1>From “run an ad” to<br><em>knowing what it really earned</em></h1>
-          <p class="lead">An ad-systems course for beginners and backend engineers: no jargon mystique, just 13 modules, hands-on labs and a complete ad-serving animation that walk through the full lifecycle of a campaign — creation, review, auction, delivery, attribution, billing and troubleshooting — until every step makes sense.</p>
+          <p class="lead">An ad-systems course for beginners and backend engineers: no jargon mystique, just 13 modules, five in-depth appendices, hands-on labs and a complete ad-serving animation that walk through the full lifecycle of a campaign — creation, review, auction, delivery, attribution, billing and troubleshooting — until every step makes sense.</p>
           <div class="hero-meta">
-            <span>🧩 13 modules + 4 appendices</span><span>⏱️ ~4 hours</span><span>🎬 Full ad-serving animation</span><span>🎛️ 10+ interactive labs</span><span>📝 20-question final quiz</span><span>📦 Zero dependencies · works offline</span>
+            <span>🧩 13 modules + 5 appendices</span><span>⏱️ ~4–5 hours</span><span>🎬 Full ad-serving animation</span><span>🎛️ 12+ interactive labs</span><span>🎞️ 20-placement ad format gallery</span><span>📝 20-question final quiz</span><span>📦 Zero dependencies · works offline</span>
           </div>
           <div class="hero-cta">
             <a class="btn-primary-hero" href="#m1">Start learning ↓</a>
@@ -737,6 +738,31 @@
 
         <div class="callout tip"><b class="t">Key takeaways</b> Bid × pCTR × pCVR × 1000 is eCPM; the billing event ≠ the optimization event; budget is a hard constraint while pacing sets the cadence; great creative raises the probabilities and lowers your effective cost.</div>
         <details class="qa"><summary>Self-check: With a CPM bid of ¥40, a 2% CTR, and a 5% CVR, what are the equivalent CPC and CPA?</summary><div class="qa-body"><p>CPC = 40 ÷ (1000 × 0.02) = <b>¥2.00</b>. CPA = 40 ÷ (1000 × 0.02 × 0.05) = 40 ÷ 1 = <b>¥40.00</b> (you can also think of it this way: it takes 20 clicks to get 1 conversion, at ¥2 per click → ¥40 per conversion).</p></div></details>
+      </div>
+
+      <div class="widget reveal" id="pacing-lab">
+        <div class="widget-head"><span class="wi">⏳</span><h3>Interactive: Budget Pacing Lab — How Does Your Budget Get Spent Over the Day?</h3><span class="hint">Standard delivery vs. Accelerated delivery · 24-hour spend</span></div>
+        <div class="widget-body">
+          <div class="pac-grid">
+            <div class="pac-controls">
+              <div class="slider-row"><span>Daily budget</span><input type="range" id="pac-budget" min="1000" max="20000" step="500" value="6000" aria-label="Daily budget"><output id="pac-budget-out">¥6,000</output></div>
+              <div class="ss-segrow"><span class="hint">Spend pacing</span><div class="seg" id="pac-mode" role="group" aria-label="Spend pacing"><button type="button" data-mode="standard" class="active">Standard delivery</button><button type="button" data-mode="accelerated">Accelerated delivery</button></div></div>
+              <div class="ss-btns"><button class="btn primary small" id="pac-run" type="button">▶ Simulate a day</button><button class="btn small" id="pac-reset" type="button">↺ Reset</button></div>
+              <div class="pac-stats">
+                <div class="pac-stat"><span>Spent</span><b id="pac-spent">—</b><em id="pac-spent-sub">—</em></div>
+                <div class="pac-stat"><span>When budget runs out</span><b id="pac-exhaust">—</b><em>Local time</em></div>
+                <div class="pac-stat"><span>Evening peak coverage</span><b id="pac-evening">—</b><em>18–22h · High-conversion opportunity</em></div>
+              </div>
+              <p class="hint" style="margin:8px 0 0;font-size:11px">Teaching simplification: available opportunity follows a daily curve that is low overnight and high at midday and in the evening, totaling ¥24,000 across the day. Standard pacing spends the budget in proportion to traffic share, while accelerated pacing spends it as early as possible. On real platforms, pacing adjusts dynamically with forecasts, competition, and conversions.</p>
+            </div>
+            <div class="pac-stage">
+              <div class="pac-chart-head"><b>Hourly spend (bars) and available opportunity (light background)</b><span class="pac-legend"><i class="gl-ghost"></i>Available opportunity <i class="gl-spend"></i>Spend <i class="gl-hi"></i>18–22h</span></div>
+              <div class="pac-chart" id="pac-chart" role="img" aria-label="24-hour hourly spend bar chart"></div>
+              <div class="pac-axis" aria-hidden="true"><span>0</span><span>3</span><span>6</span><span>9</span><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div>
+            </div>
+          </div>
+          <div class="pac-verdict" id="pac-verdict" aria-live="polite">—</div>
+        </div>
       </div>
 
     </section>
@@ -1664,6 +1690,7 @@
         <div class="callout warn"><b class="t">The numbers in the example are only examples</b>A $25 target cost, a $100 daily budget, the bidding method and so on vary by industry, region, AOV, gross margin and competition; real campaigns have to find their own numbers through their own data and tests. The value of the example is the <strong>logic and sequence of the configuration</strong>: objective → event → data → audience / creative → learning → diagnosis → iteration.</div>
         <div class="callout tip"><b class="t">Key takeaways</b>Running TikTok ads is not just “pick an objective and go”: translate the business goal into an optimization event, instrument the events accurately (Pixel + API + ttclid + event_id), let the system learn, and finally read reports on the right measurement basis and use incrementality to judge what is real.</div>
         <details class="qa"><summary>Self-check: a report shows 120 results, 3,000 clicks and $1,500 spend. Can you calculate CPA directly?</summary><div class="qa-body"><p>It depends on whether “results” are conversions. If the objective is purchases, CPA = $1,500 ÷ 120 = $12.50; if the objective is clicks, then “results” are actually clicks (120 and 3,000 do not line up, which itself signals you need to check the definitions), and CPA cannot be calculated directly. Conclusion: <strong>confirm the objective, and what results, conversions and clicks mean, before you divide.</strong></p></div></details>
+        <div class="callout info"><b class="t">Want to see what these ad formats actually look like?</b>Go to <a href="#m18"><strong>Appendix E · Ad Format Gallery</strong></a>: animated illustrations of 20 mainstream ad placements (10 on TikTok, 4 on Google incl. YouTube, 4 on Meta, 2 on Amazon). Click through and replay them, then compare creative and tracking across placements.</div>
       </div>
 
     </section>
@@ -1747,7 +1774,7 @@
             <button class="skill-item" type="button">Write an investigation report covering evidence, root cause, fix and monitoring</button>
           </div>
         </div>
-        <div class="skill-meter"><span>Mastered <b id="skill-count">0</b> / 24</span><div class="cm-bar"><i id="skill-bar"></i></div></div>
+        <div class="skill-meter"><span>Mastered <b id="skill-count">0</b> / 24</span><div class="cm-bar"><i id="skill-bar"></i></div><button class="btn small" id="skill-reset" type="button">↺ Clear</button></div>
       </div>
 
       <div class="card reveal">
@@ -2358,7 +2385,98 @@
       <span>Note: this is a simplified teaching edition. Platform policies and product definitions change over time; always check the official documentation.</span>
       <button type="button" class="print-trigger footer-print" title="Print or export to PDF (expands all collapsed content automatically)"><span aria-hidden="true">🖨️</span>Print / Save as PDF</button>
     </footer>
-  </main>
+      <!-- ============================== M18 · Appendix E Ad Format Gallery ============================== -->
+    <section class="module" id="m18" data-mod="m18">
+      <div class="module-head">
+        <span class="mnum">A5</span>
+        <div>
+          <h2>Appendix E · Ad Format Gallery: What Ads Look Like on TikTok and Major Platforms</h2>
+          <p class="sub">Animated illustrations of 20 mainstream placements: 10 on TikTok · 4 on Google (incl. YouTube) · 4 on Meta (Facebook / Instagram) · 2 on Amazon.</p>
+        </div>
+      </div>
+      <div class="goals"><span>Describe how TikTok formats such as In-Feed, TopView, Spark Ads, Carousel, LIVE Shopping, and Search Ads differ</span><span>Recognize the mainstream ad placements on Google, Meta, and Amazon</span><span>Work backward from a placement to creative specifications, CTAs, and trackable events</span><span>Know which objective and metrics fit each format</span></div>
+
+      <div class="card reveal">
+        <p class="lead-p">The same GlowSkin repair serum is a full-screen vertical video in TikTok's Feed, a blue text link on Google Search, a vertical card that fills the screen in Instagram Stories, and a “Sponsored” product row with a price and star rating in Amazon search results. Creative is not the only variable in advertising—the <strong>ad placement (placement / format)</strong> determines where the ad appears, what the user can do next, and what data you can collect.</p>
+        <p>This appendix turns 20 mainstream ad placements into <strong>switchable, replayable animated illustrations</strong>: each demo automatically plays entrances, carousels, scrolling, progress bars, and other animations, and some let you click through the experience (liking a post, skipping an ad, submitting a form, boosting an organic post, installing an app, and so on). They are teaching illustrations, not official platform screenshots; actual interfaces, available formats, and measurement definitions vary by region, version, and industry, so refer to each platform's latest documentation.</p>
+        <h4>Remember first: four factors define an ad placement</h4>
+        <div class="grid-3">
+          <div class="mini"><span class="tag">Attention context</span><h4>What is the user doing right now?</h4><p>Scrolling through videos (passive browsing), searching (actively looking for an answer), shopping (comparing prices), viewing Stories (immersive swiping)… The context sets the creative's pacing and the hook in the first 3 seconds.</p></div>
+          <div class="mini"><span class="tag">Container and dimensions</span><h4>How much space and time does the ad get?</h4><p>Full-screen vertical, Feed card, search text link, sidebar banner, skippable video… The container determines aspect ratio, duration, and whether the ad must make sense on mute.</p></div>
+          <div class="mini"><span class="tag">Action and tracking</span><h4>What can the user do next?</h4><p>Click a CTA, open an app, submit a form, add to cart, place an order during a LIVE stream… Each action must map to a specific event and attribution method (Modules 09 / 10).</p></div>
+        </div>
+      </div>
+
+      <div class="widget reveal" id="fmt-gallery">
+        <div class="widget-head"><span class="wi">🎞️</span><h3>Interactive gallery: 20 ad placements, up close — choose a platform and format to watch the animation</h3><span class="hint">Live-rendered illustration · some elements clickable · not official screenshots</span></div>
+        <div class="widget-body">
+          <div class="fg-platforms" id="fg-platforms" role="tablist" aria-label="Choose a platform"></div>
+          <div class="fg-formats" id="fg-formats" role="tablist" aria-label="Choose an ad format"></div>
+          <div class="fg-main">
+            <div class="fg-visual">
+              <div class="fg-viewport" id="fg-stage" aria-live="polite"></div>
+              <div class="fg-caption" id="fg-caption">—</div>
+            </div>
+            <aside class="fg-info" id="fg-info"></aside>
+          </div>
+          <div class="fg-foot">
+            <div class="fg-dots" id="fg-dots" aria-hidden="true"></div>
+            <div class="fg-actions"><button type="button" class="btn small" id="fg-replay">↺ Replay demo</button><button type="button" class="btn small" id="fg-next">Next format →</button></div>
+          </div>
+          <p class="fg-disclaimer">Illustrative animations: layouts, button positions, and interactions are simplified for teaching and are not official screenshots or real ads from any platform; platform UIs and ad placements vary by region, version, and experiment, so refer to the official Ads Manager / Help Center for the current details. GlowSkin, FitPulse, LumaLeaf, and other brands are fictional.</p>
+        </div>
+      </div>
+
+
+      <div class="card reveal">
+        <h3>1. Mainstream ad placements across the four platforms</h3>
+        <p class="lead-p">The same marketing goals—make people aware, make them click, make them stay, make them buy—meet a placement at a different moment in the decision.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Platform</th><th>Mainstream placements / formats</th><th>User mindset</th><th>Primary conversion action</th><th>Typical metrics</th></tr></thead>
+            <tbody>
+              <tr><td><strong>TikTok</strong></td><td>In-Feed, TopView, Spark Ads, Carousel, Collection, Lead Generation, LIVE Shopping, Search Ads, App Promotion, Dynamic Showcase</td><td>Discovery and entertainment: ads turn up unexpectedly while scrolling, and authentic-feeling content is readily accepted</td><td>Click a CTA / submit an in-app form / visit a product page / download an app / enter a LIVE stream</td><td>Plays and views, CTR, CVR, CPA, CPS, ROAS, LIVE GMV (depending on the objective)</td></tr>
+              <tr><td><strong>Google</strong></td><td>Search Ads, Display Ads (responsive display on the GDN), skippable in-stream on YouTube, Shopping Ads</td><td>Search = clear intent; display = browsing content; video = watching / entertainment</td><td>Click through, call, add to cart / purchase, watch or click through on YouTube</td><td>Search: clicks / conversion value; Display: impressions, clicks, conversions; Video: watch time / engaged views; Shopping: clicks and sales</td></tr>
+              <tr><td><strong>Meta</strong></td><td>Facebook Feed, Instagram Feed, Instagram Stories, Instagram Reels</td><td>Social and interests: the people you follow, your communities, and self-expression; Stories and Reels are more immersive</td><td>Click an external link, Shop Now, send a message, add to cart / purchase</td><td>Reach, clicks, CPA / ROAS; social engagement (likes / comments / shares)</td></tr>
+              <tr><td><strong>Amazon</strong></td><td>Sponsored Products, Sponsored Brands (plus product detail page / DSP display placements)</td><td>Strongest shopping intent: already searching for products and comparing prices and reviews</td><td>Click a product, add to cart, purchase</td><td>Clicks, ad-attributed sales, ACOS / ROAS, product detail page views</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="hint">Product names, availability, and measurement definitions change across platforms (for example, Google Display also extends into other programmatic inventory, Meta updates placement names along with its interface, and availability on Amazon differs by marketplace); the table above is intended only as a structural comparison.</p>
+      </div>
+
+      <div class="card reveal">
+        <h3>2. One product, many placements: why each needs its own creative</h3>
+        <div class="grid-2">
+          <div class="mini"><span class="tag">Search</span><h4>The user already has intent: give them a clear answer</h4><p>On Google Search, TikTok Search, and Amazon, the creative is essentially “title + price + credible reason + explicit CTA.” Keywords, product titles, ratings, landing pages, and stock must all line up—or the user will click and immediately bounce.</p></div>
+          <div class="mini"><span class="tag">Feed and Stories</span><h4>The user is not looking for you: give them a reason not to scroll past within 1–3 seconds</h4><p>TikTok In-Feed and Meta Feed / Stories / Reels: open with the result or the conflict, use a native visual style, make the brand or product clear, and keep a single CTA; a 9:16 vertical layout with safe zones (clear of the right-hand buttons and bottom copy) is the baseline.</p></div>
+          <div class="mini"><span class="tag">Skippable video</span><h4>Make good on a promise before the Skip button appears</h4><p>YouTube skippable in-stream: viewers can usually skip after a few seconds, so lead with the brand, the problem, and the payoff, and have a longer version ready to finish the persuasion; watch time and engaged views (not impressions alone) matter more.</p></div>
+          <div class="mini"><span class="tag">LIVE / interactive</span><h4>Amplify trust that happens in the moment</h4><p>TikTok LIVE Shopping: the LIVE content is the creative, while product cards, comments, and limited-time offers drive in-the-moment conversion; the ad's role is to bring the right people into the stream. For Lead Generation, minimize form friction and focus on lead quality and consent.</p></div>
+        </div>
+        <div class="callout info"><b class="t">Derive tracking from the format</b>However the format changes, tracking answers three questions: <strong>① Who saw it?</strong> (impression / play events, video completion / watch time) <strong>② What did they do?</strong> (click, swipe, enter a LIVE room, submit a form, add to cart) <strong>③ What happened in the end?</strong> (purchase / install / sign-up / lead). Different placements support different events and parameters; before launch, check them one by one against the official documentation and the acceptance checklist in Module 09.</div>
+      </div>
+
+      <div class="card reveal">
+        <h3>3. Choose a placement: start from your objective, not from “what's hottest”</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Your goal</th><th>Formats to test first</th><th>Why</th><th>Metrics to watch first</th></tr></thead>
+            <tbody>
+              <tr><td>Build broader brand awareness</td><td>TikTok TopView / In-Feed, IG Stories / Reels, YouTube skippable in-stream</td><td>Highly visual, full-screen, or high-attention contexts make the brand memorable</td><td>Reach, video completion / engaged views, engagement rate, branded search volume</td></tr>
+              <tr><td>Drive high-intent clicks and direct sales</td><td>Google Search, Shopping, TikTok Search / Collection / In-Feed CTA</td><td>Users are already searching or comparing products, closer to purchase</td><td>CTR, CVR, CPA / ROAS (alongside break-even ROAS and gross margin)</td></tr>
+              <tr><td>Collect sales leads</td><td>TikTok Lead Generation Ads, Meta Lead Ads (where available)</td><td>In-platform forms autofill, reducing drop-off from redirects</td><td>Form open rate, submit rate, cost per qualified lead, downstream lead quality</td></tr>
+              <tr><td>Drive app installs / activations</td><td>TikTok App Promotion Ads, app install objectives on YouTube / Display</td><td>The ad goes straight to the App Store / in-app events, making post-install behavior optimizable</td><td>Cost per install, activations / retention, in-app events (MMP / Events API)</td></tr>
+              <tr><td>Drive repeat purchases / showcase multiple products</td><td>TikTok Dynamic Showcase, Carousel, Meta Carousel, Amazon Sponsored Brands</td><td>Show multiple SKUs at once, or personalize the product mix based on behavior</td><td>Product CTR, add-to-cart rate, ROAS, product-level conversions (a complete, accurate product catalog is a prerequisite)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="callout tip"><b class="t">Key takeaways</b>A placement is not decoration; it changes the grammar of the creative: search placements sell a <strong>clear answer</strong>, Feed / Stories sell the <strong>first few seconds of attention</strong>, skippable video sells a <strong>reason to stay</strong>, and e-commerce search sells a <strong>combination of price, rating, and relevance</strong>. Start with your objective and events, then choose placements, build creatives, and instrument and measure.</div>
+        <details class="qa"><summary>Self-check 1: Why can't the same 16:9 landscape video usually run directly in TikTok In-Feed and IG Stories?</summary><div class="qa-body"><p>Both placements are consumed as full-screen vertical experiences: landscape creative gets scaled down, letterboxed, or cropped, and the main subject or subtitles may fall outside the safe zone, hurting completion and clicks. Prepare a 9:16 vertical version, put the selling point and brand in the first 1–3 seconds, and keep clear of the right-hand interaction bar and bottom copy area.</p></div></details>
+        <details class="qa"><summary>Self-check 2: How does the “view” that counts differ between YouTube skippable in-stream ads and TikTok In-Feed ads?</summary><div class="qa-body"><p>Viewers can usually skip a YouTube skippable in-stream ad after 5 seconds (check Google's official documentation), so what matters more is whether it is worth staying for: engaged views (for example, 30 seconds or an interaction, depending on the format), watch time, conversions, and brand lift. TikTok In-Feed is a full-screen video inside the native feed; beyond plays / views, it is judged on completion, clicks, engagement, and final conversions as users encounter it while scrolling. For both, avoid looking only at impressions.</p></div></details>
+        <details class="qa"><summary>Self-check 3: Why do both Amazon and Google search ads depend on aligning the search term, the title, and the landing page?</summary><div class="qa-body"><p>Search users have clear intent, and the placement presents results as text or text-and-image listings, usually billed on a CPC basis. If the keyword, title, page, and stock do not match, users will bounce immediately and you will pay for a click that leads nowhere. Search ads rest on keyword–ad–landing page relevance; as volume grows, use negative keywords, in-platform search term reports, and conversion value to refine the structure.</p></div></details>
+      </div>
+    </section>
+</main>
 </div>
 
 <button id="toTop" type="button" aria-label="Back to top">↑</button>
